@@ -88,7 +88,7 @@ header {
 /* ── 히어로 ── */
 .hero {
   background: linear-gradient(160deg, #173F33 0%, var(--green-mid) 100%);
-  color: #fff; padding: 20px 20px 22px; text-align: center; position: relative; overflow: hidden;
+  color: #fff; padding: 12px 20px 14px; text-align: center; position: relative; overflow: hidden;
 }
 .hero::after {
   content: ""; position: absolute; inset: 0;
@@ -97,14 +97,14 @@ header {
   pointer-events: none;
 }
 .hero-badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; letter-spacing: .04em; color: #F3DDB0;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; letter-spacing: .03em; color: #F3DDB0;
   border: 1px solid rgba(224,162,26,.45); background: rgba(224,162,26,.12);
-  padding: 3px 10px; border-radius: 12px; margin-bottom: 8px;
+  padding: 1px 8px; border-radius: 10px; margin-bottom: 4px; line-height: 1.6;
 }
-.hero h1 { font-size: 24px; font-weight: 700; letter-spacing: -.6px; line-height: 1.3; }
+.hero h1 { font-size: 21px; font-weight: 700; letter-spacing: -.6px; line-height: 1.25; }
 .hero h1 em { font-style: normal; color: #F3DDB0; }
-.hero p { font-size: 13px; color: rgba(255,255,255,.8); margin-top: 6px; }
+.hero p { font-size: 12px; color: rgba(255,255,255,.8); margin-top: 2px; line-height: 1.45; }
 
 /* ── 탭 ── */
 .tabs-wrap {
@@ -119,7 +119,7 @@ header {
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
   flex: 0 0 auto; background: none; border: none; cursor: pointer;
-  padding: 12px 11px 10px; font-size: 13px; font-weight: 500; color: var(--text-muted);
+  padding: 9px 12px 8px; font-size: 13px; font-weight: 500; color: var(--text-muted);
   border-bottom: 3px solid transparent; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 5px;
 }
@@ -147,39 +147,48 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 72px; }
 .card h2 .sub { font-size: 11.5px; font-weight: 400; color: var(--text-muted); margin-left: auto; }
 .card > .hint { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
 
-/* ── 폼 ── */
-.form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 12px; }
-.field { display: flex; flex-direction: column; gap: 4px; }
-.field > label { font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
+/* ── 폼 (컴팩트) ── */
+.form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 8px; }
+.field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.field > label { font-size: 11px; font-weight: 600; color: var(--text-sub); line-height: 1.35; }
 .field select, .field input[type="number"], .field input[type="time"] {
-  font-family: inherit; font-size: 14px; padding: 8px 10px; border-radius: var(--radius-sm);
-  border: 1px solid var(--border-mid); background: #fff; color: var(--text-main); min-height: 40px;
+  font-family: inherit; font-size: 13.5px; padding: 4px 9px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-mid); background: #fff; color: var(--text-main); min-height: 33px; width: 100%;
 }
 .field select:focus, .field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(39,174,114,.12); }
-.seg { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border-mid); border-radius: 20px; padding: 3px; gap: 2px; }
+.seg { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border-mid); border-radius: 18px; padding: 2px; gap: 2px; }
 .seg label { position: relative; }
 .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .seg span {
-  display: inline-block; padding: 6px 14px; border-radius: 16px; font-size: 13px;
+  display: inline-block; padding: 4px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.5;
   color: var(--text-sub); cursor: pointer; white-space: nowrap;
 }
 .seg input:checked + span { background: var(--green-dark); color: #fff; font-weight: 600; }
 .seg input:focus-visible + span { outline: 3px solid #7FD4AC; outline-offset: 1px; }
-.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-sub); cursor: pointer; min-height: 38px; }
-.check input { width: 17px; height: 17px; accent-color: var(--accent-dark); }
+.check { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-sub); cursor: pointer; min-height: 30px; white-space: nowrap; }
+.check input { width: 15px; height: 15px; accent-color: var(--accent-dark); }
+/* 생년월일 폼 배치 — 달력·성별 한 줄 / 연·월·일·시진 4열 한 줄 / 시각·시간 모름 한 줄 */
+.birth-form .row-first { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: flex-end; }
+.birth-form .row-first .f-gender { margin-left: auto; }
+.birth-form .row-ymd { display: grid; grid-template-columns: 1.15fr .85fr .85fr 1.45fr; gap: 6px; align-items: end; }
+.birth-form .row-ymd.c3 { grid-template-columns: 1.3fr 1fr 1fr; }
+.birth-form .row-time { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.birth-form .row-time .f-time { flex: 0 0 108px; }
+.birth-form .row-time .f-time input { width: 100%; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 10px 18px; border-radius: 20px; border: none; cursor: pointer;
-  font-size: 14px; font-weight: 600; background: var(--green-dark); color: #fff;
-  min-height: 42px; transition: background .15s;
+  padding: 8px 17px; border-radius: 18px; border: none; cursor: pointer;
+  font-size: 13.5px; font-weight: 600; background: var(--green-dark); color: #fff;
+  min-height: 37px; transition: background .15s;
 }
 .btn:hover { background: var(--green-mid); }
 .btn.alt { background: var(--surface); color: var(--green-dark); border: 1px solid var(--border-mid); }
 .btn.alt:hover { background: var(--green-light); }
-.btn.ghost { background: none; color: var(--text-sub); border: 1px solid var(--border-mid); font-weight: 500; padding: 7px 13px; font-size: 12.5px; min-height: 34px; }
+.btn.ghost { background: none; color: var(--text-sub); border: 1px solid var(--border-mid); font-weight: 500; padding: 5px 11px; font-size: 12.5px; min-height: 30px; }
 .btn.ghost:hover { background: var(--green-light); color: var(--green-dark); }
-.btn.small { padding: 6px 12px; font-size: 12.5px; min-height: 32px; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.btn.small { padding: 5px 11px; font-size: 12.5px; min-height: 30px; }
+.actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+.actions .btn { flex: 0 1 auto; }
 .error-msg {
   background: var(--warm-soft); border: 1px solid #F0C9C1; color: var(--warm);
   border-radius: var(--radius-md); padding: 10px 14px; font-size: 13px; margin-bottom: 12px;
@@ -362,31 +371,52 @@ footer a { color: rgba(255,255,255,.85); }
 .footer-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 11.5px; }
 
 /* ── 반응형 ── */
+@media (min-width: 861px) {
+  .birth-form .row-first, .birth-form .row-ymd, .birth-form .row-time { max-width: 620px; }
+}
 @media (max-width: 860px) {
-  .header-inner { padding: 0 14px; height: 52px; }
+  .header-inner { padding: 0 14px; height: 50px; }
   .logo { font-size: 16px; }
   .logo small { display: none; }
-  .tabs-wrap { top: 52px; }
-  .hero { padding: 16px 14px 18px; }
-  .hero h1 { font-size: 20px; }
-  .hero p { font-size: 12px; }
-  main { padding: 14px 12px 64px; }
-  .card { padding: 14px; border-radius: 12px; }
+  .tabs-wrap { top: 50px; }
+  .hero { padding: 9px 14px 11px; }
+  .hero-badge { font-size: 10px; padding: 1px 7px; margin-bottom: 3px; }
+  .hero h1 { font-size: 17px; }
+  .hero p { font-size: 11px; margin-top: 1px; }
+  main { padding: 10px 12px 56px; }
+  .card { padding: 12px; border-radius: 12px; }
+  .card h2 { font-size: 15px; margin-bottom: 2px; }
+  .card > .hint { font-size: 11.5px; line-height: 1.55; margin-bottom: 8px; }
+  .lead { margin-bottom: 8px; }
   .two-col { grid-template-columns: 1fr; }
   .zodiac-grid { grid-template-columns: repeat(6, 1fr); }
   .hanja { font-size: 23px; }
   .pillars { gap: 5px; }
   .pillar { padding: 8px 3px 10px; }
-  .tab { padding: 11px 8px 9px; font-size: 12.5px; gap: 4px; }
-  .tab i { font-size: 14px; }
+  .tabs { padding: 0 6px; gap: 0; }
+  .tab { flex: 1 1 0; min-width: 0; justify-content: center; padding: 7px 4px 6px; font-size: 12px; gap: 4px; }
+  .tab i { font-size: 13px; }
+  .person { padding: 10px; }
+  .person h3 { margin-bottom: 6px; }
 }
-@media (max-width: 420px) {
+@media (max-width: 430px) {
   .logo span { display: none; }
   .tj-no { width: 78px; height: 78px; }
   .tj-no b { font-size: 22px; }
   .mline { grid-template-columns: 46px 1fr; row-gap: 2px; }
   .mline .kw { grid-column: 1 / -1; }
   .dw { flex-basis: 84px; }
+  /* 360~390px: 5개 탭이 잘리지 않게 */
+  .tabs { padding: 0 4px; }
+  .tab { padding: 7px 2px 6px; font-size: 11.5px; gap: 3px; }
+  .tab i { font-size: 12px; }
+  /* 연·월·일·시진 한 줄 유지 */
+  .birth-form .row-ymd { grid-template-columns: 1.1fr .78fr .78fr 1.34fr; gap: 5px; }
+  .birth-form .row-ymd.c3 { grid-template-columns: 1.3fr 1fr 1fr; }
+  .birth-form .row-ymd .field > label { font-size: 10.5px; }
+  .birth-form .row-ymd select { padding: 4px 4px 4px 6px; font-size: 13px; }
+  .seg span { padding: 4px 10px; }
+  .birth-form .row-time .f-time { flex: 0 0 100px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print {
@@ -520,6 +550,7 @@ footer a { color: rgba(255,255,255,.85); }
     <p style="margin-top:6px">사주풀이 · 토정비결 · 궁합 · 길일 · 띠별 운세 — 재미와 참고용 전통 명리학 풀이</p>
     <div class="footer-links">
       <a href="../">신고·민원 홈</a>
+      <a href="/privacy/">개인정보 처리방침 · 이용안내</a>
       <a href="mailto:yenuri337@gmail.com">yenuri337@gmail.com</a>
     </div>
   </div>
@@ -1688,10 +1719,10 @@ var VSOP87_R = [
 
   /* ── 생년월일 폼 ───────────────────────────────────── */
   var SIJIN = [
-    ['자시', '00:30', '23:00~01:00'], ['축시', '02:00', '01:00~03:00'], ['인시', '04:00', '03:00~05:00'],
-    ['묘시', '06:00', '05:00~07:00'], ['진시', '08:00', '07:00~09:00'], ['사시', '10:00', '09:00~11:00'],
-    ['오시', '12:00', '11:00~13:00'], ['미시', '14:00', '13:00~15:00'], ['신시', '16:00', '15:00~17:00'],
-    ['유시', '18:00', '17:00~19:00'], ['술시', '20:00', '19:00~21:00'], ['해시', '22:00', '21:00~23:00']
+    ['자시', '00:30', '23:00~01:00', '23~01'], ['축시', '02:00', '01:00~03:00', '01~03'], ['인시', '04:00', '03:00~05:00', '03~05'],
+    ['묘시', '06:00', '05:00~07:00', '05~07'], ['진시', '08:00', '07:00~09:00', '07~09'], ['사시', '10:00', '09:00~11:00', '09~11'],
+    ['오시', '12:00', '11:00~13:00', '11~13'], ['미시', '14:00', '13:00~15:00', '13~15'], ['신시', '16:00', '15:00~17:00', '15~17'],
+    ['유시', '18:00', '17:00~19:00', '17~19'], ['술시', '20:00', '19:00~21:00', '19~21'], ['해시', '22:00', '21:00~23:00', '21~23']
   ];
 
   function birthFormHTML(p, opts) {
@@ -1703,37 +1734,43 @@ var VSOP87_R = [
       return '<option value="' + m + '"' + (m === 5 ? ' selected' : '') + '>' + m + '월</option>';
     }).join('');
     var siOpts = SIJIN.map(function (s, i) {
-      return '<option value="' + i + '">' + s[0] + ' <span>(' + s[2] + ')</span></option>';
+      return '<option value="' + i + '"' + (i === 6 ? ' selected' : '') + '>' + s[0] + '(' + s[3] + ')</option>';
     }).join('');
     return '' +
-      '<div class="form-row">' +
-        '<div class="field"><label>달력</label><div class="seg" data-role="cal">' +
-          '<label><input type="radio" name="' + p + '_cal" value="solar" checked><span>양력</span></label>' +
-          '<label><input type="radio" name="' + p + '_cal" value="lunar"><span>음력</span></label>' +
-        '</div></div>' +
-        '<label class="check" data-role="leapWrap" hidden><input type="checkbox" id="' + p + '_leap">윤달</label>' +
-        '<div class="field"><label for="' + p + '_y">태어난 해</label><select id="' + p + '_y">' + yearOpts + '</select></div>' +
-        '<div class="field"><label for="' + p + '_m">월</label><select id="' + p + '_m">' + monthOpts + '</select></div>' +
-        '<div class="field"><label for="' + p + '_d">일</label><select id="' + p + '_d"></select></div>' +
-      '</div>' +
-      '<div class="form-row">' +
+      '<div class="birth-form" data-for="' + p + '">' +
+        '<div class="form-row row-first">' +
+          '<div class="field"><label>달력</label><div class="seg" data-role="cal">' +
+            '<label><input type="radio" name="' + p + '_cal" value="solar" checked><span>양력</span></label>' +
+            '<label><input type="radio" name="' + p + '_cal" value="lunar"><span>음력</span></label>' +
+          '</div></div>' +
+          '<label class="check" data-role="leapWrap" hidden><input type="checkbox" id="' + p + '_leap">윤달</label>' +
+          (opts.noGender ? '' :
+          '<div class="field f-gender"><label>성별</label><div class="seg">' +
+            '<label><input type="radio" name="' + p + '_g" value="m" checked><span>남</span></label>' +
+            '<label><input type="radio" name="' + p + '_g" value="f"><span>여</span></label>' +
+          '</div></div>') +
+        '</div>' +
+        '<div class="form-row row-ymd' + (opts.noTime ? ' c3' : '') + '">' +
+          '<div class="field"><label for="' + p + '_y">년</label><select id="' + p + '_y">' + yearOpts + '</select></div>' +
+          '<div class="field"><label for="' + p + '_m">월</label><select id="' + p + '_m">' + monthOpts + '</select></div>' +
+          '<div class="field"><label for="' + p + '_d">일</label><select id="' + p + '_d"></select></div>' +
+          (opts.noTime ? '' :
+          '<div class="field"><label for="' + p + '_si">시진</label><select id="' + p + '_si">' + siOpts + '</select></div>') +
+        '</div>' +
         (opts.noTime ? '' :
-        '<div class="field"><label for="' + p + '_si">태어난 시진</label><select id="' + p + '_si">' + siOpts + '</select></div>' +
-        '<div class="field"><label for="' + p + '_time">시각</label><input type="time" id="' + p + '_time" value="12:00"></div>' +
-        '<label class="check"><input type="checkbox" id="' + p + '_notime">시간 모름</label>') +
-        (opts.noGender ? '' :
-        '<div class="field"><label>성별</label><div class="seg">' +
-          '<label><input type="radio" name="' + p + '_g" value="m" checked><span>남</span></label>' +
-          '<label><input type="radio" name="' + p + '_g" value="f"><span>여</span></label>' +
-        '</div></div>') +
-      '</div>' +
-      '<p class="notice" data-role="leapNote" hidden></p>';
+        '<div class="form-row row-time">' +
+          '<div class="field f-time"><label for="' + p + '_time">시각</label><input type="time" id="' + p + '_time" value="12:00"></div>' +
+          '<label class="check"><input type="checkbox" id="' + p + '_notime">시간 모름</label>' +
+        '</div>') +
+        '<p class="notice" data-role="leapNote" hidden></p>' +
+      '</div>';
   }
 
   function initBirthForm(p, opts) {
     opts = opts || {};
     var yEl = $(p + '_y'), mEl = $(p + '_m'), dEl = $(p + '_d');
-    var leapWrap = document.querySelector('[data-role="leapWrap"]', null);
+    var root = document.querySelector('.birth-form[data-for="' + p + '"]');
+    var leapWrap = root ? root.querySelector('[data-role="leapWrap"]') : null;
 
     function isLunar() {
       var r = document.querySelector('input[name="' + p + '_cal"]:checked');
@@ -1757,22 +1794,24 @@ var VSOP87_R = [
       dEl.innerHTML = html;
       dEl.value = String(Math.min(cur || 1, dim));
       // 음력 윤달 안내
-      var lw = document.getElementById(p + '_leap').closest('[data-role="leapWrap"]');
-      var ln = document.querySelector('#' + p + '_y').closest('.form-row').parentNode.querySelector('[data-role="leapNote"]');
+      var lw = leapWrap;
+      var ln = root ? root.querySelector('[data-role="leapNote"]') : null;
       if (lunar) {
-        lw.hidden = false;
+        if (lw) lw.hidden = false;
         var lm = E.leapMonthOf(y);
         if (lm) {
           leapInput().disabled = false;
-          ln.hidden = true;
+          if (ln) ln.hidden = true;
         } else {
           leapInput().checked = false;
           leapInput().disabled = true;
-          ln.hidden = false;
-          ln.textContent = y + '년 음력에는 윤달이 없습니다.';
+          if (ln) {
+            ln.hidden = false;
+            ln.textContent = y + '년 음력에는 윤달이 없습니다.';
+          }
         }
       } else {
-        lw.hidden = true;
+        if (lw) lw.hidden = true;
         leapInput().checked = false;
         if (ln) ln.hidden = true;
       }
@@ -1796,12 +1835,6 @@ var VSOP87_R = [
     });
 
     refreshDays(false);
-    // 첫 select에 붙는 안내를 위해 안내 노드 위치 보정
-    var note = document.querySelector('#' + p + '_y');
-    if (note) {
-      var wrap = note.closest('.form-row').parentNode.querySelector('[data-role="leapNote"]');
-      if (wrap) wrap.setAttribute('data-for', p);
-    }
     if (opts.profile) setBirthForm(p, opts.profile);
   }
 
@@ -1928,6 +1961,7 @@ var VSOP87_R = [
         '<button class="btn ghost" data-copy="saju"><i class="ti ti-copy" aria-hidden="true"></i>결과 요약 복사</button>' +
         '<button class="btn ghost" data-copy="link"><i class="ti ti-link" aria-hidden="true"></i>공유 링크 복사</button>' +
       '</div>' +
+      '<p class="notice" style="margin-top:6px">주소창에는 생년월일이 붙지 않습니다. ‘공유 링크 복사’를 눌렀을 때만 생년월일이 담긴 공유용 주소가 만들어지니, 보내기 전에 한 번 더 확인해 주세요.</p>' +
       '</div>';
 
     /* 일간 & 일주 */
@@ -2366,15 +2400,10 @@ var VSOP87_R = [
   }
 
   function updateUrl() {
-    var q = [];
-    q.push('tab=' + state.tab);
-    if (state.chart && state.chart.ok) {
-      var i = state.chart.input;
-      q.push('cal=' + i.calendar, 'y=' + i.year, 'm=' + i.month, 'd=' + i.day,
-        'h=' + i.hour, 'mi=' + i.minute, 't=' + (i.timeKnown ? 1 : 0), 'g=' + i.gender);
-      if (state.year) q.push('yr=' + state.year);
-    }
-    try { history.replaceState(null, '', location.pathname + '?' + q.join('&')); } catch (e) {}
+    // 개인정보 보호: 주소에는 탭과 보는 해만 남긴다. 생년월일시·성별은 붙이지 않는다.
+    var q = ['tab=' + state.tab];
+    if (state.chart && state.chart.ok && state.year) q.push('yr=' + state.year);
+    try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '')); } catch (e) {}
   }
 
   /* ── 저장 ───────────────────────────────────────────── */
