@@ -142,13 +142,68 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 72px; }
 
 /* ── 폼 (컴팩트) ── */
 .form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 8px; }
-.field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 2px; min-width: 0; position: relative; }
 .field > label { font-size: 11px; font-weight: 600; color: var(--text-sub); line-height: 1.35; }
 .field select, .field input[type="number"], .field input[type="time"] {
   font-family: inherit; font-size: 13.5px; padding: 4px 9px; border-radius: var(--radius-sm);
   border: 1px solid var(--border-mid); background: #fff; color: var(--text-main); min-height: 33px; width: 100%;
 }
+.field input.year-input {
+  font-family: inherit; font-size: 13.5px; padding: 4px 5px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-mid); background: #fff; color: var(--text-main);
+  min-height: 33px; width: 100%; text-align: center; letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
 .field select:focus, .field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(39,174,114,.12); }
+.form-row > .field.f-year { flex: 0 0 auto; }
+.form-row > .field.f-year input.year-input { width: 84px; }
+/* 연도 범위 안내 — 레이아웃을 밀지 않게 입력칸 아래 띄우는 말풍선 */
+.year-note {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 320;
+  width: max-content; max-width: min(238px, calc(100vw - 40px));
+  padding: 6px 9px; border-radius: 8px; border: 1px solid #F0C9C1; background: var(--warm-soft);
+  color: var(--warm); font-size: 11.5px; line-height: 1.5; box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+/* ── 월·일·시진 그리드 선택창 ── */
+.pick { position: relative; min-width: 0; }
+.pick-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 3px;
+  width: 100%; min-height: 33px; padding: 4px 6px;
+  font-family: inherit; font-size: 13.5px; line-height: 1.3; color: var(--text-main); text-align: left;
+  background: #fff; border: 1px solid var(--border-mid); border-radius: var(--radius-sm);
+  cursor: pointer; white-space: nowrap; overflow: hidden;
+}
+.pick-btn .pv { overflow: hidden; text-overflow: ellipsis; }
+.pick-btn .psub { flex: 0 0 auto; font-size: 10px; color: var(--text-muted); letter-spacing: -.02em; }
+.pick-btn::after {
+  content: ""; flex: 0 0 auto; width: 0; height: 0; margin-left: 1px;
+  border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--text-muted);
+}
+.pick-btn[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(39,174,114,.12); }
+.pick-btn:disabled { background: var(--surface-alt); color: var(--text-muted); cursor: default; }
+.pick-btn:disabled::after { border-top-color: var(--border-mid); }
+.pick-pop {
+  position: absolute; z-index: 300; top: calc(100% + 5px); left: 0; margin-left: 0;
+  background: #fff; border: 1px solid var(--border-mid); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 7px;
+  width: max-content; max-width: calc(100vw - 24px);
+}
+.pick-pop.up { top: auto; bottom: calc(100% + 5px); }
+.pick-grid { display: grid; gap: 3px; }
+.pick-grid.g-month { grid-template-columns: repeat(4, 1fr); width: 178px; max-width: calc(100vw - 40px); }
+.pick-grid.g-day { grid-template-columns: repeat(7, 1fr); width: 266px; max-width: calc(100vw - 40px); }
+.pick-grid.g-sijin { grid-template-columns: repeat(3, 1fr); width: 240px; max-width: calc(100vw - 40px); }
+.pick-cell {
+  display: grid; place-items: center; min-height: 32px; padding: 2px 3px;
+  font-family: inherit; font-size: 13px; line-height: 1.15; color: var(--text-sub);
+  background: var(--surface-alt); border: 1px solid transparent; border-radius: 7px; cursor: pointer;
+}
+.pick-cell small { display: block; font-size: 9px; line-height: 1.1; color: var(--text-muted); }
+.pick-cell:hover { background: var(--green-light); color: var(--green-dark); }
+.pick-cell.on { background: var(--green-dark); border-color: var(--green-dark); color: #fff; font-weight: 700; }
+.pick-cell.on small { color: rgba(255,255,255,.78); }
 .seg { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border-mid); border-radius: 18px; padding: 2px; gap: 2px; }
 .seg label { position: relative; }
 .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -250,7 +305,12 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 72px; }
 
 /* ── 세운 ── */
 .year-pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-.year-pick select { font-family: inherit; font-size: 14px; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-mid); background: #fff; min-height: 40px; }
+.year-pick .year-input {
+  font-family: inherit; font-size: 14px; padding: 8px 6px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-mid); background: #fff; min-height: 40px; width: 84px;
+  text-align: center; font-variant-numeric: tabular-nums; letter-spacing: .04em;
+}
+.year-pick .year-input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(39,174,114,.12); }
 .seun-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .seun-gj { font-size: 28px; font-weight: 700; color: var(--green-dark); line-height: 1; }
 .seun-gj small { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); margin-top: 3px; }
@@ -405,7 +465,11 @@ footer a { color: rgba(255,255,255,.85); }
   .birth-form .row-ymd { grid-template-columns: 1.1fr .78fr .78fr 1.34fr; gap: 5px; }
   .birth-form .row-ymd.c3 { grid-template-columns: 1.3fr 1fr 1fr; }
   .birth-form .row-ymd .field > label { font-size: 10.5px; }
-  .birth-form .row-ymd select { padding: 4px 4px 4px 6px; font-size: 13px; }
+  .birth-form .row-ymd select, .birth-form .row-ymd .pick-btn, .birth-form .row-ymd .year-input { padding: 4px 4px 4px 5px; font-size: 13px; }
+  .birth-form .row-ymd .pick-btn::after { margin-left: 0; }
+  .pick-pop { padding: 6px; }
+  .pick-grid.g-day { width: 254px; }
+  .pick-grid.g-sijin { width: 228px; }
   .seg span { padding: 4px 10px; }
   .birth-form .row-time .f-time { flex: 0 0 100px; }
 }
@@ -464,9 +528,9 @@ footer a { color: rgba(255,255,255,.85); }
       <p class="hint">음력 생월·생일과 세는나이로 상괘(1~8)·중괘(1~6)·하괘(1~3)를 뽑습니다. 태어난 시각은 쓰지 않습니다.</p>
       <div id="tjFormMount"></div>
       <div class="form-row">
-        <div class="field">
+        <div class="field f-year">
           <label for="tjYear">볼 해</label>
-          <select id="tjYear"></select>
+          <input type="text" class="year-input" id="tjYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="2026" autocomplete="off" aria-label="볼 해 네 자리">
         </div>
         <button class="btn" id="tjGo"><i class="ti ti-book" aria-hidden="true"></i>토정비결 보기</button>
       </div>
@@ -497,8 +561,8 @@ footer a { color: rgba(255,255,255,.85); }
       <p class="hint">내 사주와 충이 적고 합이 맞는 날을 골라 드립니다. 저장한 생년월일이 있으면 그대로 씁니다.</p>
       <div id="gdFormMount"></div>
       <div class="form-row">
-        <div class="field"><label for="gdYear">연도</label><select id="gdYear"></select></div>
-        <div class="field"><label for="gdMonth">월</label><select id="gdMonth"></select></div>
+        <div class="field f-year"><label for="gdYear">연도</label><input type="text" class="year-input" id="gdYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="연도 네 자리"></div>
+        <div id="gdMonthMount"></div>
         <div class="field"><label for="gdPurpose">목적</label><select id="gdPurpose"></select></div>
         <button class="btn" id="gdGo"><i class="ti ti-calendar-search" aria-hidden="true"></i>길일 찾기</button>
       </div>
@@ -1714,17 +1778,182 @@ var VSOP87_R = [
     ['유시', '18:00', '17:00~19:00', '17~19'], ['술시', '20:00', '19:00~21:00', '19~21'], ['해시', '22:00', '21:00~23:00', '21~23']
   ];
 
+  /* ── 연도 직접 입력 · 월/일/시진 그리드 선택창 ─────────── */
+  var YEAR_MIN = 1900, YEAR_MAX = 2100;
+  var openPick = null;
+  var FORM_API = {};
+
+  function normYear(raw, fallback) {
+    var v = parseInt(String(raw == null ? '' : raw).replace(/[^0-9]/g, ''), 10);
+    if (!isFinite(v)) v = fallback;
+    if (v < YEAR_MIN) v = YEAR_MIN;
+    if (v > YEAR_MAX) v = YEAR_MAX;
+    return v;
+  }
+
+  /* 연도 입력칸 하나를 숫자·범위 검증에 묶는다 (토정비결 ‘볼 해’, 길일 ‘연도’) */
+  function initYearInput(el, fallback, onCommit) {
+    if (!el) return;
+    function commit() {
+      var raw = String(el.value).trim();
+      var v = normYear(raw, fallback);
+      if (String(v) !== raw) el.value = String(v);
+      if (onCommit) onCommit(v);
+    }
+    el.addEventListener('input', function () {
+      var v = el.value.replace(/[^0-9]/g, '').slice(0, 4);
+      if (v !== el.value) el.value = v;
+    });
+    el.addEventListener('change', commit);
+    el.addEventListener('blur', commit);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
+    });
+  }
+
+  function pickMarkup(o) {
+    return '<div class="field f-pick"><label for="' + o.id + '_btn">' + o.label + '</label>' +
+      '<div class="pick" data-pick="' + o.kind + '">' +
+        '<input type="hidden" id="' + o.id + '">' +
+        '<button type="button" class="pick-btn" id="' + o.id + '_btn" aria-haspopup="true" aria-expanded="false">' +
+          '<span class="pv"></span><span class="psub"></span>' +
+        '</button>' +
+        '<div class="pick-pop" hidden></div>' +
+      '</div></div>';
+  }
+
+  function bindPickGlobal() {
+    if (bindPickGlobal._done) return;
+    bindPickGlobal._done = true;
+    document.addEventListener('pointerdown', function (e) {
+      if (openPick && !openPick.root.contains(e.target)) openPick.close(false);
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && openPick) {
+        var p = openPick;
+        e.preventDefault();
+        p.close(true);
+      }
+    });
+    window.addEventListener('resize', function () { if (openPick) openPick.close(false); });
+  }
+
+  /* kind: 'month' | 'day' | 'sijin' — opts.dayCount() 는 그 달의 말일 */
+  function pickerInit(root, kind, opts) {
+    opts = opts || {};
+    if (!root) return null;
+    bindPickGlobal();
+    var hidden = root.querySelector('input[type="hidden"]');
+    var btn = root.querySelector('.pick-btn');
+    var pop = root.querySelector('.pick-pop');
+    var pv = btn.querySelector('.pv'), psub = btn.querySelector('.psub');
+    var api;
+
+    function refreshLabel() {
+      var v = +hidden.value;
+      if (kind === 'month') { pv.textContent = (v || 1) + '월'; psub.textContent = ''; }
+      else if (kind === 'sijin') { var s = SIJIN[v] || SIJIN[0]; pv.textContent = s[0]; psub.textContent = s[3]; }
+      else { pv.textContent = (v || 1) + '일'; psub.textContent = ''; }
+      btn.setAttribute('aria-label', (kind === 'month' ? '월 ' : kind === 'sijin' ? '시진 ' : '일 ') +
+        pv.textContent + (psub.textContent ? ' ' + psub.textContent : '') + ', 선택창 열기');
+    }
+
+    function cell(v, main, sub) {
+      var on = v === +hidden.value;
+      return '<button type="button" class="pick-cell' + (on ? ' on' : '') + '" data-v="' + v + '"' +
+        (on ? ' aria-current="true"' : '') + '>' + main + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+    }
+
+    function build() {
+      var html = '<div class="pick-grid g-' + kind + '" role="group" aria-label="' +
+        (kind === 'month' ? '월' : kind === 'sijin' ? '시진' : '일') + ' 선택">';
+      var i, n;
+      if (kind === 'month') {
+        for (i = 1; i <= 12; i++) html += cell(i, i + '월', '');
+      } else if (kind === 'sijin') {
+        for (i = 0; i < 12; i++) html += cell(i, SIJIN[i][0], SIJIN[i][3]);
+      } else {
+        n = opts.dayCount ? opts.dayCount() : 31;
+        for (i = 1; i <= n; i++) html += cell(i, String(i), '');
+      }
+      html += '</div>';
+      pop.innerHTML = html;
+      pop.querySelectorAll('.pick-cell').forEach(function (c) {
+        c.addEventListener('click', function () { choose(+c.getAttribute('data-v')); });
+      });
+    }
+
+    function place() {
+      pop.classList.remove('up');
+      pop.style.marginLeft = '0px';
+      var vw = document.documentElement.clientWidth || window.innerWidth || 0;
+      var vh = window.innerHeight || 0;
+      var margin = 12;
+      var r = pop.getBoundingClientRect();
+      if (r.bottom > vh - 8) pop.classList.add('up');
+      r = pop.getBoundingClientRect();
+      if (r.right > vw - margin) {
+        pop.style.marginLeft = (-(r.right - (vw - margin))) + 'px';
+        r = pop.getBoundingClientRect();
+      }
+      if (r.left < margin) pop.style.marginLeft = (parseFloat(pop.style.marginLeft) + (margin - r.left)) + 'px';
+    }
+
+    function open() {
+      if (btn.disabled) return;
+      if (openPick && openPick !== api) openPick.close(false);
+      build();
+      pop.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      place();
+      openPick = api;
+    }
+
+    function choose(v) {
+      hidden.value = String(v);
+      refreshLabel();
+      api.close(true);
+      try { hidden.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+    }
+
+    api = {
+      root: root,
+      btn: btn,
+      refresh: function () { refreshLabel(); },
+      rebuild: function () { if (!pop.hidden) { build(); place(); } },
+      close: function (refocus) {
+        if (pop.hidden) return;
+        pop.hidden = true;
+        pop.classList.remove('up');
+        btn.setAttribute('aria-expanded', 'false');
+        if (openPick === api) openPick = null;
+        if (refocus) { try { btn.focus(); } catch (e) {} }
+      },
+      disable: function (on) {
+        btn.disabled = !!on;
+        if (on) api.close(false);
+      },
+      value: function () { return +hidden.value; }
+    };
+
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (pop.hidden) open(); else api.close(false);
+    });
+    btn.addEventListener('keydown', function (e) {
+      if ((e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') && pop.hidden) {
+        e.preventDefault();
+        open();
+      }
+    });
+
+    refreshLabel();
+    return api;
+  }
+
   function birthFormHTML(p, opts) {
     opts = opts || {};
-    var yearOpts = range(1900, 2100).map(function (y) {
-      return '<option value="' + y + '"' + (y === 1990 ? ' selected' : '') + '>' + y + '</option>';
-    }).join('');
-    var monthOpts = range(1, 12).map(function (m) {
-      return '<option value="' + m + '"' + (m === 5 ? ' selected' : '') + '>' + m + '월</option>';
-    }).join('');
-    var siOpts = SIJIN.map(function (s, i) {
-      return '<option value="' + i + '"' + (i === 6 ? ' selected' : '') + '>' + s[0] + '(' + s[3] + ')</option>';
-    }).join('');
     return '' +
       '<div class="birth-form" data-for="' + p + '">' +
         '<div class="form-row row-first">' +
@@ -1740,11 +1969,13 @@ var VSOP87_R = [
           '</div></div>') +
         '</div>' +
         '<div class="form-row row-ymd' + (opts.noTime ? ' c3' : '') + '">' +
-          '<div class="field"><label for="' + p + '_y">년</label><select id="' + p + '_y">' + yearOpts + '</select></div>' +
-          '<div class="field"><label for="' + p + '_m">월</label><select id="' + p + '_m">' + monthOpts + '</select></div>' +
-          '<div class="field"><label for="' + p + '_d">일</label><select id="' + p + '_d"></select></div>' +
-          (opts.noTime ? '' :
-          '<div class="field"><label for="' + p + '_si">시진</label><select id="' + p + '_si">' + siOpts + '</select></div>') +
+          '<div class="field"><label for="' + p + '_y">년</label>' +
+            '<input type="text" class="year-input" id="' + p + '_y" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="1990" autocomplete="off" aria-label="연도 네 자리">' +
+            '<span class="year-note" data-role="yearNote" hidden></span>' +
+          '</div>' +
+          pickMarkup({ id: p + '_m', kind: 'month', label: '월' }) +
+          pickMarkup({ id: p + '_d', kind: 'day', label: '일' }) +
+          (opts.noTime ? '' : pickMarkup({ id: p + '_si', kind: 'sijin', label: '시진' })) +
         '</div>' +
         (opts.noTime ? '' :
         '<div class="form-row row-time">' +
@@ -1757,9 +1988,14 @@ var VSOP87_R = [
 
   function initBirthForm(p, opts) {
     opts = opts || {};
-    var yEl = $(p + '_y'), mEl = $(p + '_m'), dEl = $(p + '_d');
+    var yEl = $(p + '_y'), mEl = $(p + '_m'), dEl = $(p + '_d'), siEl = $(p + '_si');
     var root = document.querySelector('.birth-form[data-for="' + p + '"]');
     var leapWrap = root ? root.querySelector('[data-role="leapWrap"]') : null;
+    var yearNoteEl = root ? root.querySelector('[data-role="yearNote"]') : null;
+    var mPick = pickerInit(root && root.querySelector('.pick[data-pick="month"]'), 'month', {});
+    var dPick = pickerInit(root && root.querySelector('.pick[data-pick="day"]'), 'day', { dayCount: dimOf });
+    var siPick = siEl ? pickerInit(root && root.querySelector('.pick[data-pick="sijin"]'), 'sijin', {}) : null;
+    var committedYear = String(normYear(yEl.value, 1990));
 
     function isLunar() {
       var r = document.querySelector('input[name="' + p + '_cal"]:checked');
@@ -1767,21 +2003,26 @@ var VSOP87_R = [
     }
     function leapInput() { return $(p + '_leap'); }
 
-    function refreshDays(keep) {
-      var y = +yEl.value, m = +mEl.value, lunar = isLunar();
+    /* 그 달의 말일 (음력·음력 윤달 포함) */
+    function dimOf() {
+      var y = normYear(yEl.value, 1990), m = Math.min(12, Math.max(1, +mEl.value || 1));
+      var lunar = isLunar();
       var leap = lunar && leapInput() && leapInput().checked;
-      var dim;
       if (lunar) {
         if (leap && E.leapMonthOf(y) !== m) leap = false;
-        dim = E.lunarMonthDays(y, m, leap) || 30;
-      } else {
-        dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        return E.lunarMonthDays(y, m, leap) || 30;
       }
-      var cur = keep ? +dEl.value : Math.min(keep ? +dEl.value : 1, dim);
-      var html = '';
-      for (var d = 1; d <= dim; d++) html += '<option value="' + d + '">' + d + '일</option>';
-      dEl.innerHTML = html;
-      dEl.value = String(Math.min(cur || 1, dim));
+      return new Date(Date.UTC(y, m, 0)).getUTCDate();
+    }
+
+    function refreshDays(keepDay) {
+      var y = normYear(yEl.value, 1990), m = Math.min(12, Math.max(1, +mEl.value || 1)), lunar = isLunar();
+      mEl.value = String(m);
+      var dim = dimOf();
+      var cur = +dEl.value;
+      if (!keepDay || !(cur >= 1)) cur = 1;
+      if (cur > dim) cur = dim;
+      dEl.value = String(cur);
       // 음력 윤달 안내
       var lw = leapWrap;
       var ln = root ? root.querySelector('[data-role="leapNote"]') : null;
@@ -1804,49 +2045,99 @@ var VSOP87_R = [
         leapInput().checked = false;
         if (ln) ln.hidden = true;
       }
+      if (mPick) mPick.refresh();
+      if (dPick) { dPick.refresh(); dPick.rebuild(); }
+      if (siPick) siPick.refresh();
+      return dim;
     }
+
+    function showYearNote(msg) {
+      if (!yearNoteEl) return;
+      yearNoteEl.hidden = false;
+      yearNoteEl.textContent = msg;
+      clearTimeout(showYearNote._t);
+      showYearNote._t = setTimeout(function () { yearNoteEl.hidden = true; }, 5000);
+    }
+
+    /* 연도: 숫자만 허용, 범위(1900~2100) 밖이면 안내하고 보정 */
+    function commitYear() {
+      var raw = String(yEl.value).trim();
+      var v = normYear(raw, 1990);
+      if (String(v) !== raw) {
+        yEl.value = String(v);
+        showYearNote(raw ? '연도는 ' + YEAR_MIN + '~' + YEAR_MAX + '년 사이로 넣어 주세요. ' + v + '년으로 맞췄습니다.'
+          : '연도를 넣어 주세요. ' + v + '년으로 맞췄습니다.');
+      }
+      if (String(v) === committedYear) return;
+      committedYear = String(v);
+      refreshDays(true);
+    }
+
+    yEl.addEventListener('input', function () {
+      var v = yEl.value.replace(/[^0-9]/g, '').slice(0, 4);
+      if (v !== yEl.value) yEl.value = v;
+    });
+    yEl.addEventListener('change', commitYear);
+    yEl.addEventListener('blur', commitYear);
+    yEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); yEl.blur(); }
+    });
 
     document.querySelectorAll('input[name="' + p + '_cal"]').forEach(function (r) {
       r.addEventListener('change', function () { refreshDays(false); });
     });
     if (leapInput()) leapInput().addEventListener('change', function () { refreshDays(false); });
-    yEl.addEventListener('change', function () { refreshDays(true); });
     mEl.addEventListener('change', function () { refreshDays(true); });
+    dEl.addEventListener('change', function () { if (dPick) dPick.refresh(); });
 
-    if ($(p + '_si')) $(p + '_si').addEventListener('change', function () {
-      var v = SIJIN[+this.value][1];
-      $(p + '_time').value = v;
+    if (siEl) siEl.addEventListener('change', function () {
+      var s = SIJIN[+siEl.value] || SIJIN[0];
+      $(p + '_time').value = s[1];
       $(p + '_notime').checked = false;
+      $(p + '_time').disabled = false;
+      if (siPick) siPick.refresh();
     });
     if ($(p + '_notime')) $(p + '_notime').addEventListener('change', function () {
-      $(p + '_time').disabled = this.checked;
-      $(p + '_si').disabled = this.checked;
+      var off = this.checked;
+      $(p + '_time').disabled = off;
+      if (siEl) siEl.disabled = off;
+      if (siPick) siPick.disable(off);
     });
 
-    refreshDays(false);
+    FORM_API[p] = {
+      refresh: refreshDays,
+      dim: dimOf,
+      mPick: mPick,
+      dPick: dPick,
+      siPick: siPick
+    };
+
+    if (!mEl.value) mEl.value = '5';
+    if (siEl && !siEl.value) siEl.value = '6';
+    refreshDays(true);
     if (opts.profile) setBirthForm(p, opts.profile);
   }
 
   function setBirthForm(p, o) {
     var calEls = document.querySelectorAll('input[name="' + p + '_cal"]');
     calEls.forEach(function (r) { r.checked = (r.value === (o.calendar || 'solar')); });
-    $(p + '_y').value = String(o.year || 1990);
-    $(p + '_m').value = String(o.month || 1);
-    var evt = document.createEvent('HTMLEvents');
-    evt.initEvent('change', true, false);
-    $(p + '_y').dispatchEvent(evt);
-    $(p + '_m').dispatchEvent(evt);
-    $(p + '_d').value = String(o.day || 1);
-    if (o.calendar === 'lunar' && o.leap && $(p + '_leap')) {
-      $(p + '_leap').checked = true;
-      $(p + '_m').dispatchEvent(evt);
-    }
+    $(p + '_y').value = String(normYear(o.year || 1990, 1990));
+    $(p + '_m').value = String(Math.min(12, Math.max(1, +o.month || 1)));
+    $(p + '_d').value = String(Math.max(1, +o.day || 1));
+    if ($(p + '_leap')) $(p + '_leap').checked = !!(o.calendar === 'lunar' && o.leap);
+    var api = FORM_API[p];
+    if (api) api.refresh(true);
     if ($(p + '_notime')) {
       if (o.timeKnown === false) {
         $(p + '_notime').checked = true;
         $(p + '_time').disabled = true;
-        $(p + '_si').disabled = true;
+        if ($(p + '_si')) $(p + '_si').disabled = true;
+        if (api && api.siPick) api.siPick.disable(true);
       } else {
+        $(p + '_notime').checked = false;
+        $(p + '_time').disabled = false;
+        if ($(p + '_si')) $(p + '_si').disabled = false;
+        if (api && api.siPick) api.siPick.disable(false);
         $(p + '_time').value = pad2(o.hour || 0) + ':' + pad2(o.minute || 0);
       }
     }
@@ -1862,9 +2153,9 @@ var VSOP87_R = [
     return {
       calendar: cal ? cal.value : 'solar',
       leap: !!(($(p + '_leap') || {}).checked),
-      year: +$(p + '_y').value,
-      month: +$(p + '_m').value,
-      day: +$(p + '_d').value,
+      year: normYear($(p + '_y').value, 1990),
+      month: Math.min(12, Math.max(1, +$(p + '_m').value || 1)),
+      day: Math.max(1, +$(p + '_d').value || 1),
       timeKnown: !notime,
       hour: +parts[0] || 0,
       minute: +parts[1] || 0,
@@ -2045,9 +2336,7 @@ var VSOP87_R = [
       '<h2><i class="ti ti-calendar-stats" aria-hidden="true"></i>' + year + '년 세운과 월별 흐름<span class="sub">' + seun.ganji + '년</span></h2>' +
       '<div class="year-pick">' +
         '<label for="sajuYearSel" style="font-size:12.5px;color:var(--text-sub)">볼 해</label>' +
-        '<select id="sajuYearSel">' + range(2026, 2100).map(function (y) {
-          return '<option value="' + y + '"' + (y === year ? ' selected' : '') + '>' + y + '년</option>';
-        }).join('') + '</select>' +
+        '<input type="text" class="year-input" id="sajuYearSel" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="' + year + '" autocomplete="off" aria-label="볼 해 네 자리">' +
         '<span class="notice">세는나이 ' + seun.koreanAge + '세</span>' +
       '</div>' +
       '<div class="seun-head">' +
@@ -2084,13 +2373,28 @@ var VSOP87_R = [
     box.innerHTML = html;
 
     var sel = $('sajuYearSel');
-    if (sel) sel.addEventListener('change', function () {
-      state.year = +this.value;
-      renderSaju(state.chart, state.year);
-      updateUrl();
-      var el = document.querySelector('#sajuResult .card:nth-child(6)');
-      if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    });
+    if (sel) {
+      var applyYear = function () {
+        var lo = Math.max(YEAR_MIN, (state.chart && state.chart.solar) ? state.chart.solar.y : YEAR_MIN);
+        var y = normYear(sel.value, year);
+        if (y < lo) y = lo;
+        if (String(y) !== sel.value) sel.value = String(y);
+        if (y === state.year) return;
+        state.year = y;
+        renderSaju(state.chart, state.year);
+        updateUrl();
+        var el = document.querySelector('#sajuResult .card:nth-child(6)');
+        if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      };
+      sel.addEventListener('input', function () {
+        var v = sel.value.replace(/[^0-9]/g, '').slice(0, 4);
+        if (v !== sel.value) sel.value = v;
+      });
+      sel.addEventListener('change', applyYear);
+      sel.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); applyYear(); sel.blur(); }
+      });
+    }
     bindCopyButtons(chart);
   }
 
@@ -2431,12 +2735,19 @@ var VSOP87_R = [
     $('gdFormMount').innerHTML = birthFormHTML('gd');
     initBirthForm('gd');
 
-    $('tjYear').innerHTML = range(2026, 2100).map(function (y) { return '<option value="' + y + '">' + y + '년</option>'; }).join('');
-    $('gdYear').innerHTML = range(1900, 2100).map(function (y) {
-      var n = E.kstNow().y;
-      return '<option value="' + y + '"' + (y === n ? ' selected' : '') + '>' + y + '년</option>';
-    }).join('');
-    $('gdMonth').innerHTML = range(1, 12).map(function (m) { return '<option value="' + m + '">' + m + '월</option>'; }).join('');
+    var nowYear = E.kstNow().y;
+    var tjYearEl = $('tjYear');
+    tjYearEl.value = String(nowYear);
+    initYearInput(tjYearEl, nowYear, null);
+    $('gdYear').value = String(nowYear);
+    initYearInput($('gdYear'), nowYear, null);
+    var gdMonthMount = $('gdMonthMount');
+    if (gdMonthMount) {
+      gdMonthMount.innerHTML = pickMarkup({ id: 'gdMonth', kind: 'month', label: '월' });
+      var gdMonthPick = pickerInit(gdMonthMount.querySelector('.pick'), 'month', {});
+      $('gdMonth').value = String(E.kstNow().m);
+      if (gdMonthPick) gdMonthPick.refresh();
+    }
     $('gdPurpose').innerHTML = Object.keys(E.PURPOSE).map(function (k) {
       return '<option value="' + k + '">' + E.PURPOSE[k].name + '</option>';
     }).join('');
