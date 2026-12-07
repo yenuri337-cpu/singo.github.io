@@ -22,7 +22,17 @@
 <meta property="og:description" content="singo.kr 이용약관. 목적, 서비스 내용(신고·민원 기관 안내·정보검색·오늘의 운세·생활도구), 안내 정보의 성격과 면책, 운세·계산 결과의 참고용 고지, 이용자의 의무와 금지행위, 지식재산권과 외부 링크, 약관 변경과 문의.">
 <meta property="og:url" content="https://singo.kr/terms/">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이용약관 | singo.kr">
+<meta name="twitter:description" content="singo.kr 이용약관. 목적, 서비스 내용(신고·민원 기관 안내·정보검색·오늘의 운세·생활도구), 안내 정보의 성격과 면책, 운세·계산 결과의 참고용 고지, 이용자의 의무와 금지행위, 지식재산권과 외부 링크, 약관 변경과 문의.">
+<meta property="og:image" content="https://singo.kr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="singo.kr — 상황으로 찾는 신고·민원 안내">
+<meta name="twitter:image" content="https://singo.kr/assets/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"이용약관 | singo.kr","url":"https://singo.kr/terms/","description":"singo.kr 이용약관. 목적, 서비스 내용(신고·민원 기관 안내·정보검색·오늘의 운세·생활도구), 안내 정보의 성격과 면책, 운세·계산 결과의 참고용 고지, 이용자의 의무와 금지행위, 지식재산권과 외부 링크, 약관 변경과 문의.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"신고 생활정보 사이트 모음","url":"https://singo.kr"}}
+</script>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D3E'/%3E%3Cpath d='M32 12l16 6v13c0 10-6.7 17.2-16 21-9.3-3.8-16-11-16-21V18z' fill='%2327AE72'/%3E%3Cpath d='M23 32.5l6.4 6.4L41 25' fill='none' stroke='%23fff' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
@@ -31,6 +41,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<script>try{if(localStorage.getItem('singo.theme.v1')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -260,7 +271,7 @@ footer strong { color: rgba(255,255,255,.9); }
       <a class="nav-btn" href="/"><i class="ti ti-alert-circle" aria-hidden="true"></i>신고/민원</a>
       <a class="nav-btn" href="/?menu=정보검색"><i class="ti ti-search" aria-hidden="true"></i>정보검색</a>
       <a class="nav-btn" href="/saju/" title="오늘의 운세 · 사주 · 타로 · 별자리"><span class="emoji" aria-hidden="true">🔮</span>오늘의 운세</a>
-      <a class="nav-btn" href="/life/" title="생활도구 10가지"><span class="emoji" aria-hidden="true">🧰</span>생활도구</a>
+      <a class="nav-btn" href="/life/" title="생활도구 18가지"><span class="emoji" aria-hidden="true">🧰</span>생활도구</a>
     </nav>
   </div>
 </header>
@@ -276,6 +287,15 @@ footer strong { color: rgba(255,255,255,.9); }
   <div class="utilbar">
     <span style="font-size:11.5px;color:var(--text-muted)">어르신도 편하게 볼 수 있게</span>
     <div class="util-right">
+      <button class="ubin ub-icon" data-action="search-all" title="사이트 통합 검색 (Ctrl+K)" aria-label="사이트 통합 검색">
+        <i class="ti ti-search" aria-hidden="true"></i><span class="ub-txt">통합검색</span>
+      </button>
+      <button class="ubin ub-icon" data-action="theme" aria-pressed="false" title="다크 모드 (눈이 편한 화면)" aria-label="다크 모드 켜기">
+        <i class="ti ti-moon" aria-hidden="true"></i><span class="ub-txt">다크</span>
+      </button>
+      <button class="ubin ub-icon" data-action="qr" title="이 화면을 QR 코드로 공유" aria-label="QR 코드로 공유">
+        <i class="ti ti-qrcode" aria-hidden="true"></i><span class="ub-txt">QR</span>
+      </button>
       <button class="ubin" data-action="bigtext" aria-pressed="false" aria-label="큰 글씨 모드 켜기" title="본문을 크게">
         <span class="ga" aria-hidden="true">가+</span><span data-big-label>큰 글씨</span>
       </button>
@@ -314,9 +334,11 @@ footer strong { color: rgba(255,255,255,.9); }
       <p>사이트는 다음 서비스를 제공합니다.</p>
       <ol>
         <li><b>신고·민원 기관 안내</b> — 상황별 신고·민원 창구의 기관명·연락처·홈페이지·운영 시간을 안내하고, 전화·문자·홈페이지로 연결합니다. 기관 85곳, 생활어 검색어 996개를 기준으로 합니다.</li>
+        <li><b>신고 준비 도구</b> — 사기 번호·계좌·URL 조회 연결, 피싱·분실 골든타임 대처 순서, 신고 내용 정리, 내용증명·사건경위서·차용증·합의서 서식 자동 완성, 통화·접수 메모, 오류 제보 창구를 제공합니다. 서식은 참고용이며 법률 자문이 아닙니다.</li>
         <li><b>정보검색</b> — 기관 이름을 모르더라도 상황·생활어로 알맞은 창구를 찾을 수 있게 검색합니다.</li>
         <li><b>오늘의 운세</b> — 사주풀이, 토정비결, 궁합, 길일, 타로카드, 12별자리, 띠별 운세, 주역 64괘를 제공합니다. 모든 계산은 이용자 브라우저 안에서 이뤄집니다.</li>
-        <li><b>생활도구</b> — 급여·퇴직금·대출·세금 계산, 지원금 찾기, 계약 체크리스트, 공휴일·음력 변환, 분리배출·기내반입 검색 등 10가지 도구를 제공합니다.</li>
+        <li><b>생활도구</b> — 급여·퇴직금·대출·세금 계산, 지원금 찾기, 계약 체크리스트, 공휴일·음력 변환, 분리배출·기내반입, 만 나이·단위 변환, 전세·임대차, 연차·수당, 민원 준비물, 소액소송 비용, 환불 진단, 주변 시설 찾기, 글자수·표현 도우미 등 18가지 도구를 제공합니다.</li>
+        <li><b>통합 검색</b> — 기관·생활도구·운세·서식·사기 사례를 한 번에 찾을 수 있습니다.</li>
       </ol>
       <p>서비스의 내용·화면·제공 범위는 운영상 필요에 따라 바뀔 수 있으며, 바뀌면 사이트에 알립니다.</p>
     </section>
@@ -336,7 +358,8 @@ footer strong { color: rgba(255,255,255,.9); }
       <h2><span class="art">제4조</span>운세·생활도구 계산 결과의 성격</h2>
       <ol>
         <li><b>사주풀이·토정비결·궁합·길일·타로카드·별자리·띠별 운세·주역 64괘</b>는 전통 명리학 계산과 타로 상징에 기반한 <b>참고·오락용 콘텐츠</b>입니다. 미래를 예측하거나 보장하지 않으며, 의료·투자·법률·진로·혼인 같은 중요한 결정의 근거로 삼을 수 없습니다.</li>
-        <li><b>생활도구의 계산 결과</b>(실수령액·퇴직금·실업급여·대출이자·세금·자동차세·K-패스 환급 등)는 공개된 요율과 기준에 따른 <b>참고용 추정치</b>입니다. 개인의 소득·부양가족·근로 형태·지자체 조례·금융사 조건에 따라 실제 금액과 달라질 수 있습니다.</li>
+        <li><b>서식 자동 완성</b>(내용증명·사건경위서·차용증·합의서)은 이용자가 적은 내용을 문서 형식으로 정리해 주는 도구입니다. 법률 자문이 아니며, 효력은 서명·날짜·당사자 확인 등에 따라 달라집니다. 중요한 분쟁은 변호사·대한법률구조공단(132) 상담을 권합니다.</li>
+        <li><b>생활도구의 계산 결과</b>(실수령액·퇴직금·실업급여·대출이자·세금·자동차세·K-패스 환급, 중개수수료, 연차수당, 소송비용 등)는 공개된 요율과 기준에 따른 <b>참고용 추정치</b>입니다. 개인의 소득·부양가족·근로 형태·지자체 조례·금융사 조건에 따라 실제 금액과 달라질 수 있습니다.</li>
         <li>운세와 계산 결과에는 <b>법적·세무적·재무적 효력이 없습니다.</b> 운영자는 그 결과를 근거로 한 결정과 그로 인한 손해에 책임을 지지 않습니다.</li>
         <li>세금·보험료·급여는 국세청·근로복지공단·국민건강보험공단·고용노동부의 공식 안내가, 계약은 계약서 원문과 등기부등본 같은 공적 서류가, 분리배출·기내반입은 지자체 조례와 항공사·공항 보안 규정이 우선합니다.</li>
       </ol>
@@ -394,7 +417,7 @@ footer strong { color: rgba(255,255,255,.9); }
       <li>각 기관에서 운영하는 제도나 연락처가 바뀔 수 있으니, 중요한 사항은 해당 기관 홈페이지에서 한 번 더 확인하세요.</li>
     </ul>
     <nav class="sf-links" aria-label="약관 및 정책">
-      <a href="/terms/">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보 처리방침</a>
+      <a href="/terms/">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보 처리방침</a><span aria-hidden="true">·</span><button type="button" class="sf-report" data-action="report">오류 제보·기관 추가</button>
     </nav>
   </div>
 </footer>

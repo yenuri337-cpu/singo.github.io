@@ -22,7 +22,17 @@
 <meta property="og:description" content="singo.kr 개인정보 처리방침. 회원가입·로그인 없음, 사주·운세·생활도구 입력값은 브라우저에서만 계산, 기기 내 저장 정보(localStorage)와 삭제 방법, Google Analytics 4(GA4) 쿠키와 거부 방법, 외부 사이트 연결, 문의처.">
 <meta property="og:url" content="https://singo.kr/privacy/">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개인정보 처리방침 | singo.kr">
+<meta name="twitter:description" content="singo.kr 개인정보 처리방침. 회원가입·로그인 없음, 사주·운세·생활도구 입력값은 브라우저에서만 계산, 기기 내 저장 정보(localStorage)와 삭제 방법, Google Analytics 4(GA4) 쿠키와 거부 방법, 외부 사이트 연결, 문의처.">
+<meta property="og:image" content="https://singo.kr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="singo.kr — 상황으로 찾는 신고·민원 안내">
+<meta name="twitter:image" content="https://singo.kr/assets/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"개인정보 처리방침 | singo.kr","url":"https://singo.kr/privacy/","description":"singo.kr 개인정보 처리방침. 회원가입·로그인 없음, 사주·운세·생활도구 입력값은 브라우저에서만 계산, 기기 내 저장 정보(localStorage)와 삭제 방법, Google Analytics 4(GA4) 쿠키와 거부 방법, 외부 사이트 연결, 문의처.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"신고 생활정보 사이트 모음","url":"https://singo.kr"}}
+</script>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D3E'/%3E%3Cpath d='M32 12l16 6v13c0 10-6.7 17.2-16 21-9.3-3.8-16-11-16-21V18z' fill='%2327AE72'/%3E%3Cpath d='M23 32.5l6.4 6.4L41 25' fill='none' stroke='%23fff' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
@@ -31,6 +41,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<script>try{if(localStorage.getItem('singo.theme.v1')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -260,7 +271,7 @@ footer strong { color: rgba(255,255,255,.9); }
       <a class="nav-btn" href="/"><i class="ti ti-alert-circle" aria-hidden="true"></i>신고/민원</a>
       <a class="nav-btn" href="/?menu=정보검색"><i class="ti ti-search" aria-hidden="true"></i>정보검색</a>
       <a class="nav-btn" href="/saju/" title="오늘의 운세 · 사주 · 타로 · 별자리"><span class="emoji" aria-hidden="true">🔮</span>오늘의 운세</a>
-      <a class="nav-btn" href="/life/" title="생활도구 10가지"><span class="emoji" aria-hidden="true">🧰</span>생활도구</a>
+      <a class="nav-btn" href="/life/" title="생활도구 18가지"><span class="emoji" aria-hidden="true">🧰</span>생활도구</a>
     </nav>
   </div>
 </header>
@@ -276,6 +287,15 @@ footer strong { color: rgba(255,255,255,.9); }
   <div class="utilbar">
     <span style="font-size:11.5px;color:var(--text-muted)">어르신도 편하게 볼 수 있게</span>
     <div class="util-right">
+      <button class="ubin ub-icon" data-action="search-all" title="사이트 통합 검색 (Ctrl+K)" aria-label="사이트 통합 검색">
+        <i class="ti ti-search" aria-hidden="true"></i><span class="ub-txt">통합검색</span>
+      </button>
+      <button class="ubin ub-icon" data-action="theme" aria-pressed="false" title="다크 모드 (눈이 편한 화면)" aria-label="다크 모드 켜기">
+        <i class="ti ti-moon" aria-hidden="true"></i><span class="ub-txt">다크</span>
+      </button>
+      <button class="ubin ub-icon" data-action="qr" title="이 화면을 QR 코드로 공유" aria-label="QR 코드로 공유">
+        <i class="ti ti-qrcode" aria-hidden="true"></i><span class="ub-txt">QR</span>
+      </button>
       <button class="ubin" data-action="bigtext" aria-pressed="false" aria-label="큰 글씨 모드 켜기" title="본문을 크게">
         <span class="ga" aria-hidden="true">가+</span><span data-big-label>큰 글씨</span>
       </button>
@@ -303,7 +323,7 @@ footer strong { color: rgba(255,255,255,.9); }
     <section id="p1">
       <h2><span class="art">제1조</span>개인정보의 수집 여부 및 처리 목적</h2>
       <ol>
-        <li>사이트는 <b>회원가입·로그인·본인인증이 없습니다.</b> 이름, 전화번호, 주소, 주민등록번호 같은 개인정보를 입력받거나 보관하지 않습니다.</li>
+        <li>사이트는 <b>회원가입·로그인·본인인증이 없습니다.</b> 이름, 전화번호, 주소, 주민등록번호 같은 개인정보를 입력받거나 보관하지 않습니다. 다만 <b>통화·접수 메모</b>와 <b>서식(내용증명 등)</b>에 이용자가 이름·주소를 직접 적을 수 있으며, 그 내용은 아래 제2조처럼 <b>이용자 기기 안에만</b> 저장되고 서버로 전송되지 않습니다.</li>
         <li><b>사주풀이 · 토정비결 · 궁합 · 길일 · 타로카드 · 별자리 · 띠별 운세</b>에 입력하는 생년월일시, 성별, 양력·음력 구분, 생일(월·일)은 이용자의 브라우저 안에서 계산에만 쓰입니다. 사이트에는 입력값을 받는 서버도, 데이터베이스도, 외부 API도 없으며 운영자에게 전송·저장되지 않습니다.</li>
         <li><b>생활도구</b>에 입력하는 연봉·급여·보증금·카드 사용액·월세·교통비 같은 숫자도 브라우저 안에서만 계산됩니다. 계산 결과를 저장하거나 전송하지 않으며, 페이지를 닫으면 입력값은 남지 않습니다. 체크리스트의 체크 표시만 아래 제2조처럼 기기에 저장됩니다.</li>
         <li>사이트가 개인정보를 처리하는 경우는 <b>① 이용자가 직접 저장을 누른 기기 내 저장 정보</b>, <b>② 방문 통계 도구(GA4)가 만드는 접속 기록</b> 두 가지뿐이며, 목적은 각각 이용 편의 제공과 방문 통계·품질 개선입니다.</li>
@@ -325,10 +345,13 @@ footer strong { color: rgba(255,255,255,.9); }
         </thead>
         <tbody>
           <tr><td>즐겨찾기</td><td>별표한 기관 목록</td></tr>
-          <tr><td>화면 설정</td><td>큰 글씨 모드, 전체 탭 검색 같은 보기 설정</td></tr>
+          <tr><td>화면 설정</td><td>큰 글씨 모드, 다크 모드, 전체 탭 검색 같은 보기 설정</td></tr>
           <tr><td>신고 내용 정리 도우미 초안</td><td>이용자가 직접 적은 신고 내용 초안</td></tr>
           <tr><td>사주·별자리·타로 상태</td><td>“저장한 정보 불러오기”로 저장한 생년월일 등, 고른 별자리, 뽑은 타로카드 번호, 보던 탭</td></tr>
-          <tr><td>생활도구 값</td><td>전세·근로계약·중고거래 체크 표시, 출국 전 준비 체크 표시</td></tr>
+          <tr><td>생활도구 값</td><td>전세·근로계약·중고거래 체크 표시, 출국 전 준비 체크 표시, 최근에 연 도구</td></tr>
+          <tr><td>최근 본 항목</td><td>최근에 열어 본 기관·생활도구 이름 5개</td></tr>
+          <tr><td>통화·접수 메모</td><td>이용자가 직접 저장한 접수번호·담당자·메모</td></tr>
+          <tr><td>서식 초안</td><td>내용증명·사건경위서·차용증·합의서에 입력한 내용</td></tr>
         </tbody>
       </table>
       <ol start="2">
@@ -336,7 +359,7 @@ footer strong { color: rgba(255,255,255,.9); }
         <li><b>홈 화면에 추가(PWA)</b>를 하면 홈 화면 아이콘과 오프라인용 임시 저장(캐시)이 기기에 생깁니다. 캐시에는 사이트 화면·글꼴·아이콘만 담기며 입력값은 담기지 않습니다. 홈 화면 아이콘을 지우면 함께 사라집니다.</li>
       </ol>
       <div class="note">
-        <p>공용 컴퓨터나 다른 사람과 함께 쓰는 기기라면 이용 후 브라우저의 사이트 데이터를 지워 주세요. 사주풀이 화면의 저장 정보는 <b>저장한 정보 삭제</b>로 바로 지울 수 있습니다.</p>
+        <p>공용 컴퓨터나 다른 사람과 함께 쓰는 기기라면 이용 후 브라우저의 사이트 데이터를 지워 주세요. 사주풀이 화면의 저장 정보는 <b>저장한 정보 삭제</b>로, 접수 메모는 각 메모의 <b>휴지통</b> 버튼으로 바로 지울 수 있습니다. <b>사기 번호·계좌 조회</b>에 입력한 값은 저장하지 않으며, <b>QR 공유</b>는 현재 화면 주소만 담습니다(사주 결과의 생년월일은 담지 않습니다).</p>
       </div>
     </section>
 
@@ -402,7 +425,7 @@ footer strong { color: rgba(255,255,255,.9); }
       <li>각 기관에서 운영하는 제도나 연락처가 바뀔 수 있으니, 중요한 사항은 해당 기관 홈페이지에서 한 번 더 확인하세요.</li>
     </ul>
     <nav class="sf-links" aria-label="약관 및 정책">
-      <a href="/terms/">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보 처리방침</a>
+      <a href="/terms/">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보 처리방침</a><span aria-hidden="true">·</span><button type="button" class="sf-report" data-action="report">오류 제보·기관 추가</button>
     </nav>
   </div>
 </footer>
