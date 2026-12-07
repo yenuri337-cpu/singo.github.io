@@ -3647,7 +3647,7 @@ var VSOP87_R = [
       return '<button type="button" class="tcard' + (d.rev ? ' rev' : '') + (t.flipped[i] ? ' flip' : '') + '" data-tarot="' + i + '" aria-label="' + esc(label) + '">' +
         '<span class="tcard-inner">' +
           '<span class="tcard-face tcard-back"><span class="bb">✦</span><span class="bt">SINGO TAROT</span></span>' +
-          '<span class="tcard-face tcard-front">' +
+          '<span class="tcard-face tcard-front"' + (t.flipped[i] ? '' : ' aria-hidden="true"') + '>' +
             '<img class="tart" src="../assets/tarot/' + (d.idx < 10 ? '0' : '') + d.idx + '.webp" alt="" width="400" height="600" decoding="async">' +
             '<span class="tnum">' + c.roman + '</span>' +
             '<span class="tcap"><span class="tname">' + c.name + '</span><span class="ten">' + c.en + '</span></span>' +
@@ -3662,6 +3662,8 @@ var VSOP87_R = [
         if (t.flipped[i]) return;
         t.flipped[i] = true;
         el.classList.add('flip');
+        var front = el.querySelector('.tcard-front');
+        if (front) front.removeAttribute('aria-hidden');
         var d = draws[i], c = E.tarotCard(d.idx);
         el.setAttribute('aria-label', c.name + ' 카드, ' + E.tarotDir(d.rev) + '. 뒤집힘');
         tarotSyncRead();
