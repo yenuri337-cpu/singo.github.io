@@ -432,8 +432,35 @@ main { max-width: 1100px; margin: 0 auto; padding: 9px 16px 72px; }
   border-radius: 14px; padding: 4px 11px; font-size: 12px; cursor: pointer; font-family: inherit; white-space: nowrap;
 }
 .tchip.on { background: var(--green-dark); border-color: var(--green-dark); color: #fff; font-weight: 600; }
-.tarot-cards { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 12px; }
+.tarot-cards { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.tarot-hint { text-align: center; font-size: 12px; color: var(--text-muted); margin: 0 0 12px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.tarot-hint i { color: var(--accent-dark); font-size: 14px; animation: tapHint 1.8s ease-in-out infinite; }
+@keyframes tapHint { 0%, 100% { transform: translateY(0); opacity: .75; } 50% { transform: translateY(-2px); opacity: 1; } }
 .tarot-cards.one .tcard { width: 138px; height: 207px; }
+/* 다시 뽑을 때 0.5초 카드 섞기 모션 (뒷면끼리 엇갈리며 섞임) */
+.tarot-cards.shuffling .tcard { pointer-events: none; animation: shuffleL .5s cubic-bezier(.45,.05,.3,1) both; }
+.tarot-cards.shuffling .tcard:nth-child(2) { animation-name: shuffleR; }
+.tarot-cards.shuffling .tcard:nth-child(3) { animation-name: shuffleL2; }
+@keyframes shuffleL {
+  0% { transform: none; }
+  22% { transform: translateX(-16px) rotate(-8deg); }
+  48% { transform: translateX(12px) rotate(6deg); }
+  74% { transform: translateX(-5px) rotate(-2deg); }
+  100% { transform: none; }
+}
+@keyframes shuffleR {
+  0% { transform: none; }
+  22% { transform: translateX(14px) rotate(7deg); }
+  48% { transform: translateX(-14px) rotate(-6deg); }
+  74% { transform: translateX(4px) rotate(2deg); }
+  100% { transform: none; }
+}
+@keyframes shuffleL2 {
+  0% { transform: none; }
+  26% { transform: translate(-12px, -6px) rotate(-5deg); }
+  56% { transform: translate(10px, 2px) rotate(5deg); }
+  100% { transform: none; }
+}
 .tarot-cards.one .tcard-front .tnum { font-size: 10px; }
 .tarot-cards.one .tcard-front .tname { font-size: 14px; }
 .tarot-cards.one .tcard-front .ten { font-size: 8.5px; }
@@ -452,6 +479,15 @@ main { max-width: 1100px; margin: 0 auto; padding: 9px 16px 72px; }
     radial-gradient(circle at 50% 32%, #2E6B55, #173F33 72%);
   border: 1px solid #0F2E25; box-shadow: inset 0 0 0 3px rgba(224,162,26,.38), 0 6px 14px rgba(23,63,51,.22);
   color: var(--gold);
+}
+.tcard-back::before {
+  content: ''; position: absolute; inset: 6px; border-radius: 6px;
+  border: 1px solid rgba(224,162,26,.42); pointer-events: none;
+}
+.tcard-back::after {
+  content: ''; position: absolute; width: 62%; height: 62%; pointer-events: none;
+  border: 1px solid rgba(224,162,26,.20); transform: rotate(45deg);
+  background: radial-gradient(circle, rgba(224,162,26,.10), transparent 70%);
 }
 .tcard-back .bb { font-size: 27px; line-height: 1; text-shadow: 0 0 8px rgba(224,162,26,.45); }
 .tcard-back .bt { font-size: 9px; letter-spacing: .18em; color: rgba(243,221,176,.8); margin-top: 7px; }
@@ -519,13 +555,18 @@ main { max-width: 1100px; margin: 0 auto; padding: 9px 16px 72px; }
   width: min(280px, 100%); border-radius: 16px; padding: 20px 18px; text-align: center;
   background: linear-gradient(160deg, #1F4E3F, #2E6B55); color: #fff;
   box-shadow: 0 10px 28px rgba(23,63,51,.25); border: 1px solid rgba(224,162,26,.5);
+  animation: oracleIn .5s cubic-bezier(.2,.8,.3,1) both;
 }
+@keyframes oracleIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.oracle-card.off { background: var(--surface-alt); color: var(--text-muted); box-shadow: none; border: 1px dashed var(--border-mid); animation: none; }
 .oracle-card.off { background: var(--surface-alt); color: var(--text-muted); box-shadow: none; border: 1px dashed var(--border-mid); }
 .oracle-card .og { font-size: 11px; color: #F3DDB0; letter-spacing: .1em; }
 .oracle-card .oh { font-size: 34px; font-weight: 700; margin: 4px 0 2px; letter-spacing: 2px; }
+.oracle-card.off .oh { font-size: 30px; letter-spacing: 0; color: var(--accent-dark); opacity: .55; }
 .oracle-card .on { font-size: 15px; color: #F3DDB0; }
 .oracle-card .od { font-size: 12.5px; line-height: 1.7; margin-top: 10px; color: rgba(255,255,255,.92); }
 .oracle-card.off .od { color: var(--text-muted); }
+.oracle-card.off .og, .oracle-card.off .on { color: var(--text-sub); }
 
 /* ── 안내문 ── */
 .notice { font-size: 11.5px; color: var(--text-muted); line-height: 1.75; }
@@ -672,7 +713,7 @@ footer a { color: rgba(255,255,255,.85); }
     <button class="tab" role="tab" data-tab="gunghap" aria-selected="false" aria-label="궁합"><i class="ti ti-heart" aria-hidden="true"></i><span class="t-long">궁합</span><span class="t-short">궁합</span></button>
     <button class="tab" role="tab" data-tab="gilday" aria-selected="false" aria-label="길일 찾기"><i class="ti ti-calendar-event" aria-hidden="true"></i><span class="t-long">길일</span><span class="t-short">길일</span></button>
     <button class="tab" role="tab" data-tab="tarot" aria-selected="false" aria-label="타로카드"><i class="ti ti-cards" aria-hidden="true"></i><span class="t-long">타로</span><span class="t-short">타로</span></button>
-    <button class="tab" role="tab" data-tab="zodiac" aria-selected="false" aria-label="별자리·띠 운세"><i class="ti ti-star" aria-hidden="true"></i><span class="t-long">별자리·띠</span><span class="t-short">별자리</span></button>
+    <button class="tab" role="tab" data-tab="zodiac" aria-selected="false" aria-label="12별자리 오늘의 운세"><i class="ti ti-star" aria-hidden="true"></i><span class="t-long">별자리</span><span class="t-short">별자리</span></button>
   </div>
 </div>
 
@@ -692,6 +733,21 @@ footer a { color: rgba(255,255,255,.85); }
       <p class="notice" id="saveNotice" style="margin-top:8px" hidden></p>
     </div>
     <div id="sajuResult"></div>
+
+    <div class="card">
+      <h2><i class="ti ti-paw" aria-hidden="true"></i>12띠별 오늘의 운세</h2>
+      <p class="hint">생년월일 없이 띠만 눌러 바로 볼 수 있습니다.</p>
+      <div class="zodiac-grid" id="zodiacGrid"></div>
+      <div id="zodiacOut"></div>
+    </div>
+    <div class="card">
+      <h2><i class="ti ti-cards" aria-hidden="true"></i>오늘의 점괘</h2>
+      <p class="hint">주역 64괘 중 한 장을 뽑아 오늘의 마음가짐을 봅니다. 하루에 한 번, 마음이 바뀌면 다시 뽑아도 좋습니다.</p>
+      <div class="oracle" id="oracleBox"></div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" id="oracleDraw"><i class="ti ti-hand-finger" aria-hidden="true"></i>점괘 뽑기</button>
+      </div>
+    </div>
   </section>
 
   <!-- 토정비결 -->
@@ -747,13 +803,14 @@ footer a { color: rgba(255,255,255,.85); }
   <section class="panel" id="panel-tarot" role="tabpanel" aria-label="타로카드" hidden>
     <div class="card">
       <h2><i class="ti ti-cards" aria-hidden="true"></i>타로카드<span class="sub">메이저 아르카나 22장</span></h2>
-      <p class="hint">카드를 누르면 뒤집힙니다. 정방향·역방향을 함께 해석합니다. 오늘의 1장 또는 과거·현재·미래 3장으로 볼 수 있습니다.</p>
+      <p class="hint">카드를 한 장씩 눌러 뒤집으면 그 자리의 해석이 열립니다. 정방향·역방향을 함께 해석하고, 3장은 모두 뒤집어야 한 줄 요약이 나옵니다.</p>
       <div class="tarot-mode" role="radiogroup" aria-label="카드 뽑기 방식">
         <label><input type="radio" name="tarotMode" value="one" checked><span>1장 · 오늘의 타로</span></label>
         <label><input type="radio" name="tarotMode" value="three"><span>3장 · 스프레드</span></label>
       </div>
       <div class="tarot-themes" id="tarotThemes" role="group" aria-label="3장 주제" hidden></div>
       <div class="tarot-cards" id="tarotCards" aria-live="polite"></div>
+      <p class="tarot-hint" id="tarotHint"><i class="ti ti-hand-finger" aria-hidden="true"></i>카드를 눌러 뒤집어 보세요</p>
       <div class="actions" style="justify-content:center">
         <button class="btn" id="tarotDraw" type="button"><i class="ti ti-hand-finger" aria-hidden="true"></i><span id="tarotDrawLabel">다른 카드 뽑기</span></button>
         <button class="btn ghost" id="tarotToday" type="button" hidden><i class="ti ti-rotate-clockwise" aria-hidden="true"></i>오늘의 카드로</button>
@@ -764,10 +821,10 @@ footer a { color: rgba(255,255,255,.85); }
   </section>
 
   <!-- 별자리·띠별·점괘 -->
-  <section class="panel" id="panel-zodiac" role="tabpanel" aria-label="별자리·띠별 운세와 점괘" hidden>
+  <section class="panel" id="panel-zodiac" role="tabpanel" aria-label="12별자리 오늘의 운세" hidden>
     <div class="card">
       <h2><i class="ti ti-star" aria-hidden="true"></i>12별자리 오늘의 운세<span class="sub" id="signDate"></span></h2>
-      <p class="hint">별자리를 고르거나 생일(월·일)을 넣으면 오늘의 총운·애정운·금전운·건강운을 보여 드립니다.</p>
+      <p class="hint">별자리를 선택하면 오늘의 운세가 열립니다. 생일을 넣어 내 별자리를 찾아도 됩니다.</p>
       <div class="zsign-grid" id="signGrid"></div>
       <div class="sign-birth">
         <div class="field f-bm"><label for="signM">생일 월</label><select id="signM" aria-label="생일 월"></select></div>
@@ -776,20 +833,6 @@ footer a { color: rgba(255,255,255,.85); }
       </div>
       <p class="notice" id="signNotice" hidden></p>
       <div id="signOut"></div>
-    </div>
-    <div class="card">
-      <h2><i class="ti ti-paw" aria-hidden="true"></i>12띠별 오늘의 운세</h2>
-      <p class="hint">생년월일 없이 띠만 눌러 바로 볼 수 있습니다.</p>
-      <div class="zodiac-grid" id="zodiacGrid"></div>
-      <div id="zodiacOut"></div>
-    </div>
-    <div class="card">
-      <h2><i class="ti ti-cards" aria-hidden="true"></i>오늘의 점괘</h2>
-      <p class="hint">주역 64괘 중 한 장을 뽑아 오늘의 마음가짐을 봅니다. 하루에 한 번, 마음이 바뀌면 다시 뽑아도 좋습니다.</p>
-      <div class="oracle" id="oracleBox"></div>
-      <div class="actions" style="justify-content:center">
-        <button class="btn" id="oracleDraw"><i class="ti ti-hand-finger" aria-hidden="true"></i>점괘 뽑기</button>
-      </div>
     </div>
   </section>
 
@@ -3458,6 +3501,14 @@ var VSOP87_R = [
   }
 
   /* ── 점괘 ───────────────────────────────────────────── */
+  function renderOracleBack() {
+    $('oracleBox').innerHTML = '<div class="oracle-card off" id="oracleBack">' +
+      '<div class="og">오늘의 점괘</div>' +
+      '<div class="oh">✦</div>' +
+      '<div class="on">아직 뽑지 않았어요</div>' +
+      '<div class="od">아래 ‘점괘 뽑기’를 누르면 주역 64괘 중 오늘의 한 괘가 열립니다.</div>' +
+      '</div>';
+  }
   function drawOracle(force) {
     var now = E.kstNow();
     var today = now.y + '-' + now.m + '-' + now.d;
@@ -3502,7 +3553,7 @@ var VSOP87_R = [
     return !(rec && rec.idx === base.idx && rec.rev === base.rev);
   }
 
-  function tarotDraw(redraw) {
+  function tarotDraw(redraw, shuffle) {
     var now = E.kstNow(), t = state.tarot;
     if (t.mode === 'one') {
       if (redraw) {
@@ -3519,43 +3570,81 @@ var VSOP87_R = [
       t.draws = E.tarotSpread(3, tarotDateKey(now) + '|' + t.theme + '|' + t.seed);
       t.redrawn = false;
     }
-    renderTarot();
+    /* 새로 뽑으면 모두 뒷면에서 시작한다 */
+    t.flipped = t.draws.map(function () { return false; });
+    /* 다시 뽑기·주제 변경일 때만 0.5초 카드 섞기 모션을 보여 준다 */
+    if (shuffle) {
+      clearTimeout(t.shuffleTimer);
+      renderTarot(true);
+      t.shuffleTimer = setTimeout(function () { renderTarot(false); }, 520);
+    } else {
+      renderTarot(false);
+    }
   }
 
-  function tarotReadHTML(draws, themeKey) {
+  /* 카드 한 장의 해석 카드 (뒤집힌 자리만 화면에 붙인다) */
+  function tarotReadCardHTML(draws, i, themeKey) {
+    var d = draws[i], c = E.tarotCard(d.idx);
+    var f = E.tarotFacing(c, d.rev);
     var theme = E.TAROT_THEMES[themeKey] || E.TAROT_THEMES.all;
-    var html = '';
-    draws.forEach(function (d, i) {
-      var c = E.tarotCard(d.idx);
-      var f = E.tarotFacing(c, d.rev);
-      var pos = draws.length > 1 ? theme.pos[i] : null;
-      var body = themeKey === 'all' ? f.text : c[theme.field];
-      html += '<div class="tread">' +
-        '<div class="tread-h">' +
-          '<span class="tpos">' + (pos ? pos.n + ' · ' + pos.d : '오늘의 카드') + '</span>' +
-          '<span>' + c.sym + ' ' + c.name + '</span>' +
-          '<span class="tdir' + (d.rev ? ' rev' : '') + '">' + E.tarotDir(d.rev) + '</span>' +
-        '</div>' +
-        '<div class="tread-kw">' + f.kw.map(function (k) { return '#' + k; }).join(' ') + '</div>' +
-        '<p>' + esc(body) + '</p>' +
-        (themeKey !== 'all' && draws.length > 1 ? '<p style="color:var(--text-muted);font-size:12px">' + esc(f.text) + '</p>' : '') +
-        '</div>';
-    });
-    html += '<div class="tarot-sum"><b>한 줄 요약</b> — ' + esc(E.tarotSummary(draws)) + '</div>';
-    return html;
+    var pos = draws.length > 1 ? theme.pos[i] : null;
+    var body = themeKey === 'all' ? f.text : c[theme.field];
+    return '<div class="tread" data-pos="' + i + '">' +
+      '<div class="tread-h">' +
+        '<span class="tpos">' + (pos ? pos.n + ' · ' + pos.d : '오늘의 카드') + '</span>' +
+        '<span>' + c.sym + ' ' + c.name + '</span>' +
+        '<span class="tdir' + (d.rev ? ' rev' : '') + '">' + E.tarotDir(d.rev) + '</span>' +
+      '</div>' +
+      '<div class="tread-kw">' + f.kw.map(function (k) { return '#' + k; }).join(' ') + '</div>' +
+      '<p>' + esc(body) + '</p>' +
+      (themeKey !== 'all' && draws.length > 1 ? '<p style="color:var(--text-muted);font-size:12px">' + esc(f.text) + '</p>' : '') +
+      '</div>';
   }
 
-  function renderTarot() {
+  /* 뒤집힌 카드의 해석만 순서대로 보여 주고, 다 뒤집히면 한 줄 요약을 더한다 */
+  function tarotSyncRead() {
     var t = state.tarot, draws = t.draws || [];
     var themeKey = t.mode === 'three' ? t.theme : 'all';
+    var read = $('tarotRead');
+    draws.forEach(function (d, i) {
+      if (!t.flipped[i]) return;
+      if (read.querySelector('.tread[data-pos="' + i + '"]')) return;
+      var tmp = document.createElement('div');
+      tmp.innerHTML = tarotReadCardHTML(draws, i, themeKey);
+      var node = tmp.firstChild;
+      var next = null;
+      Array.prototype.forEach.call(read.querySelectorAll('.tread'), function (el) {
+        if (!next && +el.getAttribute('data-pos') > i) next = el;
+      });
+      read.insertBefore(node, next);
+    });
+    var open = t.flipped.filter(Boolean).length;
+    var allFlipped = draws.length > 0 && open === draws.length;
+    var sum = read.querySelector('.tarot-sum');
+    if (allFlipped && !sum) {
+      read.insertAdjacentHTML('beforeend', '<div class="tarot-sum"><b>한 줄 요약</b> — ' + esc(E.tarotSummary(draws)) + '</div>');
+    } else if (!allFlipped && sum) {
+      sum.parentNode.removeChild(sum);
+    }
+    var hint = $('tarotHint');
+    if (hint) hint.hidden = allFlipped;
+  }
+
+  function renderTarot(shuffling) {
+    var t = state.tarot, draws = t.draws || [];
+    var themeKey = t.mode === 'three' ? t.theme : 'all';
+    var theme = E.TAROT_THEMES[themeKey] || E.TAROT_THEMES.all;
+    if (!t.flipped || t.flipped.length !== draws.length) t.flipped = draws.map(function () { return false; });
     $('tarotThemes').hidden = t.mode !== 'three';
     $('tarotDrawLabel').textContent = t.mode === 'three' ? '3장 다시 뽑기' : '다른 카드 뽑기';
     $('tarotToday').hidden = !(t.mode === 'one' && t.redrawn);
     var cards = $('tarotCards');
-    cards.className = 'tarot-cards' + (draws.length === 1 ? ' one' : '');
+    cards.className = 'tarot-cards' + (draws.length === 1 ? ' one' : '') + (shuffling ? ' shuffling' : '');
     cards.innerHTML = draws.map(function (d, i) {
       var c = E.tarotCard(d.idx);
-      return '<button type="button" class="tcard' + (d.rev ? ' rev' : '') + '" data-tarot="' + i + '" aria-label="' + esc(c.name) + ' 카드, ' + E.tarotDir(d.rev) + '. 눌러서 뒤집기">' +
+      var pos = draws.length > 1 ? theme.pos[i] : null;
+      var label = (pos ? pos.n + ' 자리 카드' : '오늘의 카드') + ', 뒷면. 눌러서 뒤집기';
+      return '<button type="button" class="tcard' + (d.rev ? ' rev' : '') + (t.flipped[i] ? ' flip' : '') + '" data-tarot="' + i + '" aria-label="' + esc(label) + '">' +
         '<span class="tcard-inner">' +
           '<span class="tcard-face tcard-back"><span class="bb">✦</span><span class="bt">SINGO TAROT</span></span>' +
           '<span class="tcard-face tcard-front">' +
@@ -3566,15 +3655,19 @@ var VSOP87_R = [
           '</span>' +
         '</span></button>';
     }).join('');
-    var els = cards.querySelectorAll('.tcard');
-    els.forEach(function (el, i) {
-      setTimeout(function () { el.classList.add('flip'); }, 90 + i * 200);
-      el.addEventListener('click', function () { el.classList.toggle('flip'); });
+    $('tarotRead').innerHTML = '';
+    cards.querySelectorAll('.tcard').forEach(function (el, i) {
+      el.addEventListener('click', function () {
+        if (cards.classList.contains('shuffling')) return;
+        if (t.flipped[i]) return;
+        t.flipped[i] = true;
+        el.classList.add('flip');
+        var d = draws[i], c = E.tarotCard(d.idx);
+        el.setAttribute('aria-label', c.name + ' 카드, ' + E.tarotDir(d.rev) + '. 뒤집힘');
+        tarotSyncRead();
+      });
     });
-    var read = $('tarotRead');
-    read.innerHTML = '';
-    var wait = 90 + Math.max(0, draws.length - 1) * 200 + 540;
-    setTimeout(function () { read.innerHTML = tarotReadHTML(draws, themeKey); }, wait);
+    tarotSyncRead();
   }
 
   /* ── 12별자리 ─────────────────────────────────────── */
@@ -3619,6 +3712,7 @@ var VSOP87_R = [
     signSave(idx);
     var s = f.sign;
     $('signDate').textContent = f.date.m + '월 ' + f.date.d + '일 기준';
+    if ($('signEmpty')) $('signEmpty').hidden = true;
     var rows = [['total', '총운'], ['love', '애정운'], ['money', '금전운'], ['health', '건강운']];
     var bars = rows.map(function (r) {
       var v = f.scores[r[0]];
@@ -3734,8 +3828,11 @@ var VSOP87_R = [
     document.querySelectorAll('.zbtn').forEach(function (b) {
       b.addEventListener('click', function () { renderZodiac(+b.getAttribute('data-b'), E.kstNow()); });
     });
-    $('oracleDraw').addEventListener('click', function () { drawOracle(true); });
-    drawOracle(false);
+    $('oracleDraw').addEventListener('click', function () {
+      var shown = $('oracleBox').querySelector('.oracle-card:not(.off)');
+      drawOracle(!!shown);
+    });
+    renderOracleBack();
 
     /* 타로 */
     $('tarotThemes').innerHTML = Object.keys(E.TAROT_THEMES).map(function (k) {
@@ -3747,7 +3844,7 @@ var VSOP87_R = [
         state.tarot.theme = b.getAttribute('data-theme');
         state.tarot.seed = 0;
         document.querySelectorAll('.tchip').forEach(function (x) { x.classList.toggle('on', x === b); });
-        tarotDraw(false);
+        tarotDraw(false, true);
       });
     });
     document.querySelectorAll('input[name="tarotMode"]').forEach(function (r) {
@@ -3758,10 +3855,10 @@ var VSOP87_R = [
         tarotDraw(false);
       });
     });
-    $('tarotDraw').addEventListener('click', function () { tarotDraw(true); });
+    $('tarotDraw').addEventListener('click', function () { tarotDraw(true, true); });
     $('tarotToday').addEventListener('click', function () {
       try { localStorage.removeItem(TAROT_KEY); } catch (e) {}
-      tarotDraw(false);
+      tarotDraw(false, true);
     });
 
     /* 12별자리 */
@@ -3784,8 +3881,9 @@ var VSOP87_R = [
     });
     $('signD').addEventListener('change', function () { if ($('signD').value) signMatch(); });
     $('signGo').addEventListener('click', signMatch);
-    var savedSign = signStored();
-    if (savedSign >= 0) renderSign(savedSign);
+    /* 처음에는 별자리를 미리 골라 두지 않는다 — 12별자리 버튼만 보여 준다 */
+    $('signOut').innerHTML = '';
+    $('signDate').textContent = '';
 
     document.querySelectorAll('.tab').forEach(function (t) {
       t.addEventListener('click', function () { showTab(t.getAttribute('data-tab'), true); });
