@@ -438,13 +438,13 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 72px; }
 }
 .tchip.on { background: var(--green-dark); border-color: var(--green-dark); color: #fff; font-weight: 600; }
 .tarot-cards { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 12px; }
-.tarot-cards.one .tcard { width: 130px; height: 204px; }
-.tarot-cards.one .tcard-front .tsym { font-size: 52px; }
-.tarot-cards.one .tcard-front .tnum { font-size: 13px; }
-.tarot-cards.one .tcard-front .tname { font-size: 15px; }
-.tarot-cards.one .tcard-front .ten { font-size: 9.5px; }
+.tarot-cards.one .tcard { width: 138px; height: 207px; }
+.tarot-cards.one .tcard-front .tnum { font-size: 10px; }
+.tarot-cards.one .tcard-front .tname { font-size: 14px; }
+.tarot-cards.one .tcard-front .ten { font-size: 8.5px; }
+.tarot-cards.one .tcard-front .trev { font-size: 9px; padding: 1px 6px; }
 .tarot-cards.one .tcard-back .bb { font-size: 36px; }
-.tcard { width: 96px; height: 152px; flex: 0 0 auto; cursor: pointer; background: none; border: 0; padding: 0; perspective: 800px; font-family: inherit; }
+.tcard { width: 96px; height: 144px; flex: 0 0 auto; cursor: pointer; background: none; border: 0; padding: 0; perspective: 800px; font-family: inherit; }
 .tcard-inner { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.35,.1,.25,1); }
 .tcard.flip .tcard-inner { transform: rotateY(180deg); }
 .tcard-face {
@@ -461,23 +461,38 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 72px; }
 .tcard-back .bb { font-size: 27px; line-height: 1; text-shadow: 0 0 8px rgba(224,162,26,.45); }
 .tcard-back .bt { font-size: 9px; letter-spacing: .18em; color: rgba(243,221,176,.8); margin-top: 7px; }
 .tcard-front {
-  transform: rotateY(180deg); background: linear-gradient(170deg, #FFFDF6, #FBF3DD 70%, #F5E8C8);
-  border: 1px solid #D8C79A; box-shadow: inset 0 0 0 3px #fff, 0 6px 14px rgba(23,63,51,.2);
-  color: #3B2F12; justify-content: space-between; padding: 8px 5px 9px;
+  transform: rotateY(180deg); background: linear-gradient(170deg, #F7EFD9, #EFE2C2);
+  border: 1px solid #D8C79A; box-shadow: inset 0 0 0 2px #FFFDF6, 0 6px 14px rgba(23,63,51,.2);
+  color: #3B2F12; padding: 0; display: block;
 }
-.tcard-front .tnum { display: block; font-size: 11px; letter-spacing: .12em; color: #9A7A2A; font-weight: 700; }
-.tcard-front .tsym { display: block; font-size: 34px; line-height: 1.1; }
-.tcard-front .tcap { display: block; text-align: center; line-height: 1.2; }
-.tcard-front .tname { display: block; font-size: 12.5px; font-weight: 700; color: #3B2F12; letter-spacing: -.02em; }
-.tcard-front .ten { display: block; font-size: 8px; letter-spacing: .04em; color: #9A7A2A; margin-top: 1px; }
-.tcard.rev .tcard-front .tsym { transform: rotate(180deg); }
+.tcard-front .tart {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 50% 45%; transition: transform .5s ease;
+}
+.tcard.rev .tcard-front .tart { transform: rotate(180deg); }
+.tcard-front::after {
+  content: ''; position: absolute; inset: 4px; border-radius: 7px; pointer-events: none;
+  border: 1px solid rgba(246,232,196,.4); box-shadow: inset 0 0 12px rgba(18,32,26,.2);
+}
+.tcard-front .tnum {
+  position: absolute; top: 3px; left: 5px; z-index: 1; display: block;
+  font-size: 8.5px; letter-spacing: .12em; font-weight: 700;
+  color: #FCF2D6; text-shadow: 0 1px 3px rgba(12,24,18,.85);
+}
+.tcard-front .tcap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  padding: 18px 4px 5px; text-align: center; line-height: 1.15;
+  background: linear-gradient(to top, rgba(14,28,22,.92) 14%, rgba(14,28,22,.6) 55%, rgba(14,28,22,0));
+}
+.tcard-front .tname { display: block; font-size: 11.5px; font-weight: 700; color: #FCF4DE; letter-spacing: -.02em; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+.tcard-front .ten { display: block; font-size: 7.5px; letter-spacing: .06em; color: #DDC894; margin-top: 1px; }
 .tcard-front .trev {
-  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
-  font-size: 8.5px; font-weight: 700; color: var(--warm); background: var(--warm-soft);
-  border: 1px solid #F0C9C1; border-radius: 7px; padding: 0 6px; white-space: nowrap; display: none;
+  position: absolute; top: 3px; right: 3px; z-index: 2;
+  font-size: 8px; font-weight: 700; color: #fff; background: #C9483C;
+  border-radius: 6px; padding: 1px 5px; white-space: nowrap; display: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,.3);
 }
 .tcard.rev .tcard-front .trev { display: block; }
-.tcard.rev .tcard-front .ten { margin-bottom: 9px; }
 .tread { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface-alt); margin-top: 8px; animation: treadIn .4s ease both; }
 @keyframes treadIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .tread-h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--green-dark); }
@@ -519,6 +534,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 72px; }
 
 /* ── 안내문 ── */
 .notice { font-size: 11.5px; color: var(--text-muted); line-height: 1.75; }
+.notice + .notice { margin-top: 8px; }
 .notice b { color: var(--text-sub); }
 footer {
   background: var(--green-dark); color: rgba(255,255,255,.6);
@@ -578,10 +594,8 @@ footer a { color: rgba(255,255,255,.85); }
   .tab .t-long { display: none; }
   .tab .t-short { display: inline; }
   .tarot-cards { gap: 7px; }
-  .tcard { width: 92px; height: 146px; }
-  .tarot-cards.one .tcard { width: 122px; height: 192px; }
-  .tarot-cards.one .tcard-front .tsym { font-size: 46px; }
-  .tcard-front .tsym { font-size: 30px; }
+  .tcard { width: 92px; height: 138px; }
+  .tarot-cards.one .tcard { width: 132px; height: 198px; }
   .sign-head .sbig { width: 42px; height: 42px; font-size: 22px; }
   .sstat { grid-template-columns: 50px 1fr 36px; gap: 6px; }
   /* 연·월·일·시진 한 줄 유지 — 연도는 4자리만, 남는 폭은 월·일·시진에 */
@@ -778,19 +792,14 @@ footer a { color: rgba(255,255,255,.85); }
   </section>
 
   <div class="card" id="disclaimerCard">
-    <p class="notice">
-      <b>안내</b> — 이 페이지는 <b>재미와 참고용</b>으로 제공하는 전통 명리학 기반 풀이이며, 중요한 결정의 근거로 삼지 마세요.
-      만세력 계산은 한국천문연구원(KASI) 음양력 데이터(1900~2050년)와 천문 계산(2051~2100년), VSOP87 태양 황경 기반 24절기로 처리합니다.
-      모든 계산은 이용자의 브라우저 안에서만 이루어지며, 입력한 생년월일은 서버로 전송되지 않습니다. 저장은 브라우저(localStorage)에만 남고 언제든 지울 수 있습니다.
-    </p>
+    <p class="notice">이 페이지는 재미를 위해 참고용으로 제공하는 서비스이므로 중요한 결정의 근거로 삼지 마세요. 만세력 계산은 한국천문연구원(KASI) 음양력 데이터(1900~2050년)와 천문 계산(2051~2100년), VSOP87 태양 황경 기반 24절기로 처리합니다.</p>
+    <p class="notice">모든 데이터 처리는 이용자의 브라우저 안에서만 이루어지며, 입력한 생년월일은 서버로 전송되지 않습니다. 데이터는 개인 브라우저(localStorage)에만 남고 언제든 지울 수 있습니다.</p>
   </div>
 </main>
 
 <footer class="site-foot">
   <div class="sf-inner">
     <strong>신고 생활정보 사이트 모음 (singo.kr)</strong>
-    <p class="sf-desc">사주풀이·토정비결·궁합·길일·타로카드·별자리·띠별 운세는 전통 명리학과 타로 상징에 기반한 재미와 참고용 콘텐츠입니다. 미래를 예측하거나 보장하지 않으며, 의료·투자·법률 같은 중요한 결정의 근거로 삼지 마세요. 이 사이트는 민간 사이트이며 정부·공공기관의 공식 사이트가 아닙니다.</p>
-    <p class="sf-meta">모든 계산은 브라우저에서만 · 입력값 서버 전송 없음</p>
     <nav class="sf-links" aria-label="약관 및 정책">
       <a href="/terms/">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보 처리방침</a>
     </nav>
@@ -3544,8 +3553,8 @@ var VSOP87_R = [
         '<span class="tcard-inner">' +
           '<span class="tcard-face tcard-back"><span class="bb">✦</span><span class="bt">SINGO TAROT</span></span>' +
           '<span class="tcard-face tcard-front">' +
+            '<img class="tart" src="../assets/tarot/' + (d.idx < 10 ? '0' : '') + d.idx + '.webp" alt="" width="400" height="600" decoding="async">' +
             '<span class="tnum">' + c.roman + '</span>' +
-            '<span class="tsym" aria-hidden="true">' + c.sym + '</span>' +
             '<span class="tcap"><span class="tname">' + c.name + '</span><span class="ten">' + c.en + '</span></span>' +
             '<span class="trev">역방향</span>' +
           '</span>' +

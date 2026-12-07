@@ -12,14 +12,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>이용약관 | singo.kr</title>
-<meta name="description" content="singo.kr 이용약관. 민간 안내 사이트 고지, 외부 기관 정보 변경 가능성과 면책, 사주풀이·생활도구 계산 결과의 참고용 고지, 저작권과 이용 제한, 문의처 및 시행일.">
+<meta name="description" content="singo.kr 이용약관. 목적, 서비스 내용(신고·민원 기관 안내·정보검색·오늘의 운세·생활도구), 안내 정보의 성격과 면책, 운세·계산 결과의 참고용 고지, 이용자의 의무와 금지행위, 지식재산권과 외부 링크, 약관 변경과 문의.">
 <meta name="author" content="singo.kr">
 <meta name="theme-color" content="#1B4D3E">
 <link rel="canonical" href="https://singo.kr/terms/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="신고 생활정보 사이트 모음">
 <meta property="og:title" content="이용약관 | singo.kr">
-<meta property="og:description" content="singo.kr 이용약관. 민간 안내 사이트 고지, 외부 기관 정보 변경 가능성과 면책, 사주풀이·생활도구 계산 결과의 참고용 고지, 저작권과 이용 제한, 문의처 및 시행일.">
+<meta property="og:description" content="singo.kr 이용약관. 목적, 서비스 내용(신고·민원 기관 안내·정보검색·오늘의 운세·생활도구), 안내 정보의 성격과 면책, 운세·계산 결과의 참고용 고지, 이용자의 의무와 금지행위, 지식재산권과 외부 링크, 약관 변경과 문의.">
 <meta property="og:url" content="https://singo.kr/terms/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -240,6 +240,23 @@ footer strong { color: rgba(255,255,255,.9); }
 }
 </style>
 <style>
+.doc h2 .art {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 46px; padding: 2px 8px; margin-top: 1px; border-radius: 6px;
+  background: var(--green-dark); color: #fff;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; white-space: nowrap;
+}
+.doc-policy h2 .art {
+  background: var(--gold-soft); color: #8A6410; border: 1px solid #EEDDB4;
+}
+.doc-policy section + section { border-top: 1px dashed var(--border-mid); }
+.doc ol { list-style: decimal; }
+.doc ol > li { padding-left: 2px; }
+.doc-policy .summary h2 { color: #8A6410; }
+.doc-policy .summary li i { color: var(--gold); }
+@media (max-width: 600px) {
+  .doc h2 .art { min-width: 40px; font-size: 10.5px; padding: 2px 6px; }
+}
 @media (max-width: 600px) {
   .summary ul { grid-template-columns: 1fr; }
   .summary li { font-size: 12.5px; }
@@ -271,9 +288,9 @@ footer strong { color: rgba(255,255,255,.9); }
 
 
 <div class="hero">
-  <div class="hero-badge"><i class="ti ti-scale" aria-hidden="true"></i>singo.kr 이용안내</div>
+  <div class="hero-badge"><i class="ti ti-scale" aria-hidden="true"></i>singo.kr 이용 조건</div>
   <h1>이용약관</h1>
-  <p>서비스 이용 조건과 면책 안내</p>
+  <p>서비스 이용 조건과 책임의 범위를 조항별로 알려드립니다</p>
 </div>
 
 <div class="util-wrap" style="max-width:860px;margin:0 auto;padding:8px 20px 0">
@@ -294,72 +311,89 @@ footer strong { color: rgba(255,255,255,.9); }
 <main>
 
   <div class="summary">
-    <h2><i class="ti ti-scale" aria-hidden="true"></i>한눈에 보기</h2>
+    <h2><i class="ti ti-scale" aria-hidden="true"></i>한눈에 보기 — 이용 조건</h2>
     <ul>
       <li><i class="ti ti-building-community" aria-hidden="true"></i><span><b>민간 안내 사이트</b> — 정부·공공기관 공식 사이트가 아닙니다</span></li>
-      <li><i class="ti ti-alert-triangle" aria-hidden="true"></i><span><b>기관 정보는 바뀔 수 있음</b> — 중요한 신고 전 공식 안내 확인</span></li>
-      <li><i class="ti ti-calculator" aria-hidden="true"></i><span><b>계산·사주 결과는 참고용</b> — 법적·재무적 효력 없음</span></li>
-      <li><i class="ti ti-copyright" aria-hidden="true"></i><span><b>개인적 이용</b> — 무단 복제·재배포 금지</span></li>
+      <li><i class="ti ti-user-question" aria-hidden="true"></i><span><b>민원 대행·법률 자문 아님</b> — 기관 연결 안내만 합니다</span></li>
+      <li><i class="ti ti-calculator" aria-hidden="true"></i><span><b>운세·계산 결과는 참고용</b> — 법적·세무적 효력이 없습니다</span></li>
+      <li><i class="ti ti-ban" aria-hidden="true"></i><span><b>무단 수집·방해 금지</b> — 크롤링·허위 정보 악용을 금지합니다</span></li>
     </ul>
   </div>
 
-  <article class="doc">
+  <article class="doc doc-terms">
     <section id="t1">
-      <h2><span class="num">1</span>목적과 서비스 내용</h2>
-      <p>이 약관은 <b>singo.kr</b>(이하 “사이트”)이 제공하는 다음 서비스의 이용 조건을 정합니다.</p>
-      <ul>
-        <li>상황별 <b>신고·민원·정보검색 기관 안내</b>와 전화·홈페이지 연결</li>
-        <li><b>사주풀이·토정비결·궁합·길일·타로카드·별자리·띠별 운세</b> 등 전통 명리학과 타로 상징에 기반한 콘텐츠</li>
-        <li><b>생활도구 10가지</b> — 급여·퇴직금·대출·세금 계산, 지원금 안내, 계약 체크리스트, 공휴일·음력 변환, 분리배출·기내반입 검색 등</li>
-      </ul>
-      <p>사이트는 <b>무료</b>로 제공되며, 회원가입이나 결제가 없습니다.</p>
+      <h2><span class="art">제1조</span>목적</h2>
+      <ol>
+        <li>이 약관은 <b>singo.kr</b>(이하 “사이트”)이 제공하는 신고·민원 기관 안내, 정보검색, 오늘의 운세, 생활도구 서비스의 <b>이용 조건과 운영자·이용자의 책임</b>을 정하는 것을 목적으로 합니다.</li>
+        <li>이 약관은 사이트의 모든 페이지(<code>/</code>, <code>/saju/</code>, <code>/life/</code>, <code>/terms/</code>, <code>/privacy/</code>)에 적용됩니다. 사이트를 이용하면 이 약관에 동의한 것으로 봅니다.</li>
+        <li>사이트는 <b>무료</b>로 제공되며 회원가입·로그인·결제가 없습니다. 개인정보를 어떻게 다루는지는 <a href="/privacy/">개인정보 처리방침</a>에서 따로 정합니다.</li>
+      </ol>
     </section>
 
     <section id="t2">
-      <h2><span class="num">2</span>민간 사이트라는 점</h2>
-      <p>사이트는 개인이 운영하는 <b>민간 안내 사이트</b>이며, 정부·공공기관·금융기관의 공식 사이트가 아닙니다. 기관 명칭·전화번호·홈페이지 주소를 안내할 뿐, 각 신고·민원·조회 서비스는 해당 기관이 직접 운영합니다.</p>
-      <p>사이트를 통해 기관에 접수·신청·납부하는 기능은 없습니다. 실제 신고와 신청은 반드시 해당 기관의 공식 창구에서 진행해 주세요.</p>
+      <h2><span class="art">제2조</span>서비스의 내용</h2>
+      <p>사이트는 다음 서비스를 제공합니다.</p>
+      <ol>
+        <li><b>신고·민원 기관 안내</b> — 상황별 신고·민원 창구의 기관명·연락처·홈페이지·운영 시간을 안내하고, 전화·문자·홈페이지로 연결합니다. 기관 85곳, 생활어 검색어 996개를 기준으로 합니다.</li>
+        <li><b>정보검색</b> — 기관 이름을 모르더라도 상황·생활어로 알맞은 창구를 찾을 수 있게 검색합니다.</li>
+        <li><b>오늘의 운세</b> — 사주풀이, 토정비결, 궁합, 길일, 타로카드, 12별자리, 띠별 운세, 주역 64괘를 제공합니다. 모든 계산은 이용자 브라우저 안에서 이뤄집니다.</li>
+        <li><b>생활도구</b> — 급여·퇴직금·대출·세금 계산, 지원금 찾기, 계약 체크리스트, 공휴일·음력 변환, 분리배출·기내반입 검색 등 10가지 도구를 제공합니다.</li>
+      </ol>
+      <p>서비스의 내용·화면·제공 범위는 운영상 필요에 따라 바뀔 수 있으며, 바뀌면 사이트에 알립니다.</p>
     </section>
 
     <section id="t3">
-      <h2><span class="num">3</span>외부 기관 정보와 링크</h2>
-      <p>기관의 <b>명칭·전화번호·운영 시간·제도·링크는 예고 없이 바뀔 수 있습니다.</b> 사이트는 확인 시점(2026년 12월)의 공개 자료를 기준으로 안내하며, 이후 변경을 즉시 반영하지 못할 수 있습니다.</p>
-      <ul>
-        <li>중요한 신고·상담·납부 전에는 <b>해당 기관 홈페이지에서 한 번 더 확인</b>해 주세요.</li>
-        <li>외부 링크로 이동하면 그 사이트의 이용약관·개인정보처리방침이 적용되며, 사이트는 이동한 곳의 내용·처리에 관여하지 않습니다.</li>
-        <li>전화·문자 연결 시 통신사 요금이 적용될 수 있습니다.</li>
-      </ul>
+      <h2><span class="art">제3조</span>안내 정보의 성격 및 면책</h2>
+      <ol>
+        <li>사이트는 공식 기관의 신고·민원 창구를 <b>연결해 주는 안내 사이트</b>입니다. <b>민원 접수·대행, 법률 자문, 세무 상담, 투자 자문을 하지 않습니다.</b></li>
+        <li>사이트는 개인이 운영하는 <b>민간 사이트</b>이며 정부·공공기관·금융기관의 공식 사이트가 아닙니다. 실제 신고·신청·납부는 해당 기관의 공식 창구에서 이용자가 직접 진행해야 하며, 사이트는 접수·처리 결과에 관여하지 않습니다.</li>
+        <li>기관의 <b>명칭·연락처·운영 시간·제도·링크는 예고 없이 바뀔 수 있습니다.</b> 사이트는 확인 시점(2026년 12월)의 공개 자료를 기준으로 안내하며, 이후 변경을 즉시 반영하지 못할 수 있습니다. 중요한 신고·상담·납부 전에는 <b>해당 기관 홈페이지에서 한 번 더 확인</b>해 주세요.</li>
+        <li>전화·문자 연결 시 통신사 요금이 적용될 수 있습니다. 기관의 운영 시간·휴무·접수 가능 여부는 사이트가 보장하지 않습니다.</li>
+        <li>사이트의 안내를 따랐으나 기관 정보 변경, 접수 지연·거절, 통신 장애 등으로 생긴 손해에 대해 운영자는 법이 허용하는 범위에서 책임을 지지 않습니다. 잘못된 안내를 발견하면 문의처로 알려 주세요. 확인 후 고치겠습니다.</li>
+      </ol>
     </section>
 
     <section id="t4">
-      <h2><span class="num">4</span>사주풀이 · 타로 · 생활도구 결과의 성격</h2>
-      <p><b>사주·운세·토정비결·궁합·길일·타로카드·별자리</b>는 전통 명리학 계산과 타로 상징에 기반한 <b>재미와 참고용 콘텐츠</b>입니다. 미래를 예측하거나 보장하지 않으며, 의료·투자·법률·진로·혼인 같은 중요한 결정의 근거로 삼지 마세요.</p>
-      <p><b>생활도구의 계산 결과</b>(실수령액·퇴직금·실업급여·대출이자·세금·자동차세·K-패스 환급 등)는 공개된 요율과 기준을 바탕으로 한 <b>참고용 추정치</b>입니다. 개인의 소득·부양가족·근로 형태·지자체 조례·금융사 조건에 따라 실제 금액과 달라질 수 있으며, 법적·재무적 효력이 없습니다.</p>
-      <ul>
-        <li>세금·보험료·급여: 국세청·근로복지공단·국민건강보험공단·고용노동부의 공식 계산과 안내가 우선합니다.</li>
-        <li>계약 체크리스트: 서명 전 계약서 원문과 등기부등본 등 공적 서류를 직접 확인해야 합니다.</li>
-        <li>분리배출·기내반입: 지자체 조례와 항공사·공항 보안 규정이 우선합니다.</li>
-      </ul>
+      <h2><span class="art">제4조</span>운세·생활도구 계산 결과의 성격</h2>
+      <ol>
+        <li><b>사주풀이·토정비결·궁합·길일·타로카드·별자리·띠별 운세·주역 64괘</b>는 전통 명리학 계산과 타로 상징에 기반한 <b>참고·오락용 콘텐츠</b>입니다. 미래를 예측하거나 보장하지 않으며, 의료·투자·법률·진로·혼인 같은 중요한 결정의 근거로 삼을 수 없습니다.</li>
+        <li><b>생활도구의 계산 결과</b>(실수령액·퇴직금·실업급여·대출이자·세금·자동차세·K-패스 환급 등)는 공개된 요율과 기준에 따른 <b>참고용 추정치</b>입니다. 개인의 소득·부양가족·근로 형태·지자체 조례·금융사 조건에 따라 실제 금액과 달라질 수 있습니다.</li>
+        <li>운세와 계산 결과에는 <b>법적·세무적·재무적 효력이 없습니다.</b> 운영자는 그 결과를 근거로 한 결정과 그로 인한 손해에 책임을 지지 않습니다.</li>
+        <li>세금·보험료·급여는 국세청·근로복지공단·국민건강보험공단·고용노동부의 공식 안내가, 계약은 계약서 원문과 등기부등본 같은 공적 서류가, 분리배출·기내반입은 지자체 조례와 항공사·공항 보안 규정이 우선합니다.</li>
+      </ol>
     </section>
 
     <section id="t5">
-      <h2><span class="num">5</span>저작권과 이용 제한</h2>
-      <p>사이트가 직접 만든 화면 구성·문장·계산 도구·데이터 정리의 저작권은 운영자에게 있습니다. 다음 용도로는 이용할 수 없습니다.</p>
-      <ul>
-        <li>사이트의 내용을 대량으로 복제·수집(크롤링)해 다른 서비스에 그대로 게시하는 행위</li>
-        <li>사이트 이름이나 화면을 그대로 써서 공식 기관·공식 서비스로 오인하게 하는 행위</li>
-        <li>계산 도구를 변조해 허위 금액·허위 안내를 유포하는 행위</li>
-      </ul>
-      <p>기관명·제도 설명 같은 공공 정보는 각 기관의 이용 조건을 따릅니다. <b>링크로 공유하는 것</b>과 <b>짧은 인용</b>은 출처(singo.kr)를 밝히면 가능합니다.</p>
+      <h2><span class="art">제5조</span>이용자의 의무 및 금지행위</h2>
+      <p>이용자는 사이트를 이용할 때 다음 행위를 해서는 안 됩니다.</p>
+      <ol>
+        <li>사이트의 콘텐츠를 <b>무단으로 대량 수집·복제</b>하는 행위(크롤링·스크래핑, 자동화된 대량 요청 포함)</li>
+        <li>서버·네트워크에 과도한 부하를 주거나 <b>서비스 운영을 방해</b>하는 행위</li>
+        <li>사이트 이름·화면·주소를 그대로 써서 <b>공식 기관·공식 서비스로 오인</b>하게 하는 행위</li>
+        <li>계산 도구나 안내 문구를 변조해 <b>허위 금액·허위 안내를 유포</b>하는 행위</li>
+        <li>안내 정보를 악용해 타인에게 <b>허위 신고·허위 제보</b>를 하거나 타인의 권리를 침해하는 행위</li>
+      </ol>
+      <p>이용자가 이 조항을 위반해 운영자나 제3자에게 손해가 생기면, 그 손해에 대한 책임은 위반한 이용자에게 있습니다.</p>
     </section>
 
     <section id="t6">
-      <h2><span class="num">6</span>서비스 변경 · 중단과 책임</h2>
-      <p>사이트는 운영상 필요에 따라 내용을 고치거나 서비스를 잠시 멈출 수 있습니다. 무료로 제공되는 안내·계산 도구이므로, 이용으로 발생한 직접·간접 손해에 대해 운영자는 법이 허용하는 범위에서 책임을 지지 않습니다. 다만 사이트의 잘못된 안내로 피해가 생겼다면 아래 문의처로 알려 주세요. 확인 후 고치겠습니다.</p>
+      <h2><span class="art">제6조</span>지식재산권 및 외부 링크</h2>
+      <ol>
+        <li>사이트가 직접 만든 화면 구성·문장·계산 도구·데이터 정리의 저작권은 운영자에게 있습니다.</li>
+        <li>출처(singo.kr)를 밝힌 <b>링크 공유와 짧은 인용</b>은 가능합니다. 다만 대량 복제·재배포, 상업적 재사용은 운영자의 사전 허락이 필요합니다.</li>
+        <li>사이트가 <b>직접 제작한 타로 일러스트</b>와 운세 해설·화면 구성 같은 자체 제작 콘텐츠의 저작권은 운영자에게 있습니다. 타로 그림은 고전 상징을 참고해 사이트가 새로 그린 것이며, 퍼블릭 도메인 자료를 쓸 때는 저작권이 만료된 원본에 한합니다.</li>
+        <li>기관명·제도 설명 같은 공공 정보는 각 기관의 이용 조건을 따릅니다.</li>
+        <li><b>외부 기관 사이트로 이동하면 그 사이트의 이용약관·개인정보처리방침이 적용됩니다.</b> 사이트는 외부 사이트의 내용·서비스·개인정보 처리·이용 가능 여부에 관여하지 않으며 책임을 지지 않습니다.</li>
+      </ol>
     </section>
 
     <section id="t7">
-      <h2><span class="num">7</span>문의처 및 시행일</h2>
+      <h2><span class="art">제7조</span>약관의 변경 및 문의</h2>
+      <ol>
+        <li>이 약관이 바뀌면 이 페이지에 바뀐 내용과 시행일을 함께 적어 알립니다. 중요한 변경은 시행 전에 미리 안내합니다.</li>
+        <li>변경된 약관에 동의하지 않으면 사이트 이용을 중단할 수 있습니다. 변경 후에도 계속 이용하면 바뀐 약관에 동의한 것으로 봅니다.</li>
+        <li>약관·서비스 이용에 관한 문의는 아래로 알려 주세요.</li>
+      </ol>
       <div class="contact-box">
         <b>singo.kr 운영자</b>
         <div class="row">
@@ -367,7 +401,7 @@ footer strong { color: rgba(255,255,255,.9); }
           <span>시행일 : 2026년 12월 7일</span>
         </div>
       </div>
-      <p>이 약관이 바뀌면 이 페이지에 바뀐 내용과 시행일을 함께 적어 알려드립니다. 개인정보 처리에 관한 내용은 <a href="/privacy/">개인정보 처리방침</a>에서 확인할 수 있습니다.</p>
+      <p>개인정보 처리에 관한 내용은 <a href="/privacy/">개인정보 처리방침</a>에서 확인할 수 있습니다.</p>
     </section>
   </article>
 
