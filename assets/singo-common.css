@@ -637,7 +637,7 @@ html[data-theme="dark"] .sg-qchip { background: var(--surface-alt); color: var(-
 @media (max-width: 400px) {
   .utilbar { gap: 3px; }
   .utilbar .util-right { gap: 3px; }
-  .sos-btn { font-size: 11px; padding: 5px 8px; gap: 4px; flex: 0 0 auto; }
+  .sos-btn { font-size: 11px; padding: 6px 8px; gap: 4px; flex: 0 0 auto; }
   .sos-btn .chev { font-size: 10px; }
   .utilbar .ubin { padding: 6px 7px; }
   .utilbar .ga { font-size: 13px; }

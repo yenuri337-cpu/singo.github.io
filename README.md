@@ -33,11 +33,11 @@
 **검색 노출(SEO)**
 - 5개 페이지 OG·Twitter 카드(`summary_large_image`, `assets/og-image.png` 1200×630), JSON-LD(`WebSite`·`FAQPage`·`WebApplication`·`WebPage`), `sitemap.xml`(이미지 포함), `manifest`·`sw.js` 갱신.
 
-- `data.json` version 3.4, `sw.js` `VERSION = 'singo-v3.14'`.
+- `data.json` version 3.4, `sw.js` `VERSION = 'singo-v3.15'`.
 - 생활도구 «만 나이·단위 변환»의 생년월일 기본값은 표본일 `1990-01-01`입니다(캐시 v3.11).
 - «요즘 유행하는 사기·신고 사례»는 `신고/민원` 탭에서만 보이고 `정보검색` 탭에서는 숨깁니다(`html[data-menu="정보검색"] #qaSection` · 캐시 v3.12).
 - 오류 제보 모달은 «메일로 보내기»(주요 버튼)와 «양식 복사» 두 가지만 둡니다. «GitHub에 제보» 버튼을 빼고 안내 문구도 메일 기준으로 바꿨습니다(캐시 v3.13).
-- 400px 이하에서 유틸 바는 한 줄: «긴급 연결» 버튼 여백·글자를 줄이고 아이콘 버튼 폭·간격을 줄였습니다(360px 신고/민원에서 7개 버튼 한 줄 · 캐시 v3.14).
+- 400px 이하에서 유틸 바는 한 줄: «긴급 연결» 버튼 여백·글자를 줄이고 아이콘 버튼 폭·간격을 줄였습니다(360px 신고/민원에서 7개 버튼 한 줄 · 캐시 v3.15).
 - **배포 시 함께 올릴 것**: `index.html`, `saju/index.html`, `life/index.html`, `terms/index.html`, `privacy/index.html`, `data.json`, `manifest.json`, `sw.js`, `sitemap.xml`, `assets/singo-common.css`, `assets/singo-common.js`, `assets/og-image.png`.
 
 ## 3.0 (2026-12-07) 🔮 오늘의 운세 — 타로카드 · 12별자리 · 6탭
