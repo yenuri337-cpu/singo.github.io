@@ -524,7 +524,7 @@ var SUPPORT = [
   { name: '국세 환급금 조회', tags: ['worker', 'biz'], who: '종합소득세·부가세 신고자', what: '과오납 환급금·미수령 국세환급금', where: '홈택스', url: LIFE_LINKS.hometax }
 ];
 
-/* ── 돈 걸린 계약 체크리스트 ─────────────────────────────── */
+/* ── 계약 전 체크리스트 ─────────────────────────────── */
 var CONTRACTS = {
   jeonse: {
     label: '전세 계약 전',
@@ -1084,7 +1084,7 @@ var ACCIDENT_STEPS = [
   }
 
   /* ═══════════════════════════════════════════════════════
-     3. 돈 걸린 계약 체크리스트
+     3. 계약 전 체크리스트
      ═══════════════════════════════════════════════════════ */
   var CL_KEY = 'singo.life.contracts.v1';
   var clState = readLS(CL_KEY, {});
@@ -1628,7 +1628,7 @@ var ACCIDENT_STEPS = [
       }
     },
     {
-      id: 'contract', icon: 'ti-file-check', title: '돈 걸린 계약 체크리스트', desc: '전세·근로계약·중고거래, 서명 전에 확인할 것',
+      id: 'contract', icon: 'ti-file-check', title: '계약 전 체크리스트', desc: '전세·근로계약·중고거래, 서명 전에 확인할 것',
       head: '전세 계약·근로계약·중고거래에서 돈이 걸린 항목만 모았습니다. 체크 상태는 이 브라우저에 저장됩니다.',
       html: function () { return '<div id="contractBody"></div>'; },
       init: function () { renderContract('jeonse'); }
