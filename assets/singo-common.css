@@ -633,6 +633,19 @@ html[data-theme="dark"] .sg-qchip { background: var(--surface-alt); color: var(-
   .sos-btn .sos-long { display: none; }
   .sos-btn .sos-short { display: inline; }
 }
+/* 360~400px: 유틸 바를 한 줄로 — 긴급 연결 버튼의 좌우 여백과 아이콘 버튼 폭을 줄인다 */
+@media (max-width: 400px) {
+  .utilbar { gap: 3px; }
+  .utilbar .util-right { gap: 3px; }
+  .sos-btn { font-size: 11px; padding: 5px 8px; gap: 4px; flex: 0 0 auto; }
+  .sos-btn .chev { font-size: 10px; }
+  .utilbar .ubin { padding: 6px 7px; }
+  .utilbar .ga { font-size: 13px; }
+}
+/* 큰 글씨 모드(본문 확대)에서는 줄바꿈을 막지 않는다 — 잘림보다 다음 줄이 낫다 */
+@media (max-width: 400px) {
+  html:not(.bigtext) .utilbar { flex-wrap: nowrap; }
+}
 @media (max-width: 430px) { .ub-fraud .ub-txt { display: inline; font-size: 11px; } }
 @media (max-width: 430px) { .ub-fraud .ub-txt { display: none; } }
 /* 아주 좁은 화면: 보기 설정에서 중복 버튼을 숨겨 가로 잘림을 막는다 */
