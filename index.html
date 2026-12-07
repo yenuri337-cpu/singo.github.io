@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-menu="신고/민원">
 <head>
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EEEMYXD0TP"></script>
@@ -97,51 +97,9 @@ a { color: inherit; }
    제 크기대로 그려져 옆 글자 위로 올라타므로, 크기를 고정하고 줄이지 않는다. */
 .ti { flex: 0 0 auto; line-height: 1; }
 
-/* ── HEADER ── */
-header {
-  background: var(--green-dark);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,.18);
-}
-.header-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  height: 56px;
-  gap: 24px;
-}
-.logo {
-  font-size: 19px;
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
-  letter-spacing: -0.5px;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-.logo span { color: var(--accent); }
-.logo small { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.45); line-height: 1; }
-
-nav { display: flex; align-items: center; gap: 3px; flex: 1; }
-.nav-btn {
-  background: none; border: none; color: rgba(255,255,255,.72);
-  font-size: 14px; font-weight: 500; padding: 8px 14px;
-  border-radius: var(--radius-sm); cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
-  transition: background .15s, color .15s;
-  white-space: nowrap; text-decoration: none;
-  font-family: inherit; line-height: 1.2;
-}
-.nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,.12); color: #fff; }
-.nav-btn i {
-  flex: 0 0 16px; width: 16px; height: 16px;
-  font-size: 16px; line-height: 16px; text-align: center;
-}
-.nav-btn .emoji { font-size: 14px; line-height: 1; }
+/* ── HEADER ──
+   상단 머리(로고·4개 메뉴)는 /assets/singo-common.css 의 .site-head 규격을
+   그대로 씁니다. 5개 페이지가 같은 값을 써야 높이·간격이 어긋나지 않습니다. */
 
 .header-search {
   display: flex;
@@ -163,14 +121,8 @@ nav { display: flex; align-items: center; gap: 3px; flex: 1; }
 .header-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .header-search i { color: rgba(255,255,255,.6); font-size: 15px; }
 
-/* ── HERO ── */
-.hero {
-  background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 100%);
-  padding: 12px 20px 10px;
-  text-align: center;
-  color: #fff;
-}
-.hero h1 { font-size: 22px; line-height: 1.35; font-weight: 700; margin-bottom: 0; letter-spacing: -0.5px; }
+/* ── HERO ──
+   5개 페이지 공통 규격은 /assets/singo-common.css 에 있습니다. */
 
 /* ── MAIN ── */
 .main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 64px; }
@@ -677,11 +629,8 @@ footer strong { color: rgba(255,255,255,.9); }
   .logo { font-size: 17px; }
   .logo small { display: none; }
   nav { order: 2; flex: 1 1 auto; gap: 2px; }
-  .nav-btn { flex: 0 0 auto; padding: 7px 10px; font-size: 13px; }
   .header-search { order: 3; flex: 1 0 100%; }
   .header-search input { width: 100%; }
-  .hero { padding: 9px 16px 8px; }
-  .hero h1 { font-size: 17px; }
   .main { padding: 12px 14px 48px; }
   .viewbar { gap: 6px; flex-wrap: nowrap; align-items: center; }
   .result-count { flex: 0 0 auto; font-size: 12px; }
@@ -724,11 +673,9 @@ footer strong { color: rgba(255,255,255,.9); }
 @media (max-width: 560px) {
   .header-search { order: 2; flex: 1 1 110px; min-width: 0; margin-left: auto; }
   nav { order: 3; flex: 1 0 100%; gap: 5px; }
-  .nav-btn { flex: 1 1 0; justify-content: center; padding: 7px 6px; font-size: 12.5px; gap: 4px; }
 }
 @media (max-width: 420px) {
   .logo span { display: none; }
-  .hero h1 { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -779,9 +726,7 @@ footer strong { color: rgba(255,255,255,.9); }
   <h1>신고·민원·정보검색을 한 곳에서</h1>
 </div>
 
-<main class="main" id="main">
-
-  <div class="util-wrap">
+<div class="util-wrap">
     <div class="utilbar">
       <button class="sos-btn" data-action="sos" aria-expanded="false" aria-controls="sosPanel" title="긴급 전화 바로 연결">
         🚨 급할 때 <span class="sos-long">112·119·보이스피싱</span> 바로 연결
@@ -803,7 +748,9 @@ footer strong { color: rgba(255,255,255,.9); }
       <a href="tel:1332"><b>1332</b> 보이스피싱 <span>금융감독원</span></a>
       <a href="tel:1366"><b>1366</b> 여성긴급 <span>가정폭력·성폭력</span></a>
     </div>
-  </div>
+</div>
+
+<main class="main" id="main">
 
   <div class="wizard-box" id="wizardBox">
     <div class="wizard-head">
@@ -1691,6 +1638,7 @@ footer strong { color: rgba(255,255,255,.9); }
   /* ── 메뉴 전환 ── */
   function switchMenu(menu) {
     state.menu = menu;
+    document.documentElement.setAttribute('data-menu', menu);
     state.main = null;
     state.sub = null;
     state.tags = [];

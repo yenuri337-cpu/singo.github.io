@@ -78,11 +78,8 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid #7FD4AC; outline-offset: 2px; }
 .ti { flex: 0 0 auto; line-height: 1; }
 
-.hero { background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 100%); padding: 15px 20px 14px; text-align: center; color: #fff; }
-.hero h1 { font-size: 21px; font-weight: 700; letter-spacing: -.5px; }
-.hero p { font-size: 12px; color: rgba(255,255,255,.72); margin-top: 3px; }
-.main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 18px 20px 60px; }
-.utilbar { margin: 0 0 12px; }
+/* 히어로 규격은 /assets/singo-common.css 공통 */
+.main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 14px 20px 60px; }
 
 .intro {
   display: flex; align-items: flex-start; gap: 9px;
@@ -205,6 +202,52 @@ a { color: inherit; }
 .tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .tbl tr:last-child td { border-bottom: none; }
 .tbl tr.sum td { font-weight: 700; color: var(--green-dark); border-top: 1px solid var(--border-mid); }
+
+/* ── 음력 ↔ 양력 : 한 줄 입력 ── */
+.lun-seg {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  border-radius: 20px; padding: 3px; margin-bottom: 12px;
+}
+.lun-seg-btn {
+  border: none; background: none; font-family: inherit; cursor: pointer;
+  font-size: 12.5px; font-weight: 600; color: #4A6258;
+  padding: 7px 13px; border-radius: 16px; white-space: nowrap;
+  transition: background .12s, color .12s;
+}
+.lun-seg-btn.on { background: var(--green-dark); color: #fff; }
+.lun-fields {
+  display: grid; grid-template-columns: 1.12fr 1fr 1fr; gap: 7px;
+  margin-bottom: 10px;
+}
+.lun-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lun-f > span { font-size: 11px; font-weight: 600; color: #3E5A4E; padding-left: 3px; }
+.lun-f input, .lun-f select {
+  width: 100%; min-width: 0; height: 42px; box-sizing: border-box;
+  border: 1px solid var(--border-mid); border-radius: 9px; background: #fff;
+  font-family: inherit; font-size: 15px; color: var(--text-main);
+  text-align: center; padding: 0 4px; font-variant-numeric: tabular-nums;
+}
+.lun-f select { padding: 0 2px; }
+.lun-f input:focus, .lun-f select:focus {
+  border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(39,174,114,.12);
+}
+.lun-row2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.lun-leap {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; color: #3E5A4E; cursor: pointer;
+}
+.lun-leap input { width: 16px; height: 16px; accent-color: #27AE72; }
+.lun-badge {
+  display: inline-block; font-size: 11px; font-weight: 700; color: #1B4D3E;
+  background: #E8F5EE; border-radius: 10px; padding: 2px 8px;
+  margin-left: 6px; vertical-align: 3px; letter-spacing: 0;
+}
+@media (max-width: 400px) {
+  .lun-fields { gap: 5px; }
+  .lun-f input, .lun-f select { font-size: 14px; height: 40px; }
+  .lun-seg-btn { padding: 6px 10px; font-size: 11.5px; }
+}
 .note { font-size: 11px; color: var(--text-muted); line-height: 1.65; margin-top: 10px; }
 .note b { color: var(--text-sub); }
 .warn { background: #FFF8E3; border: 1px solid #EED9A0; color: #6B4F05; border-radius: 8px; padding: 9px 12px; font-size: 11.5px; line-height: 1.6; margin-top: 10px; }
@@ -318,23 +361,24 @@ a { color: inherit; }
 </header>
 
 <div class="hero">
-  <h1>생활도구 10가지</h1>
+  <h1>생활도구</h1>
+</div>
+
+<div class="util-wrap">
+  <div class="utilbar">
+    <span style="font-size:11.5px;color:var(--text-muted)">입력값은 서버로 전송되지 않습니다</span>
+    <div class="util-right">
+      <button class="ubin" data-action="bigtext" aria-pressed="false" aria-label="큰 글씨 모드 켜기" title="본문·숫자를 크게">
+        <span class="ga" aria-hidden="true">가+</span><span data-big-label>큰 글씨</span>
+      </button>
+      <button class="ubin ub-install" data-action="install" title="홈 화면에 앱처럼 추가" aria-label="홈 화면에 앱처럼 추가">
+        <i class="ti ti-device-mobile" aria-hidden="true"></i><span class="ub-txt">홈 화면에 추가</span>
+      </button>
+    </div>
+  </div>
 </div>
 
 <main class="main" id="main">
-  <div class="utilbar">
-    <div class="utilbar" style="padding:0">
-      <span style="font-size:11.5px;color:var(--text-muted)">입력값은 서버로 전송되지 않습니다</span>
-      <div class="util-right">
-        <button class="ubin" data-action="bigtext" aria-pressed="false" aria-label="큰 글씨 모드 켜기" title="본문·숫자를 크게">
-          <span class="ga" aria-hidden="true">가+</span><span data-big-label>큰 글씨</span>
-        </button>
-        <button class="ubin ub-install" data-action="install" title="홈 화면에 앱처럼 추가" aria-label="홈 화면에 앱처럼 추가">
-          <i class="ti ti-device-mobile" aria-hidden="true"></i><span class="ub-txt">홈 화면에 추가</span>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <div class="intro">
     <i class="ti ti-info-circle" aria-hidden="true"></i>
@@ -1276,35 +1320,115 @@ var ACCIDENT_STEPS = [
     var d = new Date(s.y, s.m - 1, s.d);
     return s.y + '년 ' + s.m + '월 ' + s.d + '일 (' + WD[d.getDay()] + ')';
   }
-  function doLunarToSolar() {
-    var y = nv('lunY'), m = nv('lunM'), d = nv('lunD');
-    var leap = $('lunLeap') && $('lunLeap').checked;
+
+  /* ── 60갑자 (연주·일진) ──────────────────────────────────── */
+  var GJ_STEM = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+  var GJ_BRANCH = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+  function gjName(i) { i = ((i % 60) + 60) % 60; return GJ_STEM[i % 10] + GJ_BRANCH[i % 12]; }
+  function gjYear(y) {
+    var s = ((y - 4) % 10 + 10) % 10, b = ((y - 4) % 12 + 12) % 12;
+    for (var i = 0; i < 60; i++) if (i % 10 === s && i % 12 === b) return i;
+    return 0;
+  }
+  function gjDay(y, m, d) {
+    var n = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    return (((n + 17) % 60) + 60) % 60;
+  }
+
+  /* ── 음력 ↔ 양력 (한 화면 · 전환 버튼) ──────────────────── */
+  var lunDir = 'l2s';
+  var lunYear = 1990;
+
+  function lunInt(id) {
+    return parseInt(String(sv(id)).replace(/[^0-9]/g, ''), 10) || 0;
+  }
+  function lunFillDays() {
+    var y = lunInt('lunY') || lunYear;
+    var mSel = $('lunM'), dSel = $('lunD');
+    var mFirst = mSel && mSel.options.length !== 12;
+    var m = lunInt('lunM') || (mFirst ? 3 : 1);
+    if (mFirst) {
+      var mh = '';
+      for (var i = 1; i <= 12; i++) mh += '<option value="' + i + '">' + i + '월</option>';
+      mSel.innerHTML = mh;
+      mSel.value = String(m);
+    }
+    if (!dSel) return;
+    var dFirst = dSel.options.length === 0;
+    var leapOn = $('lunLeap') && $('lunLeap').checked;
+    var max;
+    if (lunDir === 'l2s') {
+      max = lunarMonthDays(y, m, leapOn && leapMonthOf(y) === m) || lunarMonthDays(y, m, false) || 30;
+    } else {
+      max = new Date(y, m, 0).getDate() || 31;
+    }
+    var keep = parseInt(sv('lunD'), 10) || (dFirst ? 15 : 0);
+    if (dSel.options.length !== max) {
+      var dh = '';
+      for (var d = 1; d <= max; d++) dh += '<option value="' + d + '">' + d + '일</option>';
+      dSel.innerHTML = dh;
+    }
+    dSel.value = String(Math.min(Math.max(keep || 1, 1), max));
+  }
+  function setLunarDir(dir) {
+    lunDir = dir;
+    document.querySelectorAll('[data-lun-dir]').forEach(function (b) {
+      var on = b.getAttribute('data-lun-dir') === dir;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    var leapWrap = $('lunLeapWrap');
+    if (leapWrap) leapWrap.style.display = dir === 'l2s' ? '' : 'none';
+    var yl = $('lunYearLbl');
+    if (yl) yl.textContent = dir === 'l2s' ? '음력 연도' : '양력 연도';
+    lunFillDays();
+    renderLunar();
+  }
+  function renderLunar() {
     var out = $('lunOut');
     if (!out) return;
-    if (leap && leapMonthOf(y) !== m) {
-      out.innerHTML = '<div class="warn">' + y + '년에는 ' + m + '월 윤달이 없습니다. 윤달을 끄고 다시 확인해 주세요.</div>';
+    var y = lunInt('lunY'), m = lunInt('lunM'), d = lunInt('lunD');
+    var leap = $('lunLeap') && $('lunLeap').checked && lunDir === 'l2s';
+    if (y < 1900 || y > 2100) {
+      out.innerHTML = '<div class="warn">연도는 1900~2100년 사이로 입력해 주세요.</div>';
       return;
     }
-    var s = lunarToSolar(y, m, d, leap);
-    if (!s) { out.innerHTML = '<div class="warn">음력 ' + y + '년 ' + m + '월 ' + d + '일은 달력에 없습니다. 날짜를 확인해 주세요.</div>'; return; }
-    var rows = '';
-    [2026, 2027, 2028, 2029, 2030].forEach(function (yy) {
-      var ss = lunarToSolar(yy, m, d, false);
-      if (ss) rows += '<tr><td>' + yy + '년 음력 ' + m + '월 ' + d + '일</td><td class="num">' + ss.m + '월 ' + ss.d + '일 (' + WD[new Date(ss.y, ss.m - 1, ss.d).getDay()] + ')</td></tr>';
-    });
-    out.innerHTML = '<div class="res"><div class="res-main"><span class="lbl">양력</span><span class="val" style="font-size:19px">' + fmtSolar(s) + '</span></div>' +
-      '<table class="tbl"><thead><tr><th>음력 생일·제사</th><th class="num">그 해 양력</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="note">음력 생일을 매년 양력으로 바꿔 확인할 수 있습니다. 제사는 음력 날짜 전날 저녁에 지내는 경우가 많으니 가족과 상의하세요.</div></div>';
-  }
-  function doSolarToLunar() {
-    var y = nv('solY'), m = nv('solM'), d = nv('solD');
-    var out = $('solOut');
-    if (!out) return;
-    var l = solarToLunar(y, m, d);
-    if (!l) { out.innerHTML = '<div class="warn">1900년 이후 날짜를 입력해 주세요.</div>'; return; }
-    out.innerHTML = '<div class="res"><div class="res-main"><span class="lbl">음력</span><span class="val" style="font-size:19px">' + l.y + '년 ' + (l.leap ? '윤' : '') + l.m + '월 ' + l.d + '일</span></div>' +
-      '<div class="res-sub">' + y + '년 ' + m + '월 ' + d + '일 (' + WD[new Date(y, m - 1, d).getDay()] + ')</div>' +
-      '<div class="note">제사·생일을 음력으로 챙길 때 사용하세요. 음력 12월 말일은 다음 해 설날 전날입니다.</div></div>';
+    if (lunDir === 'l2s') {
+      if (leap && leapMonthOf(y) !== m) {
+        out.innerHTML = '<div class="warn">' + y + '년에는 ' + m + '월 윤달이 없습니다. 윤달을 끄고 다시 확인해 주세요.</div>';
+        return;
+      }
+      var s = lunarToSolar(y, m, d, leap);
+      if (!s) {
+        out.innerHTML = '<div class="warn">음력 ' + y + '년 ' + m + '월 ' + d + '일은 달력에 없습니다. 날짜를 확인해 주세요.</div>';
+        return;
+      }
+      var rows = '';
+      [2026, 2027, 2028, 2029, 2030].forEach(function (yy) {
+        var ss = lunarToSolar(yy, m, d, false);
+        if (ss) rows += '<tr><td>' + yy + '년 음력 ' + m + '월 ' + d + '일</td><td class="num">' + ss.m + '월 ' + ss.d + '일 (' + WD[new Date(ss.y, ss.m - 1, ss.d).getDay()] + ')</td></tr>';
+      });
+      out.innerHTML = '<div class="res"><div class="res-main"><span class="lbl">양력</span><span class="val" style="font-size:19px">' + fmtSolar(s) + '</span></div>' +
+        '<div class="res-sub">음력 ' + y + '년 ' + (leap ? '윤' : '') + m + '월 ' + d + '일' +
+        ' · ' + y + '년 ' + gjName(gjYear(y)) + '년 · ' + s.m + '월 ' + s.d + '일 ' + gjName(gjDay(s.y, s.m, s.d)) + '일</div>' +
+        '<table class="tbl"><thead><tr><th>음력 생일·제사</th><th class="num">그 해 양력</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="note">음력 생일을 매년 양력으로 바꿔 확인할 수 있습니다. 제사는 음력 날짜 전날 저녁에 지내는 경우가 많으니 가족과 상의하세요.</div></div>';
+    } else {
+      if (m < 1 || m > 12 || d < 1 || d > new Date(y, m, 0).getDate()) {
+        out.innerHTML = '<div class="warn">' + y + '년 ' + m + '월 ' + d + '일은 양력 달력에 없습니다. 날짜를 확인해 주세요.</div>';
+        return;
+      }
+      var l = solarToLunar(y, m, d);
+      if (!l) {
+        out.innerHTML = '<div class="warn">1900년 이후 날짜를 입력해 주세요.</div>';
+        return;
+      }
+      out.innerHTML = '<div class="res"><div class="res-main"><span class="lbl">음력</span><span class="val" style="font-size:19px">' + l.y + '년 ' + (l.leap ? '윤' : '') + l.m + '월 ' + l.d + '일' +
+        '<span class="lun-badge">' + (l.leap ? '윤달' : '평달') + '</span></span></div>' +
+        '<div class="res-sub">양력 ' + y + '년 ' + m + '월 ' + d + '일 (' + WD[new Date(y, m - 1, d).getDay()] + ')' +
+        ' · ' + l.y + '년 ' + gjName(gjYear(l.y)) + '년 · 일진 ' + gjName(gjDay(y, m, d)) + '</div>' +
+        '<div class="note">제사·생일을 음력으로 챙길 때 사용하세요. 음력 12월 말일은 다음 해 설날 전날입니다.</div></div>';
+    }
   }
 
   /* ═══════════════════════════════════════════════════════
@@ -1518,29 +1642,56 @@ var ACCIDENT_STEPS = [
       init: function () { renderLost('id'); }
     },
     {
-      id: 'holiday', icon: 'ti-calendar-event', title: '공휴일·음력 변환', desc: '2026~2027 공휴일, 연차 조합, 음력 생일→양력',
+      id: 'holiday', icon: 'ti-calendar-event', title: '공휴일·음력 변환', desc: '2026~2027 공휴일, 연차 조합, 음력↔양력 변환',
       head: '법정 공휴일과 대체공휴일, 연차를 붙이면 좋은 구간, 음력↔양력 변환을 한 화면에.',
       html: function () {
         return '<div id="holBody"></div>' +
-          '<div class="hol-month" style="margin-top:18px"><h3>음력 → 양력 (생일·제사)</h3>' +
-          '<div class="fgrid three"><div class="fld"><label for="lunY">음력 연도</label><input id="lunY" type="number" value="1990" min="1900" max="2100"></div>' +
-          '<div class="fld"><label for="lunM">월</label><input id="lunM" type="number" value="3" min="1" max="12"></div>' +
-          '<div class="fld"><label for="lunD">일</label><input id="lunD" type="number" value="15" min="1" max="30"></div></div>' +
-          '<label style="display:flex;gap:7px;align-items:center;font-size:12px;margin:0 0 10px"><input id="lunLeap" type="checkbox" style="width:16px;height:16px;accent-color:#27AE72"> 윤달</label>' +
-          '<div class="btn-row"><button type="button" class="btn small" id="lunGo">양력으로 바꾸기</button></div><div id="lunOut"></div></div>' +
-          '<div class="hol-month" style="margin-top:16px"><h3>양력 → 음력</h3>' +
-          '<div class="fgrid three"><div class="fld"><label for="solY">양력 연도</label><input id="solY" type="number" value="' + new Date().getFullYear() + '"></div>' +
-          '<div class="fld"><label for="solM">월</label><input id="solM" type="number" value="' + (new Date().getMonth() + 1) + '" min="1" max="12"></div>' +
-          '<div class="fld"><label for="solD">일</label><input id="solD" type="number" value="' + new Date().getDate() + '" min="1" max="31"></div></div>' +
-          '<div class="btn-row"><button type="button" class="btn small" id="solGo">음력으로 바꾸기</button></div><div id="solOut"></div></div>' +
-          '<div class="note">음력 1900~2100년을 지원합니다. 오늘의 운세 페이지와 같은 음력 데이터를 씁니다.</div>';
+          '<div class="hol-month" style="margin-top:18px"><h3>음력 ↔ 양력 변환</h3>' +
+          '<div class="lun-seg" role="group" aria-label="변환 방향">' +
+            '<button type="button" class="lun-seg-btn on" data-lun-dir="l2s" aria-pressed="true">음력 → 양력</button>' +
+            '<button type="button" class="lun-seg-btn" data-lun-dir="s2l" aria-pressed="false">양력 → 음력</button>' +
+          '</div>' +
+          '<div class="lun-fields">' +
+            '<label class="lun-f"><span id="lunYearLbl">음력 연도</span>' +
+              '<input id="lunY" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="1990" aria-label="연도"></label>' +
+            '<label class="lun-f"><span>월</span><select id="lunM" aria-label="월"></select></label>' +
+            '<label class="lun-f"><span>일</span><select id="lunD" aria-label="일"></select></label>' +
+          '</div>' +
+          '<div class="lun-row2">' +
+            '<label class="lun-leap" id="lunLeapWrap"><input type="checkbox" id="lunLeap"> 윤달</label>' +
+            '<button type="button" class="btn small" id="lunGo">변환하기</button>' +
+          '</div>' +
+          '<div id="lunOut"></div>' +
+          '<div class="note">음력 1900~2100년을 지원합니다. 오늘의 운세 페이지와 같은 음력 데이터를 씁니다.</div></div>';
       },
       init: function () {
         renderHolidays(2026);
-        $('lunGo').addEventListener('click', doLunarToSolar);
-        $('solGo').addEventListener('click', doSolarToLunar);
-        doLunarToSolar();
-        doSolarToLunar();
+        document.querySelectorAll('[data-lun-dir]').forEach(function (b) {
+          b.addEventListener('click', function () { setLunarDir(b.getAttribute('data-lun-dir')); });
+        });
+        // 연도는 포커스하면 비우고, 비운 채 나가면 직전 값을 되돌린다.
+        var yEl = $('lunY');
+        if (yEl) {
+          yEl.addEventListener('focus', function () { this.value = ''; });
+          yEl.addEventListener('blur', function () {
+            var v = parseInt(String(this.value).replace(/[^0-9]/g, ''), 10);
+            if (v >= 1900 && v <= 2100) lunYear = v;
+            this.value = String(lunYear);
+            lunFillDays();
+            renderLunar();
+          });
+          yEl.addEventListener('input', function () {
+            var v = parseInt(String(this.value).replace(/[^0-9]/g, ''), 10);
+            if (v >= 1900 && v <= 2100) lunYear = v;
+            lunFillDays();
+            renderLunar();
+          });
+        }
+        if ($('lunM')) $('lunM').addEventListener('change', function () { lunFillDays(); renderLunar(); });
+        if ($('lunD')) $('lunD').addEventListener('change', renderLunar);
+        if ($('lunLeap')) $('lunLeap').addEventListener('change', function () { lunFillDays(); renderLunar(); });
+        if ($('lunGo')) $('lunGo').addEventListener('click', renderLunar);
+        setLunarDir('l2s');
       }
     },
     {
