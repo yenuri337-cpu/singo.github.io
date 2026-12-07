@@ -125,7 +125,7 @@ a { color: inherit; }
    5개 페이지 공통 규격은 /assets/singo-common.css 에 있습니다. */
 
 /* ── MAIN ── */
-.main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 64px; }
+.main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 64px; }
 
 /* ── WIZARD ── */
 .wizard-box {
@@ -631,7 +631,7 @@ footer strong { color: rgba(255,255,255,.9); }
   nav { order: 2; flex: 1 1 auto; gap: 2px; }
   .header-search { order: 3; flex: 1 0 100%; }
   .header-search input { width: 100%; }
-  .main { padding: 12px 14px 48px; }
+  .main { padding: 6px 14px 48px; }
   .viewbar { gap: 6px; flex-wrap: nowrap; align-items: center; }
   .result-count { flex: 0 0 auto; font-size: 12px; }
   .tool-btn { font-size: 11.5px; padding: 6px 10px; gap: 4px; }
@@ -723,7 +723,7 @@ footer strong { color: rgba(255,255,255,.9); }
 </header>
 
 <div class="hero">
-  <h1>신고·민원·정보검색을 한 곳에서</h1>
+  <h1>신고/민원</h1>
 </div>
 
 <div class="util-wrap">
@@ -847,7 +847,10 @@ footer strong { color: rgba(255,255,255,.9); }
 <footer class="site-foot">
   <div class="sf-inner">
     <strong>신고 생활정보 사이트 모음 (singo.kr)</strong>
-    <p class="sf-desc">이 사이트는 정부·공공·민간기관의 신고·민원·정보검색 서비스를 안내하기 위해 만든 민간 사이트입니다. 공식 기관 사이트가 아니며, 각 서비스는 해당 기관에서 직접 운영합니다. 기관의 제도와 연락처는 바뀔 수 있으니, 중요한 신고 전에는 해당 기관 홈페이지에서 한 번 더 확인하세요.</p>
+    <ul class="sf-desc">
+      <li>이 사이트는 정부·공공·민간기관의 신고·민원·정보검색 서비스를 안내하기 위해 만든 민간 사이트입니다.</li>
+      <li>각 기관에서 운영하는 제도나 연락처가 바뀔 수 있으니, 중요한 사항은 해당 기관 홈페이지에서 한 번 더 확인하세요.</li>
+    </ul>
     <p class="sf-meta" id="footerMeta"></p>
     <nav class="sf-links" aria-label="약관 및 정책">
       <a href="/terms/">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보 처리방침</a>
@@ -1656,6 +1659,9 @@ footer strong { color: rgba(255,255,255,.9); }
     var step2 = document.getElementById('wizardStep2');
     if (step2) step2.style.display = 'none';
     state.showFallback = false;
+    // 상단 메뉴 이름과 히어로 타이틀을 일치시킨다 (신고/민원 · 정보검색)
+    var heroTitle = document.querySelector('.hero h1');
+    if (heroTitle) heroTitle.textContent = menu;
     renderWizard();
     renderTags();
     renderGrid();
