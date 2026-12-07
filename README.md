@@ -17,7 +17,7 @@
 - **통화·접수 메모**: 접수번호·담당자·연락처·메모를 `localStorage`에 저장(최대 50건), 삭제·전체 복사.
 - **최근 본 항목**: 최근에 연 기관·생활도구 5개를 상단에 표시, 한 번에 다시 열기.
 - **요즘 유행 사기 Q&A**: 택배·청첩장 스미싱, 중고거래 먹튀, 리딩방, 전세사기, 기관 사칭, 상품권 깡, 계좌 대여 8가지 아코디언.
-- **오류 제보·새 기관 제안**: 푸터에서 모달을 열어 GitHub 이슈·메일·복사용 양식으로 제보.
+- **오류 제보·새 기관 제안**: 푸터에서 모달을 열어 메일·복사용 양식으로 제보. (GitHub 이슈 없이 메일로만 받음)
 - **통합 검색**: 어느 페이지에서나 기관 85곳·생활도구 18가지·운세 6탭·서식·사기 사례를 한 번에 검색(Ctrl/⌘+K).
 - **다크 모드 · QR 공유**: 5개 페이지 공통 다크 모드(`localStorage`)와 현재 화면 QR(순수 JS 생성, 외부 CDN 없음).
 
@@ -33,9 +33,10 @@
 **검색 노출(SEO)**
 - 5개 페이지 OG·Twitter 카드(`summary_large_image`, `assets/og-image.png` 1200×630), JSON-LD(`WebSite`·`FAQPage`·`WebApplication`·`WebPage`), `sitemap.xml`(이미지 포함), `manifest`·`sw.js` 갱신.
 
-- `data.json` version 3.4, `sw.js` `VERSION = 'singo-v3.12'`.
+- `data.json` version 3.4, `sw.js` `VERSION = 'singo-v3.13'`.
 - 생활도구 «만 나이·단위 변환»의 생년월일 기본값은 표본일 `1990-01-01`입니다(캐시 v3.11).
 - «요즘 유행하는 사기·신고 사례»는 `신고/민원` 탭에서만 보이고 `정보검색` 탭에서는 숨깁니다(`html[data-menu="정보검색"] #qaSection` · 캐시 v3.12).
+- 오류 제보 모달은 «메일로 보내기»(주요 버튼)와 «양식 복사» 두 가지만 둡니다. «GitHub에 제보» 버튼을 빼고 안내 문구도 메일 기준으로 바꿨습니다(캐시 v3.13).
 - **배포 시 함께 올릴 것**: `index.html`, `saju/index.html`, `life/index.html`, `terms/index.html`, `privacy/index.html`, `data.json`, `manifest.json`, `sw.js`, `sitemap.xml`, `assets/singo-common.css`, `assets/singo-common.js`, `assets/og-image.png`.
 
 ## 3.0 (2026-12-07) 🔮 오늘의 운세 — 타로카드 · 12별자리 · 6탭

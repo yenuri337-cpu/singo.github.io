@@ -461,7 +461,6 @@
 
   /* ── 오류 제보 · 새 기관 제안 모달 ── */
   var REPORT_MAIL = 'yenuri337@gmail.com';
-  var REPORT_REPO = 'yenuri337-cpu/singo.github.io';
   function buildReportModal() {
     var m = document.createElement('div');
     m.className = 'sg-modal';
@@ -486,11 +485,10 @@
         '<label class="sg-label" for="sgReportBody">내용 <span class="sg-count" id="sgReportCount">0자</span></label>' +
         '<textarea class="sg-textarea" id="sgReportBody" maxlength="1500" placeholder="예: 국민신문고 대표번호가 110에서 1600-0000으로 바뀌었습니다. / 이런 상황은 어디에 신고하는지 추가해 주세요."></textarea>' +
         '<div class="sg-actions">' +
-          '<a class="sg-btn primary" id="sgReportGithub" href="#" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub에 제보</a>' +
-          '<a class="sg-btn" id="sgReportMail" href="#"><i class="ti ti-mail" aria-hidden="true"></i>메일로 보내기</a>' +
+          '<a class="sg-btn primary" id="sgReportMail" href="#"><i class="ti ti-mail" aria-hidden="true"></i>메일로 보내기</a>' +
           '<button type="button" class="sg-btn" id="sgReportCopy"><i class="ti ti-copy" aria-hidden="true"></i>양식 복사</button>' +
         '</div>' +
-        '<div class="sg-note">이 사이트는 회원가입·서버가 없는 정적 사이트라, 제보는 GitHub 이슈 또는 메일로 받습니다. 개인정보(주민등록번호 등)는 적지 마세요. 보내기 전에 새 창에서 내용을 한 번 더 확인할 수 있습니다.</div>' +
+        '<div class="sg-note">이 사이트는 회원가입·서버가 없는 정적 사이트라, 제보는 메일로 받습니다. 메일 앱이 안 열리면 양식을 복사해 보내 주세요. 개인정보(주민등록번호 등)는 적지 마세요. 보내기 전에 메일 앱에서 내용을 한 번 더 확인할 수 있습니다.</div>' +
       '</div>';
     document.body.appendChild(m);
     var kind = m.querySelector('#sgReportKind');
@@ -505,8 +503,6 @@
       var title = '[제보] ' + k + (t ? ' · ' + t : '');
       var text = '제보 종류: ' + k + '\n기관·기능: ' + (t || '(없음)') + '\n페이지: ' + location.href +
         '\n\n내용:\n' + (b || '(내용을 적어 주세요)') + '\n\n— singo.kr 제보 양식';
-      m.querySelector('#sgReportGithub').href = 'https://github.com/' + REPORT_REPO + '/issues/new?title=' +
-        encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
       m.querySelector('#sgReportMail').href = 'mailto:' + REPORT_MAIL + '?subject=' +
         encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
       m._reportText = text;
