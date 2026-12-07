@@ -33,7 +33,8 @@
 **검색 노출(SEO)**
 - 5개 페이지 OG·Twitter 카드(`summary_large_image`, `assets/og-image.png` 1200×630), JSON-LD(`WebSite`·`FAQPage`·`WebApplication`·`WebPage`), `sitemap.xml`(이미지 포함), `manifest`·`sw.js` 갱신.
 
-- `data.json` version 3.4, `sw.js` `VERSION = 'singo-v3.10'`.
+- `data.json` version 3.4, `sw.js` `VERSION = 'singo-v3.11'`.
+- 생활도구 «만 나이·단위 변환»의 생년월일 기본값은 표본일 `1990-01-01`입니다(캐시 v3.11).
 - **배포 시 함께 올릴 것**: `index.html`, `saju/index.html`, `life/index.html`, `terms/index.html`, `privacy/index.html`, `data.json`, `manifest.json`, `sw.js`, `sitemap.xml`, `assets/singo-common.css`, `assets/singo-common.js`, `assets/og-image.png`.
 
 ## 3.0 (2026-12-07) 🔮 오늘의 운세 — 타로카드 · 12별자리 · 6탭
