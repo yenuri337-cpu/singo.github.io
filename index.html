@@ -53,6 +53,7 @@
 {"@type":"Question","name":"내용증명은 어떻게 보내나요?","acceptedAnswer":{"@type":"Answer","text":"내용증명은 같은 내용의 문서 2통을 우체국에 내면 1통은 상대방에게, 1통은 발송 사실을 증명하는 서류로 돌려받습니다. singo.kr의 서식 자동 완성에서 내용증명을 작성해 인쇄한 뒤 우체국에서 발송할 수 있습니다."}}
 ]}
 </script>
+<script>/* 정보검색 탭으로 바로 들어올 때 '사기·신고 사례'가 잠깐 보이지 않도록 표시 상태를 먼저 맞춘다 */try{if(new URLSearchParams(location.search).get('menu')==='정보검색')document.documentElement.setAttribute('data-menu','정보검색');}catch(e){}</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
@@ -714,6 +715,8 @@ html[data-theme="dark"] .doc-tab.on { background: #1B5B45; border-color: #1B5B45
 
 /* 요즘 사기 Q&A */
 .qa-section { margin-top: 26px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px 14px; box-shadow: var(--shadow-sm); }
+/* '요즘 유행하는 사기·신고 사례'는 신고/민원 탭에서만 보여 준다 */
+html[data-menu="정보검색"] #qaSection { display: none !important; }
 .qa-head { margin-bottom: 10px; }
 .qa-head h2 { font-size: 16px; font-weight: 700; letter-spacing: -.3px; display: flex; align-items: center; gap: 6px; }
 .qa-head h2 i { color: var(--accent-dark); font-size: 18px; }
@@ -2037,6 +2040,9 @@ html[data-theme="dark"] .golden-intro { background: var(--warm-soft); border-col
     // 상단 메뉴 이름과 히어로 타이틀을 일치시킨다 (신고/민원 · 정보검색)
     var heroTitle = document.querySelector('.hero h1');
     if (heroTitle) heroTitle.textContent = menu;
+    // 사기·신고 사례는 신고/민원 탭에서만 보여 준다
+    var qaSec = document.getElementById('qaSection');
+    if (qaSec) qaSec.hidden = (menu === '정보검색');
     renderWizard();
     renderTags();
     renderGrid();
