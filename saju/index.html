@@ -395,7 +395,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 9px 16px 72px; }
 .sbtn .ssym { font-size: 17px; line-height: 1.05; color: var(--gold); }
 .sbtn:hover { background: var(--green-light); }
 .sbtn.on { border-color: var(--accent); background: var(--green-light); color: var(--green-dark); font-weight: 700; }
-.sign-birth { display: flex; flex-wrap: wrap; gap: 7px; align-items: flex-end; }
+.sign-birth { display: flex; flex-wrap: wrap; gap: 7px; align-items: flex-end; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--border-mid); }
 .sign-birth .field { flex: 0 0 auto; }
 .sign-birth .field select { min-width: 72px; }
 .sign-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 2px; }
@@ -826,13 +826,13 @@ footer a { color: rgba(255,255,255,.85); }
       <h2><i class="ti ti-star" aria-hidden="true"></i>12별자리 오늘의 운세<span class="sub" id="signDate"></span></h2>
       <p class="hint">별자리를 선택하면 오늘의 운세가 열립니다. 생일을 넣어 내 별자리를 찾아도 됩니다.</p>
       <div class="zsign-grid" id="signGrid"></div>
+      <div id="signOut"></div>
       <div class="sign-birth">
         <div class="field f-bm"><label for="signM">생일 월</label><select id="signM" aria-label="생일 월"></select></div>
         <div class="field f-bd"><label for="signD">생일 일</label><select id="signD" aria-label="생일 일"></select></div>
         <button class="btn small alt" id="signGo" type="button"><i class="ti ti-search" aria-hidden="true"></i>내 별자리 찾기</button>
       </div>
       <p class="notice" id="signNotice" hidden></p>
-      <div id="signOut"></div>
     </div>
   </section>
 
