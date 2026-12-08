@@ -546,6 +546,8 @@
      통합 검색 — 기관 · 생활도구 · 운세 · 서식·진단 · 사례
      ═══════════════════════════════════════════════════════════ */
   var SEARCH_STATIC = [
+    /* 정보검색 */
+    { k: 'info', t: '정보검색 — 법령·판례·학술·공공데이터', d: '법령·판례, 고전·문헌, 학술정보, 공공데이터·통계 창구 모음', u: '/info/', w: '정보검색 법령 판례 법원 생활법령 고전 문헌 학술 논문 통계 공공데이터 지도' },
     /* 생활도구 18 */
     { k: 'tool', t: '실생활 계산기', d: '연봉 실수령액·퇴직금·주휴수당·실업급여·대출이자', u: '/life/#calc', w: '월급 연봉 세금 퇴직금 주휴수당 실업급여 대출 이자 계산기' },
     { k: 'tool', t: '내 지원금·환급금', d: '나이·상황별 지원금과 신청처', u: '/life/#support', w: '지원금 환급금 보조금 청년 장려금 복지' },
@@ -566,12 +568,12 @@
     { k: 'tool', t: '무인민원발급기·우체국·지구대', d: '내 주변 시설을 지도에서 찾기', u: '/life/#facilities', w: '무인민원발급기 우체국 지구대 파출소 심야약국 지도 내주변' },
     { k: 'tool', t: '글자수·민원 표현', d: '글자수·바이트·원고지, 용어 비교', u: '/life/#charcount', w: '글자수 바이트 원고지 해지 해제 명예훼손 모욕 고소 고발 표현' },
     /* 운세 */
-    { k: 'saju', t: '사주풀이', d: '생년월일시로 보는 사주·대운·세운', u: '/saju/?tab=saju', w: '사주 사주풀이 운세 팔자 대운 세운' },
-    { k: 'saju', t: '토정비결', d: '144괘로 보는 한 해 운세', u: '/saju/?tab=tojeong', w: '토정비결 올해 운세 신년' },
-    { k: 'saju', t: '궁합', d: '두 사람의 사주 궁합 점수', u: '/saju/?tab=gunghap', w: '궁합 커플 연인 결혼' },
-    { k: 'saju', t: '길일 찾기', d: '이사·결혼·계약에 좋은 날', u: '/saju/?tab=gilday', w: '길일 택일 이사 결혼 개업 계약 날짜' },
-    { k: 'saju', t: '타로카드', d: '메이저 아르카나 22장', u: '/saju/?tab=tarot', w: '타로 카드 운세 오늘의카드' },
-    { k: 'saju', t: '12별자리·띠별 운세', d: '별자리·띠로 보는 오늘의 운세', u: '/saju/?tab=zodiac', w: '별자리 띠 운세 양자리 물병자리 오늘' },
+    { k: 'saju', t: '사주풀이', d: '생년월일시로 보는 사주·대운·세운', u: '/fortune/?tab=saju', w: '사주 사주풀이 운세 팔자 대운 세운' },
+    { k: 'saju', t: '토정비결', d: '144괘로 보는 한 해 운세', u: '/fortune/?tab=tojeong', w: '토정비결 올해 운세 신년' },
+    { k: 'saju', t: '궁합', d: '두 사람의 사주 궁합 점수', u: '/fortune/?tab=gunghap', w: '궁합 커플 연인 결혼' },
+    { k: 'saju', t: '길일 찾기', d: '이사·결혼·계약에 좋은 날', u: '/fortune/?tab=gilday', w: '길일 택일 이사 결혼 개업 계약 날짜' },
+    { k: 'saju', t: '타로카드', d: '메이저 아르카나 22장', u: '/fortune/?tab=tarot', w: '타로 카드 운세 오늘의카드' },
+    { k: 'saju', t: '12별자리·띠별 운세', d: '별자리·띠로 보는 오늘의 운세', u: '/fortune/?tab=zodiac', w: '별자리 띠 운세 양자리 물병자리 오늘' },
     /* 서식·진단·사례 */
     { k: 'feat', t: '내용증명 작성', d: '빈칸 채우고 인쇄·PDF 저장', u: '/?open=doc&tpl=notice', w: '내용증명 서식 우편 발송' },
     { k: 'feat', t: '사건경위서 작성', d: '경찰·기관 제출용 경위서', u: '/?open=doc&tpl=incident', w: '사건경위서 경위서 신고서' },
@@ -617,7 +619,7 @@
     ((searchData && searchData.items) || []).forEach(function (d) {
       var hay = norm([d.name, d.org, d.desc, d.main, d.sub, (d.tags || []).join(' '), (d.keywords || []).join(' ')].join(' '));
       if (hay.indexOf(n) > -1) {
-        out.push({ k: 'org', t: d.name, d: d.org + ' · ' + (d.phone && d.phone !== '-' ? d.phone : '온라인') , u: '/?q=' + encodeURIComponent(d.name), w: hay });
+        out.push({ k: 'org', t: d.name, d: d.org + ' · ' + (d.phone && d.phone !== '-' ? d.phone : '온라인') , u: (d.menu === '정보검색' ? '/info/' : '/') + '?q=' + encodeURIComponent(d.name), w: hay });
       }
     });
     var seen = {};
@@ -634,7 +636,7 @@
     m.innerHTML =
       '<div class="sg-card" style="max-width:560px">' +
         '<div class="sg-head"><div><div class="sg-title" id="sgSearchTitle">사이트 통합 검색</div>' +
-        '<div class="sg-sub">기관 85곳 · 생활도구 18가지 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
+        '<div class="sg-sub">기관 85곳 · 정보검색 17곳 · 생활도구 18가지 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
         '<button type="button" class="sg-close" data-sg-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
         '<label class="sg-label" for="sgSearchInput" style="margin-top:2px">무엇을 찾으시나요?</label>' +
         '<input class="sg-input" id="sgSearchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 먹튀, 임금체불, 연차, 내용증명, 전세, 스미싱">' +
@@ -670,7 +672,7 @@
         box.innerHTML = '<p class="sg-empty">“' + q.replace(/[<>&]/g, '') + '”에 맞는 결과가 없습니다. 더 짧은 말로 다시 찾아보세요.</p>';
         return;
       }
-      var groups = { org: '기관', tool: '생활도구', saju: '오늘의 운세', feat: '서식·진단·사례' };
+      var groups = { org: '기관', info: '정보검색', tool: '생활도구', saju: '오늘의 운세', feat: '서식·진단·사례' };
       var html = '', last = '';
       list.forEach(function (e) {
         if (e.k !== last) { html += '<div class="sg-group">' + groups[e.k] + '</div>'; last = e.k; }

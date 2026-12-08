@@ -32,6 +32,12 @@
   ],
   "shortcuts": [
     {
+      "name": "정보검색",
+      "short_name": "정보검색",
+      "url": "/info/",
+      "description": "법령·판례·고전·학술·공공데이터"
+    },
+    {
       "name": "생활도구 18가지",
       "short_name": "생활도구",
       "url": "/life/",
@@ -40,7 +46,7 @@
     {
       "name": "오늘의 운세",
       "short_name": "오늘의 운세",
-      "url": "/saju/",
+      "url": "/fortune/",
       "description": "사주·타로·별자리·토정비결"
     }
   ]

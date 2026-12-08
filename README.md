@@ -4,7 +4,29 @@
 정부·공공기관·민간의 신고 창구를 한 곳에 모으고, 전화·문자로 바로 연결되게 했습니다.
 
 - 사이트: <https://singo.kr>
+- 정보검색: <https://singo.kr/info/>
+- 오늘의 운세: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
+
+## 3.6 (2026-12-08) 🔗 4개 메뉴 URL 구조 통일 (`/` · `/info/` · `/fortune/` · `/life/`) + 모바일 결과 이미지 저장
+
+상단 4개 메뉴를 탭 전환 대신 **주소로** 나눴습니다. 메뉴마다 자기 주소가 생겨 북마크·공유·검색 노출이 페이지 단위로 됩니다.
+
+| 메뉴 | 주소 | 파일 |
+|---|---|---|
+| 신고/민원 | `/` | `index.html` |
+| 정보검색 | `/info/` | `info/index.html` (신규) |
+| 오늘의 운세 | `/fortune/` | `fortune/index.html` (구 `/saju/`) |
+| 생활도구 | `/life/` | `life/index.html` |
+
+- **`/info/` 신설** — `index.html`과 같은 템플릿(`_build/index.template.html`)에서 `_build/build.py`가 `info/index.html`을 함께 만듭니다. 본문(기관 카드·검색·유틸 바·통합검색·푸터·GA4·PWA)은 같고 `<html data-menu>`, 타이틀·canonical·og:url, 상단 메뉴 켜짐, 히어로 타이틀만 `INFO_PATCHES`에서 바꿉니다. 템플릿이 바뀌어 그 문자열이 사라지면 빌드가 실패합니다.
+- **`/fortune/` 이동** — `_build/build_saju.py`가 `fortune/index.html`을 만들고, `saju/index.html`은 `?tab=`·`#해시`를 보존해 `/fortune/`으로 보내는 안내 페이지(meta refresh + `location.replace`)로 다시 씁니다. `saju.*.js` 파일 이름·화면 id·`localStorage(singo.saju.*)` 키는 그대로라 저장해 둔 값이 유지됩니다.
+- **옛 링크 호환** — `/?menu=정보검색`은 `/info/`로, `/saju/?tab=tarot`은 `/fortune/?tab=tarot`으로 이동합니다(`q`·`open` 같은 다른 파라미터도 함께 넘깁니다).
+- **상단 메뉴** — `/`, `/info/`, `/fortune/`, `/life/`, `/terms/`, `/privacy/` 모두 `<a class="nav-btn">` 4개로 같고, 현재 페이지만 `active`·`aria-current="page"`입니다. 폭·간격·배너 색은 그대로입니다.
+- **갱신한 곳** — `canonical`·`og:url`·JSON-LD, 통합검색 운세 링크 6개, 정보검색 기관 링크(`/info/?q=`), QR 공유 주소, 결과 이미지의 `singo.kr/fortune` 표기, `sitemap.xml`(`/info/`·`/fortune/`), `sw.js`(`PRECACHE` + `VERSION = 'singo-v3.17'`), `manifest.json` 바로가기 3개, 약관·개인정보 본문의 페이지 목록과 예시 주소, `data.json` version 3.6.
+- **모바일 결과 이미지 저장** — 안드로이드·인앱 브라우저에서 `<a download>`가 무시되어 저장이 안 되던 문제를 고쳤습니다. 모바일(`(pointer: coarse)` 또는 모바일·인앱 UA)에서는 결과 PNG를 `data:image/png;base64` 이미지로 크게 띄우는 **미리보기 모달**을 열고, ‘이미지를 길게 눌러 사진 앱(갤러리)에 저장하세요’ 안내와 `공유·저장`(지원 시 `navigator.share`)·`이미지 저장`·`닫기` 버튼을 둡니다. 데스크톱은 기존처럼 파일로 내려받고, 내려받기가 막히면 같은 모달로 대체됩니다.
+- **검수(로컬)** — `_build/tests/url_restructure_2026_12_08.py`: 7개 주소 200 OK · 콘솔 오류 0 · 가로 넘침 0 · 상단 메뉴 클릭 이동 24회 · `/saju/?tab=tarot`→`/fortune/?tab=tarot` 리다이렉트 · `/?menu=정보검색`→`/info/` · 모바일 390px 스크린샷 · 모바일 타로 저장 모달 · 데스크톱 다운로드. `_build/tests/url_restructure_detail_2026_12_08.py`: 통합검색·QR·`/info/?q=`·약관 표기.
+- **배포 시 함께 올릴 것**: `index.html`, `info/index.html`, `fortune/index.html`, `saju/index.html`(리다이렉트), `life/index.html`, `terms/index.html`, `privacy/index.html`, `data.json`, `manifest.json`, `sw.js`, `sitemap.xml`, `assets/singo-common.js`.
 
 ## 3.5 (2026-12-08) 🃏 타로 배열 5종 — 양자택일 · 관계 · Yes/No · 주간 · 심층 (라이브 배포)
 
