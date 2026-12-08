@@ -763,6 +763,12 @@ footer a { color: rgba(255,255,255,.85); }
 .imgpv-btn:hover { background: var(--green-pale); }
 .imgpv-btn.primary { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
 .imgpv-btn.primary:hover { background: var(--green-mid); }
+.imgpv-alert {
+  margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; word-break: keep-all;
+  background: #FFF6E5; border: 1px solid #EBC46A; color: #8A5A00;
+  font-size: 12.5px; line-height: 1.6; font-weight: 700;
+}
+.imgpv-alert.ok { background: var(--green-pale); border-color: #A3DCC5; color: var(--green-dark); font-weight: 600; }
 .imgpv-loading { font-size: 12.5px; color: var(--text-muted); padding: 18px 0; text-align: center; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print {
@@ -4982,7 +4988,7 @@ var VSOP87_R = [
       var cv = drawCard(spec, imgs);
       var done = function (blob) {
         if (!blob) { if (window.SingoToast) window.SingoToast('이미지를 만들지 못했습니다.'); return; }
-        var fname = 'singo-' + kind + '-' + todayText().replace(/[^0-9]/g, '') + '.png';
+        var fname = imageFileName(kind);
         // 모바일·인앱 브라우저는 <a download> 클릭이 무시되는 경우가 많아
         // 미리보기 모달을 먼저 띄운다(길게 눌러 사진 앱에 저장).
         if (isMobileSave()) { openImagePreview(blob, fname); return; }
@@ -4994,7 +5000,7 @@ var VSOP87_R = [
         var dataUrl = '';
         try { dataUrl = cv.toDataURL('image/png'); } catch (e) { dataUrl = ''; }
         if (!dataUrl) { if (window.SingoToast) window.SingoToast('이미지를 만들지 못했습니다.'); return; }
-        showImageModal(dataUrl, 'singo-' + kind + '-' + todayText().replace(/[^0-9]/g, '') + '.png', null);
+        showImageModal(dataUrl, imageFileName(kind), null);
       }
     };
     var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
@@ -5012,6 +5018,17 @@ var VSOP87_R = [
     var ua = navigator.userAgent || '';
     return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|Android|iPhone|iPad|iPod/i.test(ua);
   }
+  /* 파일 이름은 '오늘의운세-{종류}-{YYYY-MM-DD}.png' 한 가지 형식만 쓴다.
+     data: URL로 내려받으면 카카오톡 인앱 브라우저가 base64 문자열을 파일명으로 쓰므로 쓰지 않는다. */
+  var IMG_KIND_LABEL = { saju: '사주', tojeong: '토정비결', gungap: '궁합', gilday: '길일', tarot: '타로', zodiac: '띠별', sign: '별자리', oracle: '점괘' };
+  function imageFileName(kind) {
+    var n = E.kstNow();
+    return '오늘의운세-' + (IMG_KIND_LABEL[kind] || kind) + '-' + n.y + '-' + pad2(n.m) + '-' + pad2(n.d) + '.png';
+  }
+  function isInAppBrowser() {
+    var ua = navigator.userAgent || '';
+    return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
+  }
   function blobToDataUrl(blob, cb) {
     try {
       var fr = new FileReader();
@@ -5022,18 +5039,35 @@ var VSOP87_R = [
   }
   function downloadBlob(blob, name) {
     if (isMobileSave()) { openImagePreview(blob, name); return; }
+    // 내려받기가 막혔으면 미리보기 모달로 폴백한다.
+    if (!tryBlobDownload(blob, name)) openImagePreview(blob, name);
+  }
+  /* blob: URL + a.download 로만 내려받는다(data: URL 다운로드는 쓰지 않는다). */
+  function tryBlobDownload(blob, name) {
+    if (!blob) return false;
     var url = '';
     try {
       var a = document.createElement('a');
-      if (typeof a.download === 'undefined') throw new Error('download attribute unsupported');
+      if (typeof a.download === 'undefined') return false;
       url = URL.createObjectURL(blob);
-      a.href = url; a.download = name; a.rel = 'noopener';
+      a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 8000);
+      return true;
     } catch (e) {
-      // 내려받기가 막혔으면 미리보기 모달로 폴백한다.
-      openImagePreview(blob, name);
+      try { if (url) URL.revokeObjectURL(url); } catch (e2) {}
+      return false;
     }
+  }
+  function dataUrlToBlob(dataUrl, cb) {
+    try {
+      var s = String(dataUrl || ''), comma = s.indexOf(',');
+      if (comma < 0 || s.indexOf('base64') < 0) { cb(null); return; }
+      var mime = (s.match(/^data:([^;,]+)/) || [])[1] || 'image/png';
+      var bin = atob(s.slice(comma + 1)), len = bin.length, arr = new Uint8Array(len);
+      for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], { type: mime }));
+    } catch (e) { cb(null); }
   }
   function openImagePreview(blob, name) {
     blobToDataUrl(blob, function (dataUrl) {
@@ -5062,14 +5096,14 @@ var VSOP87_R = [
       m.addEventListener('click', function (e) {
         var t = e.target;
         if (t === m || (t.closest && t.closest('[data-img-close]'))) { closeImagePreview(); return; }
-        var s = t.closest ? t.closest('[data-img-share]') : null;
-        if (s) shareImageBlob(m._blob, m._name);
+        if (t.closest && t.closest('[data-img-download]')) requestImageDownload();
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && m && !m.hidden) closeImagePreview();
       });
     }
-    m._blob = blob; m._name = name;
+    m._blob = blob; m._name = name; m._src = src;
+    var inApp = isInAppBrowser();
     var shareOk = false;
     try {
       shareOk = !!(blob && navigator.share && navigator.canShare &&
@@ -5078,22 +5112,65 @@ var VSOP87_R = [
     m.querySelector('.imgpv-body').innerHTML =
       '<p class="imgpv-guide">이미지를 <b>길게 눌러</b> 사진 앱(갤러리)에 저장하세요.</p>' +
       '<div class="imgpv-shot"><img id="sgImgPreview" src="' + src + '" alt="singo.kr 오늘의 운세 결과 이미지"></div>' +
-      '<p class="imgpv-note">길게 눌러도 저장이 안 되면 아래 버튼을 눌러 보세요. 카카오톡·인스타그램 같은 앱 안에서 열었다면 오른쪽 위 메뉴의 ‘다른 브라우저로 열기’가 도움이 됩니다.</p>' +
+      '<p class="imgpv-note">길게 눌러도 저장이 안 되면 아래 버튼을 눌러 보세요.</p>' +
       '<div class="imgpv-actions">' +
-        (shareOk ? '<button type="button" class="imgpv-btn primary" data-img-share><i class="ti ti-share" aria-hidden="true"></i>공유·저장</button>' : '') +
-        '<a class="imgpv-btn' + (shareOk ? '' : ' primary') + '" href="' + src + '" download="' + escImg(name) + '"><i class="ti ti-download" aria-hidden="true"></i>이미지 저장</a>' +
+        '<button type="button" class="imgpv-btn primary" data-img-download><i class="ti ti-download" aria-hidden="true"></i>' + (inApp && shareOk ? '공유·저장' : '이미지 저장') + '</button>' +
         '<button type="button" class="imgpv-btn" data-img-close>닫기</button>' +
-      '</div>';
+      '</div>' +
+      '<p class="imgpv-alert" data-img-alert hidden></p>';
     m.hidden = false;
     document.body.classList.add('modal-open');
+    // 인앱 브라우저에서 공유 시트도 쓸 수 없으면 안내를 처음부터 보여 준다.
+    if (inApp && !shareOk) showImgAlert(INAPP_SAVE_MSG);
   }
-  function escImg(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function shareImageBlob(blob, name) {
-    if (!blob || !navigator.share) return;
+  var INAPP_SAVE_MSG = '앱 안에서는 위 이미지를 길게 눌러 저장하거나, 오른쪽 위 메뉴의 ‘다른 브라우저로 열기’를 이용해 주세요.';
+  function showImgAlert(msg, ok) {
+    var m = document.getElementById('sgImgModal');
+    if (!m) return;
+    var el = m.querySelector('[data-img-alert]');
+    if (!el) return;
+    el.className = 'imgpv-alert' + (ok ? ' ok' : '');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  /* 모달의 '이미지 저장' 버튼: data: URL 로는 내려받지 않는다. */
+  function requestImageDownload() {
+    var m = document.getElementById('sgImgModal');
+    if (!m) return;
+    var name = m._name || '오늘의운세.png';
+    var inApp = isInAppBrowser();
+    var go = function (blob) {
+      if (inApp) {
+        // 인앱 브라우저: blob: 다운로드가 막히고 data: URL 은 무작위 파일명이 되므로 공유 시트를 쓴다.
+        if (tryShareImage(blob, name, function () { showImgAlert(INAPP_SAVE_MSG); })) return;
+        showImgAlert(INAPP_SAVE_MSG);
+        return;
+      }
+      if (tryBlobDownload(blob, name)) {
+        showImgAlert('이미지를 저장했습니다. 사진 앱(갤러리)이나 내려받기 폴더에 ‘' + name + '’ 파일이 있습니다.', true);
+        return;
+      }
+      showImgAlert('이 브라우저에서는 파일 내려받기가 막혀 있습니다. 위 이미지를 길게 눌러 저장하거나, 오른쪽 위 메뉴의 ‘다른 브라우저로 열기’를 이용해 주세요.');
+    };
+    if (m._blob) { go(m._blob); return; }
+    // 구형 브라우저처럼 blob 이 없을 때는 data: URL 을 blob 으로 바꿔서만 쓴다.
+    dataUrlToBlob(m._src, function (blob) {
+      if (!blob) { showImgAlert(INAPP_SAVE_MSG); return; }
+      m._blob = blob;
+      go(blob);
+    });
+  }
+  function tryShareImage(blob, name, onFail) {
+    if (!blob || !navigator.share) return false;
     var file = null;
     try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
-    if (!file || !navigator.canShare || !navigator.canShare({ files: [file] })) return;
-    navigator.share({ files: [file], title: 'singo.kr 오늘의 운세', text: 'singo.kr 오늘의 운세 결과입니다.' }).catch(function () {});
+    if (!file) return false;
+    try { if (!navigator.canShare || !navigator.canShare({ files: [file] })) return false; } catch (e) { return false; }
+    try {
+      var p = navigator.share({ files: [file], title: 'singo.kr 오늘의 운세', text: 'singo.kr 오늘의 운세 결과입니다.' });
+      if (p && p.catch) p.catch(function (e) { if (e && e.name === 'AbortError') return; if (onFail) onFail(); });
+      return true;
+    } catch (e) { return false; }
   }
   function closeImagePreview() {
     var m = document.getElementById('sgImgModal');
@@ -5101,7 +5178,7 @@ var VSOP87_R = [
     m.hidden = true;
     var img = m.querySelector('#sgImgPreview');
     if (img) img.removeAttribute('src');
-    m._blob = null;
+    m._blob = null; m._src = '';
     if (!document.querySelector('.modal:not([hidden]), .inst-modal:not([hidden]), .sg-modal:not([hidden])')) {
       document.body.classList.remove('modal-open');
     }

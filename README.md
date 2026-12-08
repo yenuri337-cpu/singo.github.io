@@ -8,6 +8,14 @@
 - 오늘의 운세: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 후속 수정 (2026-12-08) 🖼️ 결과 이미지 파일명 `오늘의운세-{종류}-{YYYY-MM-DD}.png` · 개인정보 안내 문구·줄바꿈
+
+- **결과 이미지 저장 파일명** — 카카오톡 인앱 브라우저에서 `data:` URL로 내려받을 때 base64 문자열(`GwmZ8wAAAAZJREFU…`)이 파일명으로 뜨던 문제를 고쳤습니다. 파일명을 `오늘의운세-사주-2026-12-08.png` 형식으로 통일했습니다: 사주 · 토정비결 · 궁합 · 길일 · 타로 · 별자리 · 띠별 · 점괘.
+- **미리보기 모달** — `#sgImgPreview`는 그대로 `data:image/png;base64`라 ‘길게 눌러 저장’이 됩니다. `이미지 저장`은 `<a href="data:…" download>` 대신 `<button type="button" data-img-download>`이고, 누르면 인앱 브라우저(`KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line`)는 `navigator.share({files})`가 될 때 공유 시트를, 안 되면 모달 안에 ‘앱 안에서는 위 이미지를 길게 눌러 저장하거나, 오른쪽 위 메뉴의 다른 브라우저로 열기’를 강조해 보여 줍니다(`data:` URL 다운로드는 쓰지 않습니다). 일반 모바일 브라우저·데스크톱은 `URL.createObjectURL(blob)` + `a.download`로 내려받습니다.
+- **개인정보 처리방침** — ‘사주풀이 화면’·‘사주 화면’ 표현을 메뉴 이름과 같게 **‘오늘의 운세 화면’**으로 바꿨습니다. 공유 링크 예시 URL 두 개는 모바일 390px에서 글자 중간(`saj / u`)에서 끊기지 않고 각각 한 줄 블록(`display:block`, `white-space:nowrap`, 좁으면 가로 스크롤)으로 보입니다.
+- **캐시** — `sw.js` `VERSION = 'singo-v3.18'`.
+- **검수(로컬)** — `tmp/img_filename_check.py`: 데스크톱·모바일 크롬 8종 파일명, 모바일 모달 `data:` 유지·1080×1350·`<button>` 확인, 카톡 UA에서 다운로드 0건+안내 문구, 390px 개인정보 예시 URL 한 줄, 콘솔·페이지 오류 0.
+
 ## 3.6 (2026-12-08) 🔗 4개 메뉴 URL 구조 통일 (`/` · `/info/` · `/fortune/` · `/life/`) + 모바일 결과 이미지 저장
 
 상단 4개 메뉴를 탭 전환 대신 **주소로** 나눴습니다. 메뉴마다 자기 주소가 생겨 북마크·공유·검색 노출이 페이지 단위로 됩니다.

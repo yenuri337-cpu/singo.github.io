@@ -159,7 +159,9 @@ main { max-width: 860px; margin: 0 auto; padding: 13px 20px 64px; }
 .note p + p { margin-top: 5px; }
 .note p.url-example { margin-top: 7px; }
 .note p.url-example code {
-  white-space: nowrap; padding: 3px 6px;
+  display: block; max-width: 100%; margin: 4px 0 2px; padding: 5px 8px;
+  white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  word-break: normal; overflow-wrap: normal;
   background: rgba(255,255,255,.75); border-color: #EEDDB4; font-size: 11.5px;
 }
 .note.gold { background: var(--gold-soft); border-color: #EEDDB4; border-left-color: var(--gold); }
@@ -255,7 +257,7 @@ footer strong { color: rgba(255,255,255,.9); }
   .doc p, .doc li { font-size: 13px; }
   table { font-size: 12px; }
   th, td { padding: 6px 7px; }
-  .note p.url-example code { white-space: normal; word-break: break-all; }
+  .note p.url-example code { font-size: 11px; }
 }
 </style>
 </head>
@@ -329,8 +331,8 @@ footer strong { color: rgba(255,255,255,.9); }
         <li>사이트가 개인정보를 처리하는 경우는 <b>① 이용자가 직접 저장을 누른 기기 내 저장 정보</b>, <b>② 방문 통계 도구(GA4)가 만드는 접속 기록</b> 두 가지뿐이며, 목적은 각각 이용 편의 제공과 방문 통계·품질 개선입니다.</li>
       </ol>
       <div class="note gold">
-        <p><b>사주 공유 링크에는 생년월일이 붙습니다.</b> 사주풀이 화면의 기본 주소에는 보던 탭만 남고 생년월일시·성별은 표시하지 않습니다. 결과를 다른 사람에게 보여 주려면 결과 화면의 <b>공유 링크 복사</b>를 눌러 주세요. 이때만 생년월일이 담긴 공유용 주소가 만들어지고, 그 주소를 보내면 생년월일도 함께 전달되며 브라우저 방문 기록에도 남습니다.</p>
-        <p class="url-example">예: 보통은 <code>singo.kr/fortune/?tab=saju</code> · 공유 링크를 복사했을 때만 <code>singo.kr/fortune/?tab=saju&amp;y=1990&amp;m=3&amp;d=15&amp;g=m</code></p>
+        <p><b>사주 공유 링크에는 생년월일이 붙습니다.</b> 오늘의 운세 화면의 기본 주소에는 보던 탭만 남고 생년월일시·성별은 표시하지 않습니다. 결과를 다른 사람에게 보여 주려면 결과 화면의 <b>공유 링크 복사</b>를 눌러 주세요. 이때만 생년월일이 담긴 공유용 주소가 만들어지고, 그 주소를 보내면 생년월일도 함께 전달되며 브라우저 방문 기록에도 남습니다.</p>
+        <p class="url-example">예: 보통은 <code>singo.kr/fortune/?tab=saju</code>공유 링크를 복사했을 때만 <code>singo.kr/fortune/?tab=saju&amp;y=1990&amp;m=3&amp;d=15&amp;g=m</code></p>
       </div>
     </section>
 
@@ -355,11 +357,11 @@ footer strong { color: rgba(255,255,255,.9); }
         </tbody>
       </table>
       <ol start="2">
-        <li><b>삭제 방법</b> — 각 화면의 <b>삭제·초기화</b> 버튼을 누르거나(사주 화면의 <b>저장한 정보 삭제</b>, 생활도구의 <b>전체 초기화</b>), 브라우저 설정에서 이 사이트의 데이터(쿠키·사이트 데이터)를 삭제하면 됩니다.</li>
+        <li><b>삭제 방법</b> — 각 화면의 <b>삭제·초기화</b> 버튼을 누르거나(오늘의 운세 화면의 <b>저장한 정보 삭제</b>, 생활도구의 <b>전체 초기화</b>), 브라우저 설정에서 이 사이트의 데이터(쿠키·사이트 데이터)를 삭제하면 됩니다.</li>
         <li><b>홈 화면에 추가(PWA)</b>를 하면 홈 화면 아이콘과 오프라인용 임시 저장(캐시)이 기기에 생깁니다. 캐시에는 사이트 화면·글꼴·아이콘만 담기며 입력값은 담기지 않습니다. 홈 화면 아이콘을 지우면 함께 사라집니다.</li>
       </ol>
       <div class="note">
-        <p>공용 컴퓨터나 다른 사람과 함께 쓰는 기기라면 이용 후 브라우저의 사이트 데이터를 지워 주세요. 사주풀이 화면의 저장 정보는 <b>저장한 정보 삭제</b>로, 접수 메모는 각 메모의 <b>휴지통</b> 버튼으로 바로 지울 수 있습니다. <b>사기 번호·계좌 조회</b>에 입력한 값은 저장하지 않으며, <b>QR 공유</b>는 현재 화면 주소만 담습니다(사주 결과의 생년월일은 담지 않습니다).</p>
+        <p>공용 컴퓨터나 다른 사람과 함께 쓰는 기기라면 이용 후 브라우저의 사이트 데이터를 지워 주세요. 오늘의 운세 화면의 저장 정보는 <b>저장한 정보 삭제</b>로, 접수 메모는 각 메모의 <b>휴지통</b> 버튼으로 바로 지울 수 있습니다. <b>사기 번호·계좌 조회</b>에 입력한 값은 저장하지 않으며, <b>QR 공유</b>는 현재 화면 주소만 담습니다(사주 결과의 생년월일은 담지 않습니다).</p>
       </div>
     </section>
 

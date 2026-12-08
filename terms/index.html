@@ -159,7 +159,9 @@ main { max-width: 860px; margin: 0 auto; padding: 13px 20px 64px; }
 .note p + p { margin-top: 5px; }
 .note p.url-example { margin-top: 7px; }
 .note p.url-example code {
-  white-space: nowrap; padding: 3px 6px;
+  display: block; max-width: 100%; margin: 4px 0 2px; padding: 5px 8px;
+  white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  word-break: normal; overflow-wrap: normal;
   background: rgba(255,255,255,.75); border-color: #EEDDB4; font-size: 11.5px;
 }
 .note.gold { background: var(--gold-soft); border-color: #EEDDB4; border-left-color: var(--gold); }
@@ -255,7 +257,7 @@ footer strong { color: rgba(255,255,255,.9); }
   .doc p, .doc li { font-size: 13px; }
   table { font-size: 12px; }
   th, td { padding: 6px 7px; }
-  .note p.url-example code { white-space: normal; word-break: break-all; }
+  .note p.url-example code { font-size: 11px; }
 }
 </style>
 </head>
