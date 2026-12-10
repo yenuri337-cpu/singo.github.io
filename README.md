@@ -18,7 +18,8 @@
 - **연락처 표기** — 전화 안내는 `(국번없이) 1377`·`(02) 3219-5114` 두 가지로 통일했습니다(`tel:1377`·`tel:0232195114`). 중앙디지털성범죄피해자지원센터(02-735-8994)·한국소비자원(1372) 번호는 연락처 카드와 본문에서 뺐습니다. 같은 내용을 `downloads/분쟁조정_이용자정보청구_안내챗봇.html` 원본에도 반영했습니다.
 - **말풍선 아바타** — `안내` 글자 대신 상담원 캐릭터 그림(`assets/chatbot-avatar.png`, 160×160 원형)을 28px 원에 넣습니다. 같은 그림을 머리(32px)·플로팅 버튼(26px)에도 씁니다. 원본 `downloads/분쟁조정_이용자정보청구_안내챗봇.html`은 파일 하나로 열려도 보이게 같은 그림을 base64 data URI로 품고 있습니다(30px 원).
 - **검수(로컬)** — `work-singo/chatbot-check/check.py`: 6개 페이지 × 1280×900·390×844·360×844에서 버튼·열기/닫기·질문 입력·대표 칩·후속 칩·복사·초기화·다크 모드·키보드 높이·가로 넘침·콘솔 오류를 확인(322항목 통과). 스크린샷은 `downloads/singo-chatbot-check/`.
-- **배포(2026-12-10)** — `assets/chatbot-widget.js`, `assets/chatbot-widget.css`, `assets/chatbot-avatar.png`, 6개 페이지 HTML, `sw.js`(`VERSION = 'singo-v3.19'`, 프리캐시에 위젯 자산 추가)를 `main`에 올렸고, GitHub Pages 빌드 완료 뒤 라이브에서 다시 확인했습니다. 라이브 스크린샷: `downloads/singo-chatbot-live/`.
+- **배포(2026-12-10)** — `assets/chatbot-widget.js`, `assets/chatbot-widget.css`, `assets/chatbot-avatar.png`, 6개 페이지 HTML, `sw.js`(`VERSION = 'singo-v3.19'`, 프리캐시에 위젯 자산 추가)를 `main`에 올렸습니다(커밋 `4f1e1ad`).
+- **라이브 검증(2026-12-10)** — `work-singo/chatbot-check/live.py`: 6개 페이지 × 1280×900·390×844에서 라이브 응답 200, 우측 하단 버튼 위치, 아바타 이미지 로딩(160×160), 열기/닫기, 질문 입력·답변, 연락처 `(국번없이) 1377`·`(02) 3219-5114` 표기, 다크 모드 연동, 가로 넘침 0px, 콘솔 오류 0건, 캐시 `singo-v3.19`·프리캐시 포함, 새로고침 후 동작을 확인(247항목 통과). 라이브 스크린샷·결과: `downloads/singo-chatbot-live/`.
 
 ## 후속 수정 (2026-12-08) 🖼️ 결과 이미지 파일명 `오늘의운세-{종류}-{YYYY-MM-DD}.png` · 개인정보 안내 문구·줄바꿈
 
