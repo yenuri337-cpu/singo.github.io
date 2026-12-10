@@ -8,6 +8,18 @@
 - 오늘의 운세: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 💬 플로팅 챗봇 위젯 (2026-12-10, 라이브 배포 · 캐시 v3.19)
+
+분쟁조정·이용자 정보 제공청구 안내 챗봇(64개 Q&A + 한국어 매칭 엔진)을 6개 페이지(`/`·`/info/`·`/fortune/`·`/life/`·`/terms/`·`/privacy/`) 우측 하단 플로팅 위젯으로 붙였습니다.
+
+- **파일** — `assets/chatbot-widget.js`(빌드 산출물) + `assets/chatbot-widget.css` + `assets/chatbot-avatar.png`(아바타 160px 원형). 위젯은 Shadow DOM 안에서 그려져 사이트 공통 CSS와 서로 영향을 주지 않습니다. 각 페이지는 `singo-common.js` 다음 줄에서 `/assets/chatbot-widget.js`(defer)를 읽습니다.
+- **빌드** — `python3 _build/build_chatbot.py`. `_build/chatbot.kb.js`(지식 베이스 64개) + `chatbot.engine.js`(동의어·조사제거·점수·모호 판정) + `chatbot.ui.js`(버튼·팝업·바텀시트·말풍선)를 한 파일로 합칩니다. 지식 베이스가 64개가 아니거나, 내부 출처 문구(금지어 목록은 `_build/build_chatbot.py`의 `FORBIDDEN`)·개인정보로 보이는 값이 섞이면 빌드가 실패합니다.
+- **화면** — 데스크톱은 우측 하단 버튼 → 폭 392px·높이 600px 이내 팝업. 600px 이하는 아래에서 올라오는 바텀시트(높이 86dvh, 닫기·처음부터 다시하기 버튼, 배경 스크림). 키보드가 올라오면 `visualViewport` 높이에 맞춰 시트 높이·아래 여백을 다시 잡아 입력창이 가려지지 않습니다. 다크 모드는 `html[data-theme="dark"]`를 MutationObserver로 따라갑니다.
+- **연락처 표기** — 전화 안내는 `(국번없이) 1377`·`(02) 3219-5114` 두 가지로 통일했습니다(`tel:1377`·`tel:0232195114`). 중앙디지털성범죄피해자지원센터(02-735-8994)·한국소비자원(1372) 번호는 연락처 카드와 본문에서 뺐습니다. 같은 내용을 `downloads/분쟁조정_이용자정보청구_안내챗봇.html` 원본에도 반영했습니다.
+- **말풍선 아바타** — `안내` 글자 대신 상담원 캐릭터 그림(`assets/chatbot-avatar.png`, 160×160 원형)을 28px 원에 넣습니다. 같은 그림을 머리(32px)·플로팅 버튼(26px)에도 씁니다. 원본 `downloads/분쟁조정_이용자정보청구_안내챗봇.html`은 파일 하나로 열려도 보이게 같은 그림을 base64 data URI로 품고 있습니다(30px 원).
+- **검수(로컬)** — `work-singo/chatbot-check/check.py`: 6개 페이지 × 1280×900·390×844·360×844에서 버튼·열기/닫기·질문 입력·대표 칩·후속 칩·복사·초기화·다크 모드·키보드 높이·가로 넘침·콘솔 오류를 확인(322항목 통과). 스크린샷은 `downloads/singo-chatbot-check/`.
+- **배포(2026-12-10)** — `assets/chatbot-widget.js`, `assets/chatbot-widget.css`, `assets/chatbot-avatar.png`, 6개 페이지 HTML, `sw.js`(`VERSION = 'singo-v3.19'`, 프리캐시에 위젯 자산 추가)를 `main`에 올렸고, GitHub Pages 빌드 완료 뒤 라이브에서 다시 확인했습니다. 라이브 스크린샷: `downloads/singo-chatbot-live/`.
+
 ## 후속 수정 (2026-12-08) 🖼️ 결과 이미지 파일명 `오늘의운세-{종류}-{YYYY-MM-DD}.png` · 개인정보 안내 문구·줄바꿈
 
 - **결과 이미지 저장 파일명** — 카카오톡 인앱 브라우저에서 `data:` URL로 내려받을 때 base64 문자열(`GwmZ8wAAAAZJREFU…`)이 파일명으로 뜨던 문제를 고쳤습니다. 파일명을 `오늘의운세-사주-2026-12-08.png` 형식으로 통일했습니다: 사주 · 토정비결 · 궁합 · 길일 · 타로 · 별자리 · 띠별 · 점괘.

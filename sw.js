@@ -1,7 +1,7 @@
 /* singo.kr 서비스 워커 — 오프라인에서도 기본 화면이 열리게 하는 가벼운 캐시
    · 화면(HTML)은 네트워크 우선 → 새 내용을 바로 받고, 끊기면 저장본을 보여줍니다.
    · CSS·JS·이미지는 저장본 우선 → 두 번째 방문부터 빠릅니다. */
-var VERSION = 'singo-v3.18';
+var VERSION = 'singo-v3.19';
 var PRECACHE = [
   '/',
   '/info/',
@@ -13,6 +13,9 @@ var PRECACHE = [
   '/manifest.json',
   '/assets/singo-common.css',
   '/assets/singo-common.js',
+  '/assets/chatbot-widget.js',
+  '/assets/chatbot-widget.css',
+  '/assets/chatbot-avatar.png',
   '/assets/og-image.png',
   '/assets/icon-192.png',
   '/assets/icon-512.png'
