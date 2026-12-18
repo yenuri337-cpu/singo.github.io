@@ -148,6 +148,19 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
 
 /* ── 컨트롤 ── */
 .hw-controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 8px; }
+/* 필기 도구 5종 선택 칩 — 한 줄 고정 높이라 첫 터치에도 레이아웃이 밀리지 않는다 */
+.hw-pens { display: flex; gap: 4px; margin: 0 0 8px; }
+.hw-pen {
+  flex: 1 1 0; min-width: 0; min-height: 34px; padding: 4px 3px;
+  border: 1px solid var(--border-mid); border-radius: 9px;
+  background: var(--surface); color: var(--green-ink);
+  font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.hw-pen:hover { background: var(--green-pale); }
+.hw-pen[aria-checked="true"] { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+html[data-theme="dark"] .hw-pen { background: #1F2E27; border-color: #355344; color: #C8F0DD; }
+html[data-theme="dark"] .hw-pen[aria-checked="true"] { background: var(--accent); color: #0D1F18; border-color: var(--accent); }
 .hw-controls select {
   flex: 1 1 260px; min-width: 0; padding: 8px 10px; border-radius: 9px;
   border: 1px solid var(--border-mid); background: var(--surface); color: var(--text-main);
@@ -222,15 +235,38 @@ html[data-theme="dark"] .hw-photo-msg.ok { background: var(--green-pale); border
   display: block; width: 100%; height: 300px;
   touch-action: none; cursor: crosshair; background: #FFFDF8;
   background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(27,77,62,.10) 1px);
-  background-size: 100% 50px;
+  background-size: 100% var(--hw-rule, 50px);
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: contain;
 }
+/* 본문 캔버스는 "창 늘리기/줄이기"로 높이를 조절한다 — 기본 높이는 미디어 쿼리에서 정하고,
+   거기에 --hw-extra(px)를 더한다. 세로로 늘려도 획의 Y좌표는 그대로 두고 아래 공간만 넓어진다. */
+#hwCanvas { height: calc(300px + var(--hw-extra, 0px)); }
 .hw-sign-canvas { height: 130px; border-top: 1px solid var(--border); }
 .hw-pad-foot {
-  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; align-items: center; gap: 5px 8px; flex-wrap: wrap;
   font-size: 11px; color: var(--text-muted); padding: 5px 10px; border-top: 1px solid var(--border);
   background: var(--surface);
 }
+.hw-pad-hint { flex: 1 1 100%; order: 3; }
+.hw-pad-resize { display: inline-flex; gap: 6px; margin-left: auto; }
+.hw-size-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 30px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border-mid); background: #fff; color: var(--green-ink);
+  font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.2; cursor: pointer;
+  white-space: nowrap; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.hw-size-btn:hover, .hw-size-btn:active { background: var(--green-pale); }
+.hw-size-btn:disabled { opacity: .42; cursor: default; }
+.hw-sound-btn {
+  flex: 0 0 auto; min-width: 76px; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 24px; padding: 2px 8px; border-radius: 12px;
+  border: 1px solid var(--border-mid); background: #fff; color: var(--green-ink);
+  font: inherit; font-size: 11px; font-weight: 600; line-height: 1.4; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.hw-sound-btn[aria-pressed="false"] { color: var(--text-muted); background: var(--surface-alt); }
+.hw-sound-btn:disabled { opacity: .5; cursor: default; }
 .hw-sign-box { margin-top: 8px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .hw-sign-box summary {
   cursor: pointer; padding: 9px 11px; font-size: 12.5px; font-weight: 600; color: var(--green-ink);
@@ -384,6 +420,9 @@ html[data-theme="dark"] .hw-photo-msg.ok { background: var(--green-pale); border
 /* ── 다크 모드 ── */
 html[data-theme="dark"] .hw-pad-wrap,
 html[data-theme="dark"] .hw-canvas { background-color: #182720; }
+html[data-theme="dark"] .hw-size-btn,
+html[data-theme="dark"] .hw-sound-btn { background: #1F2E27; border-color: #355344; color: #C8F0DD; }
+html[data-theme="dark"] .hw-sound-btn[aria-pressed="false"] { background: #182720; color: #8FA79A; }
 html[data-theme="dark"] .hw-canvas {
   background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(143,227,191,.12) 1px);
 }
@@ -414,6 +453,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   .hw-result-grid { grid-template-columns: 1fr; }
   .hw-radar-box { max-width: 340px; margin: 0 auto; width: 100%; }
   .hw-canvas { height: 260px; }
+  #hwCanvas { height: calc(260px + var(--hw-extra, 0px)); }
   .arc-two { grid-template-columns: 1fr; }
   .ck-pair-grid { grid-template-columns: 1fr; }
 }
@@ -427,6 +467,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   .hw-result-meta { text-align: left; }
   .hw-layer { grid-template-columns: 46px 1fr; }
   .hw-canvas { height: 230px; }
+  #hwCanvas { height: calc(260px + var(--hw-extra, 0px)); }
   .arc-timeline li { grid-template-columns: 78px 1fr; }
 }
 @media (max-width: 430px) {
@@ -528,12 +569,19 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
           <button class="btn small alt" id="hwClear" type="button"><i class="ti ti-eraser" aria-hidden="true"></i>지우기</button>
         </div>
       </div>
-      <div class="hw-device" id="hwDeviceBadge"><span class="hw-badge" id="hwDeviceChip"><i class="ti ti-device-mobile" aria-hidden="true"></i>아직 입력 없음</span><span class="hw-device-note">손가락·마우스는 필압을 추정하고, 스타일러스 펜은 실제 필압을 봅니다.</span></div>
+      <div class="hw-pens" id="hwPens" role="radiogroup" aria-label="필기 도구 선택">
+        <button class="hw-pen" type="button" role="radio" data-tool="fountain" aria-checked="true">만년필</button>
+        <button class="hw-pen" type="button" role="radio" data-tool="pencil" aria-checked="false" tabindex="-1">연필</button>
+        <button class="hw-pen" type="button" role="radio" data-tool="ballpen" aria-checked="false" tabindex="-1">볼펜</button>
+        <button class="hw-pen" type="button" role="radio" data-tool="brush" aria-checked="false" tabindex="-1">붓</button>
+        <button class="hw-pen" type="button" role="radio" data-tool="colored" aria-checked="false" tabindex="-1">색연필</button>
+      </div>
+      <div class="hw-device" id="hwDeviceBadge"><span class="hw-badge" id="hwDeviceChip"><i class="ti ti-device-mobile" aria-hidden="true"></i>아직 입력 없음</span><button class="hw-sound-btn" id="hwSoundToggle" type="button" aria-pressed="true" title="글씨 쓰는 소리 끄기">🔊 필기음</button><span class="hw-device-note">손가락은 필압 추정, 펜은 실제 필압.</span></div>
 
       <div class="hw-pad-wrap">
         <div class="hw-pad-label"><span>본문 필기</span><span>가이드 글씨 위에 따라 써 보세요</span></div>
         <canvas id="hwCanvas" class="hw-canvas" tabindex="0" aria-label="본문 글씨를 쓰는 캔버스. 마우스·손가락·스타일러스로 그립니다."></canvas>
-        <div class="hw-pad-foot"><span id="hwStrokeInfo">0획</span><span id="hwPadHint">화면 크기·해상도에 맞춰 길이를 보정합니다</span></div>
+        <div class="hw-pad-foot"><span id="hwStrokeInfo">0획</span><span class="hw-pad-resize" role="group" aria-label="본문창 높이 조절"><button class="hw-size-btn" id="hwPadTaller" type="button" aria-label="본문창 높이 늘리기">↕ 창 늘리기</button><button class="hw-size-btn" id="hwPadShorter" type="button" aria-label="본문창 높이 줄이기" disabled>↕ 창 줄이기</button></span><span class="hw-pad-hint" id="hwPadHint">빠르면 가늘게, 천천히 쓰면 굵게 · ↕ 버튼으로 창 높이 조절</span></div>
       </div>
 
       <details class="hw-sign-box" id="hwSignBox">
@@ -962,33 +1010,298 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     return { x: e.clientX - r.left, y: e.clientY - r.top, t: t, p: p, w: w };
   }
 
-  function lineWidthFor(pt, ptype) {
-    if (ptype === 'pen') return clamp(1.0 + pt.p * 3.0, 1.0, 4.4);
-    return 2.5;
+  /* ═══════════ 필기 도구 5종 (도구별 굵기·잉크색·질감) ═══════════
+     각 획(stroke)에 tool·seed를 저장해, 한 캔버스에서 도구를 바꿔 써도
+     예전 획은 그 도구의 질감 그대로 다시 그려진다. 분석은 x,y,t,p만 쓴다.
+     (참고: kotoshi-no-kanji.app 브러시 — 속도·필압 기반 가변 굵기, 시작 눌림, 끝 빠짐) */
+  var PEN_TOOLS = {
+    fountain: { key: 'fountain', name: '만년필', color: '#1B4D3E', colorDark: '#C8F0DD', alpha: 1, alpha2: 0, grainAlpha: 0, grainAmp: 0,
+                wMin: 1.4, wMax: 4.2, speedRef: 0.72, pow: 1.83, enter: 55, enterBonus: 0.34, flickTo: 0.35, dotMin: 2.6 },
+    pencil:   { key: 'pencil', name: '연필', color: '#3B3F42', colorDark: '#D7DDD9', alpha: 0.72, alpha2: 0.26, grainAlpha: 0.34, grainAmp: 0.9,
+                wMin: 1.5, wMax: 3.3, speedRef: 0.80, pow: 1.6, enter: 55, enterBonus: 0.25, flickTo: 0.55, dotMin: 2.2 },
+    ballpen:  { key: 'ballpen', name: '볼펜', color: '#1E3A5F', colorDark: '#BBD3EC', alpha: 1, alpha2: 0, grainAlpha: 0, grainAmp: 0,
+                wMin: 1.65, wMax: 2.15, speedRef: 0.90, pow: 1.4, enter: 40, enterBonus: 0.06, flickTo: 1.0, dotMin: 1.9 },
+    brush:    { key: 'brush', name: '붓', color: '#141615', colorDark: '#E8EFEB', alpha: 0.96, alpha2: 0, grainAlpha: 0, grainAmp: 0,
+                wMin: 1.2, wMax: 7.5, speedRef: 0.78, pow: 1.55, enter: 70, enterBonus: 0.9, flickTo: 0.35, dotMin: 3.0 },
+    colored:  { key: 'colored', name: '색연필', color: '#B9542E', colorDark: '#F2B49A', alpha: 0.68, alpha2: 0.30, grainAlpha: 0.38, grainAmp: 1.15,
+                wMin: 1.5, wMax: 3.4, speedRef: 0.80, pow: 1.6, enter: 55, enterBonus: 0.25, flickTo: 0.55, dotMin: 2.2 }
+  };
+  var TOOL_ORDER = ['fountain', 'pencil', 'ballpen', 'brush', 'colored'];
+  var TOOL_KEY = 'singo.handwriting.tool.v1';
+  var currentTool = 'fountain';
+  try { var savedTool = localStorage.getItem(TOOL_KEY); if (savedTool && PEN_TOOLS[savedTool]) currentTool = savedTool; } catch (e) {}
+  function toolCfg(tool) { return PEN_TOOLS[tool] || PEN_TOOLS.fountain; }
+  function toolColor(tool) { var c = toolCfg(tool); return isDarkTheme() ? c.colorDark : c.color; }
+
+  /* ═══════════ 가변 굵기 필기 엔진 ═══════════
+     · 펜(pointerType==='pen'): 실제 필압(pressure)을 굵기로.
+     · 손가락·마우스: 이동 속도를 시간·거리 가중 EMA로 부드럽게 평균내어
+       빠르게 그으면 가늘게, 천천히 힘줘 쓰면 굵게.
+     · 시작은 살짝 눌러 굵어졌다(entry)가, 빠르게 들면 끝이 가늘게 빠지는(flick) 느낌.
+     · 입력 점 사이를 일정 거리로 재표본하고, 손끝을 살짝 늦게 따라가게 해 곡선을 부드럽게.
+     · 획 데이터(points: x,y,t,p,w)는 그대로 두고 렌더링 기하(samples)만 계산한다.
+       리드로우할 때도 같은 상태 기계를 다시 돌려 굵기·질감이 똑같이 재현된다. */
+  var INK_STEP = 3.5;
+
+  function inkSmooth(dt, ds, tc, dc) {
+    return 1 - Math.exp(-Math.max(0, dt) / tc - Math.max(0, ds) / dc);
+  }
+  function inkPenTarget(c, p) {
+    var pp = (p > 0) ? clamp(p, 0, 1) : 0.5;
+    return clamp(c.wMin + (c.wMax - c.wMin) * Math.pow(pp, 0.82), c.wMin, c.wMax);
+  }
+  function inkNextRand(st) {
+    st.rng = (Math.imul(st.rng, 1664525) + 1013904223) >>> 0;
+    return st.rng / 4294967296;
+  }
+  function inkMakeSample(st, x, y, w) {
+    var tx = inkNextRand(st) * 2 - 1;
+    var ty = inkNextRand(st) * 2 - 1;
+    var g = inkNextRand(st);
+    return { x: x, y: y, w: w, tx: tx, ty: ty, g: g };
+  }
+
+  function inkBegin(tool, ptype, pt, seed) {
+    var cfg = toolCfg(tool);
+    var pen = ptype === 'pen';
+    var rng = seed ? (seed >>> 0) : ((Math.floor(Math.random() * 2147483646) + 1) >>> 0);
+    var st = {
+      tool: cfg.key, cfg: cfg, ptype: ptype, pen: pen, rng: rng,
+      travel: 0, speed: 0, width: 0,
+      rx: pt.x, ry: pt.y, rt: pt.t, rp: pt.p, x: pt.x, y: pt.y, samples: []
+    };
+    var w = pen ? inkPenTarget(cfg, pt.p) : cfg.wMin + (cfg.wMax - cfg.wMin) * 0.55;
+    st.width = w;
+    st.samples.push(inkMakeSample(st, pt.x, pt.y, w));
+    return st;
+  }
+
+  function inkTrace(st, p) {
+    var dx = p.x - st.rx, dy = p.y - st.ry;
+    var ds = Math.sqrt(dx * dx + dy * dy);
+    if (ds < 0.01) return;
+    var dt = clamp(p.t - st.rt, 0.5, 140);
+    var velocity = Math.min(6.2, ds / dt);
+    var c = st.cfg;
+    st.travel += ds;
+    st.speed += (velocity - st.speed) * inkSmooth(dt, ds, 30, 34);
+    var target;
+    if (st.pen) {
+      target = inkPenTarget(c, p.p);
+    } else {
+      var entry = clamp(1 - Math.abs(st.travel / c.enter - 0.45) / 0.65, 0, 1);
+      var shape = clamp(1.09 / (1 + Math.pow(st.speed / c.speedRef, c.pow)), 0, 1);
+      target = c.wMin + (c.wMax - c.wMin) * shape + entry * c.enterBonus;
+    }
+    target = clamp(target, c.wMin, c.wMax);
+    st.width += (target - st.width) * inkSmooth(dt, ds, 70, 30);
+    st.width = clamp(st.width, c.wMin, c.wMax);
+    var s = 1 - Math.exp(-ds / 16);
+    st.x += (p.x - st.x) * s;
+    st.y += (p.y - st.y) * s;
+    st.rx = p.x; st.ry = p.y; st.rt = p.t; st.rp = p.p;
+    st.samples.push(inkMakeSample(st, st.x, st.y, st.width));
+  }
+
+  /* 입력 점 사이를 일정 거리(INK_STEP)마다 재표본해 이벤트 빈도가 달라도 같은 굵기가 나오게 한다 */
+  function inkMove(st, pt) {
+    var px = st.rx, py = st.ry, pt0 = st.rt, pp0 = st.rp || 0;
+    var dx = pt.x - px, dy = pt.y - py;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 0.01) { st.rp = pt.p; return; }
+    var p1 = pt.p || 0;
+    for (var d = INK_STEP; d <= dist + 0.001; d += INK_STEP) {
+      var u = d / dist;
+      inkTrace(st, {
+        x: px + dx * u, y: py + dy * u,
+        t: pt0 + (pt.t - pt0) * u,
+        p: pp0 + (p1 - pp0) * u
+      });
+    }
+  }
+
+  /* 획 끝: 손을 떼는 순간 빠르게 움직였다면 끝을 가늘게 빼고(flick),
+     멈춰 있다가 들었다면 둥글고 두툼하게 끝낸다. 짧은 찍기는 동그란 점. */
+  function inkFinish(st, lastPt, heldMs) {
+    var dx = lastPt.x - st.rx, dy = lastPt.y - st.ry;
+    if (Math.sqrt(dx * dx + dy * dy) > 0.01) inkMove(st, lastPt);
+    var c = st.cfg;
+    var gx = lastPt.x - st.x, gy = lastPt.y - st.y;
+    var lag = Math.sqrt(gx * gx + gy * gy);
+    var w = st.width;
+    var dot = !st.pen && st.travel < 16;
+    var release = st.pen ? clamp((c.wMin + 1.0 - w) / 1.8, 0, 1) : clamp((st.speed - 0.75) / 1.1, 0, 1);
+    var flick = release * clamp(st.travel / 60 - 0.35, 0, 1) * clamp((110 - (heldMs || 0)) / 60, 0, 1);
+    var reach = lag > 0.5 ? 1 + (26 * flick) / lag : 1;
+    var stop = dot ? Math.max(w, c.dotMin) : (st.pen ? w : w + (c.wMax * 0.92 - w) * 0.28);
+    var endW = clamp(stop + (c.flickTo - stop) * flick, 0.3, c.wMax);
+    var x0 = st.x, y0 = st.y;
+    for (var i = 1; i <= 6; i++) {
+      var u = i / 6;
+      st.samples.push(inkMakeSample(st, x0 + gx * reach * u, y0 + gy * reach * u, clamp(w + (endW - w) * u, 0.3, c.wMax)));
+    }
+  }
+
+  /* 저장된 획 하나를 같은 상태 기계로 다시 그려 samples를 만든다 */
+  function strokeSamples(stroke) {
+    var pts = stroke.points || [];
+    if (!pts.length) return [];
+    var st = inkBegin(stroke.tool || 'fountain', stroke.pointerType || 'touch', pts[0], stroke.seed);
+    for (var i = 1; i < pts.length - 1; i++) inkMove(st, pts[i]);
+    if (pts.length > 1) inkFinish(st, pts[pts.length - 1], stroke.holdMs || 0);
+    return st.samples;
   }
 
   function isDarkTheme() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
-  function strokeInkColor() { return isDarkTheme() ? '#C8F0DD' : '#1B4D3E'; }
-  function drawDot(ctx, pt, ptype) {
+  function drawInkDot(ctx, x, y, w, color) {
     ctx.save();
-    ctx.fillStyle = strokeInkColor();
+    ctx.fillStyle = color || (isDarkTheme() ? '#C8F0DD' : '#1B4D3E');
     ctx.beginPath();
-    ctx.arc(pt.x, pt.y, Math.max(1.1, lineWidthFor(pt, ptype) / 2), 0, Math.PI * 2);
+    ctx.arc(x, y, Math.max(1.0, w / 2), 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
-  function drawSeg(ctx, a, b, ptype) {
+  /* samples: [{x,y,w,tx,ty,g}] — 점마다 굵기가 달라 구간 lineWidth를 평균 내어 이어 그린다.
+     연필·색연필은 결정적(seed) 지터로 종이 결 이중선과 입자 점묘를 더한다. */
+  function drawInkSamples(ctx, samples, from, color, tool) {
+    if (!samples || !samples.length) return;
+    var cfg = toolCfg(tool);
+    var ink = color || (isDarkTheme() ? cfg.colorDark : cfg.color);
+    var start = from || 0;
     ctx.save();
-    ctx.strokeStyle = strokeInkColor();
-    ctx.lineWidth = lineWidthFor(b, ptype);
+    ctx.strokeStyle = ink;
+    ctx.fillStyle = ink;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-    ctx.stroke();
+    ctx.globalAlpha = cfg.alpha;
+    if (!start) {
+      ctx.beginPath();
+      ctx.arc(samples[0].x, samples[0].y, Math.max(1.0, samples[0].w / 2), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (var i = Math.max(1, start); i < samples.length; i++) {
+      var a = samples[i - 1], b = samples[i];
+      if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 0.001) continue;
+      ctx.lineWidth = Math.max(0.3, (a.w + b.w) / 2);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    if (cfg.alpha2 > 0) {
+      var amp = cfg.grainAmp;
+      ctx.globalAlpha = cfg.alpha2;
+      for (var j = Math.max(1, start); j < samples.length; j++) {
+        var p0 = samples[j - 1], p1 = samples[j];
+        ctx.lineWidth = Math.max(0.6, ((p0.w + p1.w) / 2) * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(p0.x + p0.tx * amp, p0.y + p0.ty * amp);
+        ctx.lineTo(p1.x + p1.tx * amp, p1.y + p1.ty * amp);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = cfg.grainAlpha;
+      for (var k = start; k < samples.length; k++) {
+        var s = samples[k];
+        if (s.g > 0.42) {
+          ctx.beginPath();
+          ctx.arc(s.x + s.tx * amp * 1.5, s.y + s.ty * amp * 1.5, 0.4 + s.g * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
     ctx.restore();
   }
+
+  /* ═══════════ 필기 소리 (Web Audio, 외부 오디오 파일 없음) ═══════════
+     · 흰 노이즈를 도구별 밴드패스로 거른 소리 + 약한 저역 종이 텍스처.
+     · AudioContext는 첫 필기(pointerdown) 안에서만 만들고 resume() 해 자동재생 정책을 피한다.
+     · 빠를수록 볼륨·필터 주파수가 올라가고, 손을 떼거나 멈추면 부드럽게 잠잠해진다. */
+  var SOUND_KEY = 'singo.handwriting.sound.v1';
+  var SND_TOOLS = {
+    fountain: { f0: 2400, f1: 3200, q: 1.15, vol: 0.060, lowMix: 0.10, lowFreq: 420, lfoHz: 0, lfoDepth: 0 },
+    pencil:   { f0: 1300, f1: 1900, q: 0.80, vol: 0.078, lowMix: 0.30, lowFreq: 260, lfoHz: 14, lfoDepth: 0.003 },
+    ballpen:  { f0: 780, f1: 1100, q: 0.70, vol: 0.064, lowMix: 0.16, lowFreq: 300, lfoHz: 30, lfoDepth: 0.006 },
+    brush:    { f0: 500, f1: 900, q: 0.60, vol: 0.088, lowMix: 0.42, lowFreq: 190, lfoHz: 0, lfoDepth: 0 },
+    colored:  { f0: 1700, f1: 2500, q: 0.75, vol: 0.084, lowMix: 0.26, lowFreq: 240, lfoHz: 17, lfoDepth: 0.012 }
+  };
+  var writeSound = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, src = null, band = null, gain = null, low = null, lowGain = null, lfo = null, lfoDepth = null;
+    var curSnd = SND_TOOLS.fountain;
+    var active = false, idleTimer = null, on = true;
+    try { on = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) {}
+    function supported() { return !!AC; }
+    function ensure() {
+      if (!AC) return null;
+      if (ctx) return ctx;
+      try {
+        ctx = new AC();
+        var len = Math.max(1, Math.floor(ctx.sampleRate * 1.5));
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        band = ctx.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 2800; band.Q.value = 1.1;
+        gain = ctx.createGain(); gain.gain.value = 0.0001;
+        low = ctx.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 300; low.Q.value = 0.7;
+        lowGain = ctx.createGain(); lowGain.gain.value = 0.0001;
+        src.connect(band); band.connect(gain); gain.connect(ctx.destination);
+        src.connect(low); low.connect(lowGain); lowGain.connect(ctx.destination);
+        try {
+          lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 16;
+          lfoDepth = ctx.createGain(); lfoDepth.gain.value = 0;
+          lfo.connect(lfoDepth); lfoDepth.connect(gain.gain); lfo.start(0);
+        } catch (e) { lfo = null; lfoDepth = null; }
+        src.start(0);
+      } catch (e) { ctx = null; }
+      return ctx;
+    }
+    function setTarget(param, value, tc) {
+      if (!param) return;
+      try { param.setTargetAtTime(value, ctx.currentTime, tc); } catch (e) { try { param.value = value; } catch (e2) {} }
+    }
+    function clearIdle() { if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } }
+    function shape(tool) { curSnd = SND_TOOLS[tool] || SND_TOOLS.fountain; }
+    function applyLevel(speed, tc) {
+      var v = clamp((speed || 0) / 1.1, 0, 1);
+      var c = curSnd;
+      var vol = c.vol * (0.34 + 0.66 * v);
+      setTarget(gain.gain, vol, tc);
+      setTarget(lowGain.gain, vol * c.lowMix, tc);
+      setTarget(band.frequency, c.f0 + (c.f1 - c.f0) * v, tc);
+    }
+    function start(tool, speed) {
+      if (!on || !supported()) return;
+      var c = ensure(); if (!c) return;
+      try { if (c.state === 'suspended') c.resume(); } catch (e) {}
+      shape(tool);
+      clearIdle();
+      try { band.Q.value = curSnd.q; low.frequency.setTargetAtTime(curSnd.lowFreq, c.currentTime, 0.03); } catch (e) {}
+      if (lfo) { try { lfo.frequency.value = curSnd.lfoHz || 12; setTarget(lfoDepth.gain, curSnd.lfoDepth, 0.04); } catch (e) {} }
+      applyLevel(speed || 0, 0.02);
+      active = true;
+    }
+    function move(speed) {
+      if (!on || !active || !ctx) return;
+      try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+      clearIdle();
+      applyLevel(speed || 0, 0.035);
+      idleTimer = setTimeout(stop, 110);
+    }
+    function stop() {
+      clearIdle();
+      active = false;
+      if (!ctx) return;
+      setTarget(gain && gain.gain, 0.0001, 0.028);
+      setTarget(lowGain && lowGain.gain, 0.0001, 0.03);
+    }
+    function setEnabled(v) {
+      on = !!v;
+      try { localStorage.setItem(SOUND_KEY, on ? '1' : '0'); } catch (e) {}
+      if (!on) stop();
+    }
+    return { supported: supported, start: start, move: move, stop: stop, setEnabled: setEnabled, isEnabled: function () { return on; } };
+  })();
 
   function wrapLines(ctx, text, maxWidth) {
     var lines = [], line = '';
@@ -1008,19 +1321,24 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   }
 
   function drawGuide(pad) {
-    if (pad.kind !== 'main' || !guideOn) return;
-    var ctx = pad.ctx, cw = pad.canvas._cssW || 300;
+    if (pad.kind !== 'main') return;
+    var cw = pad.canvas._cssW || 300, ch = pad.canvas._cssH || 240;
+    /* 가이드 글씨를 기존보다 약 35~40% 크게 — 모바일 손가락으로도 따라 쓰기 편하게 */
+    var fs = cw < 420 ? 27 : 34;
+    var lh = cw < 420 ? 54 : 68;
+    pad.canvas.style.setProperty('--hw-rule', lh + 'px');
+    if (!guideOn) return;
+    var ctx = pad.ctx;
     var text = currentSentence().text;
     ctx.save();
-    var fs = cw < 420 ? 19 : 25;
     ctx.font = fs + 'px "Nanum Pen Script", "Noto Sans KR", sans-serif';
     ctx.fillStyle = isDarkTheme() ? 'rgba(180,230,208,.34)' : 'rgba(27,77,62,.23)';
     ctx.textBaseline = 'top';
     var lines = wrapLines(ctx, text, Math.max(60, cw - 36));
-    var lh = cw < 420 ? 40 : 50;
-    var maxLines = Math.max(1, Math.floor(((pad.canvas._cssH || 240) - 16) / lh));
-    for (var i = 0; i < lines.length && i < maxLines + 1; i++) {
-      ctx.fillText(lines[i], 18, 14 + i * lh);
+    for (var i = 0; i < lines.length; i++) {
+      var y = 14 + i * lh;
+      if (y + fs > ch - 4) break;
+      ctx.fillText(lines[i], 18, y);
     }
     ctx.restore();
   }
@@ -1033,9 +1351,16 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     var list = pad.strokes.slice();
     if (pad.cur && pad.cur.points && pad.cur.points.length) list.push(pad.cur);
     list.forEach(function (s) {
-      if (!s.points.length) return;
-      if (s.points.length === 1) { drawDot(ctx, s.points[0], s.pointerType); return; }
-      for (var i = 1; i < s.points.length; i++) drawSeg(ctx, s.points[i - 1], s.points[i], s.pointerType);
+      if (!s.points || !s.points.length) return;
+      var tool = s.tool || 'fountain';
+      var col = toolColor(tool);
+      if (s.points.length === 1) {
+        var cfg = toolCfg(tool);
+        var w0 = s.pointerType === 'pen' ? inkPenTarget(cfg, s.points[0].p) : cfg.wMin + (cfg.wMax - cfg.wMin) * 0.55;
+        drawInkDot(ctx, s.points[0].x, s.points[0].y, w0, col);
+        return;
+      }
+      drawInkSamples(ctx, strokeSamples(s), 0, col, tool);
     });
   }
 
@@ -1070,14 +1395,15 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     return ctx;
   }
 
-  /* 캔버스 크기가 실제로 바뀌었을 때만 획 좌표를 비례 이동해 새 크기 안에 남긴다.
+  /* 캔버스 폭이 바뀌면 X좌표만 폭 비율로 보정한다. Y좌표는 그대로 둔다 —
+     세로로 창을 늘려도 이미 쓴 글씨가 위아래로 늘어나지 않고 아래에 새 줄 공간만 생긴다.
      획 데이터(strokes)가 정본이며, 캔버스 비트맵은 언제든 다시 그리는 표시일 뿐이다. */
   function rescalePadStrokes(pad, oldW, oldH, newW, newH) {
     if (!oldW || !oldH || oldW < 20 || oldH < 20) return;
-    if (oldW === newW && oldH === newH) return;
-    var sx = newW / oldW, sy = newH / oldH;
+    if (oldW === newW) return;
+    var sx = newW / oldW;
     function apply(pts) {
-      for (var i = 0; i < pts.length; i++) { pts[i].x *= sx; pts[i].y *= sy; }
+      for (var i = 0; i < pts.length; i++) { pts[i].x *= sx; }
     }
     pad.strokes.forEach(function (s) { if (s.points) apply(s.points); });
     if (pad.cur && pad.cur.points) apply(pad.cur.points);
@@ -1092,16 +1418,22 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     pad.ctx = sizeCanvas(canvas);
     /* 터치 기본 동작(페이지 스크롤·당겨서 새로고침·길게 누르기 선택) 즉시 차단.
        touch-action: none 이 1차 방어선이고, 이 리스너가 안드로이드 크롬의
-       스크롤 시작을 확실하게 막는 2차 방어선이다. passive:false 라야 preventDefault가 먹는다. */
+       스크롤 시작을 확실하게 막는 2차 방어선이다. passive:false 라야 preventDefault가 먹는다.
+       캔버스 하단 바의 버튼(창 늘리기/줄이기)은 터치를 막지 않는다. */
     function blockTouch(e) {
+      if (e.cancelable) e.preventDefault();
+    }
+    function blockWrapTouch(e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('button, a, input, select, summary')) return;
       if (e.cancelable) e.preventDefault();
     }
     canvas.addEventListener('touchstart', blockTouch, { passive: false });
     canvas.addEventListener('touchmove', blockTouch, { passive: false });
     var wrap = canvas.closest('.hw-pad-wrap');
     if (wrap) {
-      wrap.addEventListener('touchstart', blockTouch, { passive: false });
-      wrap.addEventListener('touchmove', blockTouch, { passive: false });
+      wrap.addEventListener('touchstart', blockWrapTouch, { passive: false });
+      wrap.addEventListener('touchmove', blockWrapTouch, { passive: false });
     }
     canvas.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -1111,11 +1443,15 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       pad.pointerType = e.pointerType || 'mouse';
       pad.rect = canvasRect(canvas); // 이 획이 끝날 때까지 고정
       var pt = makePoint(e, canvas, pad.rect);
-      pad.cur = { points: [pt], pointerType: pad.pointerType };
+      var seed = (Math.floor(Math.random() * 2147483646) + 1);
+      pad.cur = { points: [pt], pointerType: pad.pointerType, tool: currentTool, seed: seed, holdMs: 0 };
+      pad.cur._ink = inkBegin(pad.cur.tool, pad.cur.pointerType, pt, seed);
+      pad.cur._drawn = 1;
       pad.activeId = e.pointerId;
       if (pad.pointerType === 'pen') pad.stylusVals.push(pt.p);
       if (pt.w) pad.widths.push(pt.w);
-      drawDot(pad.ctx, pt, pad.cur.pointerType);
+      drawInkSamples(pad.ctx, pad.cur._ink.samples, 0, toolColor(pad.cur.tool), pad.cur.tool);
+      writeSound.start(pad.cur.tool, 0);
       updateDeviceBadge();
       updatePadBadge(pad);
     });
@@ -1131,7 +1467,13 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         var prev = pad.cur.points[pad.cur.points.length - 1];
         if (Math.abs(pt.x - prev.x) + Math.abs(pt.y - prev.y) < 0.05) continue;
         pad.cur.points.push(pt);
-        drawSeg(pad.ctx, prev, pt, pad.cur.pointerType);
+        var st = pad.cur._ink;
+        inkMove(st, pt);
+        drawInkSamples(pad.ctx, st.samples, pad.cur._drawn || 0, toolColor(pad.cur.tool), pad.cur.tool);
+        pad.cur._drawn = st.samples.length;
+        var mdx = pt.x - prev.x, mdy = pt.y - prev.y;
+        var mdt = Math.max(1, pt.t - prev.t);
+        writeSound.move(Math.sqrt(mdx * mdx + mdy * mdy) / mdt);
         if (pad.cur.pointerType === 'pen') pad.stylusVals.push(pt.p);
         if (pt.w) pad.widths.push(pt.w);
       }
@@ -1141,8 +1483,21 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       if (!pad.cur || (e && e.pointerId !== pad.activeId)) return;
       if (e) { try { canvas.releasePointerCapture(e.pointerId); } catch (err) {} }
       // pointercancel·pointerleave로 끊겨도 그때까지 찍힌 점을 버리지 않고 획으로 남긴다.
-      if (pad.cur && pad.cur.points.length) pad.strokes.push(pad.cur);
+      if (pad.cur && pad.cur.points.length) {
+        var pts = pad.cur.points;
+        var lastPt = pts[pts.length - 1];
+        var holdMs = 0;
+        if (e && typeof e.timeStamp === 'number' && e.timeStamp > 0 && typeof e.clientX === 'number' && pad.rect) {
+          var movedAtUp = Math.abs(e.clientX - pad.rect.left - lastPt.x) > 0.5 || Math.abs(e.clientY - pad.rect.top - lastPt.y) > 0.5;
+          if (!movedAtUp) holdMs = clamp(e.timeStamp - lastPt.t, 0, 400);
+        }
+        pad.cur.holdMs = Math.round(holdMs);
+        if (pad.cur._ink) inkFinish(pad.cur._ink, lastPt, holdMs);
+        pad.strokes.push(pad.cur);
+      }
       pad.cur = null; pad.activeId = null; pad.rect = null;
+      writeSound.stop();
+      redrawPad(pad); // 정본 기하(끝 테이퍼 포함)로 다시 그려 굵기·질감을 확정
       updatePadBadge(pad);
       flushPendingResize();
     }
@@ -1204,6 +1559,114 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     chip.setAttribute('title', label + ' — 손가락·마우스는 필압을 추정하고, 스타일러스 펜은 실제 필압을 봅니다.');
   }
 
+  /* ── 필기 도구 선택 (만년필·연필·볼펜·붓·색연필) ── */
+  var penBtns = document.querySelectorAll('.hw-pen[data-tool]');
+  function paintToolButtons() {
+    Array.prototype.forEach.call(penBtns, function (b) {
+      var on = b.getAttribute('data-tool') === currentTool;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+  function setTool(tool) {
+    if (!PEN_TOOLS[tool]) return;
+    currentTool = tool;
+    try { localStorage.setItem(TOOL_KEY, tool); } catch (e) {}
+    paintToolButtons();
+  }
+  Array.prototype.forEach.call(penBtns, function (b) {
+    b.addEventListener('click', function () { setTool(b.getAttribute('data-tool')); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var i = TOOL_ORDER.indexOf(currentTool);
+      i = (i + (e.key === 'ArrowRight' ? 1 : TOOL_ORDER.length - 1)) % TOOL_ORDER.length;
+      setTool(TOOL_ORDER[i]);
+      var nb = document.querySelector('.hw-pen[data-tool="' + currentTool + '"]');
+      if (nb) nb.focus();
+    });
+  });
+  paintToolButtons();
+
+  /* ── 필기음 켜기/끄기 ── */
+  (function () {
+    var btn = $('hwSoundToggle');
+    if (!btn) return;
+    function paint() {
+      var on = writeSound.isEnabled();
+      btn.textContent = on ? '🔊 필기음' : '🔇 무음';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? '글씨 쓰는 소리 끄기' : '글씨 쓰는 소리 켜기';
+    }
+    if (!writeSound.supported()) {
+      btn.disabled = true;
+      btn.textContent = '🔇 무음';
+      btn.title = '이 기기에서는 필기 소리를 낼 수 없어요.';
+      btn.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    paint();
+    btn.addEventListener('click', function () {
+      writeSound.setEnabled(!writeSound.isEnabled());
+      paint();
+    });
+  })();
+
+  /* ── 본문창 세로 높이 조절 ──
+     캔버스 높이만 키우고 획 좌표(Y)는 그대로 둔다. 아래에 새 줄 공간이 생길 뿐
+     이미 쓴 글씨는 커지거나 찌그러지지 않는다. 줄일 때는 쓴 글씨 아래 여백을 남긴다. */
+  var PAD_STEP = 120, PAD_MAX_EXTRA = 480, padExtra = 0;
+  function padBaseHeight() {
+    var h = mainPad.canvas.getBoundingClientRect().height;
+    return Math.max(80, Math.round(h - padExtra));
+  }
+  function maxStrokeBottomY(pad) {
+    var maxY = 0;
+    pad.strokes.forEach(function (s) {
+      if (!s.points) return;
+      for (var i = 0; i < s.points.length; i++) if (s.points[i].y > maxY) maxY = s.points[i].y;
+    });
+    return maxY;
+  }
+  function updatePadSizeButtons() {
+    var t = $('hwPadTaller'), s = $('hwPadShorter');
+    if (t) t.disabled = padExtra >= PAD_MAX_EXTRA;
+    if (s) s.disabled = padExtra <= 0;
+  }
+  function applyPadExtra(next) {
+    padExtra = clamp(Math.round(next), 0, PAD_MAX_EXTRA);
+    mainPad.canvas.style.setProperty('--hw-extra', padExtra + 'px');
+    resizePad(mainPad);
+    updatePadSizeButtons();
+    updatePadBadge(mainPad);
+  }
+  function growPadIfStrokesClipped() {
+    var bottom = maxStrokeBottomY(mainPad);
+    var hNow = mainPad.canvas._cssH || 0;
+    if (!bottom || bottom + 12 <= hNow || padExtra >= PAD_MAX_EXTRA) return;
+    padExtra = Math.min(PAD_MAX_EXTRA, Math.ceil(padExtra + bottom + 12 - hNow));
+    mainPad.canvas.style.setProperty('--hw-extra', padExtra + 'px');
+    resizePad(mainPad);
+    updatePadSizeButtons();
+  }
+  $('hwPadTaller').addEventListener('click', function () {
+    if (padExtra >= PAD_MAX_EXTRA) return;
+    applyPadExtra(padExtra + PAD_STEP);
+  });
+  $('hwPadShorter').addEventListener('click', function () {
+    if (padExtra <= 0) return;
+    var base = padBaseHeight();
+    var next = Math.max(0, padExtra - PAD_STEP);
+    var targetH = base + next;
+    var needH = Math.ceil(maxStrokeBottomY(mainPad) + 16);
+    if (needH > targetH) {
+      if (needH >= base + padExtra) { toast('적어 둔 글씨 아래 공간은 더 줄일 수 없어요.'); return; }
+      next = Math.min(padExtra, Math.max(0, needH - base));
+    }
+    applyPadExtra(next);
+  });
+  updatePadSizeButtons();
+
   /* ── 도구 버튼 ── */
   $('hwGuideToggle').addEventListener('click', function () {
     guideOn = !guideOn;
@@ -1227,6 +1690,8 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   $('hwResetAll').addEventListener('click', function () {
     mainPad.strokes = []; mainPad.cur = null; mainPad.stylusVals = []; mainPad.widths = []; mainPad.pointerType = '';
     signPad.strokes = []; signPad.cur = null; signPad.stylusVals = []; signPad.widths = [];
+    writeSound.stop();
+    applyPadExtra(0);
     redrawPad(mainPad); redrawPad(signPad);
     updatePadBadge(mainPad); updatePadBadge(signPad); updateDeviceBadge();
     $('hwResult').hidden = true; $('hwResult').innerHTML = '';
@@ -3132,6 +3597,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     if (mainPad.cur || signPad.cur) { resizePending = true; return; }
     resizePending = false;
     var a = resizePad(mainPad);
+    if (a) growPadIfStrokesClipped();
     var b = resizePad(signPad);
     if (a || b) { updatePadBadge(mainPad); updatePadBadge(signPad); }
   }
