@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>글꼴만들기 — 123자로 한글 손글씨 .ttf 글꼴 만들기</title>
+<script>try{if(localStorage.getItem("singo.theme.v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<style>
+/* ── house look 기본값 ───────────────────────────────────────── */
+:root{
+  --ground: transparent; --card: #FFFFFF; --fill: #F2F8F5;
+  --seg: rgba(27,77,62,.08); --track: rgba(27,77,62,.12);
+  --text: #1A1A1A; --quiet: #4A4A4A; --faint: #7C8A84;
+  --key: #1B4D3E; --on-key: #FFFFFF;
+  --ok: #1F8F5C; --warn: #A6382B; --bad: #A6382B;
+  --guide: rgba(27,77,62,.20); --guide-solid: rgba(27,77,62,.40);
+  --radius: 14px;
+  --pad-inset: 14px;
+}
+html[data-theme="dark"]{
+  --ground: transparent; --card: #15231D; --fill: #1B3027;
+  --seg: rgba(255,255,255,.08); --track: rgba(255,255,255,.14);
+  --text: #E8F1EC; --quiet: #C6D5CD; --faint: #97AAA1;
+  --key: #8FE3BF; --on-key: #0D1F18;
+  --ok: #3ED598; --warn: #E5796A; --bad: #E5796A;
+  --guide: rgba(255,255,255,.20); --guide-solid: rgba(255,255,255,.40);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{
+  background:var(--ground); color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size:15px; line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom));
+}
+.wrap{width:100%; max-width:920px; margin:0 auto; padding:0 16px}
+h1,h2,h3,p,ol,ul{margin:0}
+button{font:inherit; color:inherit; -webkit-appearance:none; appearance:none; border:0; background:none; cursor:pointer; padding:0}
+a{color:inherit}
+.glyph{display:inline-block; vertical-align:-4px; flex:0 0 auto; width:20px; height:20px}
+.sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+button:focus-visible, a:focus-visible{outline:2px solid var(--key); outline-offset:2px}
+
+/* header */
+.hero{padding:calc(20px + env(safe-area-inset-top)) 0 2px}
+h1{font-size:26px; line-height:1.14; font-weight:800; letter-spacing:-.03em}
+.sub{margin:7px 0 0; font-size:13.5px; line-height:1.62; color:var(--quiet)}
+.sub b{color:var(--text); font-weight:650}
+
+/* tabs */
+.tabs{position:sticky; top:0; z-index:30; background:var(--ground); margin:0 -16px; padding:10px 16px 8px}
+.seg{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px; background:var(--seg); border-radius:999px; padding:4px}
+.tab{min-height:44px; border-radius:999px; font-size:13.5px; font-weight:650; letter-spacing:-.01em; color:var(--quiet);
+  display:flex; align-items:center; justify-content:center; white-space:nowrap; padding:0 4px;
+  transition:transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected="true"]{background:var(--key); color:var(--on-key)}
+
+/* surfaces */
+.card{background:var(--card); border-radius:var(--radius); padding:14px; margin:12px 0 0; scroll-margin-top:76px}
+#fontResult{scroll-margin-top:76px}
+.card h2{font-size:16px; font-weight:750; letter-spacing:-.02em; line-height:1.3}
+.cap{font-size:12.5px; line-height:1.6; color:var(--quiet); margin:8px 0 0}
+.body{font-size:13.5px; line-height:1.65; margin:8px 0 0}
+
+/* progress */
+.prog{margin:14px 2px 0}
+.prog-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.prog-num b{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.1}
+.prog-num span{font-size:14px; color:var(--quiet); font-weight:600}
+.prog-note{font-size:12.5px; color:var(--quiet); text-align:right}
+.bar{height:6px; border-radius:99px; background:var(--track); overflow:hidden; margin:8px 0 0}
+.bar i{display:block; height:100%; width:0; border-radius:99px; background:var(--key); transition:width .25s ease-out}
+
+/* buttons & fields */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:0 14px;
+  border-radius:12px; background:var(--fill); color:var(--text); font-size:13.5px; font-weight:650; letter-spacing:-.01em;
+  text-decoration:none; transition:transform 120ms ease-out, opacity 140ms ease-out}
+.btn:active{transform:scale(.97)}
+.btn.key{background:var(--key); color:var(--on-key)}
+.btn.big{width:100%; min-height:52px; border-radius:14px; font-size:15.5px; font-weight:700; margin:10px 0 0}
+.btn.big2{width:100%; min-height:48px; border-radius:14px; font-size:14px; margin:8px 0 0}
+.btn.quietish{background:none; color:var(--quiet); padding:0 10px; font-weight:600}
+.btn.danger{background:var(--bad); color:#FFFFFF}
+html[data-theme="dark"] .btn.danger{color:#111214}
+html{background:transparent;}
+html[data-theme="dark"]{color-scheme:dark;}
+.btn[disabled]{opacity:.4}
+.btn .glyph{width:18px; height:18px}
+.chip{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 13px; border-radius:999px;
+  background:var(--fill); color:var(--text); font-size:13px; font-weight:600; letter-spacing:-.01em;
+  transition:transform 120ms ease-out}
+.chip:active{transform:scale(.97)}
+.chips{display:flex; gap:7px; flex-wrap:wrap; margin:10px 0 0; min-width:0}
+.lbl{display:block; font-size:12.5px; font-weight:650; color:var(--quiet); margin:12px 0 6px}
+.input{display:block; width:100%; height:48px; padding:0 14px; border:0; border-radius:12px; background:var(--fill);
+  color:var(--text); font:inherit; font-size:16px; outline:none; -webkit-appearance:none; appearance:none}
+.input:focus{box-shadow:inset 0 0 0 2px var(--key)}
+.input::placeholder{color:var(--faint)}
+.note{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--fill); font-size:12.5px; line-height:1.6; color:var(--text)}
+.note.warn{color:var(--warn); font-weight:600}
+
+/* write tab */
+.editor{padding:12px; scroll-margin-top:76px}
+.ed-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.iconbtn{width:44px; height:44px; border-radius:12px; background:var(--fill); color:var(--text);
+  display:flex; align-items:center; justify-content:center; flex:0 0 auto; transition:transform 120ms ease-out}
+.iconbtn:active{transform:scale(.94)}
+.ed-title{flex:1 1 auto; min-width:0; text-align:center}
+.ed-char{font-size:32px; font-weight:800; line-height:1.1; letter-spacing:-.02em}
+.ed-meta{font-size:12px; color:var(--quiet); margin-top:2px}
+.pad-wrap{width:100%; max-width:470px; margin:0 auto; padding:0 var(--pad-inset);
+  touch-action:none; overscroll-behavior:none; user-select:none; -webkit-user-select:none}
+#pad{display:block; width:100%; height:auto; border-radius:14px; background:var(--fill);
+  touch-action:none; overscroll-behavior:none;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:crosshair}
+.tools{display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin:10px auto 0; max-width:470px;
+  padding:0 var(--pad-inset)}
+.tool{min-height:44px; border-radius:12px; background:var(--fill); color:var(--text); font-size:13.5px; font-weight:650;
+  display:flex; align-items:center; justify-content:center; transition:transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out}
+.tool:active{transform:scale(.97)}
+.tool[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.ed-actions{display:flex; gap:6px; margin:8px auto 0; max-width:470px; align-items:stretch;
+  padding:0 var(--pad-inset)}
+.ed-actions .btn{flex:1 1 0; min-width:0; padding:0 6px; gap:5px; font-size:13px}
+.ed-actions .btn .glyph{width:17px; height:17px}
+.ed-actions .btn.quietish{flex:0 0 auto; padding:0 12px}
+.confirm{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:8px auto 0; max-width:470px;
+  width:calc(100% - var(--pad-inset) * 2);
+  background:var(--fill); border-radius:12px; padding:10px 12px; font-size:12.5px; line-height:1.5; color:var(--text)}
+.confirm span{flex:1 1 100%}
+.hint{font-size:12.5px; line-height:1.6; color:var(--quiet); margin:10px 2px 0; text-align:center}
+
+/* cell grid */
+.grid-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 2px 2px}
+.grid-sec{margin-top:14px}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 2px 6px}
+.sec-title{font-size:13px; font-weight:700; letter-spacing:-.01em}
+.sec-count{font-size:12px; color:var(--quiet)}
+.cells{display:grid; grid-template-columns:repeat(auto-fill, minmax(44px, 1fr)); gap:4px}
+.cell{position:relative; aspect-ratio:1/1; min-height:44px; border-radius:12px; background:var(--fill); color:var(--text);
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+  transition:transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out}
+.cell:active{transform:scale(.95)}
+.cell .ch{position:absolute; left:5px; top:3px; font-size:11px; line-height:1.25; color:var(--quiet); font-weight:650; z-index:2; pointer-events:none}
+.cell canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.cell .dot{position:absolute; right:5px; top:5px; width:6px; height:6px; border-radius:50%; background:var(--ok); z-index:2; display:none; pointer-events:none}
+.cell.done .dot{display:block}
+.cell.sel{background:var(--key); color:var(--on-key)}
+.cell.sel .ch{color:var(--on-key); opacity:.78}
+.cell.sel .dot{display:none}
+@media (min-width:820px){
+  .write-grid{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:12px; align-items:start}
+  .write-grid .gridcard{margin-top:12px}
+}
+
+/* photo tab */
+.steps{margin:10px 0 0; padding-left:20px}
+.steps li{font-size:13.5px; line-height:1.65; margin:5px 0}
+.steps li b{font-weight:700}
+.steps .quiet{color:var(--quiet)}
+.photo-frame{margin:10px 0 0; border-radius:14px; background:var(--fill); padding:6px; overflow:hidden}
+.photo-frame canvas{display:block; width:100%; height:auto; max-height:60vh; object-fit:contain; border-radius:10px; background:var(--fill)}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0}
+.tag{display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:0 10px; border-radius:999px; background:var(--fill);
+  font-size:12.5px; font-weight:600; color:var(--text)}
+.tag i{width:7px; height:7px; border-radius:50%; background:var(--quiet); flex:0 0 auto}
+.tag.ok i{background:var(--ok)} .tag.warn i{background:var(--warn)} .tag.bad i{background:var(--bad)}
+.warnline{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--fill); font-size:12.5px; line-height:1.6; font-weight:600; color:var(--warn)}
+.res-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.errcard .err-title{display:flex; gap:8px; align-items:flex-start; font-size:14px; font-weight:650; line-height:1.5}
+.errcard .err-title .glyph{color:var(--bad); margin-top:1px}
+.stack{margin-top:2px}
+
+/* template tab */
+.tpl-frame{margin:10px auto 0; border-radius:14px; overflow:hidden; background:#FFFFFF; max-width:430px}
+.tpl-frame img{display:block; width:100%; height:auto}
+
+/* font tab */
+.res-stats{margin:8px 0 0; font-size:13px; line-height:1.6; color:var(--quiet)}
+.res-stats b{color:var(--text); font-weight:700}
+.pv-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.seg.sm{display:inline-grid; grid-template-columns:repeat(3, auto); width:auto; gap:2px; padding:3px}
+.seg.sm button{min-height:44px; padding:0 12px; border-radius:999px; font-size:12.5px; font-weight:650; color:var(--quiet);
+  display:flex; align-items:center; justify-content:center; transition:transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out}
+.seg.sm button:active{transform:scale(.96)}
+.seg.sm button[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.pv-box{margin:10px 0 0; background:var(--fill); border-radius:12px; padding:16px 14px; min-height:92px; overflow:hidden}
+.pv-text{margin:0; font-family:"HWPreview", Pretendard, system-ui, sans-serif; font-size:28px; line-height:1.55;
+  white-space:pre-wrap; word-break:keep-all; overflow-wrap:break-word; color:var(--text)}
+
+/* toast */
+.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+  max-width:calc(100vw - 32px); background:var(--key); color:var(--on-key); padding:11px 16px; border-radius:999px;
+  font-size:13px; font-weight:600; z-index:90; box-shadow:0 8px 28px rgb(0 0 0 / .18); text-align:center}
+
+/* ── singo.kr /handwriting/ 글꼴만들기 탭 내장용 (v3.37) ── */
+body{background:transparent; font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif; font-size:14px; padding-bottom:0;}
+.wrap{max-width:none; padding:0;}
+.hero{padding:0 2px 2px;}
+.hero h2{margin:0; font-size:14.5px; font-weight:700; letter-spacing:-.3px; color:var(--text); line-height:1.45; word-break:keep-all;}
+.hero .sub{margin:4px 0 0; font-size:12px; line-height:1.6; color:var(--quiet);}
+.tabs{position:static; margin:10px 0 0; padding:0; background:transparent;}
+.card{border:1px solid var(--line); border-radius:14px;}
+.input{height:30px; min-height:30px; padding:0 10px; font-size:13px; border-radius:9px;}
+.cap a{text-decoration:underline;}
+</style>
+<style id="hwFontFace"></style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"></path></symbol>
+    <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"></path></symbol>
+    <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 12a7.2 7.2 0 1 0 2.1-5.1"></path><path d="M4.8 4.8v4.2h4.2"></path></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 7.2h14.4"></path><path d="M9.4 7.2V4.9h5.2v2.3"></path><path d="M6.9 7.2 7.9 19.1h8.2l1-11.9"></path></symbol>
+    <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"></path><path d="M7.8 10.8 12 15l4.2-4.2"></path><path d="M5 19.2h14"></path></symbol>
+    <symbol id="glyph-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.4h3.1l1.4-2.3h6l1.4 2.3h3.1v10.1h-15z"></path><circle cx="12" cy="13.4" r="3.1"></circle></symbol>
+    <symbol id="glyph-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2.6"></rect><circle cx="9" cy="10" r="1.4"></circle><path d="M5 17.2l4.6-4.5 3.4 3.3 2.6-2.4 4.4 4.1"></path></symbol>
+    <symbol id="glyph-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"></circle><path d="M12 7.6v5.2"></path><path d="M12 16.1h.01"></path></symbol>
+    <symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"></circle><path d="M12 11v5.4"></path><path d="M12 8.1h.01"></path></symbol>
+    <symbol id="glyph-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1.6-5.2L16.4 4l3.6 3.6L10.2 17.4 5 19z"></path><path d="M14.5 6l3.5 3.5"></path></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="hero">
+    <h2>123자를 쓰면 한글 11,172자가 담긴 <b>.ttf</b> 글꼴이 됩니다</h2>
+    <p class="sub">화면에 직접 쓰거나, 종이에 쓴 사진을 올려 보세요. 입력한 필기와 사진은 이 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+  </header>
+
+  <nav class="tabs" aria-label="화면 고르기">
+    <div class="seg" role="tablist">
+      <button type="button" class="tab" role="tab" id="tab-write" aria-controls="p-write" aria-selected="true" data-tab="write">쓰기</button>
+      <button type="button" class="tab" role="tab" id="tab-photo" aria-controls="p-photo" aria-selected="false" data-tab="photo">사진 변환</button>
+      <button type="button" class="tab" role="tab" id="tab-template" aria-controls="p-template" aria-selected="false" data-tab="template">템플릿</button>
+      <button type="button" class="tab" role="tab" id="tab-font" aria-controls="p-font" aria-selected="false" data-tab="font">글꼴</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ① 화면에서 쓰기 -->
+    <section class="panel" id="p-write" role="tabpanel" aria-labelledby="tab-write">
+      <div class="prog">
+        <div class="prog-row">
+          <div class="prog-num"><b id="doneN">0</b><span> / 123자</span></div>
+          <span class="prog-note" id="progNote">쓴 칸은 채워집니다</span>
+        </div>
+        <div class="bar" id="progBarWrap" role="progressbar" aria-valuemin="0" aria-valuemax="123" aria-valuenow="0"><i id="progBar"></i></div>
+      </div>
+      <div class="write-grid">
+        <div class="card editor" id="editor">
+          <div class="ed-head">
+            <button type="button" class="iconbtn" id="btnPrev" aria-label="이전 글자"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
+            <div class="ed-title">
+              <div class="ed-char" id="curChar">ㄱ</div>
+              <div class="ed-meta" id="curMeta">초성 1/19</div>
+            </div>
+            <button type="button" class="iconbtn" id="btnNext" aria-label="다음 글자"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+          </div>
+          <div class="pad-wrap">
+            <canvas id="pad" width="768" height="768" aria-label="글자를 쓰는 칸"></canvas>
+          </div>
+          <div class="tools" id="toolBar" role="group" aria-label="필기도구"></div>
+          <div class="ed-actions">
+            <button type="button" class="btn" id="btnUndo"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg><span>되돌리기</span></button>
+            <button type="button" class="btn" id="btnClearCell"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg><span>칸 비우기</span></button>
+            <button type="button" class="btn quietish" id="btnClearAll">전체 비우기</button>
+          </div>
+          <div class="confirm" id="confirmBar" hidden>
+            <span>쓴 글자와 사진에서 가져온 글자를 모두 지웁니다.</span>
+            <button type="button" class="btn danger" id="btnConfirmYes">지우기</button>
+            <button type="button" class="btn" id="btnConfirmNo">취소</button>
+          </div>
+          <p class="hint" id="padHint"></p>
+        </div>
+
+        <div class="card gridcard">
+          <div class="grid-head"><h2>글자 고르기</h2><span class="sec-count" id="gridNote">123칸</span></div>
+          <div id="cellGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 종이 사진 변환 -->
+    <section class="panel" id="p-photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+      <div class="card">
+        <h2>종이에 쓴 사진을 올려 주세요</h2>
+        <ol class="steps">
+          <li><b>템플릿 인쇄</b> 템플릿 탭에서 A4 PDF를 저장해 인쇄합니다. <span class="quiet">A4 · 여백 없음 · 배경 그래픽 켜기</span></li>
+          <li><b>만년필로 쓰기</b> 123칸에 글자를 씁니다.</li>
+          <li><b>촬영</b> 네 모서리 검은 마커가 모두 보이게, 위에서 수평으로 찍습니다.</li>
+        </ol>
+        <input type="file" id="photoInput" accept="image/*" class="sr-only">
+        <label for="photoInput" class="btn key big" id="photoPickLabel"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg><span>사진 고르기 · 촬영</span></label>
+        <p class="cap" id="photoStatus">사진을 고르면 4모서리 마커로 정렬하고 123칸을 자동으로 찾습니다.</p>
+      </div>
+
+      <div class="card" id="photoResultCard" hidden>
+        <div class="res-head">
+          <h2>사진에서 찾은 123칸</h2>
+          <button type="button" class="chip" id="btnOverlayToggle" aria-pressed="true">정렬 격자</button>
+        </div>
+        <div class="tags" id="photoTags"></div>
+        <div class="photo-frame"><canvas id="photoPreview"></canvas></div>
+        <p class="cap" id="photoLegend">빨간 원은 네 모서리 마커, 빨간 격자는 사진에서 찾은 123칸입니다.</p>
+        <p class="warnline" id="photoEmpty" hidden></p>
+        <div class="stack">
+          <button type="button" class="btn key big" id="btnPhotoBuild">이 글자들로 글꼴 만들기</button>
+          <button type="button" class="btn big2" id="btnPhotoToWrite">쓰기 화면에서 다듬기</button>
+        </div>
+      </div>
+
+      <div class="card errcard" id="photoErrCard" hidden>
+        <p class="err-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg><span id="photoErrText"></span></p>
+        <p class="cap">검은 사각형 마커 4개가 모두 보이게, 종이를 평평하게 놓고 위에서 수평으로 다시 찍어 주세요.</p>
+      </div>
+    </section>
+
+    <!-- ④ A4 템플릿 -->
+    <section class="panel" id="p-template" role="tabpanel" aria-labelledby="tab-template" hidden>
+      <div class="card">
+        <h2>A4 종이 템플릿</h2>
+        <p class="body">A4 한 장에 123칸과 네 모서리 검은 마커가 들어 있습니다. 인쇄해 만년필로 쓴 뒤 사진을 올리면 글자만 자동으로 추출됩니다.</p>
+        <ol class="steps">
+          <li><b>PDF 저장·인쇄</b> 아래 버튼으로 PDF를 저장해 인쇄합니다. 인쇄 설정은 A4 · 여백 없음 · 배경 그래픽 켜기.</li>
+          <li><b>쓰기</b> 자모는 칸 가운데에 크게 한 번씩, 영문·숫자·문장부호는 연한 파란 가이드선(대문자 높이 · x높이 · 기준선)에 맞춰 씁니다.</li>
+          <li><b>촬영</b> 네 모서리 검은 마커가 모두 보이게, 위에서 수평으로 찍어 사진 변환 탭에서 올립니다.</li>
+        </ol>
+        <a class="btn key big" id="btnTemplatePdf" href="template_a4.pdf" download="글꼴만들기_A4_템플릿.pdf" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>A4 템플릿 PDF 저장</span></a>
+        <p class="cap">저장한 PDF를 열어 인쇄하거나, 휴대폰 인쇄 메뉴로 보내세요. · <a href="template_a4.pdf" target="_blank" rel="noopener" style="text-decoration:underline">PDF 새 창에서 열기</a></p>
+      </div>
+      <div class="card">
+        <h2>템플릿 미리보기</h2>
+        <div class="tpl-frame"><img src="template_a4.svg" alt="A4 종이 템플릿 미리보기" loading="lazy"></div>
+        <p class="cap">연한 파랑 가이드선·글자 라벨·검은 마커는 사진에서 자동으로 지워지고 글자만 추출됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ③ 글꼴 만들기 -->
+    <section class="panel" id="p-font" role="tabpanel" aria-labelledby="tab-font" hidden>
+      <div class="card">
+        <h2>글꼴 이름</h2>
+        <label class="lbl" for="familyName">내려받을 .ttf에 들어갈 이름</label>
+        <input class="input" id="familyName" value="내 손글씨" maxlength="30" autocomplete="off" spellcheck="false" placeholder="예: 내 손글씨">
+        <p class="cap" id="fontReady">지금 0 / 123자 준비됨</p>
+        <button type="button" class="btn key big" id="btnBuild"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg><span id="btnBuildLabel">글꼴 만들기 (.ttf)</span></button>
+        <div class="note" id="buildNote" hidden></div>
+      </div>
+
+      <div id="fontResult" hidden>
+        <div class="card">
+          <h2>글꼴이 완성되었습니다</h2>
+          <p class="res-stats" id="resStats"></p>
+          <a class="btn key big" id="btnDownload" download="내 손글씨.ttf"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span>내 글꼴 .ttf 내려받기</span></a>
+          <p class="cap">설치 — 윈도우: 파일 우클릭 → 설치 · 맥: 서체 관리자에 추가 · 안드로이드: 글꼴 설정에서 선택</p>
+        </div>
+        <div class="card">
+          <div class="pv-head">
+            <h2>미리보기</h2>
+            <div class="seg sm" id="sizeSeg" role="group" aria-label="미리보기 글자 크기">
+              <button type="button" data-size="20" aria-pressed="false">작게</button>
+              <button type="button" data-size="28" aria-pressed="true">보통</button>
+              <button type="button" data-size="38" aria-pressed="false">크게</button>
+            </div>
+          </div>
+          <div class="pv-box"><p class="pv-text" id="pvText" lang="ko">가나다라마바사 대한민국 만세 1234 ABC</p></div>
+          <label class="lbl" for="previewInput">미리 볼 문장</label>
+          <input class="input" id="previewInput" value="가나다라마바사 대한민국 만세 1234 ABC" maxlength="120" autocomplete="off">
+          <div class="chips" id="pvChips" role="group" aria-label="문장 예시">
+            <button type="button" class="chip" data-text="가나다라마바사">가나다라마바사</button>
+            <button type="button" class="chip" data-text="대한민국 만세">대한민국 만세</button>
+            <button type="button" class="chip" data-text="다람쥐 헌 쳇바퀴에 타고파">다람쥐 헌 쳇바퀴</button>
+            <button type="button" class="chip" data-text="ABC abc 123">ABC abc 123</button>
+            <button type="button" class="chip" data-text="값앉않닭 · 과괘괴뭐">값앉않닭 · 과괘괴뭐</button>
+          </div>
+          <p class="cap">방금 만든 .ttf를 @font-face로 불러와 바로 그린 미리보기입니다. 문장을 고치면 바로 바뀝니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="engine/vector_trace.js"></script>
+<script src="engine/ttf_builder.js"></script>
+<script src="engine/font_engine.js"></script>
+<script src="engine/photo_import.js"></script>
+<script src="engine/stroke_tools.js"></script>
+<script src="template_meta.js"></script>
+<script src="app.js"></script>
+<script>
+/* singo.kr 글꼴만들기 탭(iframe)과 높이·테마를 맞춘다 */
+(function () {
+  function sendHeight() {
+    try {
+      if (window.parent === window) return;
+      var h = Math.max(420, Math.ceil(document.documentElement.getBoundingClientRect().height));
+      window.parent.postMessage({ type: 'hw-font-height', height: h }, location.origin);
+    } catch (e) {}
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) { try { new ResizeObserver(sendHeight).observe(document.documentElement); } catch (e) {} }
+  if (window.MutationObserver) { try { new MutationObserver(sendHeight).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] }); } catch (e) {} }
+  setTimeout(sendHeight, 300); setTimeout(sendHeight, 1200);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    try { if (window.HWApp && window.HWApp.refresh) window.HWApp.refresh(); } catch (e) {}
+  }
+  try {
+    var p = window.parent;
+    if (p && p !== window && p.document && p.document.documentElement) {
+      var sync = function () { applyTheme(p.document.documentElement.getAttribute('data-theme')); };
+      sync();
+      new p.MutationObserver(sync).observe(p.document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

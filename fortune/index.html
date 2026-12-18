@@ -98,29 +98,31 @@ header {
 .hero h1 em { font-style: normal; color: #F3DDB0; }
 
 /* ── 탭 ── */
+/* ── 두 번째 메뉴 줄(탭 바) — 전 페이지 공통 규격 (v3.37): 높이 38px · 글자 13px(모바일 12px) · 아이콘 15px(모바일 13px) ── */
 .tabs-wrap {
   position: sticky; top: 54px; z-index: 90; background: var(--surface);
   border-bottom: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,.04);
 }
 .tabs {
   max-width: 1100px; margin: 0 auto; padding: 0 10px;
-  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  display: flex; align-items: stretch; gap: 2px; overflow-x: auto; scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
-  flex: 0 0 auto; background: none; border: none; cursor: pointer;
-  padding: 9px 12px 8px; font-size: 13px; font-weight: 500; color: var(--text-muted);
-  border-bottom: 3px solid transparent; white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 5px;
+  flex: 0 0 auto; height: 38px; min-height: 38px; box-sizing: border-box;
+  background: none; border: none; cursor: pointer;
+  padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted);
+  border-bottom: 3px solid transparent; white-space: nowrap; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
 }
-.tab i { font-size: 15px; }
+.tab i { font-size: 15px; line-height: 1; }
 .tab .t-short { display: none; }
 .tab.on { color: var(--green-ink); border-bottom-color: var(--accent); font-weight: 700; }
 .tab:hover { color: var(--green-ink); }
 
 /* ── 본문 ── */
-main { max-width: 1100px; margin: 0 auto; padding: 9px 16px 72px; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 60px; }
 #sajuResult, #tjResult, #ghResult, #gdResult { scroll-margin-top: 116px; }
 .card { scroll-margin-top: 116px; }
 .panel { display: none; }
@@ -681,7 +683,7 @@ footer a { color: rgba(255,255,255,.85); }
   .logo { font-size: 16px; }
   .logo small { display: none; }
   .tabs-wrap { top: 50px; }
-  main { padding: 5px 12px 56px; }
+  main { padding: 6px 12px 56px; }
   .card { padding: 12px; border-radius: 12px; }
   .card h2 { font-size: 15px; margin-bottom: 2px; }
   .card > .hint { font-size: 11.5px; line-height: 1.55; margin-bottom: 8px; }
@@ -691,9 +693,10 @@ footer a { color: rgba(255,255,255,.85); }
   .hanja { font-size: 23px; }
   .pillars { gap: 5px; }
   .pillar { padding: 8px 3px 10px; }
-  .tabs { padding: 0 6px; gap: 0; }
-  .tab { flex: 1 1 0; min-width: 0; justify-content: center; padding: 7px 3px 6px; font-size: 12.5px; gap: 4px; }
-  .tab i { font-size: 13.5px; }
+  /* 두 번째 메뉴 줄 — 모바일 공통 규격: 높이 38px · 글자 12px · 아이콘 13px, 한 줄 유지 */
+  .tabs { padding: 0 4px; gap: 0; justify-content: space-between; }
+  .tab { flex: 0 1 auto; min-width: 0; padding: 0 3px; font-size: 12px; gap: 3px; letter-spacing: -.2px; }
+  .tab i { font-size: 13px; }
   .zsign-grid { grid-template-columns: repeat(4, 1fr); }
   .person { padding: 10px; }
   .person h3 { margin-bottom: 6px; }
@@ -710,15 +713,6 @@ footer a { color: rgba(255,255,255,.85); }
   .mline { grid-template-columns: 46px 1fr; row-gap: 2px; }
   .mline .kw { grid-column: 1 / -1; }
   .dw { flex-basis: 84px; }
-  /* 360~390px: 6개 탭을 아이콘 위·짧은 이름으로 한눈에 (잘림 없음) */
-  .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; padding: 0 4px; overflow: visible; }
-  .tab {
-    flex-direction: column; align-items: center; justify-content: flex-start; min-width: 0;
-    padding: 6px 0 5px; font-size: 11px; gap: 1px; line-height: 1.25; text-align: center;
-  }
-  .tab i { font-size: 15px; }
-  .tab .t-long { display: none; }
-  .tab .t-short { display: inline; }
   .tarot-cards { gap: 7px; }
   .tcard { width: 92px; height: 138px; }
   .tarot-cards.one .tcard { width: 132px; height: 198px; }
@@ -794,7 +788,7 @@ footer a { color: rgba(255,255,255,.85); }
       <a class="nav-btn" href="/"><i class="ti ti-alert-circle" aria-hidden="true"></i>신고/민원</a>
       <a class="nav-btn" href="/info/"><i class="ti ti-search" aria-hidden="true"></i>정보검색</a>
       <a class="nav-btn" href="/life/" title="생활도구 18가지"><span class="emoji" aria-hidden="true">🧰</span>생활도구</a>
-      <a class="nav-btn" href="/handwriting/" title="글씨 체험 분석 · 필적학 아카이브"><span class="emoji" aria-hidden="true">✍️</span>글씨심리</a>
+      <a class="nav-btn" href="/handwriting/" title="손글씨 분석 · 손글씨 자가진단 · 필적학 자료 · 글꼴만들기"><span class="emoji" aria-hidden="true">✍️</span>손글씨</a>
       <a class="nav-btn" href="/pen-ink/" title="만년필 · 잉크 도감"><span class="emoji" aria-hidden="true">🖋️</span>만년필 도감</a>
       <a class="nav-btn active" href="/fortune/" aria-current="page" title="운세보기 · 사주 · 타로 · 별자리"><span class="emoji" aria-hidden="true">🔮</span>운세보기</a>
     </nav>

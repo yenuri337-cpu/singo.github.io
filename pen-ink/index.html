@@ -61,16 +61,30 @@ button, select, input, textarea { font-family: inherit; font-size: inherit; }
 :focus-visible { outline: 3px solid #7FD4AC; outline-offset: 2px; }
 
 /* ── 탭 ── */
-.tabs-wrap { position: sticky; top: 54px; z-index: 90; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,.04); }
-.tabs { max-width: 1100px; margin: 0 auto; padding: 0 10px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+/* ── 두 번째 메뉴 줄(탭 바) — 전 페이지 공통 규격 (v3.37): 높이 38px · 글자 13px(모바일 12px) · 아이콘 15px(모바일 13px) ── */
+.tabs-wrap {
+  position: sticky; top: 54px; z-index: 90; background: var(--surface);
+  border-bottom: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.tabs {
+  max-width: 1100px; margin: 0 auto; padding: 0 10px;
+  display: flex; align-items: stretch; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
 .tabs::-webkit-scrollbar { display: none; }
-.tab { flex: 0 0 auto; background: none; border: none; cursor: pointer; padding: 9px 14px 8px; font-size: 13px; font-weight: 500; color: var(--text-muted); border-bottom: 3px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
-.tab i { font-size: 15px; }
+.tab {
+  flex: 0 0 auto; height: 38px; min-height: 38px; box-sizing: border-box;
+  background: none; border: none; cursor: pointer;
+  padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted);
+  border-bottom: 3px solid transparent; white-space: nowrap; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+}
+.tab i { font-size: 15px; line-height: 1; }
 .tab .t-short { display: none; }
 .tab.on { color: var(--green-ink); border-bottom-color: var(--accent); font-weight: 700; }
 .tab:hover { color: var(--green-ink); }
 
-main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 60px; }
 .panel { display: none; }
 .panel.on { display: block; }
 
@@ -565,6 +579,10 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
 @media (max-width: 860px) {
   .tabs-wrap { top: 50px; }
   main { padding: 6px 12px 56px; }
+  /* 두 번째 메뉴 줄 — 모바일 공통 규격: 높이 38px · 글자 12px · 아이콘 13px, 한 줄 유지 */
+  .tabs { padding: 0 4px; gap: 0; justify-content: space-between; }
+  .tab { flex: 0 1 auto; min-width: 0; padding: 0 3px; font-size: 12px; gap: 3px; letter-spacing: -.2px; }
+  .tab i { font-size: 13px; }
   .card { padding: 12px; border-radius: 12px; }
   .card h2 { font-size: 15px; }
   .pk-tools-grid { grid-template-columns: minmax(0, 1fr); }
@@ -572,7 +590,6 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   .pk-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .tab { padding: 9px 9px 8px; font-size: 12px; gap: 4px; }
   .tab .t-long { display: none; }
   .tab .t-short { display: inline; }
   .pk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
@@ -613,17 +630,9 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   .pk-tl-controls .pk-count { margin-left: 0; }
   .pk-jump-btn { font-size: 10.5px; padding: 3px 6px; }
 }
-@media (max-width: 560px) {
-  /* 5개 탭(도감·연대기·잉크·펜촉·파카 제조일 판별·보관함)이 360px에서도 한 줄에 들어가게 (v3.36) */
-  .tabs { padding: 0 4px; gap: 0; }
-  .tab { padding: 10px 5px 9px; font-size: 11.5px; gap: 3px; }
-  .tab i { font-size: 13px; }
-}
 @media (max-width: 430px) {
   .card { padding: 11px; }
   .pk-grid { gap: 6px; }
-  .tab { padding: 10px 4px 9px; font-size: 10.5px; gap: 2px; letter-spacing: -.3px; }
-  .tab i { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print { .site-head, .tabs-wrap, .hero, .site-foot, .actions, .pk-search-row, .pk-filters { display: none !important; } }
@@ -643,7 +652,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
       <a class="nav-btn" href="/"><i class="ti ti-alert-circle" aria-hidden="true"></i>신고/민원</a>
       <a class="nav-btn" href="/info/"><i class="ti ti-search" aria-hidden="true"></i>정보검색</a>
       <a class="nav-btn" href="/life/" title="생활도구 18가지"><span class="emoji" aria-hidden="true">🧰</span>생활도구</a>
-      <a class="nav-btn" href="/handwriting/" title="글씨 체험 분석 · 필적학 아카이브"><span class="emoji" aria-hidden="true">✍️</span>글씨심리</a>
+      <a class="nav-btn" href="/handwriting/" title="손글씨 분석 · 손글씨 자가진단 · 필적학 자료 · 글꼴만들기"><span class="emoji" aria-hidden="true">✍️</span>손글씨</a>
       <a class="nav-btn active" href="/pen-ink/" aria-current="page" title="만년필 · 잉크 도감"><span class="emoji" aria-hidden="true">🖋️</span>만년필 도감</a>
       <a class="nav-btn" href="/fortune/" title="운세보기 · 사주 · 타로 · 별자리"><span class="emoji" aria-hidden="true">🔮</span>운세보기</a>
     </nav>
