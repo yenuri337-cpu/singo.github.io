@@ -609,14 +609,22 @@
     if (searchCbs.indexOf(cb) < 0) searchCbs.push(cb);
     if (searchLoading) return;
     searchLoading = true;
-    fetch('/data.json', { cache: 'force-cache' })
+    fetch('/data.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { searchData = d; })
       .catch(function () { searchData = { items: [] }; })
       .then(function () {
         searchLoading = false;
+        updateSearchSub(searchData);
         searchCbs.splice(0).forEach(function (f) { f(searchData); });
       });
+  }
+  function updateSearchSub(data) {
+    var sub = document.getElementById('sgSearchSub');
+    var items = (data && data.items) || [];
+    if (!sub || !items.length) return;
+    var info = items.filter(function (d) { return d.menu === '정보검색'; }).length;
+    sub.textContent = '기관 ' + items.length + '곳 · 정보검색 ' + info + '곳 · 생활도구 18가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.';
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[\s·\-_.,()[\]{}'"~!?/\\:+]/g, ''); }
   function searchAll(q) {
@@ -646,7 +654,7 @@
     m.innerHTML =
       '<div class="sg-card" style="max-width:560px">' +
         '<div class="sg-head"><div><div class="sg-title" id="sgSearchTitle">사이트 통합 검색</div>' +
-        '<div class="sg-sub">기관 93곳 · 정보검색 17곳 · 생활도구 18가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
+        '<div class="sg-sub" id="sgSearchSub">기관 166곳 · 정보검색 17곳 · 생활도구 18가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
         '<button type="button" class="sg-close" data-sg-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
         '<label class="sg-label" for="sgSearchInput" style="margin-top:2px">무엇을 찾으시나요?</label>' +
         '<input class="sg-input" id="sgSearchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 먹튀, 임금체불, 연차, 내용증명, 전세, 스미싱">' +
