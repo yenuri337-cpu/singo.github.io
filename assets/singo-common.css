@@ -735,6 +735,62 @@ html.bigtext .site-head .nav-btn { font-size: 11.5px; }
 }
 
 /* ─────────────────────────────────────────────────────────────
+   모바일 2줄 상단 헤더 (2026-12-18 v3.31)
+   - 1줄: singo.kr 로고 + 유틸 아이콘(오른쪽)  ← singo-common.js 가 .util-right 를 .hi 안으로 옮긴다
+   - 2줄: 6개 메뉴
+   - 6개 메뉴 페이지는 선택된 메뉴가 이미 강조되므로 중복 제목 밴드(.hero)를 숨기고,
+     메뉴에 없는 약관·개인정보 문서만 콤팩트한 1줄 제목(.hero-doc)을 남긴다.
+   - 메인의 긴급 연결은 빠른 찾기 카드 머리줄 오른쪽으로 들어간다(JS 이동)
+   ───────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .hero { display: none; }
+  .hero.hero-doc { display: flex; min-height: 0; padding: 5px 14px; }
+  .hero.hero-doc h1 { font-size: 15px; }
+
+  /* 아이콘을 머리로 옮긴 뒤에는 빈 유틸 줄을 남기지 않는다 (JS 없이 열면 기존 줄 그대로) */
+  html.sg-hdr-util .util-wrap { display: none; }
+
+  .site-head .hi > .util-right {
+    order: 2; margin-left: auto; flex: 0 0 auto;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .site-head .hi > .util-right .ubin {
+    padding: 5px 7px; border-radius: 999px;
+    background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28); color: #fff;
+  }
+  .site-head .hi > .util-right .ubin:hover,
+  .site-head .hi > .util-right .ubin:focus-visible {
+    background: rgba(255, 255, 255, .28); border-color: rgba(255, 255, 255, .55); color: #fff;
+  }
+  .site-head .hi > .util-right .ubin[aria-pressed="true"] {
+    background: #27AE72; border-color: #27AE72; color: #fff;
+  }
+  .site-head .hi > .util-right .ub-fraud {
+    background: rgba(255, 200, 182, .22); border-color: rgba(255, 176, 156, .58); color: #FFE4DB;
+  }
+  .site-head .hi > .util-right .ub-fraud:hover {
+    background: rgba(255, 200, 182, .36); border-color: rgba(255, 200, 182, .8);
+  }
+  .site-head .hi > .util-right :is(.ub-txt, [data-big-label]) { display: none; }
+  .site-head .hi > .util-right .ubin i { font-size: 14px; }
+  .site-head .hi > .util-right .ga { font-size: 13.5px; }
+  html[data-theme="dark"] .site-head .hi > .util-right .ubin {
+    background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .24); color: #EAF4EF;
+  }
+  html[data-theme="dark"] .site-head .hi > .util-right .ubin[aria-pressed="true"] {
+    background: #27AE72; border-color: #27AE72; color: #fff;
+  }
+  html[data-theme="dark"] .site-head .hi > .util-right .ub-fraud {
+    background: rgba(255, 180, 160, .18); border-color: rgba(255, 170, 150, .48); color: #FFD9CE;
+  }
+
+  /* 메인: 긴급 연결은 빠른 찾기 카드 머리줄 오른쪽(도움말 링크 앞)에 작게 */
+  .wizard-head { flex-wrap: wrap; gap: 4px 8px; }
+  .wizard-head .sos-btn { margin-left: auto; }
+  #wizardBox > .sos-panel { margin: 0 0 10px; }
+}
+
+/* ─────────────────────────────────────────────────────────────
    커스텀 선택 메뉴 (모바일 기본 <select> 팝업 대체)
    - 네이티브 <select>는 모양만 그대로 두고(모든 페이지 CSS 유지) 그 위에
      투명 버튼을 덮어 눌렀을 때 작은 바텀시트 선택 메뉴를 연다.

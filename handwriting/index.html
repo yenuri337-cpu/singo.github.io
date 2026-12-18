@@ -247,15 +247,15 @@ html[data-theme="dark"] .hw-photo-msg.ok { background: var(--green-pale); border
   font-size: 11px; color: var(--text-muted); padding: 5px 10px; border-top: 1px solid var(--border);
   background: var(--surface);
 }
-.hw-pad-hint { flex: 1 1 100%; order: 3; }
-.hw-pad-resize { display: inline-flex; gap: 6px; margin-left: auto; }
+.hw-pad-resize { display: inline-flex; gap: 5px; margin-left: auto; }
 .hw-size-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-  min-height: 30px; padding: 4px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; min-height: 30px; padding: 0; border-radius: 999px;
   border: 1px solid var(--border-mid); background: #fff; color: var(--green-ink);
-  font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.2; cursor: pointer;
+  font: inherit; font-size: 15px; line-height: 1; cursor: pointer;
   white-space: nowrap; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
+.hw-size-btn .ti { font-size: 15px; line-height: 1; }
 .hw-size-btn:hover, .hw-size-btn:active { background: var(--green-pale); }
 .hw-size-btn:disabled { opacity: .42; cursor: default; }
 .hw-sound-btn {
@@ -581,7 +581,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       <div class="hw-pad-wrap">
         <div class="hw-pad-label"><span>본문 필기</span><span>가이드 글씨 위에 따라 써 보세요</span></div>
         <canvas id="hwCanvas" class="hw-canvas" tabindex="0" aria-label="본문 글씨를 쓰는 캔버스. 마우스·손가락·스타일러스로 그립니다."></canvas>
-        <div class="hw-pad-foot"><span id="hwStrokeInfo">0획</span><span class="hw-pad-resize" role="group" aria-label="본문창 높이 조절"><button class="hw-size-btn" id="hwPadTaller" type="button" aria-label="본문창 높이 늘리기">↕ 창 늘리기</button><button class="hw-size-btn" id="hwPadShorter" type="button" aria-label="본문창 높이 줄이기" disabled>↕ 창 줄이기</button></span><span class="hw-pad-hint" id="hwPadHint">빠르면 가늘게, 천천히 쓰면 굵게 · ↕ 버튼으로 창 높이 조절</span></div>
+        <div class="hw-pad-foot"><span id="hwStrokeInfo">0획</span><span class="hw-pad-resize" role="group" aria-label="본문창 높이 조절"><button class="hw-size-btn" id="hwPadTaller" type="button" aria-label="본문창 높이 늘리기" title="창 늘리기"><i class="ti ti-chevrons-up" aria-hidden="true"></i></button><button class="hw-size-btn" id="hwPadShorter" type="button" aria-label="본문창 높이 줄이기" title="창 줄이기" disabled><i class="ti ti-chevrons-down" aria-hidden="true"></i></button></span></div>
       </div>
 
       <details class="hw-sign-box" id="hwSignBox">

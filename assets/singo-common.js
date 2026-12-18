@@ -997,7 +997,49 @@
     }, true);
   }
 
+  /* ── 모바일(≤760px) 2줄 상단 헤더 ─────────────────────────
+     유틸 아이콘(.util-right)을 로고와 같은 첫 줄 오른쪽으로 올리고,
+     메인의 긴급 연결 버튼·패널은 '빠른 찾기' 카드 머리줄 안으로 옮긴다.
+     넓은 화면에서는 원래 자리(히어로 아래 유틸 바)로 되돌린다. */
+  var mqNarrow = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+  function layoutNarrowHeader() {
+    var utilWrap = document.querySelector('.util-wrap');
+    var hi = document.querySelector('.site-head .hi');
+    if (!utilWrap || !hi) return;
+    var utilbar = utilWrap.querySelector('.utilbar');
+    var utilRight = document.querySelector('.util-right');
+    if (!utilbar || !utilRight) return;
+    var sosBtn = document.querySelector('.sos-btn');
+    var sosPanel = document.querySelector('.sos-panel');
+    var wizardBox = document.getElementById('wizardBox');
+    var wizHead = wizardBox ? wizardBox.querySelector('.wizard-head') : null;
+    var narrow = mqNarrow ? mqNarrow.matches : false;
+    if (narrow) {
+      if (utilRight.parentNode !== hi) hi.appendChild(utilRight);
+      if (sosBtn && sosPanel && wizHead && wizardBox) {
+        var wizHelp = wizHead.querySelector('.wizard-help');
+        if (sosBtn.parentNode !== wizHead) wizHead.insertBefore(sosBtn, wizHelp || null);
+        if (sosPanel.parentNode !== wizardBox) wizHead.insertAdjacentElement('afterend', sosPanel);
+      }
+      root.classList.add('sg-hdr-util');
+    } else {
+      if (utilRight.parentNode !== utilbar) utilbar.appendChild(utilRight);
+      if (sosBtn && sosPanel) {
+        if (sosBtn.parentNode !== utilbar) utilbar.insertBefore(sosBtn, utilbar.firstChild);
+        if (sosPanel.parentNode !== utilWrap) utilWrap.appendChild(sosPanel);
+      }
+      root.classList.remove('sg-hdr-util');
+    }
+  }
+
   /* ── 시작 ── */
+  layoutNarrowHeader();
+  if (mqNarrow) {
+    if (mqNarrow.addEventListener) mqNarrow.addEventListener('change', layoutNarrowHeader);
+    else if (mqNarrow.addListener) mqNarrow.addListener(layoutNarrowHeader);
+  } else {
+    window.addEventListener('resize', layoutNarrowHeader);
+  }
   sgStartSelects();
   if (bigOn()) applyBig(true); else applyBig(false);
   var savedTheme = themeSaved();
