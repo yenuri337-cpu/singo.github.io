@@ -10,6 +10,18 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.22 (2026-12-18) 🛠️ 글꼴만들기 탭 검은 배경·버튼 줄바꿈·2차 탭 여백 수정 · 손글씨 분석 탭 아이콘 복구 (캐시 v3.39)
+
+사용자 실기기 스크린샷 제보(`#10298`)와 추가 제보(`#10346`)를 `singo.kr` v3.39에 반영했습니다. `data.json`·`pen-ink/data/`와 다른 페이지 데이터(3.8)는 그대로입니다(빌드 전후 SHA-256 동일). 사이트 커밋 `33bc868`.
+
+- **글꼴만들기 iframe 검은 배경 원인** — `handwriting/font/index.html`의 `<meta name="color-scheme" content="light dark">`와 `html{background:transparent}` 조합 때문이었습니다. 휴대폰 OS는 다크인데 singo.kr가 라이트 테마(`data-theme="light"`, 기본값)일 때, iframe 브라우저가 OS 설정을 따라 다크 `color-scheme`(루트 색 흰색, 캔버스 `#121212`)을 고르면서 iframe 안 라이트 CSS 변수(`--text #1A1A1A`)와 어긋나 상단 서브탭·`0 / 123자`가 검은 배경에 묻혔습니다. (색상계획과 무관하게 `.card`의 `border:1px solid var(--line)`도 정의되지 않은 `--line`이라 무효였습니다.)
+- **수정** — `<meta name="color-scheme" content="light">`로 바꾸고 `html{color-scheme:light; background:var(--card)}`·`html[data-theme="dark"]{color-scheme:dark; background:var(--card)}`·`body{background:var(--card)}`로 테마와 무관하게 배경을 명시했습니다. 라이트는 `#FFFFFF`, 다크는 `#15231D`로 부모 `.card.hw-font-card` 배경과 같아 iframe 양옆 분리·그림자 없이 본문 카드에 자연스럽게 이어집니다. 무효 `--line` 테두리는 `border:0`으로 정리. OS 다크 + 사이트 라이트에서 상단이 밝은 배경·딥그린 포인트로 보이고 `0 / 123자`가 선명하며, 사이트 다크에서도 일관된 다크 톤으로 바뀝니다. 테마 토글도 iframe `data-theme` 동기화로 바로 따라옵니다(라이브 light→dark→light 확인).
+- **`되돌리기 · 칸 비우기 · 전체 비우기` 한 줄 정렬** — `.ed-actions` 좌우 패딩 8px·간격 4px, 버튼 `flex:1 1 auto; padding:0 8px; gap:4px; font-size:12.5px; white-space:nowrap`, 아이콘 15px, `전체 비우기`도 같은 flex로 정렬. iframe이 290px 이하(320px 화면)일 때는 11px·패딩 4px·아이콘 12px로 줄여 넘침을 막습니다. 라이브 360px: 3버튼 모두 `top 640.4`·높이 **44px**·폰트 **12.5px**·`scrollWidth=clientWidth`(줄바꿈 0), 320px: 높이 44px·11px·넘침 0.
+- **두 번째 메뉴 줄 좌우 여백** — `/handwriting/`·`/pen-ink/`·`/fortune/` 공통 모바일 규격을 `.tabs{padding:0 10px; gap:2px}`, `.tab{padding:0 2px; font-size:12px; gap:2px}`, `.tab i{font-size:12px}`로 조정하고, ≤345px에는 `padding:0 7px`·11px로 줄였습니다. 라이브 360px 3개 페이지 모두 컨테이너 좌우 패딩 **10px**, 첫 탭 `left 10`·마지막 탭 `right 350`, 한 줄·가로 넘침 0(`scrollWidth 360`). 320px는 패딩 7px·`left 7`/`right 313`, 390px는 패딩 10px·`left 10`/`right 380`으로 모두 넘침이 없습니다.
+- **`손글씨 분석` 탭 아이콘 복구(`#10346`)** — Tabler 2.47.0에 `ti-pen`·`ti-quill`이 없어(`::before content none`) 아이콘이 비어 있었습니다. `/handwriting/`의 `ti-pen` 3곳(탭·`오늘의 글씨` 제목·`직접 쓰기` 버튼)과 결과 `다시 쓰기` 버튼(JS), `ti-quill` 1곳(`서양 — 기호에서 체계로`)을 각각 `ti-pencil`·`ti-feather`로 교체했습니다. 라이브 360px 4개 탭 실측: `ti ti-pencil`(분석, 12px·U+EB04) · `ti ti-list-check`(``) · `ti ti-books`(``) · `ti ti-typography`(``) — 모두 `<i>` 너비 12px의 실제 아이콘으로 렌더됩니다.
+- **빌드·배포·검증** — `build_handwriting.py`·`build_penink.py`·`build_saju.py` 재빌드, `sw.js` `VERSION='singo-v3.39'`. 변경 파일: `handwriting/index.html`, `handwriting/font/index.html`, `pen-ink/index.html`, `fortune/index.html`, `sw.js`. 커밋 `33bc868` 푸시 → GitHub Pages **`built`**. 라이브 `https://singo.kr/handwriting/#font` 360×800 Playwright(OS 다크, 사이트 라이트·다크): iframe `color-scheme light`·배경 `rgb(255,255,255)`(라이트)/`rgb(21,35,29)`(다크), `0 / 123자` 색 `rgb(26,26,26)`/`rgb(232,241,236)`, 콘솔·페이지 오류 0·4xx/5xx 0. 서브탭 4개(사진 변환·템플릿·글꼴·쓰기) 전환 정상, 독립 `/handwriting/font/`도 OS 다크에서 라이트로 정상 표시. 스크린샷: `downloads/singo-live-2026-12-18/v339-fontmaker-light-360.png`, `v339-fontmaker-dark-360.png`, `v339-fontmaker-light-360-actions.png`, `v339-handwriting-360.png`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.39`로 활성화된 다음 방문부터 새 화면을 봅니다. `/fortune/` 320px 가로 넘침(`docW 333`)은 v3.37부터 남아 있는 입력폼 기존 항목으로 이번 탭 바 변경과 무관합니다(탭 바 자체 넘침 0).
+
 ## 3.21 (2026-12-18) ⚡ 신고/민원·정보검색 초기 상단 깜빡임 제거 · 모바일 첫 메뉴 줄 12.5px 확대 (캐시 v3.38)
 
 사용자 제보(`#10158`)와 추가 요청(`#10170`)을 `singo.kr` v3.38에 반영했습니다. `data.json`·`pen-ink/data/`와 다른 페이지 데이터(3.8)는 그대로입니다. 사이트 커밋 `f995bcc`.
