@@ -349,11 +349,6 @@ ul.sf-desc li::before {
   .site-head .site-logo .lf-full { display: none; }
   .site-head .site-logo .lf-mini { display: inline; font-size: 15px; }
 }
-/* 큰 글씨 모드: 좁은 화면에서는 로고를 잠시 숨겨 4개 메뉴가 잘리지 않게 */
-@media (max-width: 760px) {
-  html.bigtext .site-head .site-logo { display: none; }
-  html.bigtext .site-head .hi { padding: 0 8px; }
-}
 @media (max-width: 430px) {
   .site-head .hi { padding: 0 9px; gap: 6px; }
   .site-head .site-nav { gap: 1px; }
@@ -555,6 +550,12 @@ html[data-theme="dark"] .sf-desc li::before { background: #4F8A6D; }
   border: 1px solid var(--border-mid, #B5CFC5); border-radius: 8px; padding: 9px 11px;
   background: var(--surface, #fff);
 }
+/* 입력칸 높이 통일 (v3.32): 검색·텍스트·숫자·날짜 입력, <select>, 커스텀 셀렉트 버튼 = 38px */
+.sg-input, .sg-select {
+  height: 38px; min-height: 38px; padding: 6px 11px; box-sizing: border-box;
+}
+.sg-sel > select { box-sizing: border-box; }
+.sg-sel-btn { box-sizing: border-box; }
 .sg-input:focus, .sg-textarea:focus, .sg-select:focus { outline: none; border-color: var(--accent, #27AE72); box-shadow: 0 0 0 3px rgba(39,174,114,.14); }
 .sg-textarea { min-height: 88px; resize: vertical; line-height: 1.6; }
 .sg-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
@@ -726,8 +727,6 @@ html[data-theme="dark"] .contact-box { background: var(--surface-alt); border-co
 /* 큰 글씨 모드에서도 6메뉴가 두 줄 안에서 잘리지 않게 */
 html.bigtext .site-head .nav-btn { font-size: 11.5px; }
 @media (max-width: 760px) {
-  html.bigtext .site-head .site-logo { display: none; }
-  html.bigtext .site-head .hi { padding-top: 4px; padding-bottom: 4px; }
   html.bigtext .site-head .nav-btn { font-size: 12px; padding-left: 3px; padding-right: 3px; }
 }
 @media (max-width: 380px) {
@@ -788,6 +787,65 @@ html.bigtext .site-head .nav-btn { font-size: 11.5px; }
   .wizard-head { flex-wrap: wrap; gap: 4px 8px; }
   .wizard-head .sos-btn { margin-left: auto; }
   #wizardBox > .sos-panel { margin: 0 0 10px; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   큰 글씨 모드(zoom 1.2) 모바일 헤더 (v3.32)
+   - body의 zoom 1.2 때문에 360px 화면의 실제 폭은 300px로 줄어든다.
+   - 그래도 singo.kr 로고를 숨기지 않는다(flex-shrink:0).
+   - 아이콘 여백·간격·글자 크기만 줄여 320~360px에서도
+     로고 + 모든 유틸 아이콘이 첫 줄에 나란히 앉고 겹치거나 잘리지 않게 한다.
+   ───────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  html.bigtext .site-head .site-logo {
+    display: block; flex: 0 0 auto; flex-shrink: 0;
+  }
+  html.bigtext .site-head .site-logo .lf-mini { font-size: 13px; letter-spacing: -.5px; }
+  html.bigtext .site-head .hi {
+    padding: 3px 7px; column-gap: 4px; row-gap: 2px;
+  }
+  html.bigtext .site-head .hi > .util-right {
+    gap: 2px; flex: 0 0 auto; flex-shrink: 0;
+  }
+  html.bigtext .site-head .hi > .util-right .ubin { padding: 4px 5px; }
+  html.bigtext .site-head .hi > .util-right .ubin i { font-size: 12.5px; }
+  html.bigtext .site-head .hi > .util-right .ga { font-size: 12px; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   큰 글씨 모드 모달 잘림 방지 (v3.32)
+   - body에 zoom:1.2가 걸리면 vh도 1.2배가 되어 90vh가 실제 108vh가 된다.
+   - 그래서 큰 글씨 모드에서는 모달 높이를 86dvh/1.2(약 71dvh) 이하로 묶고,
+     오버레이는 위에서부터 스크롤, 카드는 margin:auto로 안전하게 가운데 정렬한다.
+   - 적용 대상: 홈 화면 추가(.inst-*), 공통 모달(.sg-*: 통합검색·QR·제보),
+     신고 상세·서식·사기조회·해외직구(.modal > .modal-card), 도감 상세(.pk-modal-card).
+   ───────────────────────────────────────────────────────────── */
+html.bigtext .inst-modal,
+html.bigtext .sg-modal,
+html.bigtext .modal {
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 10px;
+}
+html.bigtext .inst-modal > .inst-card,
+html.bigtext .sg-modal > .sg-card,
+html.bigtext .modal > .modal-card,
+html.bigtext .modal > .pk-modal-card {
+  max-height: calc(86vh / 1.2);
+  max-height: calc(86dvh / 1.2);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  margin-top: auto;
+  margin-bottom: auto;
+  box-sizing: border-box;
+}
+/* 바텀시트(셀렉트 메뉴)·챗봇 시트도 화면 위로 넘치지 않게 */
+html.bigtext .sg-sheet-panel {
+  max-height: calc(86vh / 1.2);
+  max-height: calc(86dvh / 1.2);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -875,3 +933,14 @@ html.sg-sheet-open, html.sg-sheet-open body { overflow: hidden !important; }
 }
 .sg-sheet-grp { padding: 9px 12px 4px; font-size: 11.5px; font-weight: 700; color: var(--text-muted, #6B7C75); letter-spacing: .02em; }
 @media (prefers-reduced-motion: reduce) { .sg-sheet-panel { animation: none; } }
+
+/* ── 입력칸 높이 통일 (v3.32) ────────────────────────────────
+   페이지마다 달랐던 검색창·입력칸·셀렉트 높이를 38px 하나로 맞춘다.
+   (각 페이지 템플릿의 규칙을 함께 38px로 정리했고, 여기서는 공통
+    컴포넌트와 주입되는 <select>가 어긋나지 않도록 마무리한다.) */
+.sg-input, .sg-select, .sg-sel > select, .sg-sel > .sg-sel-btn {
+  box-sizing: border-box;
+}
+.sg-input, .sg-select, .sg-sel > select {
+  height: 38px; min-height: 38px;
+}

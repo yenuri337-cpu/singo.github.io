@@ -1393,13 +1393,16 @@ if (link) {
 
 /* ---------- 테마 연동 (사이트 html[data-theme="dark"]) ---------- */
 function syncTheme() {
-  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  var de = document.documentElement;
+  var dark = de.getAttribute('data-theme') === 'dark';
   host.setAttribute('data-theme', dark ? 'dark' : 'light');
+  /* 큰 글씨 모드(html.bigtext, body zoom 1.2)에서는 대화창 높이를 1.2로 나눠 화면 위로 잘리지 않게 한다 */
+  host.setAttribute('data-bigtext', de.classList && de.classList.contains('bigtext') ? '1' : '0');
 }
 syncTheme();
 if (window.MutationObserver) {
   new MutationObserver(syncTheme).observe(document.documentElement, {
-    attributes: true, attributeFilter: ['data-theme']
+    attributes: true, attributeFilter: ['data-theme', 'class']
   });
 }
 
@@ -1430,8 +1433,10 @@ function fitSheet() {
   }
   var vv = window.visualViewport;
   if (vv && vv.height > 200) {
-    var h = Math.round(vv.height * 0.86);
-    var gap = Math.round(window.innerHeight - (vv.offsetTop + vv.height));
+    /* 큰 글씨 모드(body zoom 1.2)에서는 px도 1.2배가 되므로 높이·여백을 1.2로 나눈다 */
+    var scale = host.getAttribute('data-bigtext') === '1' ? 1.2 : 1;
+    var h = Math.round(vv.height * 0.86 / scale);
+    var gap = Math.round((window.innerHeight - (vv.offsetTop + vv.height)) / scale);
     panel.style.height = Math.max(280, h) + 'px';
     panel.style.bottom = Math.max(0, gap) + 'px';
   } else {
