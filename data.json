@@ -1,6 +1,6 @@
 {
  "site": {
-  "version": "3.51",
+  "version": "3.52",
   "updated": "2026-12-18",
   "name": "신고 생활정보 사이트 모음",
   "url": "https://singo.kr",
@@ -464,7 +464,7 @@
     "방송불만"
    ],
    "type": "공공",
-   "stype": "신고",
+   "stype": "신청",
    "methods": [
     "온라인 접수",
     "전화 상담"
