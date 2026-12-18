@@ -145,8 +145,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 60px; }
 .pk-card-visual svg, .pk-modal-visual svg, .pk-target .sw svg, .pk-match .sw svg, .pk-item-swatch svg, .pk-inked-head .sw svg { max-width: 100%; }
 .pk-card-visual svg { display: block; width: 100%; height: auto; }
 .pk-card-visual img.pk-photo-img { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFF; }
-.pk-card-visual .pk-sim-tag { position: absolute; right: 5px; bottom: 5px; font-size: 9px; font-weight: 600; background: rgba(255,253,248,.9); color: #4D6259; border-radius: 8px; padding: 1px 5px; line-height: 1.4; border: 1px solid rgba(27,77,62,.12); }
-.pk-card-visual .pk-sim-tag.photo { background: rgba(27,77,62,.88); color: #FFF; border-color: transparent; }
 .pk-photo-placeholder { width: 100%; height: 100%; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; text-align: center; color: var(--text-muted); background: repeating-linear-gradient(135deg, #FAF8F2 0 9px, #F3F0E7 9px 18px); }
 .pk-photo-placeholder i { font-size: 22px; opacity: .52; line-height: 1; margin-bottom: 2px; }
 .pk-photo-placeholder b { font-size: 11px; font-weight: 700; color: var(--text-sub); line-height: 1.35; }
@@ -268,7 +266,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 60px; }
 .pk-modal-card { max-width: 660px !important; max-height: 88vh; overflow-y: auto; }
 .pk-modal-visual { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0 10px; background: #F5F1E8; position: relative; }
 .pk-modal-visual svg { display: block; width: 100%; height: auto; }
-.pk-modal-visual .pk-sim-tag { position: absolute; right: 6px; bottom: 6px; font-size: 10px; font-weight: 600; background: rgba(255,253,248,.9); color: #6B7C75; border-radius: 8px; padding: 2px 6px; }
 .pk-media-block { margin: 8px 0 10px; }
 .pk-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .pk-photo-grid.single { grid-template-columns: minmax(0, 1fr); }
@@ -464,8 +461,6 @@ html[data-theme="dark"] .pk-logo-card.current { background: var(--green-pale); }
 html[data-theme="dark"] .pk-logo-thumb,
 html[data-theme="dark"] .pk-tl-thumb { background: #FFF; }
 html[data-theme="dark"] .pk-logo-card .yr .badge { background: #3B3016; color: #F0D48A; border-color: #5A4A22; }
-html[data-theme="dark"] .pk-card-visual .pk-sim-tag,
-html[data-theme="dark"] .pk-modal-visual .pk-sim-tag { background: rgba(21,35,29,.88); color: #B7C9C0; }
 html[data-theme="dark"] .pk-stat { background: var(--green-pale); }
 html[data-theme="dark"] .pk-stat.warn { background: var(--warm-soft); border-color: var(--warm-border, #5C3830); }
 html[data-theme="dark"] .pk-inked.due { background: #33280F; border-color: #6B5520; }
@@ -1485,9 +1480,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     var ph = kind === 'pen' ? penPrimaryPhoto(d.id) : inkPrimaryPhoto(d.id);
     var label = kind === 'pen' ? penFullName(d) : (mfrName(d.manufacturer_id) + ' ' + lineName(d.line_id) + ' ' + d.name.ko);
     if (!ph) return kind === 'ink' ? inkMediaPlaceholderHtml(d) : photoPlaceholderHtml();
-    var tag = kind === 'pen' ? '전체 사진' : (ph.role === 'swatch_test' ? '시필 사진' : '실제 병 사진');
-    return '<img class="pk-photo-img" src="' + esc(ph.src) + '" alt="' + esc(label + ' ' + photoRoleLabel(ph.role)) + '" loading="lazy" decoding="async" width="600" height="375">' +
-      '<span class="pk-sim-tag photo">' + esc(tag) + '</span>';
+    return '<img class="pk-photo-img" src="' + esc(ph.src) + '" alt="' + esc(label + ' ' + photoRoleLabel(ph.role)) + '" loading="lazy" decoding="async" width="600" height="375">';
   }
   function detailMediaHtml(kind, d) {
     var photos = kind === 'pen' ? penPhotos(d.id) : inkPhotos(d.id);
