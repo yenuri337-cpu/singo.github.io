@@ -10,6 +10,19 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.14 (2026-12-18) 📐 모바일 상단 2줄 헤더 · 글씨심리 창 조절 아이콘 버튼 (캐시 v3.31, 데이터 3.8 그대로)
+
+모바일(≤760px) 상단을 **로고+유틸 아이콘 1줄 · 6개 메뉴 1줄**의 두 줄로 줄이고, 글씨심리 본문창 높이 버튼을 아이콘만 남겼습니다. `data.json`·`pen-ink/data/`는 그대로입니다.
+
+- **중복 제목 밴드 숨김** — 6개 메뉴 페이지(`/`·`/info/`·`/life/`·`/handwriting/`·`/pen-ink/`·`/fortune/`)는 선택된 메뉴가 이미 강조되므로 모바일에서 초록 제목 밴드(`.hero`)를 `display:none`으로 숨겼습니다(데스크톱은 그대로). 메뉴에 없는 `/terms/`·`/privacy/`는 `.hero.hero-doc`(높이 29.5px·제목 15px)의 콤팩트한 1줄 제목을 남깁니다.
+- **유틸 아이콘을 로고 줄로 통합** — `assets/singo-common.js`의 `layoutNarrowHeader()`가 ≤760px에서 `.util-right`(사기 조회·통합검색·다크·QR·가+·홈 화면 추가)를 `.site-head .hi` 안으로 옮겨 로고 오른쪽에 배치하고, 빈 `.util-wrap`은 `html.sg-hdr-util`로 숨깁니다. 넓은 화면에서는 원래 자리(히어로 아래 유틸 바)로 되돌리며, 창 너비를 넘나들 때도 `matchMedia` 변경에 맞춰 이동/복원합니다. 모바일 머리 안 아이콘은 반투명 흰 알약(가+·다크 켜짐은 초록 강조, 사기 조회는 따뜻한 색)으로 바꿨고 글자 라벨은 숨겼습니다(큰 글씨는 `가+`↔`가-` 그대로). 360px에서 아이콘 줄 150~351px, 로고 9~66px로 겹침·넘침이 없고 헤더는 59.1px입니다(기존 50px 헤더+44px 제목 밴드+33px 유틸 줄 → 2줄 59px).
+- **메인 긴급 연결은 '빠른 찾기' 카드 머리줄로** — `#sosPanel`과 `.sos-btn`을 모바일에서 `.wizard-head`의 `빠른 찾기`와 `어디인지 모르겠어요` 사이 오른쪽에 작게 넣었습니다. 펼치면 카드 안에서 바로 아래에 112·119·109·1332·1366과 상황별 골든타임 버튼이 열립니다. 첫 화면의 빠른 찾기 카드가 y=142→65px, '어떤 문제인가요?'가 191→113px로 올라왔습니다.
+- **기존 기능 유지** — 6개 메뉴 간격 균일(v3.27, 360px 간격 18.5px·편차 0), 큰 글씨 `가+`↔`가-` 토글(v3.29, 큰 글씨에서도 `가-`·`aria-label="기본 글씨 크기"`·새로고침 유지), `.skip-link` 숨김(v3.25)을 그대로 지켰습니다. 320px·760px·큰 글씨 모드에서도 가로 넘침 0.
+- **글씨심리 창 늘리기/줄이기 아이콘 버튼** — 본문 필기 캔버스 하단 바의 `↕ 창 늘리기`·`↕ 창 줄이기` 글자를 없애고 Tabler 아이콘(`ti-chevrons-up`/`ti-chevrons-down`, 32×30 원형 버튼, `aria-label`·`title` 유지)만 남겼습니다. 그 아래 설명 문구(`빠르면 가늘게, 천천히 쓰면 굵게 · ↕ 버튼으로 창 높이 조절`)와 `#hwPadHint`를 제거했습니다. 높이 120px씩 조절(260→380→260px)과 터치 동작은 그대로입니다. 글씨심리 미니앱(`dd2b39d9-23b0-4c08-a962-c21163ba65c8`)도 같은 두 버튼을 44×44 아이콘 버튼(SVG 글리프 추가, `aria-label` 추가)으로 바꿔 `mini-app update` 완료.
+- **빌드·배포(2026-12-18)** — `build.py`·`build_saju.py`·`build_life.py`·`build_handwriting.py`·`build_penink.py`·`build_policy.py` 재빌드, `sw.js` `VERSION = 'singo-v3.31'`. 변경 파일: `assets/singo-common.css`, `assets/singo-common.js`, `handwriting/index.html`, `terms/index.html`, `privacy/index.html`, `sw.js`, `README.md`. 사이트 커밋 `036d594`, GitHub Pages 빌드 `built`.
+- **라이브 검증(360×800 모바일 에뮬레이션, `https://singo.kr` 8개 페이지)** — 모두 HTTP 200, 문서 폭 360px(가로 넘침 0), 헤더 59.1px(2줄: 1줄 로고 9~66px+아이콘 150/183~351px, 2줄 메뉴 18.5px 간격 편차 0), 6개 메뉴 페이지 `.hero` 숨김·`/terms/`·`/privacy/` `.hero-doc` 29.5px, `.util-wrap` 숨김. 메인 긴급 연결은 `.wizard-head` 안(`[wizard-label, sos-btn, wizard-help]`)에서 열림/닫힘, 헤더 다크·큰 글씨(`가+`→`가-`→새로고침 유지)·QR·통합검색·사기 조회 모달 모두 동작, `.skip-link` 화면 밖. 글씨심리 아이콘 버튼 텍스트 없음·`ti-chevrons-up/down`·`#hwPadHint` 없음·캔버스 260→380→260px. 데스크톱 1280px은 헤더 54px·히어로 54px·유틸 바 그대로(긴급 연결도 유틸 바 왼쪽). `sw.js` `singo-v3.31` HTTP 200, 활성 캐시 `['singo-v3.31']`, 콘솔·페이지 오류 0건. 스크린샷: `downloads/singo-live-2026-12-18/v331-header-main-360.png`, `v331-header-handwriting-360.png`, `v331-header-main-sos-open-360.png`, `v331-header-main-dark-360.png`, `v331-header-main-bigtext-360.png`, `v331-handwriting-icons-360.png`, `v331-header-{info,life,pen-ink,fortune,terms,privacy}-360.png`, `v331-desktop-main-1280.png`.
+- **남은 주의** — 모바일 헤더의 아이콘 이동은 `singo-common.js`가 하므로 JS 없이 열면 예전처럼 유틸 줄이 아래에 남습니다. 재방문자는 서비스워커 캐시가 `singo-v3.31`로 바뀐 다음 방문부터 새 헤더를 봅니다.
+
 ## 3.13 (2026-12-18) ✍️ 글씨심리 — 커진 가이드 글씨·창 높이 조절·필기 도구 5종 가변 굵기·필기음 (캐시 v3.30, 데이터 3.8 그대로)
 
 `/handwriting/`와 글씨심리 미니앱(`dd2b39d9-23b0-4c08-a962-c21163ba65c8`)의 필기 화면을 개편했습니다.
