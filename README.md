@@ -10,6 +10,16 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.34 (2026-12-18) 📝 방송미디어통신심의위원회 분쟁조정부 3개 카드 유형 표시 `신고`→`신청`·`청구` (데이터 3.51, 캐시 v3.51)
+
+사용자 요청(`#10910`·`#10921`)으로 `신고/민원`의 `명예훼손 분쟁조정 신청`(`kocsc-defamation-mediation`), `불법·허위조작정보 관련 분쟁조정 신청`(`kocsc-fakeinfo-mediation`) 카드의 `방송미디어통신심의위원회 분쟁조정부 · 신고`를 **`· 신청`**으로, `이용자 정보의 제공청구`(`kocsc-user-info-request`) 카드의 `· 신고`를 **`· 청구`**로 바꿨습니다.
+
+- **카드 유형(`stype`) 변경** — 카드에서 `기관 · 유형`으로 표시되는 값은 `sub`가 아니라 `stype`입니다(`sub`는 `명예훼손 분쟁조정`·`허위조작정보 분쟁조정`·`이용자 정보 제공청구` 세부 필터 칩이라 그대로 유지). `data.json`에서 세 카드의 `stype`을 `신고` → **`신청`**(`kocsc-defamation-mediation`, `kocsc-fakeinfo-mediation`), **`청구`**(`kocsc-user-info-request`)로 바꿨습니다. 카드·상세 모달의 유형 배지도 `신청`/`청구`로 표시됩니다.
+- **부수 영향 확인·보완(`isLookup`)** — `_build/index.template.html`의 `isLookup = d.stype !== '신고'`는 `신고`가 아닌 유형의 카드 CTA를 `조회·검색`(테두리)으로 바꾸는 로직이라, 그대로 두면 이 세 카드의 초록 `바로가기` 버튼이 `조회·검색`으로 바뀝니다. `isLookup = d.stype !== '신고' && d.stype !== '신청' && d.stype !== '청구'`로 보완해 `신청`·`청구` 카드도 `바로가기`(초록)를 유지하도록 했습니다. 이에 따라 기존 `신청` 유형이던 `인터넷 분쟁조정 신청 (ECMC)`(KISA)·`착오송금 반환지원 신청`(예금보험공사)·`온라인 행정심판 청구`(국민권익위) 세 카드의 CTA도 `조회·검색` → `바로가기`로 함께 바뀝니다(모두 신청 페이지 링크). 대분류·세부 필터 칩과 검색에는 영향이 없습니다.
+- **빌드·배포** — `data.json` `site.version` 3.50 → **3.51**, `sw.js` `VERSION = 'singo-v3.51'`, `_build/build.py` 재빌드(`index.html` 365,086바이트 · `info/index.html` 365,018바이트, 백업 `data.json.bak-2026-12-18-v350`). 사이트 커밋 `d79a80e`(`data.json`·`index.html`·`info/index.html`·`sw.js` 4개 파일, `f3b6588` 위에 푸시), GitHub Pages `built`.
+- **라이브 검증(360×800 Playwright, `https://singo.kr/`)** — HTTP 200, `/data.json` 버전 3.51·세 카드 `stype`가 `신청`/`신청`/`청구`이고 `sub`는 그대로, `kocsc-remedy.tip`은 v3.50 새 문구 그대로·`compare` 2줄 그대로. `/sw.js` `singo-v3.51`. 360px 첫 화면 카드 3~6번째에서 `방송미디어통신심의위원회 분쟁조정부 · 신청`(2개)·`· 청구`(1개)가 정확히 표시되고 세 카드 모두 초록 `바로가기` 버튼 유지. 상세 모달의 유형 배지도 `신청`·`청구`로 표시. 대분류 `인터넷·디지털` 칩 → 세부 칩 목록(14개)에 `명예훼손 분쟁조정`·`허위조작정보 분쟁조정`·`이용자 정보 제공청구`가 그대로 있고, `명예훼손 분쟁조정` 칩 선택 시 해당 카드 1곳(`· 신청`)만 표시. `명예훼손 등 권리침해정보 신고` 카드의 새 `이럴 땐 여기!` 문구도 그대로. 콘솔·페이지 오류 0, 4xx/5xx·실패 요청 0, 가로 넘침 0(`scrollWidth 360 = innerWidth 360`). `/info/` 200·푸터 `버전 3.51`·오류 0(첫 Playwright 요청에서 GitHub Pages 일시적 503이 1회 있었고 바로 재시도해 200 확인), `/life/`·`/fortune/`·`/terms/`·`/privacy/`·`/handwriting/`·`/pen-ink/` 모두 200. 스크린샷: `downloads/singo-live-2026-12-18/v351-kocsc-remedy-360.png`, `v351-kocsc-defamation-360.png`, `v351-kocsc-fakeinfo-360.png`, `v351-kocsc-userinfo-360.png`, 결과 JSON `downloads/singo-live-2026-12-18/v351-live-result.json`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.51`로 활성화된 다음 방문부터 새 표시를 봅니다.
+
 ## 3.33 (2026-12-18) 📝 `명예훼손 등 권리침해정보 신고` `이럴 땐 여기!` 안내 문구 수정 (데이터 3.50, 캐시 v3.50)
 
 사용자 요청(`#10890`)으로 `신고/민원`의 `명예훼손 등 권리침해정보 신고`(`kocsc-remedy`) 카드 `이럴 땐 여기!`(`tip`) 문구를 아래처럼 간결하게 바꿨습니다. 다른 카드·`compare` 2줄·`life/`·`handwriting/`·`pen-ink/`는 건드리지 않았습니다(v3.49 만년필 도감 변경 유지).
