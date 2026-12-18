@@ -10,6 +10,17 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.16 (2026-12-18) 🔊 글씨심리 색연필 필기음 잔류 수정 · 창 조절 아이콘 방향 교정 · 전 페이지 입력칸 30px (캐시 v3.33, 데이터 3.8 그대로)
+
+사용자가 실기기로 제보한 글씨심리 2건과 추가 요청(선택·검색창 높이 30px)을 반영했습니다. `data.json`·`pen-ink/data/`는 그대로입니다.
+
+- **색연필(및 모든 도구) 필기음 잔류 버그 수정** — 원인은 Web Audio 그래프에서 LFO(색연필 17Hz·깊이 0.012)가 최종 출력 gain 노드의 `gain` AudioParam에 직접 연결(`lfoDepth.connect(gain.gain)`)돼 있던 것이었습니다. `stop()`이 `setTargetAtTime(0.0001)`로 gain을 내려도 LFO 진동이 ±0.012만큼 계속 더해져 획을 마쳐도 소리가 남았습니다. 그래프를 `src → band → modGain(LFO 연결) → master → destination`, `src → low → lowGain → master → destination`으로 바꿔 **최종 `master` gain 노드에는 어떤 LFO도 연결하지 않았고**, `stop()`에서는 LFO가 붙은 `modGain`·`lowGain`·`lfoDepth`를 0으로 닫은 뒤 `master.gain`을 0.04초 램프로 정확히 0까지 내리며(80ms 뒤 `value=0` 고정), `pointerdown`(정지 상태)에도 110ms 안전 타이머를 걸었습니다. `pointerup`/`pointercancel`/`lostpointercapture`/`blur`/도구 전환/무음 토글에서 즉시 닫힙니다. `_build/handwriting.js`와 글씨심리 미니앱(`miniapps/geulssi-mind/index.html`) 모두 동일하게 수정했습니다.
+- **창 조절 버튼 아이콘 방향 교정** — 버튼 순서(`[창 늘리기] [창 줄이기]`)와 ID·기능은 그대로 두고 아이콘만 서로 맞췄습니다: `#hwPadTaller`(창 늘리기) → `ti-chevrons-down`(⌄ 아래로 창을 늘림), `#hwPadShorter`(창 줄이기) → `ti-chevrons-up`(⌃ 위로 창을 줄임). 글씨심리 미니앱도 `#padTaller` → `#glyph-chevrons-down`, `#padShorter` → `#glyph-chevrons-up`으로 맞춰 `mini-app update` 완료(원본과 pull 바이트 일치).
+- **전 페이지 선택·검색·입력창 30px 통일** — v3.32에서 38px로 맞췄던 `.sg-input`·`.sg-select`·`.sg-sel > select`·`.sg-sel-btn`·`.search-wrap`·`.header-search`·`.site-head .head-search`·`.field input/select`·`.pick-btn`·`.year-input`·`.fld input/select`·`.lun-f input/select`·`.search-row input`·`.hw-controls select`·`.pk-search`·`.pk-filters select`·`.pk-field input/select`·`.pk-item-fields`·`.pk-match-controls`·`.pk-nib-controls`·`.pk-nib-text-in`을 **`height:30px; min-height:30px; padding:3px 9px; font-size:13px`** 수준으로 줄였습니다(`assets/singo-common.css`와 5개 템플릿: `index`·`life`·`handwriting`·`pen-ink`·`saju`).
+- **빌드·배포(2026-12-18)** — `build.py`·`build_saju.py`·`build_life.py`·`build_handwriting.py`·`build_penink.py` 재빌드, `sw.js` `VERSION = 'singo-v3.33'`. 변경 파일: `assets/singo-common.css`, `index.html`, `info/index.html`, `fortune/index.html`, `life/index.html`, `handwriting/index.html`, `pen-ink/index.html`, `sw.js`, `README.md`. 사이트 커밋 `0126080`, GitHub Pages 빌드 `built`.
+- **검증(로컬·라이브 360×800 모바일 에뮬레이션, Playwright + Web Audio 그래프 검사)** — 도구 5종(만년필·연필·볼펜·붓·색연필) 각각 획 중 `master.gain=1` → `pointerup` 150ms 뒤 `master.gain=0`, 내부 gain(mod·low·lfoDepth) 모두 0, `master`에 LFO 파라미터 연결 0건(LFO는 프리게인에만 연결). 정지 상태 자동 닫힘(110ms)·도구 전환·무음 토글·blur 즉시 0, 미니앱 동일 통과. 버튼: 늘리기 `chevrons-down`·줄이기 `chevrons-up`, 클릭 시 캔버스 260→380→260px(미니앱 444→564→444px). 입력칸: 로컬 184개·라이브 `/`·`/info/`·`/life/`(도구 18개 65개)·`/pen-ink/`·`/fortune/`·`/handwriting/` 컨트롤과 `.search-wrap`·`.pk-search`·`.pick-btn` 모두 30px, 콘솔·페이지 오류 0건. `sw.js` `singo-v3.33` 응답, 활성 캐시 `['singo-v3.33']`. 스크린샷: **`downloads/singo-live-2026-12-18/v333-handwriting-buttons-360.png`**.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.33`으로 활성화된 다음 방문부터 새 화면을 봅니다.
+
 ## 3.15 (2026-12-18) 🔤 큰 글씨 모드 헤더 로고·모달 잘림 수정 · 전 페이지 입력칸 높이 38px 통일 (캐시 v3.32, 데이터 3.8 그대로)
 
 큰 글씨 모드(`html.bigtext`, `body zoom 1.2`)에서 좁은 화면의 로고가 사라지고 모달이 화면 위아래로 잘리던 문제를 고치고, 페이지마다 달랐던 입력칸 높이를 38px 하나로 맞췄습니다. `data.json`·`pen-ink/data/`는 그대로입니다.
