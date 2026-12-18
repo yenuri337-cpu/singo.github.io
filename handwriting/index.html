@@ -153,6 +153,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
   border: 1px solid var(--border-mid); background: var(--surface); color: var(--text-main);
   font-size: 13px; font-weight: 500;
 }
+/* 도구 버튼 3개(가이드 숨기기 · 한 획 취소 · 지우기)는 좁은 화면에서도 한 줄에 나란히 둔다.
+   버튼을 한 묶음으로 묶어 줄바꿈을 막고, 모바일에서는 패딩·간격을 줄여 가로 폭을 100%에 꽉 맞춘다. */
+.hw-tools { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+.hw-tools .btn { white-space: nowrap; flex: 0 0 auto; }
 /* 입력 방식 배지 — 첫 터치 때 글자 길이가 바뀌어도 이 줄의 높이가 절대 변하지 않게 한다.
    (줄 높이가 바뀌면 캔버스가 위아래로 밀려 첫 획 좌표가 튄다)
    · 배지 칩은 폭을 고정하고 가운데 정렬 → 칩 글자가 길어져도 옆 안내 문구가 밀리지 않는다.
@@ -429,7 +433,17 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   .card { padding: 11px; }
   .btn { padding: 9px 12px; font-size: 12.5px; }
   .hw-controls select { flex-basis: 100%; }
+  .hw-tools { width: 100%; gap: 5px; }
+  .hw-tools .btn { flex: 1 1 auto; padding: 7px 8px; gap: 4px; }
+  .hw-tools .btn i { font-size: 12px; }
+  /* 큰 글씨 모드(본문 1.2배 확대)에서는 아이콘을 접어 글자 크기를 지키면서도 한 줄에 들어가게 한다 */
+  html.bigtext .hw-tools .btn { padding: 7px 6px; }
+  html.bigtext .hw-tools .btn i { display: none; }
   .hw-result-grid { gap: 10px; }
+}
+@media (max-width: 345px) {
+  .hw-tools { gap: 4px; }
+  .hw-tools .btn { padding: 7px 5px; gap: 3px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print {
@@ -508,9 +522,11 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       <div class="hw-controls">
         <label class="sr-only" for="hwSentence">테스트 문장 고르기</label>
         <select id="hwSentence" aria-label="테스트 문장 고르기"></select>
-        <button class="btn small alt" id="hwGuideToggle" type="button" aria-pressed="true"><i class="ti ti-eye" aria-hidden="true"></i>가이드 글씨 숨기기</button>
-        <button class="btn small alt" id="hwUndo" type="button"><i class="ti ti-arrow-back-up" aria-hidden="true"></i>한 획 취소</button>
-        <button class="btn small alt" id="hwClear" type="button"><i class="ti ti-eraser" aria-hidden="true"></i>지우기</button>
+        <div class="hw-tools">
+          <button class="btn small alt" id="hwGuideToggle" type="button" aria-pressed="true"><i class="ti ti-eye" aria-hidden="true"></i>가이드 글씨 숨기기</button>
+          <button class="btn small alt" id="hwUndo" type="button"><i class="ti ti-arrow-back-up" aria-hidden="true"></i>한 획 취소</button>
+          <button class="btn small alt" id="hwClear" type="button"><i class="ti ti-eraser" aria-hidden="true"></i>지우기</button>
+        </div>
       </div>
       <div class="hw-device" id="hwDeviceBadge"><span class="hw-badge" id="hwDeviceChip"><i class="ti ti-device-mobile" aria-hidden="true"></i>아직 입력 없음</span><span class="hw-device-note">손가락·마우스는 필압을 추정하고, 스타일러스 펜은 실제 필압을 봅니다.</span></div>
 
