@@ -10,6 +10,16 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.26 (2026-12-18) 🧹 생활도구 상단 안내 박스 삭제 (캐시 v3.43)
+
+사용자 요청(`#10587`)으로 `/life/` 상단의 안내 박스(`18가지 도구 중 하나를 고르면 그 도구만 펼쳐집니다. 결과는 참고용이며, 입력값은 서버로 전송하지 않습니다.`)를 삭제했습니다. `data.json`·`pen-ink/data/`와 다른 페이지는 건드리지 않았습니다.
+
+- **상단 안내 삭제** — `_build/life.template.html`에서 `#toolIntro` 박스와 `.intro` CSS를 제거하고, `_build/life.page.js`에 남아 있던 `toolIntro` 표시·숨김 코드 2줄도 정리했습니다. 참고용·서버 무전송 안내는 푸터(`서버 전송 없음`)와 데스크톱 유틸 바 한 줄에 그대로 있습니다.
+- **여백** — 360px에서 첫 내용(분류 칩)이 헤더 바로 아래 7px(이전 안내 박스와 같은 시작 위치)에서 시작하고 카드 그리드는 그 아래 10px 뒤(`top 129.4px`)에 바로 이어집니다. 첫 화면에 도구 카드가 약 98px 더 노출됩니다. 1280px에서도 유틸 바 아래 13px 뒤 분류 칩이 이어집니다.
+- **빌드·배포** — `_build/build_life.py` 재빌드(`life/index.html` 195,667바이트), `sw.js` `VERSION = 'singo-v3.43'`. 사이트 커밋 `f069d21`(`life/index.html`·`sw.js` 2개 파일), GitHub Pages `built`.
+- **라이브 검증(360×800·1280×900 Playwright, `https://singo.kr/life/`)** — HTTP 200, `#toolIntro`·안내 문구 0, 분류 칩 6개·도구 카드 18개, 콘솔·페이지 오류 0, 4xx/5xx·실패 요청 0, 가로 넘침 0(360/1280). 도구 열기(`실생활 계산기`)→닫기 정상, 다크 모드 확인. 스크린샷: `downloads/singo-live-2026-12-18/v343-life-360.png`, `v343-life-1280.png`, `v343-life-360-dark.png`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.43`으로 활성화된 다음 방문부터 새 화면을 봅니다.
+
 ## 3.25 (2026-12-18) 🏛️ 신고/민원 기관 149곳(신규 73곳·기존 10건 딥링크 개선) · 신설 대분류 5개 (데이터 3.42, 캐시 v3.42)
 
 `work/singo_agencies/verified_updates.json`의 검증 결과를 `singo.kr` 데이터 **3.42**(`updated` 2026-12-18)에 반영했습니다. `data.json` 백업은 `data.json.bak-2026-12-18`이며, `handwriting/`·`pen-ink/data/`는 건드리지 않았습니다(같은 날 v3.41 글꼴만들기 수정 위에 v3.42로 배포).
