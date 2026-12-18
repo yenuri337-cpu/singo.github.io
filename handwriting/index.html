@@ -162,8 +162,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
 html[data-theme="dark"] .hw-pen { background: #1F2E27; border-color: #355344; color: #C8F0DD; }
 html[data-theme="dark"] .hw-pen[aria-checked="true"] { background: var(--accent); color: #0D1F18; border-color: var(--accent); }
 .hw-controls select {
-  flex: 1 1 260px; min-width: 0; padding: 6px 10px; border-radius: 9px;
-  height: 38px; min-height: 38px; box-sizing: border-box;
+  flex: 1 1 260px; min-width: 0; padding: 3px 9px; border-radius: 9px;
+  height: 30px; min-height: 30px; box-sizing: border-box;
   border: 1px solid var(--border-mid); background: var(--surface); color: var(--text-main);
   font-size: 13px; font-weight: 500;
 }
@@ -582,7 +582,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       <div class="hw-pad-wrap">
         <div class="hw-pad-label"><span>본문 필기</span><span>가이드 글씨 위에 따라 써 보세요</span></div>
         <canvas id="hwCanvas" class="hw-canvas" tabindex="0" aria-label="본문 글씨를 쓰는 캔버스. 마우스·손가락·스타일러스로 그립니다."></canvas>
-        <div class="hw-pad-foot"><span id="hwStrokeInfo">0획</span><span class="hw-pad-resize" role="group" aria-label="본문창 높이 조절"><button class="hw-size-btn" id="hwPadTaller" type="button" aria-label="본문창 높이 늘리기" title="창 늘리기"><i class="ti ti-chevrons-up" aria-hidden="true"></i></button><button class="hw-size-btn" id="hwPadShorter" type="button" aria-label="본문창 높이 줄이기" title="창 줄이기" disabled><i class="ti ti-chevrons-down" aria-hidden="true"></i></button></span></div>
+        <div class="hw-pad-foot"><span id="hwStrokeInfo">0획</span><span class="hw-pad-resize" role="group" aria-label="본문창 높이 조절"><button class="hw-size-btn" id="hwPadTaller" type="button" aria-label="본문창 높이 늘리기" title="창 늘리기"><i class="ti ti-chevrons-down" aria-hidden="true"></i></button><button class="hw-size-btn" id="hwPadShorter" type="button" aria-label="본문창 높이 줄이기" title="창 줄이기" disabled><i class="ti ti-chevrons-up" aria-hidden="true"></i></button></span></div>
       </div>
 
       <details class="hw-sign-box" id="hwSignBox">
@@ -1216,7 +1216,12 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   /* ═══════════ 필기 소리 (Web Audio, 외부 오디오 파일 없음) ═══════════
      · 흰 노이즈를 도구별 밴드패스로 거른 소리 + 약한 저역 종이 텍스처.
      · AudioContext는 첫 필기(pointerdown) 안에서만 만들고 resume() 해 자동재생 정책을 피한다.
-     · 빠를수록 볼륨·필터 주파수가 올라가고, 손을 떼거나 멈추면 부드럽게 잠잠해진다. */
+     · 빠를수록 볼륨·필터 주파수가 올라가고, 손을 떼거나 멈추면 부드럽게 잠잠해진다.
+     · 그래프: src → band → modGain(LFO 연결) → master → destination,
+               src → low  → lowGain          → master → destination.
+       최종 master 노드에는 어떤 LFO도 연결하지 않는다(v3.33). 예전에는 LFO가 gain.gain에
+       직접 붙어 있어 gain을 0.0001로 내려도 LFO 진폭(색연필 0.012)만큼 소리가 계속 울렸다.
+       마감(stop) 때는 master.gain을 짧은 램프로 정확히 0까지 내려 100% 무음으로 만든다. */
   var SOUND_KEY = 'singo.handwriting.sound.v1';
   var SND_TOOLS = {
     fountain: { f0: 2400, f1: 3200, q: 1.15, vol: 0.060, lowMix: 0.10, lowFreq: 420, lfoHz: 0, lfoDepth: 0 },
@@ -1227,9 +1232,10 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   };
   var writeSound = (function () {
     var AC = window.AudioContext || window.webkitAudioContext;
-    var ctx = null, src = null, band = null, gain = null, low = null, lowGain = null, lfo = null, lfoDepth = null;
+    var ctx = null, src = null, band = null, modGain = null, low = null, lowGain = null, master = null, lfo = null, lfoDepth = null;
     var curSnd = SND_TOOLS.fountain;
-    var active = false, idleTimer = null, on = true;
+    var active = false, idleTimer = null, silenceTimer = null, on = true;
+    var IDLE_MS = 110;
     try { on = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) {}
     function supported() { return !!AC; }
     function ensure() {
@@ -1243,15 +1249,17 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
         src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
         band = ctx.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 2800; band.Q.value = 1.1;
-        gain = ctx.createGain(); gain.gain.value = 0.0001;
+        modGain = ctx.createGain(); modGain.gain.value = 0.0001;
         low = ctx.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 300; low.Q.value = 0.7;
         lowGain = ctx.createGain(); lowGain.gain.value = 0.0001;
-        src.connect(band); band.connect(gain); gain.connect(ctx.destination);
-        src.connect(low); low.connect(lowGain); lowGain.connect(ctx.destination);
+        master = ctx.createGain(); master.gain.value = 0; // 최종 출력 — LFO를 절대 연결하지 않는다
+        src.connect(band); band.connect(modGain); modGain.connect(master);
+        src.connect(low); low.connect(lowGain); lowGain.connect(master);
+        master.connect(ctx.destination);
         try {
           lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 16;
           lfoDepth = ctx.createGain(); lfoDepth.gain.value = 0;
-          lfo.connect(lfoDepth); lfoDepth.connect(gain.gain); lfo.start(0);
+          lfo.connect(lfoDepth); lfoDepth.connect(modGain.gain); lfo.start(0);
         } catch (e) { lfo = null; lfoDepth = null; }
         src.start(0);
       } catch (e) { ctx = null; }
@@ -1263,13 +1271,26 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     }
     function clearIdle() { if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } }
     function shape(tool) { curSnd = SND_TOOLS[tool] || SND_TOOLS.fountain; }
+    /* master(최종 출력)는 LFO가 없는 순수 스위치 — 열 때만 1, 닫을 때는 0까지 램프 */
+    function rampMaster(to, ramp) {
+      if (!master || !ctx) return;
+      var g = master.gain, now = ctx.currentTime;
+      try {
+        if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(now);
+        else { g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); }
+      } catch (e) { try { g.value = to; } catch (e2) {} }
+      try {
+        g.linearRampToValueAtTime(to, now + ramp);
+        if (to === 0) g.setValueAtTime(0, now + ramp + 0.01);
+      } catch (e) { try { g.value = to; } catch (e2) {} }
+    }
     function applyLevel(speed, tc) {
       var v = clamp((speed || 0) / 1.1, 0, 1);
       var c = curSnd;
       var vol = c.vol * (0.34 + 0.66 * v);
-      setTarget(gain.gain, vol, tc);
-      setTarget(lowGain.gain, vol * c.lowMix, tc);
-      setTarget(band.frequency, c.f0 + (c.f1 - c.f0) * v, tc);
+      setTarget(modGain && modGain.gain, vol, tc);
+      setTarget(lowGain && lowGain.gain, vol * c.lowMix, tc);
+      setTarget(band && band.frequency, c.f0 + (c.f1 - c.f0) * v, tc);
     }
     function start(tool, speed) {
       if (!on || !supported()) return;
@@ -1277,24 +1298,41 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       try { if (c.state === 'suspended') c.resume(); } catch (e) {}
       shape(tool);
       clearIdle();
+      if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
       try { band.Q.value = curSnd.q; low.frequency.setTargetAtTime(curSnd.lowFreq, c.currentTime, 0.03); } catch (e) {}
       if (lfo) { try { lfo.frequency.value = curSnd.lfoHz || 12; setTarget(lfoDepth.gain, curSnd.lfoDepth, 0.04); } catch (e) {} }
-      applyLevel(speed || 0, 0.02);
       active = true;
+      rampMaster(1, 0.02);
+      applyLevel(speed || 0, 0.02);
+      idleTimer = setTimeout(stop, IDLE_MS); // pointermove 없이 정지해도 자동으로 닫힌다
     }
     function move(speed) {
       if (!on || !active || !ctx) return;
       try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
       clearIdle();
       applyLevel(speed || 0, 0.035);
-      idleTimer = setTimeout(stop, 110);
+      idleTimer = setTimeout(stop, IDLE_MS);
     }
     function stop() {
       clearIdle();
       active = false;
       if (!ctx) return;
-      setTarget(gain && gain.gain, 0.0001, 0.028);
-      setTarget(lowGain && lowGain.gain, 0.0001, 0.03);
+      // LFO가 붙은 프리게인·저역 게인을 먼저 0으로 닫고 LFO 진폭도 0으로
+      setTarget(modGain && modGain.gain, 0.0001, 0.02);
+      setTarget(lowGain && lowGain.gain, 0.0001, 0.02);
+      if (lfoDepth) setTarget(lfoDepth.gain, 0, 0.01);
+      // 최종 masterGain을 짧은 램프로 0까지 내려 100% 무음
+      rampMaster(0, 0.04);
+      if (silenceTimer) clearTimeout(silenceTimer);
+      silenceTimer = setTimeout(function () {
+        silenceTimer = null;
+        if (active || !ctx) return;
+        // currentTime이 멈춘 환경에서도 실제 출력 gain이 정확히 0이 되게 고정
+        if (master) { try { master.gain.cancelScheduledValues(ctx.currentTime); } catch (e) {} try { master.gain.value = 0; } catch (e) {} }
+        if (modGain) { try { modGain.gain.value = 0; } catch (e) {} }
+        if (lowGain) { try { lowGain.gain.value = 0; } catch (e) {} }
+        if (lfoDepth) { try { lfoDepth.gain.value = 0; } catch (e) {} }
+      }, 80);
     }
     function setEnabled(v) {
       on = !!v;
@@ -1571,6 +1609,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   }
   function setTool(tool) {
     if (!PEN_TOOLS[tool]) return;
+    if (tool !== currentTool) writeSound.stop(); // 도구를 바꾸면 울리던 필기음을 바로 닫는다
     currentTool = tool;
     try { localStorage.setItem(TOOL_KEY, tool); } catch (e) {}
     paintToolButtons();

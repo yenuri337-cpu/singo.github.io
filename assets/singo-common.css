@@ -83,7 +83,9 @@
   background: rgba(255, 255, 255, .13);
   border: 1px solid rgba(255, 255, 255, .22);
   border-radius: 20px;
-  padding: 5px 12px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 11px;
   gap: 6px;
   flex: 0 0 auto;
   transition: background .15s, border-color .15s;
@@ -98,6 +100,7 @@
   color: #fff;
   font-size: 13px;
   width: 168px;
+  height: 100%;
   outline: none;
   font-family: inherit;
 }
@@ -550,9 +553,9 @@ html[data-theme="dark"] .sf-desc li::before { background: #4F8A6D; }
   border: 1px solid var(--border-mid, #B5CFC5); border-radius: 8px; padding: 9px 11px;
   background: var(--surface, #fff);
 }
-/* 입력칸 높이 통일 (v3.32): 검색·텍스트·숫자·날짜 입력, <select>, 커스텀 셀렉트 버튼 = 38px */
+/* 입력칸 높이 통일 (v3.33): 검색·텍스트·숫자·날짜 입력, <select>, 커스텀 셀렉트 버튼 = 30px */
 .sg-input, .sg-select {
-  height: 38px; min-height: 38px; padding: 6px 11px; box-sizing: border-box;
+  height: 30px; min-height: 30px; padding: 3px 9px; box-sizing: border-box; font-size: 13px;
 }
 .sg-sel > select { box-sizing: border-box; }
 .sg-sel-btn { box-sizing: border-box; }
@@ -934,13 +937,16 @@ html.sg-sheet-open, html.sg-sheet-open body { overflow: hidden !important; }
 .sg-sheet-grp { padding: 9px 12px 4px; font-size: 11.5px; font-weight: 700; color: var(--text-muted, #6B7C75); letter-spacing: .02em; }
 @media (prefers-reduced-motion: reduce) { .sg-sheet-panel { animation: none; } }
 
-/* ── 입력칸 높이 통일 (v3.32) ────────────────────────────────
-   페이지마다 달랐던 검색창·입력칸·셀렉트 높이를 38px 하나로 맞춘다.
-   (각 페이지 템플릿의 규칙을 함께 38px로 정리했고, 여기서는 공통
+/* ── 입력칸 높이 통일 (v3.33) ────────────────────────────────
+   페이지마다 달랐던 검색창·입력칸·셀렉트 높이를 30px 하나로 맞춘다.
+   (각 페이지 템플릿의 규칙을 함께 30px·padding 3px 9px·13px로 정리했고, 여기서는 공통
     컴포넌트와 주입되는 <select>가 어긋나지 않도록 마무리한다.) */
 .sg-input, .sg-select, .sg-sel > select, .sg-sel > .sg-sel-btn {
   box-sizing: border-box;
 }
 .sg-input, .sg-select, .sg-sel > select {
-  height: 38px; min-height: 38px;
+  height: 30px; min-height: 30px;
+}
+.sg-sel > select {
+  padding: 3px 9px; font-size: 13px;
 }
