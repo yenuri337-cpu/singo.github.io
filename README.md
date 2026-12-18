@@ -10,6 +10,15 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.31 (2026-12-18) 📺 `방송심의 신청` 설명 문구 `방송의` → `방송이` (데이터 3.48, 캐시 v3.48)
+
+사용자 요청(`#10810`)으로 `신고/민원`의 `방송심의 신청` 카드 설명 문구에서 조사 `의`를 `이`로 고쳤습니다. `life/`·`handwriting/`·`pen-ink/`와 다른 페이지는 건드리지 않았습니다(v3.47 생활도구 변경 유지).
+
+- **설명 문구** — `TV, 라디오 방송의 공정성과 공공성을 유지하고 있는지 여부, 공적 책임을 준수하고 있는지 여부에 대해 심의를 신청합니다.` → **`TV, 라디오 방송이 공정성과 공공성을 유지하고 있는지 여부, 공적 책임을 준수하고 있는지 여부에 대해 심의를 신청합니다.`** (`kocsc-broadcasting-deliberation`의 `desc` 한 글자 수정, 나머지 카드 내용·순서·전화번호 1377은 그대로).
+- **빌드·배포** — `data.json` `site.version` 3.46 → **3.48**, `sw.js` `VERSION = 'singo-v3.48'`, `_build/build.py` 재빌드(`index.html` 365,049바이트 · `info/index.html` 364,981바이트, 백업 `data.json.bak-2026-12-18-v346`). 사이트 커밋 `46bdb89`(`data.json`·`index.html`·`info/index.html`·`sw.js` 4개 파일, `583b964` 위에 푸시), GitHub Pages `built`.
+- **라이브 검증(360×800 Playwright, `https://singo.kr/`)** — HTTP 200, `data.json` 버전 3.48·`방송심의 신청` `desc` 새 문구와 정확히 일치, 옛 문구(`방송의`)는 데이터·`/`·`/info/`에 0건. `/sw.js` `singo-v3.48`. `더 보기` 뒤 7번째(`kocsc-broadcasting-deliberation`) 카드의 설명이 새 문구와 정확히 일치하고 전화 버튼 `1377`·`tel:1377`. 상세 모달에도 새 문구·`1377 전화`·`https://report.kocsc.or.kr/report/bs`, 옛 문구 없음. 콘솔·페이지 오류 0, 4xx/5xx·실패 요청 0, 가로 넘침 0(`scrollWidth 360 = innerWidth 360`). `/info/` 200·버전 3.48·오류 0, `/life/`·`/fortune/`·`/terms/`·`/privacy/`·`/handwriting/`·`/pen-ink/` 모두 200. 스크린샷: `downloads/singo-live-2026-12-18/v348-broadcast-text-360.png`, 결과 JSON `downloads/singo-live-2026-12-18/v348-live-result.json`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.48`로 활성화된 다음 방문부터 새 데이터를 봅니다.
+
 ## 3.30 (2026-12-18) 🌙 생활도구 `양력·음력 변환` 기본 양력→음력 · ⇄ 토글 · 오늘 날짜 초기값 · 공휴일 `신정`→`새해 첫날` (캐시 v3.47)
 
 사용자 요청(`#10768`·`#10780`·`#10799`)으로 `/life/`의 `양력·음력 변환`(`#lunar`) 기본값을 조회 당일로 맞추고 방향 전환을 토글로 바꿨으며, `공휴일·연차` 2026~2030년의 `신정`을 `새해 첫날`로 고쳤습니다. `data.json`·`index.html`·`info/index.html`·`fortune/`·`handwriting/`·`pen-ink/`는 건드리지 않았습니다(데이터 3.46 유지, v3.46 방송심의 카드 변경 유지).
