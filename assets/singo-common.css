@@ -666,3 +666,52 @@ html[data-theme="dark"] th { background: var(--green-pale); color: var(--text-su
 html[data-theme="dark"] .note.gold { background: #2E2716; border-color: #5A4A22; }
 html[data-theme="dark"] .note.gold b { color: #F0D48A; }
 html[data-theme="dark"] .contact-box { background: var(--surface-alt); border-color: var(--border); }
+
+/* ─────────────────────────────────────────────────────────────
+   상단 6메뉴 (2026-12-18) — 신고/민원 · 정보검색 · 생활도구 ·
+   글씨심리 · 만년필 도감 · 운세보기
+   PC는 한 줄, 좁은 화면(≤760px)은 로고+메뉴 두 줄 균형 구성
+   ───────────────────────────────────────────────────────────── */
+.site-head .site-nav { gap: 1px; }
+.site-head .nav-btn { padding: 8px 9px; font-size: 13px; }
+@media (max-width: 1040px) {
+  .site-head .nav-btn { padding: 7px 7px; font-size: 12.5px; gap: 4px; }
+  .site-head .head-search input { width: 112px; }
+}
+@media (max-width: 860px) {
+  .site-head .nav-btn { padding: 7px 7px; font-size: 12.5px; gap: 4px; }
+}
+@media (max-width: 760px) {
+  .site-head .hi {
+    flex-wrap: wrap; height: auto; min-height: 50px;
+    padding: 2px 12px; row-gap: 2px; align-content: center;
+  }
+  .site-head .site-logo { line-height: 1; }
+  .site-head .site-logo small { display: none; }
+  .site-head .site-nav {
+    order: 3; flex: 1 0 100%;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px;
+  }
+  .site-head .nav-btn {
+    justify-content: center; padding: 4px 2px; font-size: 12px;
+    letter-spacing: -.3px; gap: 3px; border-radius: 5px;
+  }
+  .site-head .nav-btn .emoji { font-size: 12px; }
+  .site-head .nav-btn i { display: none; }
+}
+@media (max-width: 430px) {
+  .site-head .hi { padding: 2px 9px; gap: 4px; }
+  .site-head .site-nav { gap: 1px; }
+  .site-head .nav-btn {
+    font-size: clamp(9.5px, 3vw, 10.8px); padding: 5px 0;
+    letter-spacing: -.5px; gap: 0;
+  }
+  .site-head .nav-btn .emoji { display: none; }
+}
+/* 큰 글씨 모드에서도 6메뉴가 두 줄 안에서 잘리지 않게 */
+html.bigtext .site-head .nav-btn { font-size: 11.5px; }
+@media (max-width: 760px) {
+  html.bigtext .site-head .site-logo { display: none; }
+  html.bigtext .site-head .hi { padding-top: 4px; padding-bottom: 4px; }
+  html.bigtext .site-head .nav-btn { font-size: 12px; }
+}

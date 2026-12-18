@@ -44,10 +44,16 @@
       "description": "계산·전세·연차·민원·소액소송·환불 진단 등"
     },
     {
-      "name": "오늘의 운세",
-      "short_name": "오늘의 운세",
+      "name": "운세보기",
+      "short_name": "운세보기",
       "url": "/fortune/",
       "description": "사주·타로·별자리·토정비결"
+    },
+    {
+      "name": "만년필 도감",
+      "short_name": "만년필 도감",
+      "url": "/pen-ink/",
+      "description": "만년필·잉크 카탈로그와 내 보관함"
     }
   ]
 }

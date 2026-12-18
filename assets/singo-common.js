@@ -574,6 +574,11 @@
     { k: 'saju', t: '길일 찾기', d: '이사·결혼·계약에 좋은 날', u: '/fortune/?tab=gilday', w: '길일 택일 이사 결혼 개업 계약 날짜' },
     { k: 'saju', t: '타로카드', d: '메이저 아르카나 22장', u: '/fortune/?tab=tarot', w: '타로 카드 운세 오늘의카드' },
     { k: 'saju', t: '12별자리·띠별 운세', d: '별자리·띠로 보는 오늘의 운세', u: '/fortune/?tab=zodiac', w: '별자리 띠 운세 양자리 물병자리 오늘' },
+    /* 글씨심리 · 만년필 도감 */
+    { k: 'handwriting', t: '글씨심리 — 글씨 체험 분석', d: '오늘의 글씨를 캔버스에 쓰고 4가지 흐름을 돌아보기', u: '/handwriting/', w: '글씨심리 글씨 필적학 필적 분석 손글씨 캔버스 레이더 체크리스트 아카이브' },
+    { k: 'handwriting', t: '필적학 아카이브', d: '동서양 필적학 역사, 한글 8대 지표, 과학적 타당성', u: '/handwriting/#archive', w: '필적학 그래폴로지 필적감정 ISF 한글 필적 역사 심화 심정필정 서여기인' },
+    { k: 'penink', t: '만년필 도감', d: '만년필·잉크 카탈로그, 내 보유 관리, 유사 잉크·닙 굵기', u: '/pen-ink/', w: '만년필 도감 잉크 도감 파이롯트 세일러 플래티넘 라미 펠리칸 몽블랑 트위스비 카웨코 이로시주쿠 디아민 에델슈타인' },
+    { k: 'penink', t: '유사 잉크 매처 · 닙 굵기 시뮬레이터', d: 'ΔE2000으로 닮은 잉크 찾고 닙 굵기로 쓴 모습 미리보기', u: '/pen-ink/#tools', w: '유사 잉크 매처 델타E 닙 굵기 시뮬레이터 만년필 잉크 색 비교' },
     /* 서식·진단·사례 */
     { k: 'feat', t: '내용증명 작성', d: '빈칸 채우고 인쇄·PDF 저장', u: '/?open=doc&tpl=notice', w: '내용증명 서식 우편 발송' },
     { k: 'feat', t: '사건경위서 작성', d: '경찰·기관 제출용 경위서', u: '/?open=doc&tpl=incident', w: '사건경위서 경위서 신고서' },
@@ -636,7 +641,7 @@
     m.innerHTML =
       '<div class="sg-card" style="max-width:560px">' +
         '<div class="sg-head"><div><div class="sg-title" id="sgSearchTitle">사이트 통합 검색</div>' +
-        '<div class="sg-sub">기관 85곳 · 정보검색 17곳 · 생활도구 18가지 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
+        '<div class="sg-sub">기관 93곳 · 정보검색 17곳 · 생활도구 18가지 · 글씨심리 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
         '<button type="button" class="sg-close" data-sg-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
         '<label class="sg-label" for="sgSearchInput" style="margin-top:2px">무엇을 찾으시나요?</label>' +
         '<input class="sg-input" id="sgSearchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 먹튀, 임금체불, 연차, 내용증명, 전세, 스미싱">' +
@@ -672,7 +677,7 @@
         box.innerHTML = '<p class="sg-empty">“' + q.replace(/[<>&]/g, '') + '”에 맞는 결과가 없습니다. 더 짧은 말로 다시 찾아보세요.</p>';
         return;
       }
-      var groups = { org: '기관', info: '정보검색', tool: '생활도구', saju: '오늘의 운세', feat: '서식·진단·사례' };
+      var groups = { org: '기관', info: '정보검색', tool: '생활도구', saju: '운세보기', handwriting: '글씨심리', penink: '만년필 도감', feat: '서식·진단·사례' };
       var html = '', last = '';
       list.forEach(function (e) {
         if (e.k !== last) { html += '<div class="sg-group">' + groups[e.k] + '</div>'; last = e.k; }
