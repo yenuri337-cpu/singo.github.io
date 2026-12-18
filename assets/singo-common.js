@@ -552,12 +552,13 @@
   var SEARCH_STATIC = [
     /* 정보검색 */
     { k: 'info', t: '정보검색 — 법령·판례·학술·공공데이터', d: '법령·판례, 고전·문헌, 학술정보, 공공데이터·통계 창구 모음', u: '/info/', w: '정보검색 법령 판례 법원 생활법령 고전 문헌 학술 논문 통계 공공데이터 지도' },
-    /* 생활도구 18 */
+    /* 생활도구 19 */
     { k: 'tool', t: '실생활 계산기', d: '연봉 실수령액·퇴직금·주휴수당·실업급여·대출이자', u: '/life/#calc', w: '월급 연봉 세금 퇴직금 주휴수당 실업급여 대출 이자 계산기' },
     { k: 'tool', t: '내 지원금·환급금', d: '나이·상황별 지원금과 신청처', u: '/life/#support', w: '지원금 환급금 보조금 청년 장려금 복지' },
     { k: 'tool', t: '계약 전 체크리스트', d: '전세·근로계약·중고거래 확인 항목', u: '/life/#contract', w: '계약 체크리스트 전세 근로 중고거래 특약' },
     { k: 'tool', t: '야간·휴일 병원·분실', d: '문 연 병원·약국, 분실 대처', u: '/life/#night', w: '야간 휴일 병원 약국 분실 신분증 카드 폰' },
-    { k: 'tool', t: '공휴일·음력 변환', d: '2026~2027 공휴일, 음력↔양력', u: '/life/#holiday', w: '공휴일 음력 양력 변환 연차 대체공휴일' },
+    { k: 'tool', t: '공휴일·연차', d: '2026~2030 공휴일·대체공휴일, 연차 조합', u: '/life/#holiday', w: '공휴일 공휴일2030 대체공휴일 연차 황금연휴 설날 추석 삼일절 광복절 개천절 한글날 제헌절 노동절' },
+    { k: 'tool', t: '양력·음력 변환', d: '양력↔음력 날짜 변환, 윤달·음력 생일', u: '/life/#lunar', w: '음력 양력 변환 윤달 음력생일 제사 설날 추석' },
     { k: 'tool', t: '분리배출·폐가전', d: '품목별 배출 방법, 무상 수거', u: '/life/#recycle', w: '분리배출 재활용 폐가전 수거 쓰레기' },
     { k: 'tool', t: '연말정산 절세', d: '카드 공제·월세·연금저축 절세액', u: '/life/#tax', w: '연말정산 세액공제 소득공제 카드 월세 연금' },
     { k: 'tool', t: 'K-패스·생활비 절약', d: '교통비 환급, 에너지캐시백', u: '/life/#kpass', w: 'K패스 교통비 환급 에너지캐시백' },
@@ -624,7 +625,7 @@
     var items = (data && data.items) || [];
     if (!sub || !items.length) return;
     var info = items.filter(function (d) { return d.menu === '정보검색'; }).length;
-    sub.textContent = '기관 ' + items.length + '곳 · 정보검색 ' + info + '곳 · 생활도구 18가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.';
+    sub.textContent = '기관 ' + items.length + '곳 · 정보검색 ' + info + '곳 · 생활도구 19가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.';
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[\s·\-_.,()[\]{}'"~!?/\\:+]/g, ''); }
   function searchAll(q) {
@@ -654,7 +655,7 @@
     m.innerHTML =
       '<div class="sg-card" style="max-width:560px">' +
         '<div class="sg-head"><div><div class="sg-title" id="sgSearchTitle">사이트 통합 검색</div>' +
-        '<div class="sg-sub" id="sgSearchSub">기관 166곳 · 정보검색 17곳 · 생활도구 18가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
+        '<div class="sg-sub" id="sgSearchSub">기관 166곳 · 정보검색 17곳 · 생활도구 19가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
         '<button type="button" class="sg-close" data-sg-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
         '<label class="sg-label" for="sgSearchInput" style="margin-top:2px">무엇을 찾으시나요?</label>' +
         '<input class="sg-input" id="sgSearchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 먹튀, 임금체불, 연차, 내용증명, 전세, 스미싱">' +
