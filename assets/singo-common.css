@@ -3,6 +3,11 @@
    (index · saju · life · privacy 가 함께 씁니다)
    ───────────────────────────────────────────────────────────── */
 
+/* 아이콘(tabler webfont)이 늦게 와도 자리(1em 정사각형)를 미리 잡아 둔다 (v3.38).
+   글꼴이 아직 없을 때 <i> 폭이 0으로 줄어 버튼·아이콘 줄이 좁아졌다가
+   글꼴이 오면 다시 벌어지는 깜빡임·자리 이동을 막는다. */
+.ti { display: inline-block; width: 1em; height: 1em; line-height: 1; text-align: center; flex: 0 0 auto; }
+
 /* ── 상단 머리 ───────────────────────────────────────────── */
 .site-head {
   background: var(--green-dark, #1B4D3E);
@@ -713,7 +718,7 @@ html[data-theme="dark"] .contact-box { background: var(--surface-alt); border-co
   }
   .site-head .nav-btn {
     flex: 0 0 auto; justify-content: center;
-    padding: 4px 4px; font-size: 12px;
+    padding: 4px 4px; font-size: 12.5px;
     letter-spacing: -.3px; gap: 3px; border-radius: 5px;
   }
   .site-head .nav-btn .emoji { font-size: 12px; }
@@ -722,8 +727,9 @@ html[data-theme="dark"] .contact-box { background: var(--surface-alt); border-co
 @media (max-width: 430px) {
   /* 아이콘이 들어오는 첫 줄 높이까지 미리 잡아 두어 JS 실행 전후로 헤더 높이가 변하지 않게 한다 (v3.36) */
   .site-head .hi { padding: 2px 9px; gap: 4px; min-height: 60px; }
+  /* 첫 메뉴 줄 글자 확대 (v3.38 — 360px에서 6개가 한 줄에 여유 있게, 320px에서는 조금 줄어듦) */
   .site-head .nav-btn {
-    font-size: clamp(9.5px, 3vw, 10.8px); padding: 5px 3px;
+    font-size: clamp(11px, 3.5vw, 12.5px); padding: 4px 2px;
     letter-spacing: -.5px; gap: 0;
   }
   .site-head .nav-btn .emoji { display: none; }
