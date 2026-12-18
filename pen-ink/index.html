@@ -580,9 +580,9 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   .tabs-wrap { top: 50px; }
   main { padding: 6px 12px 56px; }
   /* 두 번째 메뉴 줄 — 모바일 공통 규격: 높이 38px · 글자 12px · 아이콘 13px, 한 줄 유지 */
-  .tabs { padding: 0 4px; gap: 0; justify-content: space-between; }
-  .tab { flex: 0 1 auto; min-width: 0; padding: 0 3px; font-size: 12px; gap: 3px; letter-spacing: -.2px; }
-  .tab i { font-size: 13px; }
+  .tabs { padding: 0 10px; gap: 2px; justify-content: space-between; }
+  .tab { flex: 0 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; gap: 2px; letter-spacing: -.2px; }
+  .tab i { font-size: 12px; }
   .card { padding: 12px; border-radius: 12px; }
   .card h2 { font-size: 15px; }
   .pk-tools-grid { grid-template-columns: minmax(0, 1fr); }
@@ -635,6 +635,13 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   .pk-grid { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* 320px처럼 가장 좁은 화면에서도 좌우 여백을 지키며 두 번째 메뉴 줄 한 줄 유지 */
+@media (max-width: 345px) {
+  .tabs { padding: 0 7px; gap: 1px; }
+  .tab { padding: 0 1px; font-size: 11px; gap: 1px; letter-spacing: -.3px; }
+  .tab i { font-size: 11px; }
+}
 @media print { .site-head, .tabs-wrap, .hero, .site-foot, .actions, .pk-search-row, .pk-filters { display: none !important; } }
 </style>
 </head>

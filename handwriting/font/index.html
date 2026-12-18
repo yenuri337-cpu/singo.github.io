@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>글꼴만들기 — 123자로 한글 손글씨 .ttf 글꼴 만들기</title>
 <script>try{if(localStorage.getItem("singo.theme.v1")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <style>
@@ -28,7 +28,7 @@ html[data-theme="dark"]{
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%; color-scheme:light; background:var(--card)}
 html,body{margin:0}
 body{
   background:var(--ground); color:var(--text);
@@ -89,8 +89,8 @@ h1{font-size:26px; line-height:1.14; font-weight:800; letter-spacing:-.03em}
 .btn.quietish{background:none; color:var(--quiet); padding:0 10px; font-weight:600}
 .btn.danger{background:var(--bad); color:#FFFFFF}
 html[data-theme="dark"] .btn.danger{color:#111214}
-html{background:transparent;}
-html[data-theme="dark"]{color-scheme:dark;}
+html{background:var(--card);}
+html[data-theme="dark"]{color-scheme:dark; background:var(--card);}
 .btn[disabled]{opacity:.4}
 .btn .glyph{width:18px; height:18px}
 .chip{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 13px; border-radius:999px;
@@ -126,11 +126,17 @@ html[data-theme="dark"]{color-scheme:dark;}
   display:flex; align-items:center; justify-content:center; transition:transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out}
 .tool:active{transform:scale(.97)}
 .tool[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
-.ed-actions{display:flex; gap:6px; margin:8px auto 0; max-width:470px; align-items:stretch;
-  padding:0 var(--pad-inset)}
-.ed-actions .btn{flex:1 1 0; min-width:0; padding:0 6px; gap:5px; font-size:13px}
-.ed-actions .btn .glyph{width:17px; height:17px}
-.ed-actions .btn.quietish{flex:0 0 auto; padding:0 12px}
+.ed-actions{display:flex; gap:4px; margin:8px auto 0; max-width:470px; align-items:stretch;
+  padding:0 8px}
+.ed-actions .btn{flex:1 1 auto; min-width:0; padding:0 8px; gap:4px; font-size:12.5px; white-space:nowrap}
+.ed-actions .btn .glyph{width:15px; height:15px; flex:0 0 auto}
+.ed-actions .btn.quietish{flex:1 1 auto; padding:0 8px}
+@media (max-width:290px){
+  .ed-actions{gap:3px; padding:0 2px}
+  .ed-actions .btn{font-size:11px; padding:0 4px; gap:2px}
+  .ed-actions .btn.quietish{padding:0 4px}
+  .ed-actions .btn .glyph{width:12px; height:12px}
+}
 .confirm{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:8px auto 0; max-width:470px;
   width:calc(100% - var(--pad-inset) * 2);
   background:var(--fill); border-radius:12px; padding:10px 12px; font-size:12.5px; line-height:1.5; color:var(--text)}
@@ -201,13 +207,13 @@ html[data-theme="dark"]{color-scheme:dark;}
   font-size:13px; font-weight:600; z-index:90; box-shadow:0 8px 28px rgb(0 0 0 / .18); text-align:center}
 
 /* ── singo.kr /handwriting/ 글꼴만들기 탭 내장용 (v3.37) ── */
-body{background:transparent; font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif; font-size:14px; padding-bottom:0;}
+body{background:var(--card); font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif; font-size:14px; padding-bottom:0;}
 .wrap{max-width:none; padding:0;}
 .hero{padding:0 2px 2px;}
 .hero h2{margin:0; font-size:14.5px; font-weight:700; letter-spacing:-.3px; color:var(--text); line-height:1.45; word-break:keep-all;}
 .hero .sub{margin:4px 0 0; font-size:12px; line-height:1.6; color:var(--quiet);}
 .tabs{position:static; margin:10px 0 0; padding:0; background:transparent;}
-.card{border:1px solid var(--line); border-radius:14px;}
+.card{border:0; border-radius:14px;}
 .input{height:30px; min-height:30px; padding:0 10px; font-size:13px; border-radius:9px;}
 .cap a{text-decoration:underline;}
 </style>
