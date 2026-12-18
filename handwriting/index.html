@@ -153,15 +153,23 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
   border: 1px solid var(--border-mid); background: var(--surface); color: var(--text-main);
   font-size: 13px; font-weight: 500;
 }
+/* 입력 방식 배지 — 첫 터치 때 글자 길이가 바뀌어도 이 줄의 높이가 절대 변하지 않게 한다.
+   (줄 높이가 바뀌면 캔버스가 위아래로 밀려 첫 획 좌표가 튄다)
+   · 배지 칩은 폭을 고정하고 가운데 정렬 → 칩 글자가 길어져도 옆 안내 문구가 밀리지 않는다.
+   · 안내 문구는 입력 방식과 상관없이 같은 문장을 쓴다(길이 변화 없음). */
 .hw-device {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; line-height: 1.6; color: var(--text-muted); margin-bottom: 8px;
+  min-height: 24px;
 }
+.hw-device .hw-device-note { flex: 1 1 auto; min-width: 0; }
 .hw-badge {
-  display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 11px; font-weight: 600; white-space: nowrap;
   background: var(--green-pale); color: var(--green-ink); border: 1px solid var(--border);
   border-radius: 12px; padding: 2px 8px;
 }
+.hw-device .hw-badge { flex: 0 0 auto; min-width: 104px; }
 .hw-badge.warn { background: var(--warm-soft); color: var(--warm); border-color: #F0C9C1; }
 .hw-badge.gold { background: var(--gold-soft); color: #8A6410; border-color: #EEDDB4; }
 
@@ -196,6 +204,8 @@ html[data-theme="dark"] .hw-photo-msg.ok { background: var(--green-pale); border
 .hw-pad-wrap {
   border: 1px solid var(--border-mid); border-radius: 12px; overflow: hidden;
   background: #FFFDF8; position: relative;
+  /* 손가락을 대는 순간 브라우저가 페이지 스크롤·당겨서 새로고침을 시도하지 않게 막는다 */
+  touch-action: none; overscroll-behavior: contain;
 }
 .hw-pad-label {
   display: flex; align-items: center; justify-content: space-between;
@@ -502,7 +512,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         <button class="btn small alt" id="hwUndo" type="button"><i class="ti ti-arrow-back-up" aria-hidden="true"></i>한 획 취소</button>
         <button class="btn small alt" id="hwClear" type="button"><i class="ti ti-eraser" aria-hidden="true"></i>지우기</button>
       </div>
-      <div class="hw-device" id="hwDeviceBadge"><span class="hw-badge"><i class="ti ti-device-mobile" aria-hidden="true"></i>입력 대기 중</span><span>손가락·마우스·스타일러스 모두 쓸 수 있어요. 스타일러스 펜이면 실제 필압을, 손가락·마우스면 가상 필압(추정)을 봅니다.</span></div>
+      <div class="hw-device" id="hwDeviceBadge"><span class="hw-badge" id="hwDeviceChip"><i class="ti ti-device-mobile" aria-hidden="true"></i>아직 입력 없음</span><span class="hw-device-note">손가락·마우스는 필압을 추정하고, 스타일러스 펜은 실제 필압을 봅니다.</span></div>
 
       <div class="hw-pad-wrap">
         <div class="hw-pad-label"><span>본문 필기</span><span>가이드 글씨 위에 따라 써 보세요</span></div>
@@ -808,7 +818,6 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 </footer>
 
 <script src="/assets/singo-common.js" defer></script>
-<script src="/assets/chatbot-widget.js" defer></script>
 <script>
 /* ─────────────────────────────────────────────────────────────
    singo.kr 글씨심리 — 체험 분석 · 체크리스트 · 필적학 아카이브
@@ -921,12 +930,20 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   var guideOn = true;
 
   /* ═══════════ 캔버스 필기 ═══════════ */
-  function makePoint(e, canvas) {
-    var rect = canvas.getBoundingClientRect();
+  /* 캔버스 사각형은 획을 시작할 때 한 번만 재고, 그 획이 끝날 때까지 그 값을 쓴다.
+     손가락을 대는 순간 위쪽 배지·안내 문구가 다시 그려져 캔버스가 몇 px 움직이면,
+     매 이동마다 rect를 다시 재는 방식은 첫 점과 둘째 점 사이가 통째로 점프한다.
+     (실기기 증상: “첫 획이 이상하게 시작된다”) */
+  function canvasRect(canvas) {
+    var r = canvas.getBoundingClientRect();
+    return { left: r.left, top: r.top };
+  }
+  function makePoint(e, canvas, rect) {
+    var r = rect || canvasRect(canvas);
     var t = (typeof e.timeStamp === 'number' && e.timeStamp > 0) ? e.timeStamp : performance.now();
     var p = (typeof e.pressure === 'number' && e.pressure > 0) ? e.pressure : 0.5;
     var w = (typeof e.width === 'number' && e.width > 0) ? e.width : 0;
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top, t: t, p: p, w: w };
+    return { x: e.clientX - r.left, y: e.clientY - r.top, t: t, p: p, w: w };
   }
 
   function lineWidthFor(pt, ptype) {
@@ -1054,16 +1071,30 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     var canvas = $(canvasId);
     var pad = {
       canvas: canvas, ctx: null, kind: kind, strokes: [], cur: null, activeId: null,
-      pointerType: '', stylusVals: [], widths: []
+      pointerType: '', stylusVals: [], widths: [], rect: null
     };
     pad.ctx = sizeCanvas(canvas);
+    /* 터치 기본 동작(페이지 스크롤·당겨서 새로고침·길게 누르기 선택) 즉시 차단.
+       touch-action: none 이 1차 방어선이고, 이 리스너가 안드로이드 크롬의
+       스크롤 시작을 확실하게 막는 2차 방어선이다. passive:false 라야 preventDefault가 먹는다. */
+    function blockTouch(e) {
+      if (e.cancelable) e.preventDefault();
+    }
+    canvas.addEventListener('touchstart', blockTouch, { passive: false });
+    canvas.addEventListener('touchmove', blockTouch, { passive: false });
+    var wrap = canvas.closest('.hw-pad-wrap');
+    if (wrap) {
+      wrap.addEventListener('touchstart', blockTouch, { passive: false });
+      wrap.addEventListener('touchmove', blockTouch, { passive: false });
+    }
     canvas.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (pad.cur) finish(null);
       e.preventDefault();
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       pad.pointerType = e.pointerType || 'mouse';
-      var pt = makePoint(e, canvas);
+      pad.rect = canvasRect(canvas); // 이 획이 끝날 때까지 고정
+      var pt = makePoint(e, canvas, pad.rect);
       pad.cur = { points: [pt], pointerType: pad.pointerType };
       pad.activeId = e.pointerId;
       if (pad.pointerType === 'pen') pad.stylusVals.push(pt.p);
@@ -1080,7 +1111,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       if (!evs || !evs.length) evs = [e];
       for (var i = 0; i < evs.length; i++) {
         var ev = evs[i];
-        var pt = makePoint(ev, canvas);
+        var pt = makePoint(ev, canvas, pad.rect);
         var prev = pad.cur.points[pad.cur.points.length - 1];
         if (Math.abs(pt.x - prev.x) + Math.abs(pt.y - prev.y) < 0.05) continue;
         pad.cur.points.push(pt);
@@ -1095,7 +1126,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       if (e) { try { canvas.releasePointerCapture(e.pointerId); } catch (err) {} }
       // pointercancel·pointerleave로 끊겨도 그때까지 찍힌 점을 버리지 않고 획으로 남긴다.
       if (pad.cur && pad.cur.points.length) pad.strokes.push(pad.cur);
-      pad.cur = null; pad.activeId = null;
+      pad.cur = null; pad.activeId = null; pad.rect = null;
       updatePadBadge(pad);
       flushPendingResize();
     }
@@ -1144,15 +1175,17 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
     return (mx - mn) > 0.03;
   }
+  /* 입력 방식 배지 — 칩 글자만 바꾸고 옆 안내 문구는 건드리지 않는다(줄 높이 고정).
+     글자 폭이 달라져도 칩은 고정 폭이라 캔버스 위치가 1px도 움직이지 않는다. */
   function updateDeviceBadge() {
-    var host = $('hwDeviceBadge');
-    if (!host) return;
+    var chip = $('hwDeviceChip');
+    if (!chip) return;
     var d = deviceLabel();
-    var extra = '';
-    if (d.key === 'pen') extra = stylusIsReal() ? '실제 필압을 봅니다' : '필압 변동이 적어 가상 필압(추정)으로 봅니다';
-    else if (d.key === 'touch' || d.key === 'mouse') extra = '필압은 가상 필압(추정)으로 봅니다';
-    host.innerHTML = '<span class="hw-badge"><i class="' + d.icon + '" aria-hidden="true"></i>' + esc(d.label) + '</span>' +
-      '<span>' + esc(extra || '손가락·마우스·스타일러스 모두 쓸 수 있어요.') + '</span>';
+    var label = d.label;
+    if (d.key === 'pen') label = stylusIsReal() ? '펜 · 실제 필압' : '펜 · 가상 필압';
+    else if (d.key === 'touch') label = '손가락 터치';
+    chip.innerHTML = '<i class="' + d.icon + '" aria-hidden="true"></i>' + esc(label);
+    chip.setAttribute('title', label + ' — 손가락·마우스는 필압을 추정하고, 스타일러스 펜은 실제 필압을 봅니다.');
   }
 
   /* ── 도구 버튼 ── */

@@ -85,30 +85,32 @@
 
 @media print { :host { display: none !important; } }
 
-/* ── 플로팅 버튼 ─────────────────────────────────────────── */
+/* ── 플로팅 버튼 ───────────────────────────────
+   화면을 가리지 않도록 작게: PC는 납작한 작은 알약, 모바일은 손가락 하나 크기의
+   원형 아이콘(오빠·안내 문구 없이 아바타만)으로 줄인다. */
 .launch {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 16px 0 13px;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px 0 7px;
   border: 1px solid rgba(255, 255, 255, .22);
   border-radius: 999px;
   background: linear-gradient(150deg, #1B4D3E 0%, #26674F 100%);
   color: #fff;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: -.2px;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(12, 40, 29, .28), 0 1px 3px rgba(0, 0, 0, .16);
+  box-shadow: 0 5px 14px rgba(12, 40, 29, .24), 0 1px 2px rgba(0, 0, 0, .14);
   transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
   -webkit-tap-highlight-color: transparent;
 }
 .launch:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(12, 40, 29, .32), 0 1px 3px rgba(0, 0, 0, .18);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(12, 40, 29, .28), 0 1px 2px rgba(0, 0, 0, .16);
   background: linear-gradient(150deg, #1F5747 0%, #2C7659 100%);
 }
 .launch:active { transform: translateY(0); }
@@ -117,14 +119,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   border-radius: 50%;
 }
 .launch-ico img {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: block;
   object-fit: cover;
@@ -182,8 +184,19 @@
 }
 
 @media (max-width: 600px) {
-  :host { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
-  .launch { height: 44px; padding: 0 14px 0 11px; font-size: 12px; }
+  :host { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+  /* 모바일: 글자 없이 아바타만 있는 40px 원형 버튼 */
+  .launch {
+    width: 40px; height: 40px; padding: 0; gap: 0;
+    justify-content: center; border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(12, 40, 29, .26), 0 1px 2px rgba(0, 0, 0, .16);
+  }
+  .launch-ico { width: 34px; height: 34px; flex: 0 0 34px; }
+  .launch-ico img { width: 34px; height: 34px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .5); }
+  .launch-txt {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
   .panel {
     left: 0;
     right: 0;
