@@ -10,6 +10,21 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.11 (2026-12-18) ✍️ 글씨심리 첫 획 튕김 수정 · 챗봇 메인 전용 (캐시 v3.27, 데이터 3.8 그대로)
+
+사용자가 폰으로 글씨를 쓰다가 겪은 두 가지를 고쳤습니다. `data.json`은 그대로입니다.
+
+- **첫 획이 튀던 진짜 원인 — 상태 배지 줄 높이 변화** — 캔버스에 손을 대면 입력 방식 배지가 `아직 입력 없음` → `손가락 터치`로 바뀌면서 옆 안내 문구가 두 줄 → 한 줄로 줄고, 그 순간 캔버스가 **24.4px 위로 밀렸습니다**(360px 실측: 배지 47.98px → 23.59px, 캔버스 top 284.75 → 260.36). `pointerdown`의 첫 점은 밀리기 전 좌표로, 다음 점은 밀린 뒤 좌표로 찍혀 첫 획이 어긋났습니다.
+  - 배지 칩은 **고정 폭(104px)**, 옆 안내 문구는 입력 방식과 관계없이 **같은 문장**으로 바꿔 이 줄의 높이가 상태와 무관하게 일정합니다(첫 터치 시 높이 변화 0.00px). 필압 설명은 칩 글자(`펜 · 실제 필압`/`펜 · 가상 필압`)로 옮겼습니다.
+  - 캔버스 사각형은 **획을 시작할 때 한 번만 재고** 그 획이 끝날 때까지 그 값을 씁니다(도중에 화면이 움직여도 첫 점과 다음 점 사이가 점프하지 않음).
+  - `.hw-pad-wrap`에 `touch-action: none`·`overscroll-behavior: contain`을 넣고, 캔버스와 감싼 상자에 `touchstart`·`touchmove` `{passive:false}` + `preventDefault()`를 걸어 안드로이드 크롬의 스크롤·당겨서 새로고침 시도를 막았습니다.
+- **분쟁조정 안내 챗봇 — 신고/민원 메인(`/`) 전용 + 작은 원형 아이콘** — `/info/`·`/life/`·`/handwriting/`·`/pen-ink/`·`/fortune/`·`/terms/`·`/privacy/`에서는 위젯 스크립트를 아예 싣지 않습니다(`index.template.html`은 그대로 두고 `build.py`의 `/info/` 패치에서 한 줄 제거). 모바일 버튼은 **40px 원형(아바타 34px, 글자 없음)**, 오른쪽 10px·아래 10px(안전영역 반영)로 바꿔 카드·하단 버튼을 가리지 않습니다. PC는 38px 높이의 작은 알약(아바타 24px·글자 11.5px)입니다.
+- **상단 6메뉴 간격 균일** — 760px 이하에서 `repeat(6, 1fr)` 그리드(같은 폭 칸 + 가운데 정렬)라 짧은 라벨과 긴 라벨 사이 간격이 달라 보였습니다(360px 실측 글자 간격 17.40 / 19.18 / 19.17 / 13.15 / 13.18px). 각 메뉴가 **글자 길이만큼 폭을 갖고 `justify-content: space-between`으로 남는 자리를 똑같이 나누도록** 바꿔 320~760px 전 구간에서 간격 편차 **0.02px 이하**, 360px 간격 18.5px입니다. 320px 큰 글씨 모드에서 가로 넘침이 없도록 폰트를 한 단계 더 줄였습니다(10px·자간 -0.6px).
+- **미니앱 «글씨심리»(dd2b39d9)도 같은 보완** — `touch-action`·`touchstart/touchmove` 차단, 획 시작 시 캔버스 사각형 고정, 입력 안내 문구 두 줄 높이 예약(`#penCap` min-height 40px)으로 첫 터치에 아래 내용이 밀리지 않게 했습니다(미니앱 페이지 갱신 완료).
+- **빌드·배포(2026-12-18)** — `build.py`·`build_handwriting.py`·`build_penink.py`·`build_life.py`·`build_saju.py`·`build_policy.py` 재빌드, `sw.js` `VERSION = 'singo-v3.27'`. 변경 파일: `assets/singo-common.css`, `assets/chatbot-widget.css`, `handwriting/index.html`, `info/index.html`, `life/index.html`, `pen-ink/index.html`, `fortune/index.html`, `terms/index.html`, `privacy/index.html`, `sw.js`, `README.md`. 커밋 `38a304e`, GitHub Pages 빌드 `built`.
+- **라이브 검증(360×800 모바일 에뮬레이션, `https://singo.kr`)** — 챗봇 `present`는 `/`만 true(버튼 40×40), 나머지 7개 페이지는 위젯 자체가 없음. 상단 메뉴 간격 편차 0.00px·가로 넘침 0px(8개 페이지). 글씨심리 캔버스에 터치 시작~이동 중 `scrollY`·`cvTop`·배지 높이 변화 **0.00px**, 콘솔·페이지 오류 0건. 챗봇 버튼 탭 → 바텀시트 열림/닫힘 정상(모바일 86dvh·PC 392×600). 기존 회귀 테스트(`handwriting_check_2026_12_18.py`)도 4축 결과·서명·저장까지 통과. 스크린샷: `downloads/singo-live-2026-12-18/v327-main-chatbot-360.png`, `v327-handwriting-no-chatbot-360.png`, `v327-pen-ink-no-chatbot-360.png`, `v327-live-handwriting-first-stroke-360.png`, `v327-chatbot-open-360.png`, `v327-chatbot-open-1280.png`, `v327-miniapp-handwriting-360.png`.
+- **남은 주의** — 재방문자는 배포 직후 첫 방문에서 서비스워커의 옛 화면(`singo-v3.26`)을 먼저 볼 수 있고, `singo-v3.27`이 활성화된 다음 방문부터 새 화면이 나옵니다.
+
 ## 3.10 (2026-12-18) 🧹 상단 정리 · 커스텀 선택 메뉴 (캐시 v3.25, 데이터 3.8 그대로)
 
 사용자가 폰 스크린샷으로 지적한 화면 문제를 고치고, Android 기본 `<select>` 팝업을 사이트 공통 커스텀 선택 메뉴로 바꿨습니다. `data.json`은 그대로입니다.
