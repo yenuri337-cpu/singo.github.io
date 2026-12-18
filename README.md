@@ -10,6 +10,15 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.35 (2026-12-18) 📺 `방송심의 신청` 카드 유형 표시 `신고`→`신청` (데이터 3.52, 캐시 v3.52)
+
+사용자 요청(`#10954`)으로 `신고/민원`의 `방송심의 신청`(`kocsc-broadcasting-deliberation`) 카드의 `방송미디어통신심의위원회 · 신고`를 **`방송미디어통신심의위원회 · 신청`**으로 바꿨습니다. 다른 카드·문구·`life/`·`handwriting/`·`pen-ink/`는 건드리지 않았습니다(v3.51 분쟁조정부 3개 카드 변경 유지).
+
+- **카드 유형(`stype`) 변경** — `data.json`에서 `kocsc-broadcasting-deliberation`의 `stype`을 `신고` → **`신청`**으로 바꿨습니다. 카드의 `기관 · 유형` 표시와 상세 모달의 유형 배지가 `신청`으로 바뀌고, v3.51에서 보완한 `isLookup`(`신고`·`신청`·`청구`는 `바로가기`) 덕분에 CTA는 기존처럼 초록 `바로가기`로 유지됩니다. `sub`(`방송내용 심의`)·`org`·`name`·`desc`·`tip`·전화 `1377`·URL(`https://report.kocsc.or.kr/report/bs`)은 그대로입니다.
+- **빌드·배포** — `data.json` `site.version` 3.51 → **3.52**, `sw.js` `VERSION = 'singo-v3.52'`, `_build/build.py` 재빌드(`index.html` 365,086바이트 · `info/index.html` 365,018바이트, 백업 `data.json.bak-2026-12-18-v351`). 빌드 결과는 `inlineData`의 `site.version`과 대상 카드 `stype`만 변경됐고 나머지 HTML은 동일합니다. 사이트 커밋 `14b8e11`(`data.json`·`index.html`·`info/index.html`·`sw.js` 4개 파일, `8c5162d` 위에 푸시), GitHub Pages `built`.
+- **라이브 검증(360×800 Playwright, `https://singo.kr/`)** — HTTP 200, `/data.json` 버전 3.52·`kocsc-broadcasting-deliberation` `stype` `신청`·v3.51 카드들(`kocsc-remedy` `신고`, 분쟁조정 2개 `신청`, 이용자 정보 제공청구 `청구`) 유지, `/sw.js` `singo-v3.52`. 첫 화면 6장에는 대상 카드가 없고 `더 보기`를 눌러 12장으로 펼치면 7번째 카드로 `방송심의 신청`이 나타나 `방송미디어통신심의위원회 · 신청`과 초록 `바로가기` 버튼(배경 `rgb(27, 77, 62)`)이 정확히 표시됩니다. 상세 모달 유형 배지 `신청`, `홈페이지 열기` 링크 원래 URL 유지, 전화 `1377`(`tel:1377`) 유지. 콘솔·페이지 오류 0, 4xx/5xx·실패 요청 0, 가로 넘침 0(`scrollWidth 360 = innerWidth 360`). `/info/` 200·푸터 `버전 3.52`·오류 0, `/life/`·`/fortune/`·`/terms/`·`/privacy/`·`/handwriting/`·`/pen-ink/` 모두 200. 스크린샷 `downloads/singo-live-2026-12-18/v352-broadcast-type-360.png`, 결과 JSON `downloads/singo-live-2026-12-18/v352-live-result.json`, 검증 스크립트 `projects/singo/_build/tests/v352_live_check_2026_12_18.py`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.52`로 활성화된 다음 방문부터 새 표시를 봅니다.
+
 ## 3.34 (2026-12-18) 📝 방송미디어통신심의위원회 분쟁조정부 3개 카드 유형 표시 `신고`→`신청`·`청구` (데이터 3.51, 캐시 v3.51)
 
 사용자 요청(`#10910`·`#10921`)으로 `신고/민원`의 `명예훼손 분쟁조정 신청`(`kocsc-defamation-mediation`), `불법·허위조작정보 관련 분쟁조정 신청`(`kocsc-fakeinfo-mediation`) 카드의 `방송미디어통신심의위원회 분쟁조정부 · 신고`를 **`· 신청`**으로, `이용자 정보의 제공청구`(`kocsc-user-info-request`) 카드의 `· 신고`를 **`· 청구`**로 바꿨습니다.
