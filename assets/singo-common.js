@@ -747,7 +747,254 @@
     }
   });
 
+  /* ── 커스텀 선택 메뉴 ──────────────────────────────────────
+     Android 기본 <select> 팝업(전체 화면을 덮는 라디오 목록)을 없애기 위해
+     네이티브 <select>는 화면 모양만 그대로 두고, 그 위에 투명 버튼을 덮어
+     눌렀을 때 사이트 공통의 작은 바텀시트 선택 메뉴를 띄운다.
+     고르면 원래 <select>의 value를 바꾸고 change 이벤트를 보내므로
+     페이지마다 이미 붙어 있는 기존 스크립트가 그대로 동작한다. ── */
+  var sgSheet = null, sgSheetSel = null, sgSheetBtn = null, sgQueued = false;
+  var sgEnhanced = [];
+
+  function sgLabelFor(sel) {
+    var label = sel.getAttribute('aria-label') || '';
+    if (!label && sel.id) {
+      var l = document.querySelector('label[for="' + sel.id.replace(/"/g, '\\"') + '"]');
+      if (l) label = l.textContent;
+    }
+    if (!label) {
+      var wrapLabel = sel.closest ? sel.closest('label') : null;
+      if (wrapLabel) {
+        var parts = [];
+        Array.prototype.forEach.call(wrapLabel.childNodes, function (n) {
+          if (n.nodeType === 3) parts.push(n.nodeValue);
+          else if (n.nodeType === 1 && n !== sel && !n.contains(sel) && n.tagName !== 'SELECT') parts.push(n.textContent);
+        });
+        label = parts.join(' ');
+      }
+    }
+    if (!label) label = sel.getAttribute('title') || '선택';
+    return label.replace(/\s+/g, ' ').trim();
+  }
+
+  function sgEnsureSheet() {
+    if (sgSheet) return sgSheet;
+    sgSheet = document.createElement('div');
+    sgSheet.className = 'sg-sheet';
+    sgSheet.id = 'sgSheet';
+    sgSheet.hidden = true;
+    sgSheet.innerHTML = '<div class="sg-sheet-dim" data-sg-sheet-close></div>' +
+      '<div class="sg-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sgSheetTitle">' +
+        '<div class="sg-sheet-head"><strong id="sgSheetTitle">선택</strong>' +
+        '<button type="button" class="sg-sheet-x" data-sg-sheet-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
+        '<div class="sg-sheet-list" id="sgSheetList" role="listbox"></div>' +
+      '</div>';
+    document.body.appendChild(sgSheet);
+    sgSheet.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('[data-sg-sheet-close]')) { e.preventDefault(); sgCloseSheet(true); }
+    });
+    return sgSheet;
+  }
+
+  function sgCloseSheet(restoreFocus) {
+    if (!sgSheet || sgSheet.hidden) return;
+    sgSheet.hidden = true;
+    document.documentElement.classList.remove('sg-sheet-open');
+    var b = sgSheetBtn;
+    sgSheetSel = null; sgSheetBtn = null;
+    if (b) {
+      b.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) { try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
+    }
+  }
+
+  function sgChoose(option) {
+    var sel = sgSheetSel;
+    if (!sel) return;
+    var val = option.value;
+    try { sel.value = val; } catch (e) {}
+    if (sel.value !== val) {
+      var idx = Array.prototype.indexOf.call(sel.options, option);
+      if (idx >= 0) sel.selectedIndex = idx;
+    }
+    try {
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    } catch (e) {
+      var ev = document.createEvent('HTMLEvents');
+      ev.initEvent('change', true, false);
+      sel.dispatchEvent(ev);
+    }
+    sgCloseSheet(true);
+  }
+
+  function sgOpenSheet(sel, btn) {
+    if (!sel || sel.disabled) return;
+    if (sgSheet && !sgSheet.hidden) sgCloseSheet(false);
+    var s = sgEnsureSheet();
+    sgSheetSel = sel; sgSheetBtn = btn || null;
+    var title = sgLabelFor(sel) || '선택';
+    var titleEl = document.getElementById('sgSheetTitle');
+    if (titleEl) titleEl.textContent = title;
+    var list = document.getElementById('sgSheetList');
+    var hasGroup = false, maxLen = 0;
+    Array.prototype.forEach.call(sel.children, function (n) { if (n.tagName === 'OPTGROUP') hasGroup = true; });
+    Array.prototype.forEach.call(sel.options, function (o) {
+      var l = o.textContent.trim().length; if (l > maxLen) maxLen = l;
+    });
+    var two = !hasGroup && sel.options.length > 1 && sel.options.length <= 10 && maxLen <= 10;
+    list.className = 'sg-sheet-list' + (two ? ' two' : '');
+    list.innerHTML = '';
+    list.setAttribute('aria-label', title);
+
+    function addOption(o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sg-sheet-opt';
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-selected', o.selected ? 'true' : 'false');
+      var grp = o.parentElement && o.parentElement.tagName === 'OPTGROUP' ? o.parentElement : null;
+      if (o.disabled || (grp && grp.disabled)) b.disabled = true;
+      var t = document.createElement('span');
+      t.className = 'sg-opt-txt'; t.textContent = o.textContent.trim();
+      var c = document.createElement('i');
+      c.className = 'ti ti-check'; c.setAttribute('aria-hidden', 'true');
+      b.appendChild(t); b.appendChild(c);
+      b.addEventListener('click', function () { sgChoose(o); });
+      list.appendChild(b);
+    }
+
+    Array.prototype.forEach.call(sel.children, function (node) {
+      if (node.tagName === 'OPTGROUP') {
+        if (node.label) {
+          var g = document.createElement('div');
+          g.className = 'sg-sheet-grp'; g.textContent = node.label;
+          list.appendChild(g);
+        }
+        Array.prototype.forEach.call(node.children, function (o) { if (o.tagName === 'OPTION') addOption(o); });
+      } else if (node.tagName === 'OPTION') {
+        addOption(node);
+      }
+    });
+
+    s.hidden = false;
+    document.documentElement.classList.add('sg-sheet-open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    var current = list.querySelector('.sg-sheet-opt[aria-selected="true"]') || list.querySelector('.sg-sheet-opt');
+    if (current) {
+      try { current.focus({ preventScroll: true }); } catch (e) { current.focus(); }
+      var lr = list.getBoundingClientRect(), cr = current.getBoundingClientRect();
+      if (cr.top < lr.top || cr.bottom > lr.bottom) {
+        list.scrollTop += (cr.top - lr.top) - list.clientHeight / 2 + current.offsetHeight / 2;
+      }
+    }
+  }
+
+  function sgSyncSelect(sel) {
+    if (!sel || !sel._sgBtn) return;
+    var btn = sel._sgBtn;
+    var opt = sel.options[sel.selectedIndex];
+    var txt = opt ? opt.textContent.trim() : '';
+    var lab = sel._sgLabel || sgLabelFor(sel);
+    btn.setAttribute('aria-label', (lab ? lab + ': ' : '') + txt);
+    btn.disabled = !!sel.disabled;
+    sel.setAttribute('aria-disabled', sel.disabled ? 'true' : 'false');
+  }
+
+  function sgEnhanceSelect(sel) {
+    if (!sel || sel._sgEnhanced) return;
+    if (sel.multiple || (sel.size && sel.size > 1)) return;
+    if (sel.closest && sel.closest('.sg-sheet')) return;
+    if (!sel.parentNode) return;
+    sel._sgEnhanced = true;
+    sel._sgLabel = sgLabelFor(sel);
+    var wrap = document.createElement('span');
+    wrap.className = 'sg-sel';
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sg-sel-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    sel._sgBtn = btn;
+    wrap.appendChild(btn);
+    sel.setAttribute('tabindex', '-1');
+    sel.setAttribute('aria-hidden', 'true');
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      sgOpenSheet(sel, btn);
+    });
+    // <label for="id"> 나 <label> 감싸기 클릭이 네이티브 선택기를 열지 않도록 커스텀 메뉴를 연다
+    if (sel.id) {
+      Array.prototype.forEach.call(document.querySelectorAll('label[for="' + sel.id.replace(/"/g, '\\"') + '"]'), function (l) {
+        l.addEventListener('click', function (ev) {
+          var t = ev.target;
+          if (t && t.closest && t.closest('.sg-sel-btn')) return;
+          ev.preventDefault();
+          sgOpenSheet(sel, btn);
+        });
+      });
+    }
+    var wrapLabel = sel.closest ? sel.closest('label') : null;
+    if (wrapLabel) {
+      wrapLabel.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (t && t.closest && t.closest('.sg-sel-btn')) return;
+        if (t && t.closest && t.closest('input, textarea, a, select')) return;
+        ev.preventDefault();
+        sgOpenSheet(sel, btn);
+      });
+    }
+    sel.addEventListener('change', function () { sgSyncSelect(sel); });
+    btn.addEventListener('focus', function () { sgSyncSelect(sel); });
+    sgSyncSelect(sel);
+    sgEnhanced.push(sel);
+  }
+
+  function sgEnhanceAll(root) {
+    if (!root || !root.querySelectorAll) return;
+    var found = [];
+    if (root.tagName === 'SELECT') found.push(root);
+    Array.prototype.forEach.call(root.querySelectorAll('select'), function (s) { found.push(s); });
+    found.forEach(sgEnhanceSelect);
+    sgEnhanced.forEach(function (s) { if (s._sgEnhanced) sgSyncSelect(s); });
+  }
+
+  function sgStartSelects() {
+    sgEnhanceAll(document);
+    if (window.MutationObserver && document.body) {
+      var mo = new MutationObserver(function () {
+        if (sgQueued) return;
+        sgQueued = true;
+        setTimeout(function () { sgQueued = false; sgEnhanceAll(document); }, 20);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!sgSheet || sgSheet.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault(); e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        sgCloseSheet(true);
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+        var opts = Array.prototype.slice.call(sgSheet.querySelectorAll('.sg-sheet-opt:not(:disabled)'));
+        if (!opts.length) return;
+        var idx = opts.indexOf(document.activeElement);
+        var n = idx;
+        if (e.key === 'ArrowDown') n = idx < 0 ? 0 : Math.min(opts.length - 1, idx + 1);
+        else if (e.key === 'ArrowUp') n = idx < 0 ? opts.length - 1 : Math.max(0, idx - 1);
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = opts.length - 1;
+        if (opts[n]) { e.preventDefault(); opts[n].focus(); try { opts[n].scrollIntoView({ block: 'nearest' }); } catch (err) {} }
+      }
+    }, true);
+  }
+
   /* ── 시작 ── */
+  sgStartSelects();
   if (bigOn()) applyBig(true); else applyBig(false);
   var savedTheme = themeSaved();
   applyTheme(savedTheme === 'dark');

@@ -454,6 +454,17 @@ html[data-theme="dark"] body { background: var(--surface-alt); color: var(--text
 html[data-theme="dark"] .site-head { background: #0E2A21; }
 html[data-theme="dark"] .hero { background: linear-gradient(160deg, #0E2A21 0%, #184536 100%); }
 html[data-theme="dark"] .site-foot { background: #0C241C; }
+
+/* '본문으로 바로가기' 접근성 링크 — 평소에는 화면 밖에 두고, 키보드 포커스가 닿을 때만 꺼낸다.
+   (페이지별 인라인 CSS에 기대지 않고 모든 페이지에 똑같이 적용되도록 공통 자산에 둔다.) */
+.skip-link {
+  position: absolute; left: 8px; top: -100px; z-index: 300;
+  background: #fff; color: var(--green-ink); padding: 10px 16px;
+  border-radius: 0 0 var(--radius-md, 10px) var(--radius-md, 10px); font-weight: 700;
+  text-decoration: none; box-shadow: var(--shadow-md, 0 4px 16px rgba(0, 0, 0, .18));
+}
+.skip-link:focus,
+.skip-link:focus-visible { top: 0; }
 html[data-theme="dark"] .skip-link { background: var(--surface); color: var(--green-ink); }
 
 /* 흰 바탕을 쓰는 카드·상자 */
@@ -715,3 +726,89 @@ html.bigtext .site-head .nav-btn { font-size: 11.5px; }
   html.bigtext .site-head .hi { padding-top: 4px; padding-bottom: 4px; }
   html.bigtext .site-head .nav-btn { font-size: 12px; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   커스텀 선택 메뉴 (모바일 기본 <select> 팝업 대체)
+   - 네이티브 <select>는 모양만 그대로 두고(모든 페이지 CSS 유지) 그 위에
+     투명 버튼을 덮어 눌렀을 때 작은 바텀시트 선택 메뉴를 연다.
+   - 선택하면 원래 <select>의 value를 바꾸고 change 이벤트를 보낸다.
+   ───────────────────────────────────────────────────────────── */
+.sg-sel { position: relative; display: flex; min-width: 0; max-width: 100%; }
+.sg-sel > select { flex: 1 1 auto; width: 100%; min-width: 0; max-width: 100%; }
+.sg-sel-btn {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
+  border: 0; border-radius: inherit; background: transparent; color: transparent;
+  -webkit-appearance: none; appearance: none; cursor: pointer; font-size: 0;
+}
+.sg-sel-btn:focus-visible { outline: 3px solid #7FD4AC; outline-offset: 2px; border-radius: 8px; }
+.sg-sel-btn:disabled { cursor: not-allowed; }
+html.sg-sheet-open, html.sg-sheet-open body { overflow: hidden !important; }
+
+/* flex 한 줄 안에서 <select>가 쓰던 크기 규칙을 감싼 상자에 옮겨 준다 */
+.hw-controls > .sg-sel { flex: 1 1 260px; min-width: 0; }
+.pk-filters label > .sg-sel { flex: 1 1 auto; min-width: 0; }
+.pk-match-controls > .sg-sel { flex: 1 1 200px; min-width: 0; }
+.pk-nib-controls > .sg-sel { flex: 1 1 170px; min-width: 0; }
+@media (max-width: 560px) {
+  .pk-filters label > .sg-sel { flex: 1 1 0; width: auto; }
+}
+@media (max-width: 430px) {
+  .hw-controls > .sg-sel { flex-basis: 100%; }
+}
+
+/* 바텀시트(모바일) / 작은 팝오버(PC) */
+.sg-sheet { position: fixed; inset: 0; z-index: 600; display: flex; align-items: flex-end; justify-content: center; }
+.sg-sheet[hidden] { display: none !important; }
+.sg-sheet-dim { position: absolute; inset: 0; background: rgba(8, 20, 15, .42); }
+.sg-sheet-panel {
+  position: relative; width: min(440px, 100%); max-height: 55vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface, #fff); color: var(--text-main, #1F2A24);
+  border: 1px solid var(--border, #D5E2DB); border-bottom: 0;
+  border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .28);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  animation: sgSheetUp .16s ease-out;
+}
+@keyframes sgSheetUp { from { transform: translateY(14px); opacity: .65; } to { transform: none; opacity: 1; } }
+@media (min-width: 600px) {
+  .sg-sheet { align-items: center; }
+  .sg-sheet-panel { width: min(420px, 92vw); border-bottom: 1px solid var(--border, #D5E2DB); border-radius: 14px; box-shadow: 0 18px 48px rgba(0, 0, 0, .32); }
+}
+.sg-sheet-head {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px 9px 13px; border-bottom: 1px solid var(--border, #D5E2DB);
+}
+.sg-sheet-head strong {
+  min-width: 0; font-size: 13.5px; font-weight: 700; color: var(--text-main, #1F2A24);
+  letter-spacing: -.2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sg-sheet-x {
+  flex: 0 0 auto; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 8px; background: transparent; color: var(--text-muted, #6B7C75);
+  font-size: 17px; cursor: pointer;
+}
+.sg-sheet-x:hover, .sg-sheet-x:focus-visible { background: var(--green-pale, #EAF4EF); color: var(--green-ink, #1B4D3E); }
+.sg-sheet-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 0 6px; }
+.sg-sheet-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 38px; margin: 0; border: 0; background: transparent;
+  color: var(--text-main, #1F2A24); font-family: inherit; font-size: 13.5px; line-height: 1.35;
+  padding: 8px 12px; text-align: left; cursor: pointer;
+}
+.sg-sheet-opt:hover, .sg-sheet-opt:focus-visible { background: var(--green-pale, #EAF4EF); outline: none; }
+.sg-sheet-opt[aria-selected="true"] { background: var(--green-pale, #EAF4EF); color: var(--green-ink, #1B4D3E); font-weight: 700; }
+.sg-sheet-opt .sg-opt-txt { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.sg-sheet-opt .ti-check { flex: 0 0 auto; font-size: 15px; visibility: hidden; color: var(--accent-dark, #27AE72); }
+.sg-sheet-opt[aria-selected="true"] .ti-check { visibility: visible; }
+.sg-sheet-opt:disabled { opacity: .45; cursor: not-allowed; }
+.sg-sheet-list.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px; }
+.sg-sheet-list.two .sg-sheet-opt {
+  min-height: 36px; padding: 8px 10px; border: 1px solid var(--border, #D5E2DB);
+  border-radius: 9px; background: var(--surface, #fff);
+}
+.sg-sheet-list.two .sg-sheet-opt:hover { border-color: var(--border-mid, #3B5B4D); }
+.sg-sheet-list.two .sg-sheet-opt[aria-selected="true"] {
+  border-color: var(--accent, #27AE72); background: var(--green-pale, #EAF4EF);
+}
+.sg-sheet-grp { padding: 9px 12px 4px; font-size: 11.5px; font-weight: 700; color: var(--text-muted, #6B7C75); letter-spacing: .02em; }
+@media (prefers-reduced-motion: reduce) { .sg-sheet-panel { animation: none; } }

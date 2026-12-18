@@ -476,22 +476,14 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   <div class="tabs" role="tablist" aria-label="만년필 도감 메뉴">
     <button class="tab on" role="tab" data-tab="explore" aria-selected="true" aria-label="도감 탐색"><i class="ti ti-books" aria-hidden="true"></i><span class="t-long">도감 탐색</span><span class="t-short">도감</span></button>
     <button class="tab" role="tab" data-tab="timeline" aria-selected="false" aria-label="연대기 한눈에 보기"><i class="ti ti-timeline" aria-hidden="true"></i><span class="t-long">연대기 한눈에</span><span class="t-short">연대기</span></button>
-    <button class="tab" role="tab" data-tab="owned" aria-selected="false" aria-label="내 보유 관리"><i class="ti ti-briefcase" aria-hidden="true"></i><span class="t-long">내 보유 관리</span><span class="t-short">보관함</span></button>
     <button class="tab" role="tab" data-tab="tools" aria-selected="false" aria-label="유사 잉크 매처와 닙 굵기"><i class="ti ti-color-swatch" aria-hidden="true"></i><span class="t-long">유사 잉크 · 닙 굵기</span><span class="t-short">잉크·닙</span></button>
+    <button class="tab" role="tab" data-tab="owned" aria-selected="false" aria-label="내 보유 관리"><i class="ti ti-briefcase" aria-hidden="true"></i><span class="t-long">내 보유 관리</span><span class="t-short">보관함</span></button>
   </div>
 </div>
 
 <main id="main">
   <!-- ══════════ 1. 도감 탐색 ══════════ -->
   <section class="panel on" id="panel-explore" role="tabpanel" aria-label="도감 탐색">
-    <div class="card">
-      <div class="pk-disclaimer">
-        <i class="ti ti-info-circle" aria-hidden="true"></i><b>참고용 도감입니다.</b>
-        가격·스펙·출시연도·단종 여부는 2026-12-18 확인 시점의 공개 자료를 정리한 참고값이며 판매처·환율·입고에 따라 달라집니다. 잉크 스와치는 <b>대표색(HEX) 기반 시뮬레이션</b>으로 실제 발색과 다르고, 제조사 공식 사진은 쓰지 않은 자체 제작 SVG입니다(공식 정보는 링크로만 연결).
-      </div>
-      <p class="pk-privacy"><i class="ti ti-database" aria-hidden="true"></i><span id="pkCatalogMeta">카탈로그 불러오는 중…</span></p>
-    </div>
-
     <div class="card" id="pkExploreCard">
       <h2><i class="ti ti-books" aria-hidden="true"></i>만년필 · 잉크 도감<span class="sub" id="pkCatalogSub"></span></h2>
       <div class="pk-search-row">
@@ -723,8 +715,9 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     <ul class="sf-desc">
       <li>이 사이트는 정부·공공·민간기관의 신고·민원·정보검색 서비스를 안내하기 위해 만든 민간 사이트입니다.</li>
       <li>만년필 도감 정보는 참고값이며, 공식 사양·가격·구매는 제조사·판매처에서 한 번 더 확인해 주세요.</li>
+      <li>가격·스펙·출시연도·단종 여부는 2026-12-18 확인 시점의 공개 자료를 정리한 참고값이며 판매처·환율·입고에 따라 달라집니다. 잉크 스와치는 대표색(HEX) 기반 시뮬레이션이라 실제 발색과 다르고, 제조사 공식 사진은 쓰지 않은 자체 제작 SVG입니다(공식 정보는 링크로만 연결).</li>
     </ul>
-    <p class="sf-meta">만년필 도감 기준일 2026-12-18 · 브라우저 내 처리</p>
+    <p class="sf-meta" id="pkCatalogMeta">카탈로그 불러오는 중…</p>
     <nav class="sf-links" aria-label="약관 및 정책">
       <a href="/terms/">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보 처리방침</a><span aria-hidden="true">·</span><button type="button" class="sf-report" data-action="report">오류 제보·기관 추가</button>
     </nav>

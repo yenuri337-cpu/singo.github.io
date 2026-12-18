@@ -10,6 +10,16 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.10 (2026-12-18) 🧹 상단 정리 · 커스텀 선택 메뉴 (캐시 v3.25, 데이터 3.8 그대로)
+
+사용자가 폰 스크린샷으로 지적한 화면 문제를 고치고, Android 기본 `<select>` 팝업을 사이트 공통 커스텀 선택 메뉴로 바꿨습니다. `data.json`은 그대로입니다.
+
+- **'본문으로 바로가기' 노출 수정** — `.skip-link` 규격을 `assets/singo-common.css` 한 곳으로 모으고 평소에는 화면 밖(`top: -100px`)에 두어 키보드 포커스(`:focus`/`:focus-visible`)가 닿을 때만 보이게 했습니다. 인라인 CSS가 없던 `/handwriting/`·`/pen-ink/`에서 링크가 맨 위에 그대로 보이던 문제를 모든 페이지에서 고쳤습니다(`index.template.html`·`life.template.html` 중복 규칙 제거).
+- **만년필 도감(`/pen-ink/`) 첫 화면 정리** — 도감 탭 맨 위의 '참고용 도감입니다' 안내 상자와 카탈로그 버전·데이터 해시 줄을 첫 화면에서 빼고 푸터 작은 글씨로 옮겼습니다. 첫 화면에 바로 검색창·필터·도감 카드가 보입니다. 탭 순서는 **도감 · 연대기 · 잉크·닙 · 보관함**으로 바꿨습니다.
+- **글씨심리(`/handwriting/`) 첫 화면 정리** — '체험 분석' 탭 맨 위의 참고·개인정보 고지 카드를 결과·기록 아래로 내려 첫 화면에 문장 선택과 캔버스가 바로 보이게 했습니다(고지 문구는 그대로 유지).
+- **커스텀 선택 메뉴(전 페이지 공통)** — `assets/singo-common.js`·`singo-common.css`가 모든 `<select>`(만년필 도감 필터·보관함·잉크 주입, 글씨심리 문장, 생활도구, 운세보기, 메인 서식·해외직구 도구 등)를 감싸고 그 위에 투명 버튼을 덮었습니다. 누르면 화면 아래(PC는 가운데) **최대 55vh · 글자 13.5px**의 작은 선택 시트가 뜨고, 고르면 원래 `<select>`의 `value`를 바꾸고 `change` 이벤트를 보내 기존 JS 로직이 그대로 동작합니다. 항목이 짧고 10개 이하이면 2열, 많으면 스크롤 목록이며 선택 항목에 체크 표시가 붙습니다. `<label for>`·감싼 `<label>` 클릭도 네이티브 선택기 대신 커스텀 시트를 열고, 나중에 동적으로 생기는 `<select>`도 `MutationObserver`로 자동 적용합니다.
+- **빌드·배포** — `build.py`·`build_life.py`·`build_penink.py`·`build_handwriting.py` 재빌드, `sw.js` `VERSION = 'singo-v3.25'`. 변경 파일: `index.html`, `info/index.html`, `life/index.html`, `handwriting/index.html`, `pen-ink/index.html`, `assets/singo-common.css`, `assets/singo-common.js`, `sw.js`, `README.md`.
+
 ## 3.9 (2026-12-18) ✍️ 글씨심리 · 만년필 도감 신설 + 6개 메뉴 (캐시 v3.24, 데이터 3.8 그대로)
 
 상단 메뉴를 **6개**로 늘리고 두 페이지를 새로 만들었습니다. 기관 데이터(`data.json`)는 바뀐 것이 없어 **버전 3.8 그대로**이고(푸터 `버전 3.8`), 화면·페이지 구성만 3.9입니다.
