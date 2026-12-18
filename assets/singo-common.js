@@ -67,9 +67,13 @@
     root.classList.toggle('bigtext', on);
     Array.prototype.forEach.call(document.querySelectorAll('[data-action="bigtext"]'), function (b) {
       b.setAttribute('aria-pressed', String(on));
+      var ga = b.querySelector('.ga');
+      if (ga) ga.textContent = on ? '가-' : '가+';
       var lbl = b.querySelector('[data-big-label]');
-      if (lbl) lbl.textContent = on ? '큰 글씨 켜짐' : '큰 글씨';
-      b.setAttribute('aria-label', on ? '큰 글씨 모드 끄기' : '큰 글씨 모드 켜기');
+      if (lbl) lbl.textContent = on ? '기본 글씨' : '큰 글씨';
+      b.setAttribute('aria-label', on ? '기본 글씨 크기' : '큰 글씨');
+      if (b._bigTitle === undefined) b._bigTitle = b.getAttribute('title') || '';
+      b.setAttribute('title', on ? '기본 글씨 크기로 되돌리기' : b._bigTitle);
     });
   }
   function toggleBig() {
