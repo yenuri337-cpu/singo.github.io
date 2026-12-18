@@ -616,13 +616,13 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
 @media (max-width: 560px) {
   /* 5개 탭(도감·연대기·잉크·펜촉·파카 제조일 판별·보관함)이 360px에서도 한 줄에 들어가게 (v3.36) */
   .tabs { padding: 0 4px; gap: 0; }
-  .tab { padding: 9px 5px 8px; font-size: 11.5px; gap: 3px; }
+  .tab { padding: 10px 5px 9px; font-size: 11.5px; gap: 3px; }
   .tab i { font-size: 13px; }
 }
 @media (max-width: 430px) {
   .card { padding: 11px; }
   .pk-grid { gap: 6px; }
-  .tab { padding: 9px 4px 8px; font-size: 10.5px; gap: 2px; letter-spacing: -.3px; }
+  .tab { padding: 10px 4px 9px; font-size: 10.5px; gap: 2px; letter-spacing: -.3px; }
   .tab i { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
@@ -682,7 +682,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     <button class="tab on" role="tab" data-tab="explore" aria-selected="true" aria-label="도감 탐색"><i class="ti ti-books" aria-hidden="true"></i><span class="t-long">도감 탐색</span><span class="t-short">도감</span></button>
     <button class="tab" role="tab" data-tab="timeline" aria-selected="false" aria-label="연대기 한눈에 보기"><i class="ti ti-timeline" aria-hidden="true"></i><span class="t-long">연대기 한눈에</span><span class="t-short">연대기</span></button>
     <button class="tab" role="tab" data-tab="tools" aria-selected="false" aria-label="잉크색 찾기와 닙 굵기"><i class="ti ti-color-swatch" aria-hidden="true"></i><span class="t-long">잉크색 찾기 · 닙 굵기</span><span class="t-short">잉크·펜촉</span></button>
-    <button class="tab" role="tab" data-tab="parker" aria-selected="false" aria-label="파카 제조일(Date Code) 판별"><i class="ti ti-stamp" aria-hidden="true"></i><span class="t-long">파카 제조일 판별</span><span class="t-short">파카 제조일 판별</span></button>
+    <button class="tab" role="tab" data-tab="parker" aria-selected="false" aria-label="파카 제조일(Date Code) 판별"><i class="ti ti-calendar-time" aria-hidden="true"></i><span class="t-long">파카 제조일 판별</span><span class="t-short">파카 제조일 판별</span></button>
     <button class="tab" role="tab" data-tab="owned" aria-selected="false" aria-label="내 보유 관리"><i class="ti ti-briefcase" aria-hidden="true"></i><span class="t-long">내 보유 관리</span><span class="t-short">보관함</span></button>
   </div>
 </div>
@@ -917,8 +917,8 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
 
   <!-- ══════════ 5. 파카 제조일 판별 ══════════ -->
   <section class="panel" id="panel-parker" role="tabpanel" aria-label="파카 제조일 판별" hidden>
-    <div class="card pk-tools-full" id="pkParkerCard">
-      <h2><i class="ti ti-stamp" aria-hidden="true"></i>파카 제조일(Date Code) 판별기</h2>
+    <div class="card" id="pkParkerCard">
+      <h2><i class="ti ti-calendar-time" aria-hidden="true"></i>파카 제조일(Date Code) 판별기</h2>
       <p class="hint">파카(Parker) 만년필에 각인된 날짜 코드를 직접 입력하거나 버튼으로 조합해 제조 연도·분기를 확인합니다. 같은 코드가 10년 주기로 반복되면 가능한 후보를 모델 단서와 함께 보여 줍니다. 판별은 브라우저 안에서만 계산됩니다.</p>
     <!-- 입력 카드 -->
       <div class="pdc-input-card" id="pdc-input-card">
