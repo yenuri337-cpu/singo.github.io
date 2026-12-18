@@ -4,10 +4,10 @@
  "license_policy": "CC0 / CC BY / CC BY-SA / Public Domain / PDM / BSD 계열만 채택. NC·ND·GFDL 단독·불명확 라이선스 제외.",
  "note": "만년필은 전체 모습이 확인되는 primary_full 사진만 목록 카드 대표로 쓰고, 닙 접사·부분 크롭·단체샷 등 detail_only 사진은 상세 모달에서만 보여 줍니다. 잉크는 Wikimedia Commons·Flickr의 자유 라이선스 실제 병·시필 사진만 싣고, 사진이 없는 색은 대표색 칩으로 구분합니다. 원본을 웹 표시용 WebP(긴 변 840px 이하)로 축소·변환했습니다.",
  "counts": {
-  "pen_models": 49,
-  "pen_models_primary_full": 41,
-  "pen_models_detail_only": 8,
-  "pen_photos": 74,
+  "pen_models": 48,
+  "pen_models_primary_full": 39,
+  "pen_models_detail_only": 9,
+  "pen_photos": 72,
   "ink_colors": 19,
   "ink_colors_bottle": 19,
   "ink_colors_swatch_test": 1,
@@ -18,7 +18,7 @@
   "current_logos": 14,
   "era_items": 21,
   "era_manufacturers": 9,
-  "total_files": 130
+  "total_files": 128
  },
  "pens": {
   "pen:delta:dolcevita": {
@@ -508,71 +508,9 @@
     }
    ]
   },
-  "pen:montblanc:meisterstuck-146": {
-   "status": "primary_full",
-   "primary_full": {
-    "role": "model",
-    "framing": "full",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "usage_terms": "Creative Commons Attribution 2.0",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc_Meisterstuck_with_platinum_trim_(26295588064).jpg",
-    "source_file": "File:Montblanc Meisterstuck with platinum trim (26295588064).jpg",
-    "artist": "M Dreibelbis from Cleveland Ohio",
-    "credit": "Montblanc Meisterstuck with platinum trim",
-    "description": "The seminal Montblanc 146 with a two tone EF nib.",
-    "date": "2016-05-08 16:07",
-    "note": "전체(책상 위 잉크병과 함께)",
-    "src": "media/pens/pen_montblanc-meisterstuck-146_1.webp",
-    "bytes": 60728,
-    "w": 2888,
-    "h": 1720,
-    "source_note": "캡 밴드에 MEISTERSTÜCK 표기. 사진만으로 146/149 구분이 명확하지 않음"
-   },
-   "detail_only": [],
-   "photos": [
-    {
-     "role": "model",
-     "framing": "full",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "usage_terms": "Creative Commons Attribution 2.0",
-     "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc_Meisterstuck_with_platinum_trim_(26295588064).jpg",
-     "source_file": "File:Montblanc Meisterstuck with platinum trim (26295588064).jpg",
-     "artist": "M Dreibelbis from Cleveland Ohio",
-     "credit": "Montblanc Meisterstuck with platinum trim",
-     "description": "The seminal Montblanc 146 with a two tone EF nib.",
-     "date": "2016-05-08 16:07",
-     "note": "전체(책상 위 잉크병과 함께)",
-     "src": "media/pens/pen_montblanc-meisterstuck-146_1.webp",
-     "bytes": 60728,
-     "w": 2888,
-     "h": 1720,
-     "source_note": "캡 밴드에 MEISTERSTÜCK 표기. 사진만으로 146/149 구분이 명확하지 않음"
-    }
-   ]
-  },
   "pen:montblanc:meisterstuck-149": {
-   "status": "primary_full",
-   "primary_full": {
-    "role": "model",
-    "framing": "full",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc-F%C3%BCller_-_Meisterst%C3%BCck_4810_Pix-9708.jpg",
-    "source_file": "File:Montblanc-Füller - Meisterstück 4810 Pix-9708.jpg",
-    "artist": "Raimond Spekking",
-    "credit": "Own work",
-    "description": "Montblanc-Füller - Meisterstück 4810 Pix",
-    "date": "2015-08-23",
-    "note": "캡 결합 전체",
-    "src": "media/pens/pen_montblanc-meisterstuck-149_1.webp",
-    "bytes": 7614,
-    "w": 4396,
-    "h": 2473,
-    "source_note": "4810(149 사이즈) 마이스터스튁"
-   },
+   "status": "detail_only",
+   "primary_full": null,
    "detail_only": [
     {
      "role": "nib",
@@ -594,25 +532,6 @@
     }
    ],
    "photos": [
-    {
-     "role": "model",
-     "framing": "full",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
-     "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc-F%C3%BCller_-_Meisterst%C3%BCck_4810_Pix-9708.jpg",
-     "source_file": "File:Montblanc-Füller - Meisterstück 4810 Pix-9708.jpg",
-     "artist": "Raimond Spekking",
-     "credit": "Own work",
-     "description": "Montblanc-Füller - Meisterstück 4810 Pix",
-     "date": "2015-08-23",
-     "note": "캡 결합 전체",
-     "src": "media/pens/pen_montblanc-meisterstuck-149_1.webp",
-     "bytes": 7614,
-     "w": 4396,
-     "h": 2473,
-     "source_note": "4810(149 사이즈) 마이스터스튁"
-    },
     {
      "role": "nib",
      "framing": "nib_macro",
