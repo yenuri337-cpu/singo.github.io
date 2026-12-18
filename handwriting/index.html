@@ -375,6 +375,15 @@ html[data-theme="dark"] .hw-pad-foot-main .hw-pen[aria-checked="true"] { backgro
 .ck-btn.on[data-v="0"] { background: #6B7C75; border-color: #6B7C75; color: #fff; }
 .ck-progress { font-size: 12px; color: var(--text-muted); margin: 8px 0 2px; }
 .ck-progress b { color: var(--green-ink); }
+.ck-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+.ck-actions .btn { width: 100%; min-height: 44px; padding: 10px 8px; }
+.ck-item, .ck-notice, #ckResultCard { scroll-margin-top: 108px; }
+.ck-notice {
+  display: flex; align-items: flex-start; gap: 8px; border-radius: 11px; padding: 10px 12px;
+  border: 1px solid #EBC46A; background: #FFF6E5; color: #8A5A00;
+  font-size: 12.5px; line-height: 1.6; font-weight: 700; word-break: keep-all;
+}
+.ck-notice i { flex: 0 0 auto; margin-top: 2px; font-size: 14px; }
 .ck-pair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
 .ck-pair { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: var(--surface); }
 .ck-pair.empty { background: var(--surface-alt); border-style: dashed; }
@@ -457,6 +466,7 @@ html[data-theme="dark"] .hw-badge { background: var(--green-pale); color: var(--
 html[data-theme="dark"] .hw-badge.gold { background: #3B3016; color: #F0D48A; border-color: #5A4A22; }
 html[data-theme="dark"] .hw-badge.warn { background: var(--warm-soft); color: var(--warm); border-color: var(--warm-border, #5C3830); }
 html[data-theme="dark"] .ck-item.done { border-color: #2C5B45; background: var(--green-pale); }
+html[data-theme="dark"] .ck-notice { border-color: #5A4A22; background: #3B3016; color: #F0D48A; }
 html[data-theme="dark"] .ck-pair .ck-level { background: #3B3016; color: #F0D48A; }
 html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 
@@ -721,19 +731,20 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   <section class="panel" id="panel-check" role="tabpanel" aria-label="손글씨 자가진단" hidden>
     <div class="card">
       <h2><i class="ti ti-list-check" aria-hidden="true"></i>손글씨 자가진단</h2>
-      <p class="hint">종이에 평소처럼 쓴 글씨를 1분쯤 바라보고, 각 문항에 <b>예</b> 또는 <b>아니오</b>를 눌러 주세요. 답하는 즉시 아래 결과가 바뀝니다. 정답은 없고, 손글씨 분석을 다른 각도에서 바라보는 참고용 질문입니다.</p>
+      <p class="hint">종이에 평소처럼 쓴 글씨를 1분쯤 바라보고, 각 문항에 <b>예</b> 또는 <b>아니오</b>를 눌러 주세요. 8문항에 모두 답한 뒤 <b>결과보기</b>를 누르면 아래에 결과가 나타납니다. 정답은 없고, 손글씨 분석을 다른 각도에서 바라보는 참고용 질문입니다.</p>
       <div class="hw-disclaimer">
         <i class="ti ti-info-circle" aria-hidden="true"></i>고전 필적학의 8대 지표를 참고해 만든 <b>손글씨 자가진단</b>입니다. 성격·적성·질환을 진단하지 않으며, 의학적·법적 판단의 근거로 쓸 수 없습니다.
       </div>
       <p class="ck-progress" id="ckProgress">답한 문항 <b>0</b> / 8</p>
       <ul class="ck-list" id="ckList"></ul>
-      <div class="actions">
-        <button class="btn ghost" id="ckReset" type="button"><i class="ti ti-refresh" aria-hidden="true"></i>다시 답하기</button>
+      <div class="ck-actions">
+        <button class="btn" id="ckSubmit" type="button" aria-controls="ckResultCard"><i class="ti ti-sparkles" aria-hidden="true"></i>결과보기</button>
+        <button class="btn ghost" id="ckReset" type="button"><i class="ti ti-refresh" aria-hidden="true"></i>다시하기</button>
       </div>
     </div>
-    <div class="card" id="ckResultCard">
+    <div class="card" id="ckResultCard" hidden>
       <h2><i class="ti ti-sparkles" aria-hidden="true"></i>지금까지의 결과<span class="sub" id="ckResultSub"></span></h2>
-      <div id="ckResult"><p class="hint" style="margin:0;color:var(--text-muted)">문항에 답하면 여기에 결과가 바로 나타납니다.</p></div>
+      <div id="ckResult"><p class="hint" style="margin:0;color:var(--text-muted)">8문항에 모두 답한 뒤 결과보기를 누르면 여기에 결과가 나타납니다.</p></div>
       <p class="hw-privacy"><i class="ti ti-lock" aria-hidden="true"></i>체크한 답은 저장하지 않으며 서버로 전송되지 않습니다.</p>
     </div>
   </section>
@@ -2885,11 +2896,21 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   };
   var ckAnswers = {};
 
+  function ckDone(it) { return ckAnswers[it.id] === 0 || ckAnswers[it.id] === 1; }
+  function ckMissingNums() {
+    var missing = [];
+    CHECK_ITEMS.forEach(function (it, i) { if (!ckDone(it)) missing.push(i + 1); });
+    return missing;
+  }
+  function ckScrollTo(el) {
+    if (!el || !el.scrollIntoView) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+  }
   function renderChecklist() {
     var list = $('ckList');
     list.innerHTML = CHECK_ITEMS.map(function (it, i) {
       var ans = ckAnswers[it.id];
-      var done = ans === 0 || ans === 1;
+      var done = ckDone(it);
       return '<li class="ck-item' + (done ? ' done' : '') + '" data-ck-item="' + it.id + '">' +
         '<div class="ck-q"><span class="ck-num">' + (i + 1) + '</span><span>' + esc(it.text) + '</span></div>' +
         '<div class="ck-btns" role="group" aria-label="' + (i + 1) + '번 문항">' +
@@ -2897,45 +2918,43 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         '<button type="button" class="ck-btn' + (ans === 0 ? ' on' : '') + '" data-ck="' + it.id + '" data-v="0" aria-pressed="' + (ans === 0 ? 'true' : 'false') + '">아니오</button>' +
         '</div></li>';
     }).join('');
-    updateCheckResult();
-  }
-  function updateCheckResult() {
     var doneCount = 0;
-    CHECK_ITEMS.forEach(function (it) { if (ckAnswers[it.id] === 0 || ckAnswers[it.id] === 1) doneCount++; });
+    CHECK_ITEMS.forEach(function (it) { if (ckDone(it)) doneCount++; });
     $('ckProgress').innerHTML = '답한 문항 <b>' + doneCount + '</b> / 8';
-    var host = $('ckResult');
-    if (!doneCount) {
-      $('ckResultSub').textContent = '';
-      host.innerHTML = '<p class="hint" style="margin:0;color:var(--text-muted)">문항에 답하면 여기에 결과가 바로 나타납니다.</p>';
-      return;
-    }
+    if (!$('ckResultCard').hidden) $('ckResultSub').textContent = '답이 바뀌었어요 · 결과보기를 다시 눌러 주세요';
+  }
+  function clearCheckNotice() {
+    var old = $('ckNotice');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+  function showCheckNotice(missing) {
+    clearCheckNotice();
+    var target = $('ckList').querySelector('[data-ck-item="' + CHECK_ITEMS[missing[0] - 1].id + '"]');
+    if (!target) return;
+    var li = document.createElement('li');
+    li.className = 'ck-notice';
+    li.id = 'ckNotice';
+    li.setAttribute('role', 'status');
+    li.innerHTML = '<i class="ti ti-alert-circle" aria-hidden="true"></i><span>아직 답하지 않은 문항이 있어요 (' + missing.join(', ') + '번). 모두 답한 뒤 결과보기를 눌러 주세요.</span>';
+    $('ckList').insertBefore(li, target);
+    ckScrollTo(li);
+  }
+  function renderCheckResult() {
     var anyYes = 0;
     CHECK_ITEMS.forEach(function (it) { if (ckAnswers[it.id] === 1) anyYes++; });
     var html = '<div class="arc-table-wrap"><table class="hw-compare-table"><thead><tr><th>구분</th><th>‘예’라고 답한 문항</th><th>지금의 결</th></tr></thead><tbody>';
     var labels = [];
     Object.keys(CHECK_PAIRS).forEach(function (pid) {
       var pair = CHECK_PAIRS[pid];
-      var answered = pair.items.filter(function (id) { return ckAnswers[id] === 0 || ckAnswers[id] === 1; }).length;
-      if (answered === 2) {
-        var yes = pair.items.filter(function (id) { return ckAnswers[id] === 1; }).length;
-        var lvl2 = pair.levels[yes];
-        labels.push(lvl2.label);
-        html += '<tr><td>' + esc(pair.title) + '</td><td>' + yes + ' / 2</td><td><b>' + esc(lvl2.label) + '</b></td></tr>';
-      } else {
-        html += '<tr><td>' + esc(pair.title) + '</td><td>' + answered + ' / 2</td><td>답하는 중</td></tr>';
-      }
+      var yes = pair.items.filter(function (id) { return ckAnswers[id] === 1; }).length;
+      var lv = pair.levels[yes];
+      labels.push(lv.label);
+      html += '<tr><td>' + esc(pair.title) + '</td><td>' + yes + ' / 2</td><td><b>' + esc(lv.label) + '</b></td></tr>';
     });
     html += '</tbody></table></div>';
-    $('ckResultSub').textContent = doneCount === 8 ? '8문항 완료' : doneCount + '/8 · 답하는 즉시 바뀝니다';
-
     html += '<div class="ck-pair-grid">';
     Object.keys(CHECK_PAIRS).forEach(function (pid) {
       var pair = CHECK_PAIRS[pid];
-      var answered = pair.items.filter(function (id) { return ckAnswers[id] === 0 || ckAnswers[id] === 1; }).length;
-      if (answered < 2) {
-        html += '<div class="ck-pair empty"><h3><i class="ti ti-circle-dashed" aria-hidden="true"></i>' + esc(pair.title) + '</h3><p class="hint" style="margin:0">두 문항에 모두 답하면 이 결이 열립니다.</p></div>';
-        return;
-      }
       var yes = pair.items.filter(function (id) { return ckAnswers[id] === 1; }).length;
       var lv2 = pair.levels[yes];
       html += '<div class="ck-pair"><h3><i class="ti ti-point" aria-hidden="true"></i>' + esc(pair.title) + '<span class="ck-level">' + esc(lv2.label) + '</span></h3>' +
@@ -2944,13 +2963,10 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         '<div class="hw-layer ask"><span class="tag">성찰 질문</span><ul class="qlist">' + lv2.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></div>';
     });
     html += '</div>';
-    if (doneCount === 8) {
-      html += '<div class="hw-summary-box"><b>한 줄 요약</b> — 8문항 중 ' + anyYes + '개에 ‘예’라고 답했어요. 지금 글씨의 결은 <b>' + labels.map(esc).join(' · ') + '</b> 쪽으로 읽힙니다. 정답은 없고, 오늘이 어떤 결이었는지 돌아보는 참고 눈금입니다.</div>';
-    } else {
-      html += '<div class="hw-summary-box">남은 문항이 <b>' + (8 - doneCount) + '개</b> 있어요. 모두 답하면 네 가지 결을 한 줄로 정리해 드립니다.</div>';
-    }
+    html += '<div class="hw-summary-box"><b>한 줄 요약</b> — 8문항 중 ' + anyYes + '개에 ‘예’라고 답했어요. 지금 글씨의 결은 <b>' + labels.map(esc).join(' · ') + '</b> 쪽으로 읽힙니다. 정답은 없고, 오늘이 어떤 결이었는지 돌아보는 참고 눈금입니다.</div>';
     html += '<p class="notice" style="margin-top:10px;font-size:11.5px;color:var(--text-muted);line-height:1.75">이 결과는 고전 필적학의 지표를 참고한 자기성찰용 콘텐츠입니다. 진단이 아니며 의학적·법적 판단의 근거로 사용할 수 없습니다.</p>';
-    host.innerHTML = html;
+    $('ckResultSub').textContent = '8문항 완료';
+    $('ckResult').innerHTML = html;
   }
   $('ckList').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-ck]') : null;
@@ -2961,11 +2977,24 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     if (ckAnswers[id] === undefined) delete ckAnswers[id];
     renderChecklist();
   });
+  $('ckSubmit').addEventListener('click', function () {
+    var missing = ckMissingNums();
+    if (missing.length) { showCheckNotice(missing); return; }
+    clearCheckNotice();
+    renderCheckResult();
+    $('ckResultCard').hidden = false;
+    ckScrollTo($('ckResultCard'));
+  });
   $('ckReset').addEventListener('click', function () {
     ckAnswers = {};
+    $('ckResultCard').hidden = true;
+    $('ckResultSub').textContent = '';
+    $('ckResult').innerHTML = '<p class="hint" style="margin:0;color:var(--text-muted)">8문항에 모두 답한 뒤 결과보기를 누르면 여기에 결과가 나타납니다.</p>';
     renderChecklist();
+    ckScrollTo($('ckList').querySelector('.ck-item'));
     toast('손글씨 자가진단 답을 비웠습니다.');
   });
+  renderChecklist();
   renderChecklist();
 
   /* ═══════════ 사진 분석 (브라우저 내 Canvas 2D 픽셀 분석 · 서버 전송 없음) ═══════════ */
