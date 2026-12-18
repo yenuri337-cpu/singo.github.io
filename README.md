@@ -10,6 +10,16 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.21 (2026-12-18) ⚡ 신고/민원·정보검색 초기 상단 깜빡임 제거 · 모바일 첫 메뉴 줄 12.5px 확대 (캐시 v3.38)
+
+사용자 제보(`#10158`)와 추가 요청(`#10170`)을 `singo.kr` v3.38에 반영했습니다. `data.json`·`pen-ink/data/`와 다른 페이지 데이터(3.8)는 그대로입니다. 사이트 커밋 `f995bcc`.
+
+- **원인** — ① 모바일(≤760px) 첫 줄 유틸 아이콘을 `singo-common.js`(defer)가 `.util-wrap`에서 머리 줄로 옮겨, 첫 페인트에는 아이콘이 없다가 뒤늦게 나타남. ② icon webfont(tabler)가 늦게 오면 `<i>` 폭이 0→14px로 커져 아이콘 버튼이 16→30px로 벌어짐. ③ Google Fonts `display=swap`으로 Noto Sans KR이 늦게 오면 로고·메뉴 글자 폭이 바뀌며 상단이 한 번 출렁임. ④ `/`·`/info/`는 본문(카테고리 칩·태그·기관 카드)을 `data.json` fetch 뒤에야 그려 첫 페인트가 빈 화면→카드로 채워짐. ⑤ 인라인 CSS의 옛 `nav{order:2}` 규칙이 761~860px에서 실제 `.site-nav`에 걸려 로고·검색 뒤로 메뉴가 밀리고 가로 넘침(800px에서 863px).
+- **수정** — 전 페이지 `</footer>` 뒤에 **파싱 시점 인라인 스크립트**를 넣어 첫 페인트 전에 `.util-right`→`.site-head .hi`, `.sos-btn`·`.sos-panel`→빠른 찾기 머리줄로 이동. `singo-common.css`에 `.ti { width:1em; height:1em; display:inline-block }`로 아이콘 자리 선점, Google Fonts `display=optional`(글꼴 늦으면 이번 화면은 대체 글꼴 유지, 교체 없음), `/`·`/info/`는 `loadData()`가 내장 `inlineData`로 **즉시 동기 렌더** 뒤 `data.json`은 같으면 다시 그리지 않음. 옛 `.header-inner`/`.logo`/`nav`/`.header-search` 규칙 삭제.
+- **모바일 첫 메뉴 줄 확대(`#10170`)** — ≤760px `.nav-btn` 12px→**12.5px**, ≤430px `clamp(9.5px,3vw,10.8px)`→**`clamp(11px,3.5vw,12.5px)`**, 좌우 여백 4px 2px·letter-spacing -.5px. 360px 한 줄(6개 합 320px/342px, 여유 22px), 320px 11.2px, 큰 글씨 모드 360px 10px 한 줄 유지.
+- **배포·검증** — `build.py`·`build_handwriting.py`·`build_penink.py`·`build_life.py`·`build_saju.py`·`build_policy.py` 재빌드, `sw.js` `VERSION='singo-v3.38'`. GitHub Pages `built`(커밋 `f995bcc`). 라이브 `https://singo.kr/`·`/info/` 360px: JS 차단·글꼴 CDN 차단 첫 페인트 상태와 JS·글꼴 정상 최종 상태의 헤더·본문 측정값 동일, 360×780 스크린샷 **픽셀 차이 0**. CPU 4×·1.6Mbps·150ms 지연에서 CLS **0.0001**(`/`·`/info/`), 빠른 로드 CLS 0, 첫 프레임부터 아이콘·칩·카드 표시. 320/360/390/430/800px에서 한 줄·가로 넘침 0(800px `docW` 863→800), 큰 글씨 360px OK, 8개 페이지 콘솔·HTTP 오류 0. 스크린샷: `downloads/singo-live-2026-12-18/v338-main-360.png`, `v338-info-360.png`(스로틀 캡처와 동일).
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.38`로 활성화된 다음 방문부터 새 화면을 봅니다. 극단적으로 느린 회선(500kbps 이하)에서는 HTML이 끝까지 도착하기 전에 첫 페인트가 나 헤더는 최종 상태지만 카테고리·카드는 HTML 도착 직후에 채워질 수 있습니다.
+
 ## 3.20 (2026-12-18) ✍️ 손글씨 메뉴 개편(글씨심리→손글씨) · 4탭(손글씨 분석·손글씨 자가진단·필적학 자료·글꼴만들기) · 필기도구 5종 아이콘 2-1-1-1-2 · 두 번째 메뉴 줄 38px 통일 (캐시 v3.37)
 
 사용자의 확정 지시(`#9828`·`#10026`·`#10077`·`#10089`·`#10105`)를 `singo.kr` v3.37 한 번의 배포로 반영했습니다. `data.json`·`pen-ink/data/`·다른 페이지 데이터(3.8)는 그대로입니다. 사이트 커밋 `1f9e71d`.
