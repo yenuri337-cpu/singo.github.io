@@ -165,6 +165,33 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
 .hw-badge.warn { background: var(--warm-soft); color: var(--warm); border-color: #F0C9C1; }
 .hw-badge.gold { background: var(--gold-soft); color: #8A6410; border-color: #EEDDB4; }
 
+/* ── 입력 방식 전환 (직접 쓰기 / 사진으로 분석) ── */
+.hw-modes {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: var(--surface-alt);
+  border: 1px solid var(--border); border-radius: 11px; padding: 4px; margin: 2px 0 10px;
+}
+.hw-mode {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 40px; padding: 6px 8px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--text-sub); font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.hw-mode i { font-size: 15px; }
+.hw-mode.on { background: var(--green-dark); color: #fff; box-shadow: var(--shadow-sm); }
+.hw-mode:not(.on):hover { color: var(--green-ink); background: var(--green-pale); }
+.hw-photo-tips { margin: 6px 0 10px; padding-left: 16px; display: grid; gap: 3px; font-size: 11.5px; line-height: 1.65; color: var(--text-muted); }
+.hw-photo-canvas-wrap { background: #EEF2F0; padding: 6px; display: block; overflow: hidden; }
+.hw-photo-canvas { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 6px; background: #fff; }
+.hw-photo-ctrl { display: grid; gap: 2px; margin: 10px 0 2px; font-size: 11.5px; color: var(--text-sub); }
+.hw-photo-ctrl label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; margin-top: 4px; }
+.hw-photo-ctrl label b { color: var(--green-ink); }
+.hw-photo-ctrl input[type="range"] { width: 100%; accent-color: var(--accent-dark); margin: 2px 0 4px; }
+.hw-photo-msg { margin: 8px 0 0; padding: 9px 11px; border-radius: 9px; font-size: 12px; line-height: 1.6; font-weight: 600; background: var(--warm-soft); color: var(--warm); border: 1px solid #F0C9C1; }
+.hw-photo-msg.ok { background: var(--green-pale); color: var(--green-ink); border-color: var(--border); }
+html[data-theme="dark"] .hw-mode.on { background: var(--accent); color: #0D1F18; }
+html[data-theme="dark"] .hw-photo-canvas-wrap { background: #0F1A15; }
+html[data-theme="dark"] .hw-photo-msg { background: var(--warm-soft); border-color: var(--warm-border, #5C3830); }
+html[data-theme="dark"] .hw-photo-msg.ok { background: var(--green-pale); border-color: var(--border); }
+
 /* ── 필기 캔버스 ── */
 .hw-pad-wrap {
   border: 1px solid var(--border-mid); border-radius: 12px; overflow: hidden;
@@ -182,6 +209,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
   touch-action: none; cursor: crosshair; background: #FFFDF8;
   background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(27,77,62,.10) 1px);
   background-size: 100% 50px;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: contain;
 }
 .hw-sign-canvas { height: 130px; border-top: 1px solid var(--border); }
 .hw-pad-foot {
@@ -459,7 +487,13 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   <!-- ══════════ 1. 글씨 체험 분석 ══════════ -->
   <section class="panel on" id="panel-analyze" role="tabpanel" aria-label="글씨 체험 분석">
     <div class="card">
-      <h2><i class="ti ti-pen" aria-hidden="true"></i>오늘의 글씨 쓰기<span class="sub">30~60초</span></h2>
+      <h2><i class="ti ti-pen" aria-hidden="true"></i>오늘의 글씨<span class="sub">30~60초 · 또는 사진 한 장</span></h2>
+      <div class="hw-modes" role="tablist" aria-label="글씨 입력 방식">
+        <button class="hw-mode on" type="button" role="tab" id="hwModeWrite" aria-selected="true" aria-controls="hwWritePane"><i class="ti ti-pen" aria-hidden="true"></i>직접 쓰기</button>
+        <button class="hw-mode" type="button" role="tab" id="hwModePhoto" aria-selected="false" aria-controls="hwPhotoPane"><i class="ti ti-camera" aria-hidden="true"></i>사진으로 분석</button>
+      </div>
+
+      <div id="hwWritePane" role="tabpanel" aria-labelledby="hwModeWrite">
       <p class="hint">문장을 고르고 아래 캔버스에 한 번에 써 보세요. 글씨를 다 쓴 뒤 <b>글씨 분석하기</b>를 누르면 오늘의 필기 흐름을 보여 드립니다. 서명도 함께 그리면 본문과 비교해 드려요(선택).</p>
       <div class="hw-controls">
         <label class="sr-only" for="hwSentence">테스트 문장 고르기</label>
@@ -488,6 +522,41 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         <button class="btn ghost" id="hwResetAll" type="button"><i class="ti ti-refresh" aria-hidden="true"></i>처음부터 다시</button>
       </div>
       <p class="notice" id="hwHint" style="margin-top:8px;font-size:11.5px;color:var(--text-muted);line-height:1.7">분석에는 2획 이상, 1초 이상의 필기가 필요합니다. 글씨가 너무 적으면 “조금 더 써 주세요” 안내가 나옵니다.</p>
+      </div>
+
+      <div id="hwPhotoPane" role="tabpanel" aria-labelledby="hwModePhoto" hidden>
+      <p class="hint">흰 종이에 쓴 글씨를 밝은 곳에서 정면으로 찍어 주세요. 사진은 <b>이 브라우저 안에서만</b> 분석되고 서버로 전송·저장되지 않습니다.</p>
+      <ul class="hw-photo-tips">
+        <li>그림자와 손이 글씨를 가리지 않게, 흰 종이만 화면에 적당히 차게 찍어요.</li>
+        <li>글씨가 가로로 놓이게 들고, 카메라를 종이와 나란히 정면으로 향해요.</li>
+        <li>한 줄이어도, 여러 줄이어도 좋아요. 글씨가 또렷할수록 잘 읽습니다.</li>
+      </ul>
+      <input type="file" id="hwPhotoCamera" class="sr-only" accept="image/*" capture="environment" aria-label="카메라로 사진 찍기">
+      <input type="file" id="hwPhotoAlbum" class="sr-only" accept="image/*" aria-label="앨범에서 사진 고르기">
+      <div class="actions">
+        <button class="btn" id="hwPhotoCameraBtn" type="button"><i class="ti ti-camera" aria-hidden="true"></i>사진 찍기</button>
+        <button class="btn alt" id="hwPhotoAlbumBtn" type="button"><i class="ti ti-photo" aria-hidden="true"></i>앨범에서 고르기</button>
+      </div>
+      <p class="hw-photo-msg" id="hwPhotoMsg" hidden></p>
+
+      <div id="hwPhotoEditor" hidden>
+        <div class="hw-pad-wrap">
+          <div class="hw-pad-label"><span>전처리 미리보기</span><span>이진화한 글씨와 감지한 줄·글자 덩어리</span></div>
+          <div class="hw-photo-canvas-wrap"><canvas id="hwPhotoCanvas" class="hw-photo-canvas" aria-label="사진에서 추출한 글씨 미리보기"></canvas></div>
+          <div class="hw-pad-foot"><span id="hwPhotoInfo">줄 0개 · 글자 덩어리 0개</span><span>원본 사진은 저장하지 않습니다</span></div>
+        </div>
+        <div class="hw-photo-ctrl">
+          <label for="hwPhotoThr"><span>밝기 임계값</span><b id="hwPhotoThrVal">50</b></label>
+          <input type="range" id="hwPhotoThr" min="0" max="100" step="1" value="50">
+          <label for="hwPhotoRot"><span>사진 회전 보정 (시계방향 +)</span><b id="hwPhotoRotVal">0°</b></label>
+          <input type="range" id="hwPhotoRot" min="-20" max="20" step="0.5" value="0">
+        </div>
+        <div class="actions">
+          <button class="btn" id="hwPhotoAnalyze" type="button"><i class="ti ti-sparkles" aria-hidden="true"></i>이 사진으로 분석하기</button>
+          <button class="btn ghost" id="hwPhotoReset" type="button"><i class="ti ti-refresh" aria-hidden="true"></i>다른 사진 고르기</button>
+        </div>
+      </div>
+      </div>
     </div>
 
     <div id="hwResult" hidden></div>
@@ -502,7 +571,8 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       <ul class="notice-list" style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:11.5px;color:var(--text-muted);line-height:1.75">
         <li>· 이 결과는 고전 필적학의 상징과 필기의 물리적 특징을 참고용으로 보여 주는 자기성찰 콘텐츠입니다. 진단이 아니며 의학적·법적 판단의 근거로 사용할 수 없습니다.</li>
         <li>· 손가락·마우스 입력의 필압은 속도와 접촉 폭을 바탕으로 한 <b>추정값</b>입니다. 스타일러스 펜을 쓰면 실제 필압에 가까운 값을 봅니다.</li>
-        <li>· 필기 좌표·속도·서명은 서버로 전송되지 않으며, 분석 후에는 날짜별 요약 지표만 기기에 저장됩니다.</li>
+        <li>· 사진 분석은 사진을 서버로 보내지 않고 브라우저 안에서 픽셀을 이진화해 6가지 지표(필기 기울기·글자 크기·크기 편차·행 방향·자간·여백·필압 추정)를 계산합니다. 사진의 밝기·각도·인쇄 상태에 따라 오차가 있습니다.</li>
+        <li>· 필기 좌표·속도·서명·사진은 서버로 전송·저장되지 않으며, 분석 후에는 날짜별 요약 지표만 기기에 저장됩니다.</li>
       </ul>
     </div>
 
@@ -512,7 +582,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         <i class="ti ti-info-circle" aria-hidden="true"></i><b>참고용 · 자기성찰용 콘텐츠입니다.</b>
         고전 필적학의 상징과 필기의 물리적 특징을 재미로 돌아보는 도구이며, 성격·적성·질환을 진단하지 않습니다. 의학적·법적 판단의 근거로 쓸 수 없고, 같은 사람도 기기·펜·자세·컨디션에 따라 글씨가 달라집니다.
       </div>
-      <p class="hw-privacy"><i class="ti ti-lock" aria-hidden="true"></i>캔버스에 쓴 필기는 이 브라우저 안에서만 분석되며 서버로 전송되지 않습니다. 원본 필기 좌표·서명 그림은 저장하지 않고, 분석을 마치면 날짜별 요약 지표만 기기에 저장됩니다.</p>
+      <p class="hw-privacy"><i class="ti ti-lock" aria-hidden="true"></i>캔버스에 쓴 필기와 올린 사진은 이 브라우저 안에서만 분석되며 서버로 전송되지 않습니다. 원본 필기 좌표·서명 그림·사진은 저장하지 않고, 분석을 마치면 날짜별 요약 지표만 기기에 저장됩니다.</p>
     </div>
   </section>
 
@@ -767,6 +837,16 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     { key: 'pressure', name: '필압(추정)', lo: '가벼움', hi: '무거움', icon: 'ti ti-hand-finger' }
   ];
 
+  /* 사진 분석 6지표 (픽셀에서 잴 수 있는 것) */
+  var PHOTO_DEFS = [
+    { key: 'slant', name: '필기 기울기', short: '기울기', lo: '왼쪽', hi: '오른쪽', icon: 'ti ti-slash' },
+    { key: 'size', name: '글자 크기', short: '크기', lo: '작음', hi: '큼', icon: 'ti ti-letter-case' },
+    { key: 'sizeVar', name: '크기 편차', short: '편차', lo: '고른 편', hi: '들쭉날쭉', icon: 'ti ti-arrows-up-down' },
+    { key: 'line', name: '행 방향·기울기', short: '행 방향', lo: '우하향', hi: '우상향', icon: 'ti ti-line' },
+    { key: 'space', name: '자간·여백', short: '자간·여백', lo: '좁음', hi: '넓음', icon: 'ti ti-layout-columns' },
+    { key: 'pressure', name: '필압(추정)', short: '필압', lo: '가벼움', hi: '무거움', icon: 'ti ti-hand-finger' }
+  ];
+
   function $(id) { return document.getElementById(id); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -913,27 +993,61 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   }
 
   function redrawPad(pad) {
+    if (!pad.ctx) return;
     var ctx = pad.ctx;
     ctx.clearRect(0, 0, pad.canvas._cssW || 0, pad.canvas._cssH || 0);
     drawGuide(pad);
-    pad.strokes.forEach(function (s) {
+    var list = pad.strokes.slice();
+    if (pad.cur && pad.cur.points && pad.cur.points.length) list.push(pad.cur);
+    list.forEach(function (s) {
       if (!s.points.length) return;
       if (s.points.length === 1) { drawDot(ctx, s.points[0], s.pointerType); return; }
       for (var i = 1; i < s.points.length; i++) drawSeg(ctx, s.points[i - 1], s.points[i], s.pointerType);
     });
   }
 
+  /* 캔버스의 실제 표시 크기·DPR이 바뀐 경우에만 width/height를 다시 잡는다.
+     같은 크기로 다시 대입해도 캔버스 내용이 지워지므로, 바뀐 게 없으면 손대지 않는다.
+     바뀐 경우에는 직전 크기를 canvas._lastResize에 남겨 호출 쪽에서 획 좌표를 보정·재그리기하게 한다. */
   function sizeCanvas(canvas) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     var rect = canvas.getBoundingClientRect();
+    canvas._lastResize = null;
+    if (rect.width < 1 || rect.height < 1) {
+      // 접힌 <details> 안 등 보이지 않는 동안에는 크기를 건드리지 않는다.
+      var hiddenCtx = canvas._ctx || canvas.getContext('2d');
+      canvas._ctx = hiddenCtx;
+      return hiddenCtx;
+    }
     var w = Math.max(1, Math.round(rect.width)), h = Math.max(1, Math.round(rect.height));
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    canvas._cssW = w; canvas._cssH = h;
+    var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+    if (canvas._cssW === w && canvas._cssH === h && canvas._dpr === dpr && canvas.width === bw && canvas.height === bh) {
+      var ctx0 = canvas.getContext('2d');
+      ctx0.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas._ctx = ctx0;
+      return ctx0;
+    }
+    canvas._lastResize = { w: canvas._cssW || 0, h: canvas._cssH || 0, dpr: canvas._dpr || 0 };
+    canvas.width = bw;
+    canvas.height = bh;
+    canvas._cssW = w; canvas._cssH = h; canvas._dpr = dpr;
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     canvas._ctx = ctx;
     return ctx;
+  }
+
+  /* 캔버스 크기가 실제로 바뀌었을 때만 획 좌표를 비례 이동해 새 크기 안에 남긴다.
+     획 데이터(strokes)가 정본이며, 캔버스 비트맵은 언제든 다시 그리는 표시일 뿐이다. */
+  function rescalePadStrokes(pad, oldW, oldH, newW, newH) {
+    if (!oldW || !oldH || oldW < 20 || oldH < 20) return;
+    if (oldW === newW && oldH === newH) return;
+    var sx = newW / oldW, sy = newH / oldH;
+    function apply(pts) {
+      for (var i = 0; i < pts.length; i++) { pts[i].x *= sx; pts[i].y *= sy; }
+    }
+    pad.strokes.forEach(function (s) { if (s.points) apply(s.points); });
+    if (pad.cur && pad.cur.points) apply(pad.cur.points);
   }
 
   function attachPad(canvasId, kind) {
@@ -945,6 +1059,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     pad.ctx = sizeCanvas(canvas);
     canvas.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (pad.cur) finish(null);
       e.preventDefault();
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       pad.pointerType = e.pointerType || 'mouse';
@@ -978,13 +1093,25 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     function finish(e) {
       if (!pad.cur || (e && e.pointerId !== pad.activeId)) return;
       if (e) { try { canvas.releasePointerCapture(e.pointerId); } catch (err) {} }
+      // pointercancel·pointerleave로 끊겨도 그때까지 찍힌 점을 버리지 않고 획으로 남긴다.
       if (pad.cur && pad.cur.points.length) pad.strokes.push(pad.cur);
       pad.cur = null; pad.activeId = null;
       updatePadBadge(pad);
+      flushPendingResize();
     }
+    pad.finish = finish;
     canvas.addEventListener('pointerup', finish);
     canvas.addEventListener('pointercancel', finish);
-    canvas.addEventListener('pointerleave', function (e) { if (pad.cur && e.pointerId === pad.activeId) return; });
+    canvas.addEventListener('lostpointercapture', finish);
+    canvas.addEventListener('pointerleave', function (e) {
+      // 마우스가 버튼을 뗀 채 캔버스 밖으로 나간 경우에만 획을 마감한다.
+      if (!pad.cur || e.pointerId !== pad.activeId) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) finish(e);
+    });
+    // 캔버스 밖에서 손을 떼거나 창이 비활성화돼도 그리던 획이 사라지지 않게 한다.
+    window.addEventListener('pointerup', finish);
+    window.addEventListener('pointercancel', finish);
+    window.addEventListener('blur', function () { finish(null); });
     return pad;
   }
 
@@ -1060,8 +1187,8 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   sentenceSel.addEventListener('change', function () { redrawPad(mainPad); });
   $('hwSignBox').addEventListener('toggle', function () {
     // <details>가 닫혀 있을 때는 캔버스 크기가 0이라, 열릴 때 다시 맞춘다.
-    signPad.ctx = sizeCanvas(signPad.canvas);
-    redrawPad(signPad);
+    // 크기가 실제로 바뀐 경우에만 기존 서명 획을 비례 보정해 다시 그린다(지우지 않음).
+    resizePad(signPad);
     updatePadBadge(signPad);
   });
 
@@ -1341,12 +1468,14 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   /* ═══════════ 해석 (관찰 → 고전 상징 → 성찰 질문) ═══════════ */
   function lv(v) { return v >= 60 ? 'high' : v <= 40 ? 'low' : 'mid'; }
 
-  function baselineMap(prevSessions) {
+  function baselineMap(prevSessions, defs) {
+    defs = defs || AXES;
     var out = { n: prevSessions.length, median: {}, mad: {}, ready: false };
     if (!prevSessions.length) return out;
-    AXES.forEach(function (ax) {
+    defs.forEach(function (ax) {
       var vals = prevSessions.map(function (s) { return s.axes && typeof s.axes[ax.key] === 'number' ? s.axes[ax.key] : null; })
         .filter(function (v) { return v != null; });
+      if (!vals.length) return;
       var med = median(vals);
       var dev = vals.map(function (v) { return Math.abs(v - med); });
       out.median[ax.key] = Math.round(med * 10) / 10;
@@ -1468,15 +1597,17 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   /* ═══════════ 결과 렌더 ═══════════ */
   var lastAnalysis = null;
 
-  function radarSvg(axes) {
+  function radarSvg(axes, defs) {
+    defs = defs || AXES;
+    var nAx = defs.length;
     var cx = 170, cy = 150, R = 86;
-    var pts = AXES.map(function (ax, i) {
-      var ang = -Math.PI / 2 + i * Math.PI / 2;
+    var pts = defs.map(function (ax, i) {
+      var ang = -Math.PI / 2 + i * 2 * Math.PI / nAx;
       var v = clamp(axes[ax.key] / 100, 0.05, 1);
       return { x: cx + Math.cos(ang) * R * v, y: cy + Math.sin(ang) * R * v, ax: ax, ang: ang, v: axes[ax.key], i: i };
     });
-    var html = '<svg viewBox="0 0 340 300" role="img" aria-label="4축 레이더 차트 — ' +
-      AXES.map(function (ax) { return ax.name + ' ' + axes[ax.key]; }).join(', ') + '">';
+    var html = '<svg viewBox="0 0 340 300" role="img" aria-label="' + nAx + '축 레이더 차트 — ' +
+      defs.map(function (ax) { return ax.name + ' ' + axes[ax.key]; }).join(', ') + '">';
     [0.25, 0.5, 0.75, 1].forEach(function (f) {
       var ring = pts.map(function (p) {
         var ang = p.ang;
@@ -1488,17 +1619,20 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       var ex = cx + Math.cos(p.ang) * R, ey = cy + Math.sin(p.ang) * R;
       html += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="var(--border-mid,#B5CFC5)" stroke-width="0.8"/>';
     });
-    // 축 이름·값 — 상·하·좌·우 가장자리 안에 들어오게 배치
+    // 축 이름·값: 꼭짓점 바깥쪽에, viewBox(340×300) 안으로 들어오도록 정렬
     pts.forEach(function (p) {
       var nameTxt = p.ax.name + ' ' + p.v;
       var subTxt = p.ax.lo + ' ↔ ' + p.ax.hi;
-      var x, y1, y2, anchor;
-      if (p.i === 0) { x = cx; y1 = cy - R - 28; y2 = y1 + 13; anchor = 'middle'; }
-      else if (p.i === 2) { x = cx; y1 = cy + R + 24; y2 = y1 + 13; anchor = 'middle'; }
-      else if (p.i === 1) { x = cx + R + 6; y1 = cy - 4; y2 = y1 + 13; anchor = 'start'; }
-      else { x = cx - R - 6; y1 = cy - 4; y2 = y1 + 13; anchor = 'end'; }
-      html += '<text x="' + x + '" y="' + y1 + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="700" fill="var(--text-main,#1A1A1A)">' + esc(nameTxt) + '</text>';
-      html += '<text x="' + x + '" y="' + y2 + '" text-anchor="' + anchor + '" font-size="9.8" fill="var(--text-muted,#7C8A84)">' + esc(subTxt) + '</text>';
+      var cs = Math.cos(p.ang), sn = Math.sin(p.ang);
+      var ex = cx + cs * (R + 10), ey = cy + sn * (R + 10);
+      var anchor = cs > 0.35 ? 'start' : (cs < -0.35 ? 'end' : 'middle');
+      var x = clamp(ex, 8, 332);
+      var y1, y2;
+      if (sn < -0.6) { y1 = ey - 14; y2 = y1 + 12; }
+      else if (sn > 0.6) { y1 = ey + 12; y2 = y1 + 12; }
+      else { y1 = ey - 2; y2 = y1 + 12; }
+      html += '<text x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="700" fill="var(--text-main,#1A1A1A)">' + esc(nameTxt) + '</text>';
+      html += '<text x="' + x.toFixed(1) + '" y="' + y2.toFixed(1) + '" text-anchor="' + anchor + '" font-size="9.8" fill="var(--text-muted,#7C8A84)">' + esc(subTxt) + '</text>';
     });
     var poly = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
     html += '<polygon points="' + poly + '" fill="rgba(39,174,114,.26)" stroke="#27AE72" stroke-width="2" stroke-linejoin="round"/>';
@@ -1516,24 +1650,33 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   }
 
   function renderResult(analysis) {
+    var defs = analysis.defs || AXES;
+    var isPhoto = analysis.source === 'photo';
     var m = analysis.metrics, axes = analysis.axes, cards = analysis.cards, base = analysis.baseline;
     var prev = analysis.prevSession;
     var host = $('hwResult');
     var html = '<div class="card">';
-    html += '<div class="hw-result-head"><h2><i class="ti ti-sparkles" aria-hidden="true"></i>오늘의 글씨 — 4가지 흐름</h2>' +
+    var metaLine, countLine;
+    if (isPhoto) {
+      metaLine = '입력 도구: ' + esc(analysis.deviceLabel) + ' · ' + esc(analysis.sentenceLabel);
+      countLine = '감지한 줄 ' + m.lineCount + '개 · 글자 덩어리 ' + m.charCount + '개 · 기준선 ' + (base.ready ? '성립(' + base.n + '회)' : '형성 중(' + base.n + '/3회)');
+    } else {
+      metaLine = '입력 도구: ' + esc(analysis.deviceLabel) + ' · 문장: ' + esc(analysis.sentenceLabel);
+      countLine = '획 ' + m.strokeCount + '개 · 필기 ' + m.durationSec + '초 · 기준선 ' + (base.ready ? '성립(' + base.n + '회)' : '형성 중(' + base.n + '/3회)');
+    }
+    html += '<div class="hw-result-head"><h2><i class="ti ti-sparkles" aria-hidden="true"></i>오늘의 글씨 — ' + (isPhoto ? '사진 분석 ' + defs.length + '가지 지표' : '4가지 흐름') + '</h2>' +
       '<div class="hw-result-meta">' + esc(analysis.dateLabel) + ' ' + esc(analysis.timeLabel) + '<br>' +
-      '입력 도구: ' + esc(analysis.deviceLabel) + ' · 문장: ' + esc(analysis.sentenceLabel) + '<br>' +
-      '획 ' + m.strokeCount + '개 · 필기 ' + m.durationSec + '초 · 기준선 ' + (base.ready ? '성립(' + base.n + '회)' : '형성 중(' + base.n + '/3회)') + '</div></div>';
+      metaLine + '<br>' + countLine + '</div></div>';
 
     html += '<div class="hw-result-grid">';
-    html += '<div class="hw-radar-box">' + radarSvg(axes) +
-      '<p class="hw-radar-cap">네 축은 모두 0~100 표시값이며 50이 가운데예요. 점수가 높다고 좋고 낮다고 나쁜 것이 아니고, 평소 기록과 비교하기 위한 참고 눈금입니다.</p></div>';
+    html += '<div class="hw-radar-box">' + radarSvg(axes, defs) +
+      '<p class="hw-radar-cap">' + (isPhoto ? '여섯 지표' : '네 축') + '는 모두 0~100 표시값이며 50이 가운데예요. 점수가 높다고 좋고 낮다고 나쁜 것이 아니고, 평소 기록과 비교하기 위한 참고 눈금입니다.</p></div>';
     html += '<div class="hw-axes">';
     cards.forEach(function (c) {
-      var ax = AXES.filter(function (a) { return a.key === c.key; })[0];
+      var ax = defs.filter(function (a) { return a.key === c.key; })[0] || { name: c.key, icon: 'ti ti-point' };
       html += '<div class="hw-axis">' +
         '<div class="hw-axis-head"><span class="hw-axis-name"><i class="' + ax.icon + '" aria-hidden="true"></i>' + esc(ax.name) + '</span>' +
-        '<span class="hw-axis-val">' + c.val + ' / 100</span></div>' +
+        '<span class="hw-axis-val">' + (c.display ? esc(c.display) + ' · ' : '') + c.val + ' / 100</span></div>' +
         '<div class="hw-axis-bar" aria-hidden="true"><span style="width:' + c.val + '%"></span></div>' +
         '<div class="hw-layer obs"><span class="tag">관찰</span><div class="txt">' + esc(c.obs) + '</div></div>' +
         '<div class="hw-layer sym"><span class="tag">고전 상징</span><div class="txt">' + esc(c.sym) + ' <b>(참고용)</b></div></div>' +
@@ -1545,40 +1688,45 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     /* 요약 */
     var strongest = cards.slice().sort(function (a, b) { return Math.abs(b.val - 50) - Math.abs(a.val - 50); })[0];
     var weakest = cards.slice().sort(function (a, b) { return Math.abs(a.val - 50) - Math.abs(b.val - 50); })[0];
-    function axisName(key) { for (var ai = 0; ai < AXES.length; ai++) if (AXES[ai].key === key) return AXES[ai].name; return key; }
-    html += '<div class="hw-summary-box"><b>한 줄 요약</b> — 오늘 글씨는 <b>' + esc(axisName(strongest.key)) + '</b> 축이 가장 두드러지고(' + strongest.val + '), <b>' + esc(axisName(weakest.key)) + '</b> 축은 가운데(' + weakest.val + ')에 가까워요. ' + esc(base.n >= 3 ? '평소 기록과 비교한 변화도 함께 살펴보세요.' : '기록이 3회 이상 쌓이면 평소 기준선과 비교해 드려요.') + '</div>';
+    function axisName(key) { for (var ai = 0; ai < defs.length; ai++) if (defs[ai].key === key) return defs[ai].name; return key; }
+    html += '<div class="hw-summary-box"><b>한 줄 요약</b> — 오늘 글씨는 <b>' + esc(axisName(strongest.key)) + '</b> ' + (isPhoto ? '지표' : '축') + '이 가장 두드러지고(' + strongest.val + '), <b>' + esc(axisName(weakest.key)) + '</b> ' + (isPhoto ? '지표' : '축') + '은 가운데(' + weakest.val + ')에 가까워요. ' + esc(base.n >= 3 ? '평소 기록과 비교한 변화도 함께 살펴보세요.' : '기록이 3회 이상 쌓이면 평소 기준선과 비교해 드려요.') + '</div>';
+    if (isPhoto) {
+      html += '<p class="notice" style="margin-top:8px;font-size:11.5px;color:var(--text-muted);line-height:1.7">사진 분석은 적응형 이진화로 글씨를 추출한 뒤 연결요소·행·열 투영으로 6가지 지표를 계산합니다. 사진의 밝기·각도·거리에 따라 값이 달라지므로 같은 조건에서 찍은 사진끼리 비교해 주세요.</p>';
+    }
 
-    /* 서명 비교 */
-    if (analysis.signInfo) {
-      var sr = interpretSign(analysis.signInfo);
-      html += '<div class="hw-sign-result"><h3><i class="ti ti-signature" aria-hidden="true"></i>서명 비교</h3>' +
-        '<div class="hw-layer obs"><span class="tag">관찰</span><div class="txt">' + esc(sr.obs) + '</div></div>' +
-        '<div class="hw-layer sym"><span class="tag">고전 상징</span><div class="txt">' + esc(sr.sym) + ' <b>(참고용)</b></div></div>' +
-        '<div class="hw-layer ask"><span class="tag">성찰 질문</span><ul class="qlist">' + sr.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></div>';
-    } else {
-      html += '<p class="notice" style="font-size:11.5px;color:var(--text-muted);margin-top:10px">서명을 함께 그리면 본문과 크기·자리를 비교해 드려요(선택).</p>';
+    /* 서명 비교 (직접 쓰기 전용) */
+    if (!isPhoto) {
+      if (analysis.signInfo) {
+        var sr = interpretSign(analysis.signInfo);
+        html += '<div class="hw-sign-result"><h3><i class="ti ti-signature" aria-hidden="true"></i>서명 비교</h3>' +
+          '<div class="hw-layer obs"><span class="tag">관찰</span><div class="txt">' + esc(sr.obs) + '</div></div>' +
+          '<div class="hw-layer sym"><span class="tag">고전 상징</span><div class="txt">' + esc(sr.sym) + ' <b>(참고용)</b></div></div>' +
+          '<div class="hw-layer ask"><span class="tag">성찰 질문</span><ul class="qlist">' + sr.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></div>';
+      } else {
+        html += '<p class="notice" style="font-size:11.5px;color:var(--text-muted);margin-top:10px">서명을 함께 그리면 본문과 크기·자리를 비교해 드려요(선택).</p>';
+      }
     }
 
     /* 어제와 오늘 */
     html += '<div class="hw-sign-result"><h3><i class="ti ti-history" aria-hidden="true"></i>어제와 오늘 비교</h3>';
     if (prev) {
       html += '<p class="notice" style="font-size:12px;color:var(--text-sub);margin:0 0 4px">' + esc(analysis.prevLabel) + ' 기준이에요. 수치가 클수록 좋은 것이 아니라, 어제와 오늘의 차이를 보는 눈금입니다.</p>';
-      html += '<div class="arc-table-wrap"><table class="hw-compare-table"><thead><tr><th>축</th><th>' + esc(analysis.prevLabel) + '</th><th>오늘</th><th>변화</th></tr></thead><tbody>';
-      AXES.forEach(function (ax) {
+      html += '<div class="arc-table-wrap"><table class="hw-compare-table"><thead><tr><th>' + (isPhoto ? '지표' : '축') + '</th><th>' + esc(analysis.prevLabel) + '</th><th>오늘</th><th>변화</th></tr></thead><tbody>';
+      defs.forEach(function (ax) {
         html += '<tr><td>' + esc(ax.name) + '</td><td>' + prev.axes[ax.key] + '</td><td>' + axes[ax.key] + '</td><td>' + deltaHtml(prev.axes[ax.key], axes[ax.key]) + '</td></tr>';
       });
       html += '</tbody></table></div>';
     } else {
-      html += '<p class="notice" style="font-size:12px;color:var(--text-sub);margin:0">이전 기록이 아직 없어요. 내일 다시 써 보면 오늘과 비교해 드립니다. (오늘 기록은 이 기기에 저장했어요)</p>';
+      html += '<p class="notice" style="font-size:12px;color:var(--text-sub);margin:0">' + (isPhoto ? '이전 사진 기록이 아직 없어요. 다음에 사진을 한 장 더 올리면 오늘과 비교해 드립니다. (오늘 기록은 이 기기에 저장했어요)' : '이전 기록이 아직 없어요. 내일 다시 써 보면 오늘과 비교해 드립니다. (오늘 기록은 이 기기에 저장했어요)') + '</p>';
     }
     html += '</div>';
 
     html += '<div class="actions" style="margin-top:12px">' +
       '<button class="btn" type="button" data-hw-action="save"><i class="ti ti-photo-down" aria-hidden="true"></i>결과 카드 이미지 저장</button>' +
       '<button class="btn alt" type="button" data-hw-action="copy"><i class="ti ti-copy" aria-hidden="true"></i>요약 복사</button>' +
-      '<button class="btn ghost" type="button" data-hw-action="retry"><i class="ti ti-pen" aria-hidden="true"></i>다시 쓰기</button>' +
+      '<button class="btn ghost" type="button" data-hw-action="retry"><i class="' + (isPhoto ? 'ti ti-camera' : 'ti ti-pen') + '" aria-hidden="true"></i>' + (isPhoto ? '다시 찍기' : '다시 쓰기') + '</button>' +
       '</div>';
-    html += '<p class="notice" style="margin-top:10px;font-size:11.5px;color:var(--text-muted);line-height:1.75">이 결과는 고전 필적학의 상징과 필기의 물리적 특징을 참고용으로 보여 주는 자기성찰 콘텐츠입니다. 진단이 아니며, 의학적·법적 판단의 근거로 사용할 수 없습니다. 같은 사람도 기기·펜·자세·컨디션에 따라 글씨가 달라집니다.</p>';
+    html += '<p class="notice" style="margin-top:10px;font-size:11.5px;color:var(--text-muted);line-height:1.75">이 결과는 고전 필적학의 상징과 필기의 물리적 특징을 참고용으로 보여 주는 자기성찰 콘텐츠입니다. 진단이 아니며, 의학적·법적 판단의 근거로 사용할 수 없습니다. ' + (isPhoto ? '사진 분석은 사진의 밝기·각도·인쇄 상태에 따라 수치가 달라지며, 같은 사람도 기기·펜·자세·컨디션에 따라 글씨가 달라집니다.' : '같은 사람도 기기·펜·자세·컨디션에 따라 글씨가 달라집니다.') + '</p>';
     html += '</div>';
     host.innerHTML = html;
     host.hidden = false;
@@ -1589,9 +1737,12 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         if (act === 'save') saveResultImage(lastAnalysis);
         else if (act === 'copy') copySummary(lastAnalysis);
         else if (act === 'retry') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          $('hwClear').click();
-          $('hwSignClear').click();
+          if (isPhoto) { photoReset(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            $('hwClear').click();
+            $('hwSignClear').click();
+          }
         }
       });
     });
@@ -1600,10 +1751,11 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 
   function buildSummaryText(a) {
     if (!a) return '';
-    var lines = ['오늘의 글씨 — ' + a.dateLabel + ' ' + a.timeLabel, '문장: ' + a.sentenceLabel, ''];
+    var defs = a.defs || AXES;
+    var lines = ['오늘의 글씨 — ' + a.dateLabel + ' ' + a.timeLabel, (a.source === 'photo' ? '입력: 사진 분석(브라우저 내 픽셀 분석)' : '문장: ' + a.sentenceLabel), ''];
     a.cards.forEach(function (c) {
-      var ax = AXES.filter(function (x) { return x.key === c.key; })[0];
-      lines.push('[' + ax.name + ' ' + c.val + '/100]');
+      var ax = defs.filter(function (x) { return x.key === c.key; })[0] || { name: c.key };
+      lines.push('[' + ax.name + (c.display ? ' ' + c.display : '') + ' ' + c.val + '/100]');
       lines.push('· 관찰: ' + c.obs);
       lines.push('· 고전 상징(참고): ' + c.sym);
       lines.push('· 질문: ' + c.q.join(' / '));
@@ -1626,7 +1778,14 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   }
 
   /* ── 분석 실행 ── */
+  function commitCur(pad) {
+    if (pad.cur && pad.cur.points && pad.cur.points.length) pad.strokes.push(pad.cur);
+    pad.cur = null; pad.activeId = null;
+    updatePadBadge(pad);
+  }
+
   function runAnalysis() {
+    commitCur(mainPad); commitCur(signPad);
     var mainStrokes = mainPad.strokes.filter(function (s) { return s.points && s.points.length >= 2 && pathLen(s.points) > 8; });
     if (mainStrokes.length < 2) {
       toast('글씨가 조금 더 필요해요. 2획 이상 써 주세요.');
@@ -1641,7 +1800,8 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     }
     var signInfo = ($('hwSignBox').open || signPad.strokes.length) ? measureSign(signPad, m) : null;
     var store = loadStore();
-    var prevSessions = store.sessions.slice();
+    /* 직접 쓰기 기록과 사진 기록은 입력 방식이 달라 기준선·비교를 따로 매긴다. */
+    var prevSessions = store.sessions.filter(function (s) { return s.source !== 'photo'; });
     var todayKey = localDateKey(new Date());
     /* 비교 대상: 오늘 이전의 가장 최근 기록 → 없으면 오늘 직전 기록 */
     var earlier = prevSessions.filter(function (s) { return s.date && s.date < todayKey; });
@@ -1650,13 +1810,13 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     sameDay.sort(function (a, b) { return (a.at < b.at ? 1 : -1); });
     var prevSession = earlier[0] || sameDay[0] || null;
     var prevLabel = !prevSession ? '' : (earlier[0] ? '지난 기록 ' + prevSession.date.slice(5) : '직전 기록');
-    var base = baselineMap(prevSessions);
+    var base = baselineMap(prevSessions, AXES);
 
     var now = new Date();
     var dev = deviceLabel();
     var sentence = currentSentence();
     var session = {
-      at: now.toISOString(), date: todayKey,
+      at: now.toISOString(), date: todayKey, source: 'canvas',
       sentence: sentence.id, sentenceText: sentence.text,
       device: dev.key, deviceLabel: dev.label,
       stylusPressure: m.pressureMode === 'stylus',
@@ -1671,6 +1831,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     };
     var cards = interpret(m.axes, m, base);
     var analysis = {
+      source: 'canvas', defs: AXES,
       dateKey: todayKey, dateLabel: todayKey, timeLabel: pad2(now.getHours()) + ':' + pad2(now.getMinutes()),
       sentenceLabel: sentence.label, sentenceText: sentence.text,
       deviceLabel: dev.label + (m.pressureMode === 'virtual' ? ' · 가상 필압(추정)' : ' · 실제 필압'),
@@ -1695,8 +1856,10 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     if (!store.sessions.length) { card.hidden = true; return; }
     card.hidden = false;
     var list = store.sessions.slice().reverse();
+    var canvasList = list.filter(function (s) { return s.source !== 'photo'; });
+    var photoList = list.filter(function (s) { return s.source === 'photo'; });
     var byDay = {};
-    list.forEach(function (s) { if (!byDay[s.date]) byDay[s.date] = s; });
+    canvasList.forEach(function (s) { if (!byDay[s.date]) byDay[s.date] = s; });
     var days = Object.keys(byDay).sort().reverse();
     var html = '';
     if (days.length >= 2) {
@@ -1706,13 +1869,17 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         html += '<tr><td>' + esc(ax.name) + '</td><td>' + a.axes[ax.key] + '</td><td>' + b.axes[ax.key] + '</td><td>' + deltaHtml(a.axes[ax.key], b.axes[ax.key]) + '</td></tr>';
       });
       html += '</tbody></table></div>';
-    } else {
-      html += '<p class="hint" style="margin:0 0 6px">아직 하루치 기록만 있어요. 내일 다시 쓰면 어제와 오늘을 비교해 드립니다.</p>';
+    } else if (canvasList.length) {
+      html += '<p class="hint" style="margin:0 0 6px">직접 쓴 기록은 아직 하루치예요. 내일 다시 쓰면 어제와 오늘을 비교해 드립니다.</p>';
     }
-    html += '<p class="ck-progress" style="margin-top:8px">최근 기록 <b>' + store.sessions.length + '회</b> · 기준선 ' + (store.sessions.length >= 3 ? '성립' : '형성 중(' + store.sessions.length + '/3)') + '</p>';
+    html += '<p class="ck-progress" style="margin-top:8px">최근 기록 <b>' + store.sessions.length + '회</b> (직접 쓰기 ' + canvasList.length + ' · 사진 ' + photoList.length + ') · 직접 기준선 ' + (canvasList.length >= 3 ? '성립' : '형성 중(' + canvasList.length + '/3)') + ' · 사진 기준선 ' + (photoList.length >= 3 ? '성립' : '형성 중(' + photoList.length + '/3)') + '</p>';
     html += '<ul class="hw-history-list">';
     list.slice(0, 7).forEach(function (s) {
-      html += '<li><b>' + esc(fmtTime(s.at)) + '</b><span>속도 ' + s.axes.speed + ' · 기울기 ' + s.axes.slant + ' · 각짐 ' + s.axes.angular + ' · 필압 ' + s.axes.pressure + '</span><span>' + esc(s.deviceLabel || '') + '</span></li>';
+      if (s.source === 'photo' && s.axes) {
+        html += '<li><b>' + esc(fmtTime(s.at)) + '</b><span>[사진] ' + ['slant', 'size', 'sizeVar', 'line', 'space', 'pressure'].map(function (k) { return (PHOTO_DEFS.filter(function (d) { return d.key === k; })[0] || {}).short + ' ' + s.axes[k]; }).join(' · ') + '</span><span>사진 분석</span></li>';
+      } else {
+        html += '<li><b>' + esc(fmtTime(s.at)) + '</b><span>속도 ' + s.axes.speed + ' · 기울기 ' + s.axes.slant + ' · 각짐 ' + s.axes.angular + ' · 필압 ' + s.axes.pressure + '</span><span>' + esc(s.deviceLabel || '') + '</span></li>';
+      }
     });
     html += '</ul>';
     html += '<div class="actions"><button class="btn small ghost" type="button" id="hwHistoryClear"><i class="ti ti-trash" aria-hidden="true"></i>기록 삭제</button></div>';
@@ -1753,19 +1920,21 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     ctx.closePath();
   }
 
-  function drawRadarOnCanvas(ctx, cx, cy, R, axes) {
+  function drawRadarOnCanvas(ctx, cx, cy, R, axes, defs) {
+    defs = defs || AXES;
+    var nAx = defs.length;
     var pts = [];
-    for (var i = 0; i < 4; i++) {
-      var ang = -Math.PI / 2 + i * Math.PI / 2;
-      var key = AXES[i].key;
+    for (var i = 0; i < nAx; i++) {
+      var ang = -Math.PI / 2 + i * 2 * Math.PI / nAx;
+      var key = defs[i].key;
       var v = clamp(axes[key] / 100, 0.05, 1);
       pts.push({ x: cx + Math.cos(ang) * R * v, y: cy + Math.sin(ang) * R * v, ang: ang, key: key, val: axes[key] });
     }
     ctx.save();
     [0.25, 0.5, 0.75, 1].forEach(function (f) {
       ctx.beginPath();
-      for (var i = 0; i < 4; i++) {
-        var ang = -Math.PI / 2 + i * Math.PI / 2;
+      for (var i = 0; i < nAx; i++) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / nAx;
         var x = cx + Math.cos(ang) * R * f, y = cy + Math.sin(ang) * R * f;
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
@@ -1789,17 +1958,24 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       ctx.fillStyle = '#27AE72'; ctx.fill();
       ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.5; ctx.stroke();
     });
-    ctx.fillStyle = '#1B4D3E'; ctx.font = '700 15px "Noto Sans KR", sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(AXES[0].name + ' ' + axes[AXES[0].key], cx, cy - R - 20);
-    ctx.fillText(AXES[2].name + ' ' + axes[AXES[2].key], cx, cy + R + 20);
-    ctx.textAlign = 'left'; ctx.fillText(AXES[1].name + ' ' + axes[AXES[1].key], cx + R + 14, cy);
-    ctx.textAlign = 'right'; ctx.fillText(AXES[3].name + ' ' + axes[AXES[3].key], cx - R - 14, cy);
+    ctx.fillStyle = '#1B4D3E'; ctx.font = '700 14px "Noto Sans KR", sans-serif';
+    ctx.textBaseline = 'middle';
+    pts.forEach(function (p, i) {
+      var cs = Math.cos(p.ang), sn = Math.sin(p.ang);
+      ctx.textAlign = cs > 0.35 ? 'left' : (cs < -0.35 ? 'right' : 'center');
+      var lx = cx + cs * (R + 10), ly = cy + sn * (R + 8);
+      if (sn < -0.6) ly -= 8; else if (sn > 0.6) ly += 8;
+      ctx.fillText(defs[i].name + ' ' + axes[defs[i].key], lx, ly);
+    });
     ctx.restore();
   }
 
   function createResultCanvas(a) {
-    var W = 760, H = 1370;
+    var defs = a.defs || AXES;
+    var isPhoto = a.source === 'photo';
+    var W = 760, nCards = a.cards.length;
+    var boxH = isPhoto ? 162 : 122;
+    var H = 600 + nCards * (boxH + 10) + 240; /* 4장 1368 · 6장 1872 */
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
@@ -1818,18 +1994,18 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 
     /* sentence */
     ctx.textAlign = 'left'; ctx.fillStyle = '#4A4A4A'; ctx.font = '500 15px "Noto Sans KR", sans-serif';
-    var sLines = wrapCanvasText(ctx, '문장: ' + a.sentenceText, W - 72);
+    var headTxt = isPhoto ? '사진 분석 · ' + a.sentenceLabel : '문장: ' + a.sentenceText;
+    var sLines = wrapCanvasText(ctx, headTxt, W - 72);
     var y = 136;
     sLines.forEach(function (ln) { ctx.fillText(ln, 36, y); y += 22; });
 
     /* radar */
-    drawRadarOnCanvas(ctx, W / 2, 380, 140, a.axes);
+    drawRadarOnCanvas(ctx, W / 2, 390, 140, a.axes, defs);
 
-    /* axis cards (4) */
+    /* axis cards */
     y = 600;
     a.cards.forEach(function (c, idx) {
-      var ax = AXES.filter(function (x) { return x.key === c.key; })[0];
-      var boxH = 122;
+      var ax = defs.filter(function (x) { return x.key === c.key; })[0] || { name: c.key };
       ctx.save();
       roundRect(ctx, 36, y, W - 72, boxH, 14);
       ctx.fillStyle = idx % 2 ? '#F4F9F6' : '#FFFFFF'; ctx.fill();
@@ -1838,10 +2014,10 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       ctx.fillStyle = '#1B4D3E'; ctx.font = '700 17px "Noto Sans KR", sans-serif';
       ctx.fillText(ax.name, 56, y + 27);
       ctx.textAlign = 'right'; ctx.fillStyle = '#1F8F5C'; ctx.font = '700 15px "Noto Sans KR", sans-serif';
-      ctx.fillText(c.val + ' / 100', W - 56, y + 27);
+      ctx.fillText((c.display ? c.display + ' · ' : '') + c.val + ' / 100', W - 56, y + 27);
       ctx.textAlign = 'left';
       ctx.fillStyle = '#4A4A4A'; ctx.font = '400 13px "Noto Sans KR", sans-serif';
-      var ol = wrapCanvasText(ctx, '관찰: ' + c.obs, W - 112).slice(0, 2);
+      var ol = wrapCanvasText(ctx, '관찰: ' + c.obs, W - 112).slice(0, isPhoto ? 3 : 2);
       var ty = y + 50;
       ol.forEach(function (ln) { ctx.fillText(ln, 56, ty); ty += 19; });
       ctx.fillStyle = '#8A6410'; ctx.font = '400 12.5px "Noto Sans KR", sans-serif';
@@ -1862,21 +2038,21 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     ctx.fillStyle = '#4A4A4A'; ctx.font = '400 13.5px "Noto Sans KR", sans-serif';
     var qs = [];
     a.cards.forEach(function (c) { if (c.q && c.q[0]) qs.push(c.q[0]); });
-    qs.slice(0, 4).forEach(function (q) {
+    qs.slice(0, 6).forEach(function (q) {
       var ql = wrapCanvasText(ctx, '· ' + q, W - 72).slice(0, 1);
       ql.forEach(function (ln) { ctx.fillText(ln, 36, y); });
       y += 21;
     });
     y += 8;
     ctx.fillStyle = '#7C8A84'; ctx.font = '400 12px "Noto Sans KR", sans-serif';
-    var disc = '이 결과는 고전 필적학의 상징과 필기의 물리적 특징을 참고용으로 보여 주는 자기성찰 콘텐츠입니다. 진단이 아니며 의학적·법적 판단의 근거로 사용할 수 없습니다. 같은 사람도 기기·펜·자세·컨디션에 따라 글씨가 달라집니다.';
+    var disc = '이 결과는 고전 필적학의 상징과 필기의 물리적 특징을 참고용으로 보여 주는 자기성찰 콘텐츠입니다. 진단이 아니며 의학적·법적 판단의 근거로 사용할 수 없습니다. ' + (isPhoto ? '사진 분석은 사진의 밝기·각도·인쇄 상태에 따라 달라지며, 같은 사람도 기기·펜·자세·컨디션에 따라 글씨가 달라집니다.' : '같은 사람도 기기·펜·자세·컨디션에 따라 글씨가 달라집니다.');
     /* 면책 문구가 카드 아래 여백 안에 들어오도록 필요하면 줄여 그린다 */
     if (y > H - 86) y = H - 86;
     wrapCanvasText(ctx, disc, W - 72).forEach(function (ln) { ctx.fillText(ln, 36, y); y += 17; });
     ctx.fillStyle = '#1B4D3E'; ctx.font = '700 13px "Noto Sans KR", sans-serif';
     ctx.fillText('singo.kr/handwriting', 36, H - 26);
     ctx.textAlign = 'right'; ctx.fillStyle = '#7C8A84'; ctx.font = '400 12px "Noto Sans KR", sans-serif';
-    ctx.fillText('원본 필기는 이미지에 담지 않습니다', W - 36, H - 26);
+    ctx.fillText(isPhoto ? '원본 사진은 이미지에 담지 않습니다' : '원본 필기는 이미지에 담지 않습니다', W - 36, H - 26);
     return cv;
   }
 
@@ -1894,7 +2070,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     fontsReady.then(function () {
       var cv = createResultCanvas(a);
-      var fname = '글씨심리-' + a.dateKey + '.png';
+      var fname = '글씨심리-' + (a.source === 'photo' ? '사진-' : '') + a.dateKey + '.png';
       var done = function (blob) {
         if (!blob) { toast('이미지를 만들지 못했습니다.'); return; }
         if (isMobileSave()) { openImagePreview(blob, fname); return; }
@@ -2148,29 +2324,794 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   });
   renderChecklist();
 
-  /* ═══════════ 초기화 ═══════════ */
-  function resizeAll() {
-    var hadInk = mainPad.strokes.length > 0 || signPad.strokes.length > 0;
-    mainPad.ctx = sizeCanvas($('hwCanvas'));
-    signPad.ctx = sizeCanvas($('hwSignCanvas'));
-    if (hadInk) {
-      mainPad.strokes = []; signPad.strokes = [];
-      toast('화면 크기가 바뀌어 캔버스를 비웠어요. 다시 써 주세요.');
+  /* ═══════════ 사진 분석 (브라우저 내 Canvas 2D 픽셀 분석 · 서버 전송 없음) ═══════════ */
+  var PHOTO_MAX_DIM = 1400;
+  var photo = { src: null, srcW: 0, srcH: 0, rot: 0, thr: 50, base: null, integral: null, res: null, busy: false };
+
+  function pRound(v, d) { var k = Math.pow(10, d || 0); return Math.round(v * k) / k; }
+
+  /* 적분 영상(합·유효픽셀 수): 회전 보정으로 생긴 빈 모서리(valid=0)는 국소 평균에서 뺀다. */
+  function photoMakeIntegral(gray, W, H, valid) {
+    var iw = W + 1, n = iw * (H + 1);
+    var sumI = new Uint32Array(n), cntI = new Uint32Array(n);
+    for (var y = 0; y < H; y++) {
+      var rs = 0, rc = 0, base = (y + 1) * iw, prev = y * iw, off = y * W;
+      for (var x = 0; x < W; x++) {
+        var v = valid[off + x];
+        if (v) { rs += gray[off + x]; rc++; }
+        sumI[base + x + 1] = sumI[prev + x + 1] + rs;
+        cntI[base + x + 1] = cntI[prev + x + 1] + rc;
+      }
     }
-    redrawPad(mainPad); redrawPad(signPad);
-    updatePadBadge(mainPad); updatePadBadge(signPad);
+    return { sum: sumI, cnt: cntI };
   }
-  var resizeTimer = null;
-  window.addEventListener('resize', function () {
-    if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(resizeAll, 220);
+
+  /* 회전하며 생기는 빈 모서리는 종이 밝기와 비슷한 색으로 채워, 모서리가 잉크처럼 보이지 않게 한다. */
+  function photoPaperFill(srcCanvas) {
+    try {
+      var s = document.createElement('canvas'); s.width = 48; s.height = 48;
+      var sg = s.getContext('2d'); sg.drawImage(srcCanvas, 0, 0, 48, 48);
+      var d = sg.getImageData(0, 0, 48, 48).data;
+      var arr = [], i;
+      for (i = 0; i < d.length; i += 4) arr.push([d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114, d[i], d[i + 1], d[i + 2]]);
+      arr.sort(function (a, b) { return b[0] - a[0]; });
+      var top = arr.slice(0, Math.max(1, Math.floor(arr.length * 0.35)));
+      var r = 0, g2 = 0, b = 0;
+      for (i = 0; i < top.length; i++) { r += top[i][1]; g2 += top[i][2]; b += top[i][3]; }
+      return 'rgb(' + Math.round(r / top.length) + ',' + Math.round(g2 / top.length) + ',' + Math.round(b / top.length) + ')';
+    } catch (e) { return '#F4F2EC'; }
+  }
+
+  /* 사진을 회전 보정해 작업 캔버스에 그리고, 밝기(그레이스케일)를 1~99% 분위로 대비 보정한다. */
+  function photoBuildGray(srcCanvas, rotDeg) {
+    var sw = srcCanvas.width, sh = srcCanvas.height;
+    var rad = (rotDeg || 0) * Math.PI / 180;
+    var cw = Math.abs(Math.cos(rad)) * sw + Math.abs(Math.sin(rad)) * sh;
+    var ch = Math.abs(Math.sin(rad)) * sw + Math.abs(Math.cos(rad)) * sh;
+    var W = Math.max(8, Math.round(cw)), H = Math.max(8, Math.round(ch));
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = rotDeg ? photoPaperFill(srcCanvas) : '#FFFFFF'; g.fillRect(0, 0, W, H);
+    g.translate(W / 2, H / 2); g.rotate(rad);
+    g.drawImage(srcCanvas, -sw / 2, -sh / 2);
+    var data = g.getImageData(0, 0, W, H).data;
+    var n = W * H, gray = new Uint8Array(n), hist = new Uint32Array(256), i, p;
+    /* 회전 보정 뒤 실제 사진이 덮는 영역(valid=1)만 쓴다. */
+    var valid = new Uint8Array(n);
+    if (!rotDeg) {
+      valid.fill(1);
+    } else {
+      var cs2 = Math.cos(rad), sn2 = Math.sin(rad);
+      for (var yv = 0; yv < H; yv++) {
+        for (var xv = 0; xv < W; xv++) {
+          var dxv = xv + 0.5 - W / 2, dyv = yv + 0.5 - H / 2;
+          var sxv = dxv * cs2 + dyv * sn2 + sw / 2, syv = -dxv * sn2 + dyv * cs2 + sh / 2;
+          if (sxv >= 0.5 && sxv <= sw - 0.5 && syv >= 0.5 && syv <= sh - 0.5) valid[yv * W + xv] = 1;
+        }
+      }
+    }
+    var validN = 0;
+    for (i = 0, p = 0; i < n; i++, p += 4) {
+      if (!valid[i]) continue;
+      var L = (data[p] * 77 + data[p + 1] * 150 + data[p + 2] * 29) >> 8;
+      gray[i] = L; hist[L]++; validN++;
+    }
+    var lo = 0, hi = 255, acc = 0, k;
+    for (k = 0; k < 256; k++) { acc += hist[k]; if (acc >= validN * 0.01) { lo = k; break; } }
+    acc = 0;
+    for (k = 255; k >= 0; k--) { acc += hist[k]; if (acc >= validN * 0.01) { hi = k; break; } }
+    if (hi - lo < 24) hi = Math.min(255, lo + 24);
+    var mul = 255 / (hi - lo);
+    for (i = 0; i < n; i++) {
+      if (!valid[i]) continue;
+      var v = (gray[i] - lo) * mul;
+      gray[i] = v < 0 ? 0 : (v > 255 ? 255 : v);
+    }
+    return { gray: gray, W: W, H: H, valid: valid };
+  }
+
+  /* 적응형 이진화: 주변 창 평균보다 C만큼 어두운 픽셀을 잉크로 본다. */
+  function photoMask(gray, W, H, valid, integral, thr) {
+    var n = W * H, mask = new Uint8Array(n);
+    var r = Math.max(10, Math.min(48, Math.round(Math.min(W, H) / 22)));
+    var C = 5 + thr * 0.55;
+    var iw = W + 1, sumI = integral.sum, cntI = integral.cnt;
+    for (var y = 0; y < H; y++) {
+      var y0 = y - r < 0 ? 0 : y - r, y1 = y + r >= H ? H - 1 : y + r;
+      for (var x = 0; x < W; x++) {
+        if (!valid[y * W + x]) continue;
+        var x0 = x - r < 0 ? 0 : x - r, x1 = x + r >= W ? W - 1 : x + r;
+        var i11 = (y1 + 1) * iw + (x1 + 1), i01 = y0 * iw + (x1 + 1), i10 = (y1 + 1) * iw + x0, i00 = y0 * iw + x0;
+        var cnt = cntI[i11] - cntI[i01] - cntI[i10] + cntI[i00];
+        if (cnt < 20) continue;
+        var sum = sumI[i11] - sumI[i01] - sumI[i10] + sumI[i00];
+        var mean = sum / cnt;
+        if (gray[y * W + x] < mean - C) mask[y * W + x] = 1;
+      }
+    }
+    return mask;
+  }
+
+  /* 8연결 연결요소(글자 덩어리의 재료) */
+  function photoComponents(mask, W, H) {
+    var n = W * H, labels = new Int32Array(n), comps = [];
+    var stack = new Int32Array(n);
+    for (var i = 0; i < n; i++) {
+      if (!mask[i] || labels[i]) continue;
+      var id = comps.length + 1;
+      var sp = 0; stack[sp++] = i; labels[i] = id;
+      var x0 = W, x1 = -1, y0 = H, y1 = -1, area = 0, sumX = 0, sumY = 0;
+      while (sp) {
+        var q = stack[--sp];
+        var qy = (q / W) | 0, qx = q - qy * W;
+        area++; sumX += qx; sumY += qy;
+        if (qx < x0) x0 = qx; if (qx > x1) x1 = qx;
+        if (qy < y0) y0 = qy; if (qy > y1) y1 = qy;
+        for (var dy = -1; dy <= 1; dy++) {
+          var ny = qy + dy; if (ny < 0 || ny >= H) continue;
+          for (var dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            var nx = qx + dx; if (nx < 0 || nx >= W) continue;
+            var nq = ny * W + nx;
+            if (mask[nq] && !labels[nq]) { labels[nq] = id; stack[sp++] = nq; }
+          }
+        }
+      }
+      comps.push({ id: id, x0: x0, x1: x1, y0: y0, y1: y1, w: x1 - x0 + 1, h: y1 - y0 + 1, area: area, cx: sumX / area, cy: sumY / area, border: (x0 === 0 || y0 === 0 || x1 === W - 1 || y1 === H - 1) });
+    }
+    return { labels: labels, comps: comps };
+  }
+
+  function photoFitLine(pts) {
+    var n = pts.length;
+    if (n < 2) return { a: 0, b: n ? pts[0].y : 0, rms: 0 };
+    var sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (var i = 0; i < n; i++) { sx += pts[i].x; sy += pts[i].y; sxx += pts[i].x * pts[i].x; sxy += pts[i].x * pts[i].y; }
+    var den = n * sxx - sx * sx;
+    var a = Math.abs(den) > 1e-6 ? (n * sxy - sx * sy) / den : 0;
+    var b = (sy - a * sx) / n;
+    var rms = 0;
+    for (i = 0; i < n; i++) { var e = pts[i].y - (a * pts[i].x + b); rms += e * e; }
+    return { a: a, b: b, rms: Math.sqrt(rms / n) };
+  }
+
+  /* 행 투영 → 줄 밴드, 연결요소 근접 병합 → 글자 덩어리, 시어 탐색 → 필기 기울기, 바닥 프로파일 회귀 → 행 방향 */
+  function photoAnalyzeGray(gray, W, H, integral, thr) {
+    var n = W * H;
+    var valid = photo.base.valid;
+    var mask = photoMask(gray, W, H, valid, integral, thr);
+    var cc = photoComponents(mask, W, H);
+    var comps = cc.comps, labels = cc.labels;
+    var keep = new Uint8Array(comps.length + 1);
+    var kept = [];
+    var minA = Math.max(5, Math.round(n * 0.000003));
+    var maxA = n * 0.06;
+    var inkMask = new Uint8Array(n);
+    for (var ci = 0; ci < comps.length; ci++) {
+      var c = comps[ci];
+      if (c.area < minA || c.area > maxA) continue;
+      if (c.border && c.area > n * 0.008) continue;
+      keep[c.id] = 1; kept.push(c);
+    }
+    if (!kept.length) return { ok: false, reason: 'empty', preview: { inkMask: inkMask, lines: [] } };
+
+    /* 1) 행 투영 히스토그램 → 줄 */
+    var rowSum = new Int32Array(H);
+    for (var y = 0; y < H; y++) {
+      var off = y * W, rs = 0;
+      for (var x = 0; x < W; x++) { var ii = off + x; if (labels[ii] && keep[labels[ii]]) rs++; }
+      rowSum[y] = rs;
+    }
+    var maxRow = 0;
+    for (y = 0; y < H; y++) if (rowSum[y] > maxRow) maxRow = rowSum[y];
+    if (!maxRow) return { ok: false, reason: 'empty', preview: { inkMask: inkMask, lines: [] } };
+    var rowTh = Math.max(1, Math.round(maxRow * 0.025));
+    var runs = [], st = -1;
+    for (y = 0; y < H; y++) {
+      if (rowSum[y] >= rowTh) { if (st < 0) st = y; }
+      else if (st >= 0) { runs.push([st, y - 1]); st = -1; }
+    }
+    if (st >= 0) runs.push([st, H - 1]);
+    var bands = [];
+    for (var ri = 0; ri < runs.length; ri++) {
+      var r0 = runs[ri];
+      if (bands.length) {
+        var pr = bands[bands.length - 1];
+        var gap = r0[0] - pr[1] - 1;
+        var minH = Math.min(pr[1] - pr[0] + 1, r0[1] - r0[0] + 1);
+        if (gap <= Math.max(2, Math.min(8, minH * 0.28))) { pr[1] = r0[1]; continue; }
+      }
+      bands.push([r0[0], r0[1]]);
+    }
+    bands = bands.filter(function (b) {
+      var bh = b[1] - b[0] + 1;
+      if (bh < 6) return false;
+      var ink = 0; for (var yy = b[0]; yy <= b[1]; yy++) ink += rowSum[yy];
+      return ink >= Math.max(20, n * 0.00004);
+    });
+    if (!bands.length) return { ok: false, reason: 'empty', preview: { inkMask: inkMask, lines: [] } };
+
+    /* 2) 컴포넌트를 줄에 배정 */
+    var compLine = new Int16Array(comps.length + 1);
+    for (ci = 0; ci < compLine.length; ci++) compLine[ci] = -1;
+    kept.forEach(function (c2) {
+      var best = -1, bestD = 1e9;
+      for (var li = 0; li < bands.length; li++) {
+        var b = bands[li];
+        var d = c2.cy < b[0] ? b[0] - c2.cy : (c2.cy > b[1] ? c2.cy - b[1] : 0);
+        if (d < bestD) { bestD = d; best = li; }
+      }
+      if (best >= 0 && bestD <= Math.max(8, (bands[best][1] - bands[best][0] + 1) * 0.45)) compLine[c2.id] = best;
+    });
+
+    var lines = [];
+    for (var li0 = 0; li0 < bands.length; li0++) lines.push({ y0: bands[li0][0], y1: bands[li0][1], comps: [], clusters: [], charClusters: [], fit: null });
+    kept.forEach(function (c2) { if (compLine[c2.id] >= 0) lines[compLine[c2.id]].comps.push(c2); });
+
+    /* 3) 줄 안에서 연결요소를 근접 병합 → 글자 덩어리 후보 */
+    lines.forEach(function (ln) {
+      var arr = ln.comps;
+      if (!arr.length) return;
+      var bandH = ln.y1 - ln.y0 + 1;
+      var xGapMax = Math.max(2, bandH * 0.10), yGapMax = Math.max(2, bandH * 0.13);
+      var parent = arr.map(function (_, i2) { return i2; });
+      function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+      for (var i2 = 0; i2 < arr.length; i2++) {
+        for (var j = i2 + 1; j < arr.length; j++) {
+          var A = arr[i2], B = arr[j];
+          var xg = Math.max(A.x0, B.x0) - Math.min(A.x1, B.x1);
+          var yg = Math.max(A.y0, B.y0) - Math.min(A.y1, B.y1);
+          if (xg <= xGapMax && yg <= yGapMax) {
+            var ra = find(i2), rb = find(j);
+            if (ra !== rb) parent[rb] = ra;
+          }
+        }
+      }
+      var map = {};
+      for (i2 = 0; i2 < arr.length; i2++) {
+        var root = find(i2);
+        if (!map[root]) map[root] = { x0: 1e9, y0: 1e9, x1: -1, y1: -1, area: 0, n: 0 };
+        var cl = map[root], q = arr[i2];
+        if (q.x0 < cl.x0) cl.x0 = q.x0; if (q.y0 < cl.y0) cl.y0 = q.y0;
+        if (q.x1 > cl.x1) cl.x1 = q.x1; if (q.y1 > cl.y1) cl.y1 = q.y1;
+        cl.area += q.area; cl.n++;
+      }
+      var cls = [];
+      Object.keys(map).forEach(function (k) {
+        var cl = map[k];
+        cl.w = cl.x1 - cl.x0 + 1; cl.h = cl.y1 - cl.y0 + 1;
+        cl.cx = (cl.x0 + cl.x1) / 2; cl.cy = (cl.y0 + cl.y1) / 2;
+        cls.push(cl);
+      });
+      cls.sort(function (a, b) { return a.cx - b.cx; });
+      ln.clusters = cls;
+      ln.charClusters = cls.filter(function (c2) { return c2.h >= Math.max(4, bandH * 0.35) && c2.w >= 2; });
+      var lx0 = 1e9, lx1 = -1;
+      arr.forEach(function (c2) { if (c2.x0 < lx0) lx0 = c2.x0; if (c2.x1 > lx1) lx1 = c2.x1; });
+      ln.x0 = lx0; ln.x1 = lx1;
+      ln.bandH = bandH;
+    });
+
+    var allClusters = [];
+    lines.forEach(function (ln) { ln.charClusters.forEach(function (c2) { allClusters.push(c2); }); });
+    if (allClusters.length < 2) return { ok: false, reason: 'few', preview: { inkMask: inkMask, lines: lines } };
+
+    var hs = allClusters.map(function (c2) { return c2.h; });
+    var ws = allClusters.map(function (c2) { return c2.w; });
+    var charH = Math.max(4, median(hs));
+    var charW = Math.max(2, median(ws));
+    var hMin = Math.min.apply(null, hs), hMax = Math.max.apply(null, hs);
+    var hMean = mean(hs), hSd = 0;
+    for (var hi2 = 0; hi2 < hs.length; hi2++) hSd += (hs[hi2] - hMean) * (hs[hi2] - hMean);
+    hSd = hs.length > 1 ? Math.sqrt(hSd / hs.length) : 0;
+    var sizeCV = hMean > 0 ? hSd / hMean : 0;
+
+    /* 4) 줄별 바닥 프로파일(각 열의 가장 아래 잉크)로 기준선 기울기 회귀 */
+    lines.forEach(function (ln, li) {
+      var bandH = ln.bandH;
+      var pts = [];
+      for (var xx = 0; xx < W; xx++) {
+        var maxY = -1;
+        for (var yy = ln.y1; yy >= ln.y0; yy--) {
+          var id = labels[yy * W + xx];
+          if (id && keep[id] && compLine[id] === li) { maxY = yy; break; }
+        }
+        if (maxY >= 0) pts.push({ x: xx, y: maxY });
+      }
+      var fit = null;
+      if (pts.length >= 8) {
+        fit = photoFitLine(pts);
+        var inl = pts.filter(function (p) { return Math.abs(p.y - (fit.a * p.x + fit.b)) <= Math.max(2, bandH * 0.35); });
+        if (inl.length >= 8) fit = photoFitLine(inl); else fit = null;
+      }
+      if (!fit && ln.charClusters.length >= 2) {
+        fit = photoFitLine(ln.charClusters.map(function (c2) { return { x: c2.cx, y: c2.y1 }; }));
+      }
+      ln.fit = fit;
+    });
+
+    /* 5) 잉크 픽셀 모으기 + 디틸트 */
+    var inkN = 0;
+    kept.forEach(function (c2) { if (compLine[c2.id] >= 0) inkN += c2.area; });
+    var xs = new Int16Array(inkN), ys = new Int16Array(inkN), ls = new Int16Array(inkN);
+    var pi = 0, yMidSum = 0;
+    for (y = 0; y < H; y++) {
+      var off2 = y * W;
+      for (x = 0; x < W; x++) {
+        var id2 = labels[off2 + x];
+        if (id2 && keep[id2] && compLine[id2] >= 0) {
+          xs[pi] = x; ys[pi] = y; ls[pi] = compLine[id2]; yMidSum += y; pi++;
+        }
+      }
+    }
+    inkN = pi;
+    if (inkN < 20) return { ok: false, reason: 'few', preview: { inkMask: inkMask, lines: lines } };
+    var yMid = yMidSum / inkN;
+    var X = new Float32Array(inkN), Y = new Float32Array(inkN);
+    var minXp = 1e9;
+    for (var qi = 0; qi < inkN; qi++) {
+      var lnp = lines[ls[qi]];
+      var xxm = (lnp.x0 + lnp.x1) / 2;
+      var yDet = ys[qi] - (lnp.fit ? lnp.fit.a * (xs[qi] - xxm) : 0);
+      var yv = yDet - yMid;
+      X[qi] = xs[qi]; Y[qi] = yv;
+      var xv = xs[qi] + yv * 0; /* 자리표시 */
+      if (xv < minXp) minXp = xv;
+    }
+
+    /* 6) 필기 기울기: 세로획이 가장 나란해지는 시어 각도(수직 투영 분산 최대) */
+    var shearHist = new Int32Array(64);
+    function shearScore(deg) {
+      var t = Math.tan(deg * Math.PI / 180);
+      var bin = Math.max(2, Math.round(charH * 0.07));
+      var shift = Math.abs(H * t) + 40;
+      var nb = Math.ceil((W + shift * 2) / bin) + 2;
+      if (shearHist.length < nb) shearHist = new Int32Array(nb);
+      else for (var q2 = 0; q2 < nb; q2++) shearHist[q2] = 0;
+      for (var i2 = 0; i2 < inkN; i2++) {
+        var xp = X[i2] + Y[i2] * t + shift;
+        var b2 = (xp / bin) | 0;
+        if (b2 < 0) b2 = 0;
+        shearHist[b2]++;
+      }
+      var sc = 0;
+      for (q2 = 0; q2 < nb; q2++) { var h2 = shearHist[q2]; sc += h2 * h2; }
+      return sc;
+    }
+    var bestDeg = 0, bestSc = -1, dd, sc2;
+    for (dd = -24; dd <= 24; dd += 1.5) { sc2 = shearScore(dd); if (sc2 > bestSc) { bestSc = sc2; bestDeg = dd; } }
+    var coarse = bestDeg;
+    for (dd = coarse - 1.5; dd <= coarse + 1.5 + 1e-9; dd += 0.25) { sc2 = shearScore(dd); if (sc2 > bestSc) { bestSc = sc2; bestDeg = dd; } }
+    var slantDeg = clamp(bestDeg, -30, 30);
+
+    /* 7) 행 방향·흔들림 */
+    var wSum = 0, dSum = 0, wobAcc = 0;
+    lines.forEach(function (ln) {
+      if (!ln.fit || !ln.comps.length) return;
+      var wgt = Math.max(1, ln.x1 - ln.x0);
+      var deg = -Math.atan(ln.fit.a) * 180 / Math.PI; /* 위로 기울면 + */
+      ln.deg = clamp(deg, -18, 18);
+      ln.wobble = ln.fit.rms / charH;
+      wSum += wgt; dSum += ln.deg * wgt; wobAcc += ln.wobble * ln.wobble * wgt;
+    });
+    var lineDeg = wSum ? dSum / wSum : 0;
+    var wobble = wSum ? Math.sqrt(wobAcc / wSum) : 0;
+
+    /* 8) 자간 */
+    var gaps = [];
+    lines.forEach(function (ln) {
+      var cs2 = ln.charClusters;
+      for (var q3 = 1; q3 < cs2.length; q3++) {
+        var gap3 = cs2[q3].x0 - cs2[q3 - 1].x1;
+        if (gap3 >= 0) gaps.push(gap3);
+      }
+    });
+    var gapRatio = gaps.length ? median(gaps) / charW : null;
+
+    /* 9) 여백·잉크 밀도·농도·굵기 */
+    var bx0 = W, by0 = H, bx1 = 0, by1 = 0;
+    var inkArea = 0, strengthSum = 0, perimeter = 0, clusterArea = 0;
+    allClusters.forEach(function (c2) { clusterArea += c2.w * c2.h; });
+    var rWin = Math.max(10, Math.min(48, Math.round(Math.min(W, H) / 22)));
+    var iw2 = W + 1, graySum = 0, sumI2 = integral.sum, cntI2 = integral.cnt;
+    for (y = 0; y < H; y++) {
+      var off3 = y * W;
+      for (x = 0; x < W; x++) {
+        var idx3 = off3 + x, lb = labels[idx3];
+        if (!lb || !keep[lb] || compLine[lb] < 0) continue;
+        inkMask[idx3] = 1;
+        inkArea++; graySum += gray[idx3];
+        if (x < bx0) bx0 = x; if (x > bx1) bx1 = x;
+        if (y < by0) by0 = y; if (y > by1) by1 = y;
+        var ya = y - rWin < 0 ? 0 : y - rWin, yb = y + rWin >= H ? H - 1 : y + rWin;
+        var xa = x - rWin < 0 ? 0 : x - rWin, xb = x + rWin >= W ? W - 1 : x + rWin;
+        var j11 = (yb + 1) * iw2 + (xb + 1), j01 = ya * iw2 + (xb + 1), j10 = (yb + 1) * iw2 + xa, j00 = ya * iw2 + xa;
+        var c2n = cntI2[j11] - cntI2[j01] - cntI2[j10] + cntI2[j00];
+        var ssum = sumI2[j11] - sumI2[j01] - sumI2[j10] + sumI2[j00];
+        var mmean = c2n > 0 ? ssum / c2n : 0;
+        var sval = mmean > 1 ? (mmean - gray[idx3]) / mmean : 0;
+        strengthSum += sval < 0 ? 0 : (sval > 1 ? 1 : sval);
+        var edge = false;
+        if (x === 0 || !mask[idx3 - 1] || !keep[labels[idx3 - 1]]) edge = true;
+        else if (x === W - 1 || !mask[idx3 + 1] || !keep[labels[idx3 + 1]]) edge = true;
+        else if (y === 0 || !mask[idx3 - W] || !keep[labels[idx3 - W]]) edge = true;
+        else if (y === H - 1 || !mask[idx3 + W] || !keep[labels[idx3 + W]]) edge = true;
+        if (edge) perimeter++;
+      }
+    }
+    if (!inkArea) return { ok: false, reason: 'empty', preview: { inkMask: inkMask, lines: lines } };
+    var meanStrength = strengthSum / inkArea;
+    var thickness = perimeter ? 2 * inkArea / perimeter : 0;
+    var thickRel = thickness / charH;
+    var density = clusterArea ? clamp(inkArea / clusterArea, 0, 1) : 0;
+    var thickN = clamp((thickRel - 0.045) / 0.115, 0, 1);
+    var darkN = clamp((meanStrength - 0.45) / 0.45, 0, 1);
+    var densN = clamp((density - 0.12) / 0.25, 0, 1);
+    var pressure01 = clamp(0.55 * thickN + 0.30 * darkN + 0.15 * densN, 0, 1);
+
+    var lineCount = lines.filter(function (ln) { return ln.charClusters.length > 0; }).length;
+    if (!lineCount) lineCount = lines.length;
+    var sizeRelPct = charH / Math.min(W, H) * 100;
+    var charsPerLine = allClusters.length / Math.max(1, lineCount);
+
+    var axes = {
+      slant: Math.round(clamp(50 + slantDeg * 2.2, 5, 95)),
+      size: Math.round(clamp(50 + (sizeRelPct - 4.0) * 9, 5, 95)),
+      sizeVar: Math.round(clamp(50 + (sizeCV - 0.22) * 110, 5, 95)),
+      line: Math.round(clamp(50 + lineDeg * 2.8, 5, 95)),
+      space: gapRatio == null ? 50 : Math.round(clamp(50 + (gapRatio - 0.28) * 110, 5, 95)),
+      pressure: Math.round(clamp(12 + pressure01 * 76, 5, 95))
+    };
+
+    return {
+      ok: true,
+      axes: axes,
+      metrics: {
+        imgW: W, imgH: H,
+        slantDeg: pRound(slantDeg, 1),
+        charH: pRound(charH, 1), charW: pRound(charW, 1), sizeRelPct: pRound(sizeRelPct, 1), charsPerLine: pRound(charsPerLine, 1),
+        sizeCV: pRound(sizeCV, 2), charHMin: pRound(hMin, 1), charHMax: pRound(hMax, 1),
+        lineCount: lineCount, lineDeg: pRound(lineDeg, 1), wobble: pRound(wobble, 2),
+        gapRatio: gapRatio == null ? null : pRound(gapRatio, 2),
+        margins: { l: pRound(bx0 / W * 100, 1), r: pRound((W - 1 - bx1) / W * 100, 1), t: pRound(by0 / H * 100, 1), b: pRound((H - 1 - by1) / H * 100, 1) },
+        thicknessPx: pRound(thickness, 1), thickRelPct: pRound(thickRel * 100, 1),
+        meanStrengthPct: Math.round(meanStrength * 100),
+        densityPct: Math.round(density * 100),
+        pressure01: pRound(pressure01, 2), pressureMode: 'photo-estimate',
+        strokeCount: allClusters.length, charCount: allClusters.length, compCount: comps.length, inkCount: inkArea
+      },
+      preview: { inkMask: inkMask, lines: lines }
+    };
+  }
+
+  function photoDrawPreview() {
+    var can = $('hwPhotoCanvas'); if (!can) return;
+    var res = photo.res, b = photo.base;
+    if (!res || !res.preview || !b) { can.width = 1; can.height = 1; return; }
+    var W = b.W, H = b.H, ink = res.preview.inkMask;
+    can.width = W; can.height = H;
+    var g = can.getContext('2d');
+    var img = g.createImageData(W, H);
+    var buf = new Uint32Array(img.data.buffer);
+    var PAPER = 0xFFFFFFFF, INK = 0xFF3E4D1B; /* little-endian RGBA → RGB(27,77,62) */
+    for (var i = 0; i < W * H; i++) buf[i] = ink[i] ? INK : PAPER;
+    g.putImageData(img, 0, 0);
+    var lines = res.preview.lines || [];
+    g.lineWidth = Math.max(1.5, Math.round(W / 700));
+    lines.forEach(function (ln) {
+      g.fillStyle = 'rgba(224,162,26,.10)';
+      g.fillRect(0, ln.y0, W, ln.y1 - ln.y0 + 1);
+      g.strokeStyle = 'rgba(31,143,92,.9)';
+      (ln.charClusters || []).forEach(function (c2) {
+        g.strokeRect(c2.x0 - 1.5, c2.y0 - 1.5, c2.w + 3, c2.h + 3);
+      });
+    });
+  }
+
+  /* 6지표 관찰 문구 */
+  function interpretPhoto(axes, m, base) {
+    function bn(key) { return baselineNote(base, key, axes[key]); }
+    var cards = [];
+    var lvS = lv(axes.slant), lvSz = lv(axes.size), lvV = lv(axes.sizeVar), lvL = lv(axes.line), lvSp = lv(axes.space), lvP = lv(axes.pressure);
+
+    /* 1. 필기 기울기 */
+    var sSign = m.slantDeg > 0 ? '+' : '';
+    var sWord = m.slantDeg > 1.2 ? '오른쪽으로 ' + m.slantDeg.toFixed(1) + '° 기운 편' : (m.slantDeg < -1.2 ? '왼쪽으로 ' + Math.abs(m.slantDeg).toFixed(1) + '° 기운 편' : '거의 수직에 가까운 편');
+    cards.push({
+      key: 'slant', val: axes.slant, display: sSign + m.slantDeg.toFixed(1) + '°',
+      obs: '사진 속 글씨의 세로획은 ' + sWord + '이에요. 이진화한 글씨를 여러 각도로 기울여 보며 세로획이 가장 나란해지는 각도를 찾아 계산했어요. ' + bn('slant'),
+      sym: lvS === 'high' ? '고전 필적학에서는 오른쪽으로 기운 글씨를 ‘앞으로 나아가는 기운’으로 읽었어요.'
+        : lvS === 'low' ? '고전 해석에서는 왼쪽으로 기운 글씨를 ‘안으로 모으는 기운’으로 보았습니다.'
+        : '고전 해석에서는 수직에 가까운 글씨를 ‘제자리에 선 균형’으로 읽었습니다.',
+      q: lvS === 'high' ? ['오늘 누군가에게 먼저 다가가고 싶은 마음이 있었나요?', '앞으로 나아가고 싶은 일 하나를 꼽는다면 무엇인가요?']
+        : lvS === 'low' ? ['오늘 나만의 공간이 필요했던 순간이 있었나요?', '마음속에 담아 둔 이야기가 있다면 무엇인가요?']
+        : ['오늘 나는 어떤 자세로 하루를 보냈나요?', '지금 내 중심을 지켜 주는 것은 무엇인가요?']
+    });
+
+    /* 2. 글자 크기 */
+    cards.push({
+      key: 'size', val: axes.size, display: '짧은 변의 ' + m.sizeRelPct.toFixed(1) + '%',
+      obs: '글자 덩어리 높이의 중앙값은 약 ' + Math.round(m.charH) + 'px로, 사진 짧은 변의 ' + m.sizeRelPct.toFixed(1) + '%였어요. 한 줄에 글자 덩어리가 평균 ' + m.charsPerLine.toFixed(1) + '개쯤 놓여 있었어요. ' + (lvSz === 'high' ? '사진 안에서 큰 편에 속해요.' : lvSz === 'low' ? '사진 안에서 작은 편에 속해요.' : '사진 안에서 중간 정도 크기예요.') + ' 사진을 찍은 거리에 따라 달라지므로 비슷한 거리에서 찍은 사진끼리 비교해 주세요. ' + bn('size'),
+      sym: lvSz === 'high' ? '고전 필적학에서는 큰 글씨를 ‘자신감과 표현의 결’로 읽곤 했습니다.'
+        : lvSz === 'low' ? '고전 필적학에서는 작은 글씨를 ‘집중과 겸손의 결’로 읽곤 했습니다.'
+        : '고전 필적학에서는 중간 크기의 글씨를 ‘균형 잡힌 표현’으로 보았습니다.',
+      q: lvSz === 'high' ? ['오늘은 내 생각을 조금 더 크게 보여 주고 싶었나요?', '무엇을 쓸 때 가장 자신 있었나요?']
+        : lvSz === 'low' ? ['오늘은 무엇을 조용히 안으로 모으고 싶었나요?', '작게 쓰며 아낀 말이 있었을까요?']
+        : ['오늘 나는 어떤 크기로 나를 보여 주었나요?']
+    });
+
+    /* 3. 크기 편차 */
+    var cvPct = Math.round(m.sizeCV * 100);
+    cards.push({
+      key: 'sizeVar', val: axes.sizeVar, display: '편차 ' + cvPct + '%',
+      obs: '글자 덩어리 높이의 편차는 약 ' + cvPct + '%로(가장 큰 글자 약 ' + Math.round(m.charHMax) + 'px · 보통 ' + Math.round(m.charH) + 'px), ' + (lvV === 'high' ? '글자마다 크기 차이가 큰 편이에요.' : lvV === 'low' ? '크기가 비교적 고른 편이에요.' : '고르다고도 들쭉날쭉하다고도 하기 어려운 정도예요.') + ' ' + bn('sizeVar'),
+      sym: lvV === 'high' ? '고전 해석에서는 글자 크기의 기복을 ‘기분과 강조에 따라 흔들리는 흐름’으로 읽곤 했습니다.'
+        : lvV === 'low' ? '고전 해석에서는 고른 크기를 ‘일관성과 안정’으로 읽곤 했습니다.'
+        : '고전 해석에서는 크기에 약간의 변화가 있는 글씨를 ‘자연스러운 강약’으로 보았습니다.',
+      q: lvV === 'high' ? ['오늘 유난히 크게 쓰거나 작게 쓴 부분은 어디였나요?', '그 부분에는 어떤 마음이 담겨 있었을까요?']
+        : lvV === 'low' ? ['오늘 나는 일관된 리듬으로 하루를 보냈나요?']
+        : ['오늘 무엇을 강조하고 싶었나요?']
+    });
+
+    /* 4. 행 방향·기울기 */
+    var lSign = m.lineDeg > 0 ? '+' : '';
+    var lWord = m.lineDeg > 0.8 ? '오른쪽 위로 ' + m.lineDeg.toFixed(1) + '° 올라가는 편' : (m.lineDeg < -0.8 ? '오른쪽 아래로 ' + Math.abs(m.lineDeg).toFixed(1) + '° 내려가는 편' : '거의 수평인 편');
+    cards.push({
+      key: 'line', val: axes.line, display: lSign + m.lineDeg.toFixed(1) + '°',
+      obs: '감지한 줄은 ' + m.lineCount + '개이고, 줄의 밑선은 전체적으로 ' + lWord + '이에요. 줄 안에서의 흔들림은 글자 높이의 약 ' + Math.round(m.wobble * 100) + '%였어요. 사진을 기울여 찍으면 함께 달라지므로, 필요하면 위의 기울기 보정을 조절해 보세요. ' + bn('line'),
+      sym: lvL === 'high' ? '고전 필적학에서는 오른쪽으로 올라가는 줄을 ‘의욕과 앞으로 향하는 기운’으로 읽곤 했습니다.'
+        : lvL === 'low' ? '고전 필적학에서는 오른쪽으로 내려가는 줄을 ‘가라앉거나 지쳐 가는 흐름’으로 읽곤 했습니다.'
+        : '고전 필적학에서는 수평에 가까운 줄을 ‘균형과 안정’으로 읽곤 했습니다.',
+      q: lvL === 'high' ? ['오늘 나를 위로 끌어올린 일은 무엇이었나요?', '앞으로 향하고 싶은 목표가 있나요?']
+        : lvL === 'low' ? ['오늘 마음이 가라앉은 순간이 있었나요?', '무엇이 나를 지치게 했을까요?']
+        : ['오늘 하루의 흐름은 어땠나요?', '흔들림 없이 지킨 것은 무엇인가요?']
+    });
+
+    /* 5. 자간·여백 */
+    var mg = m.margins;
+    var lrWord = mg.l > mg.r * 1.5 ? '왼쪽에 여백이 더 많고' : (mg.r > mg.l * 1.5 ? '오른쪽에 여백이 더 많고' : '좌우 여백이 비교적 고르고');
+    var tbWord = mg.t > mg.b * 1.5 ? '위쪽에 여백이 더 많아요' : (mg.b > mg.t * 1.5 ? '아래쪽에 여백이 더 많아요' : '상하 여백도 고른 편이에요');
+    var gapTxt = m.gapRatio == null ? '글자 덩어리가 나뉘지 않아 자간을 재지 못했어요.' : '이웃한 글자 덩어리 사이 간격의 중앙값은 글자 폭의 약 ' + Math.round(m.gapRatio * 100) + '%였어요.';
+    cards.push({
+      key: 'space', val: axes.space, display: m.gapRatio == null ? '자간 —' : '자간 ' + Math.round(m.gapRatio * 100) + '%',
+      obs: gapTxt + ' 사진 둘레 여백은 왼쪽 ' + mg.l.toFixed(1) + '% · 오른쪽 ' + mg.r.toFixed(1) + '% · 위 ' + mg.t.toFixed(1) + '% · 아래 ' + mg.b.toFixed(1) + '%로, ' + lrWord + ' ' + tbWord + '. ' + bn('space'),
+      sym: (lvSp === 'high' ? '고전 필적학에서는 글자 사이가 넓은 글씨를 ‘자기 공간과 여유’로, ' : lvSp === 'low' ? '고전 필적학에서는 글자 사이가 좁은 글씨를 ‘밀착과 몰입’으로, ' : '고전 필적학에서는 무난한 자간을 ‘균형 잡힌 거리’로 ') + '여백은 왼쪽이면 과거·내향, 오른쪽이면 미래·외향, 위면 관념, 아래면 현실 쪽으로 읽는 공간 상징 해석이 있습니다.',
+      q: lvSp === 'high' ? ['오늘은 나만의 공간이 필요했나요?', '무엇을 조금 떨어져서 보고 싶었나요?']
+        : lvSp === 'low' ? ['오늘은 무엇에 바짝 붙어 있고 싶었나요?', '무엇을 놓치기 싫었을까요?']
+        : ['오늘 나와 사람 사이의 거리는 어땠나요?']
+    });
+
+    /* 6. 필압(추정) */
+    cards.push({
+      key: 'pressure', val: axes.pressure, display: '추정 ' + m.pressure01.toFixed(2),
+      obs: '사진의 잉크 농도·획 굵기·글자 안 채움 밀도로 필압을 추정했어요. 평균 잉크 농도 ' + m.meanStrengthPct + '%, 획 굵기 약 ' + m.thicknessPx.toFixed(1) + 'px(글자 높이의 ' + m.thickRelPct.toFixed(1) + '%), 채움 밀도 ' + m.densityPct + '%로, 추정 필압은 ' + Math.round(m.pressure01 * 100) + '(0~100)이에요. ' + (lvP === 'high' ? '또박또박 힘을 실어 쓴 편' : lvP === 'low' ? '펜을 가볍게 대고 흘려 쓴 편' : '힘을 중간 정도로 실은 편') + '이에요. 사진에서는 실제 펜 압력을 잴 수 없어 픽셀에서 추정한 값입니다. ' + bn('pressure'),
+      sym: lvP === 'high' ? '고전 필적학에서는 힘을 실은 획을 ‘집중과 의욕’으로 읽곤 했습니다.'
+        : lvP === 'low' ? '고전 필적학에서는 가벼운 획을 ‘민감함과 유연함’으로 읽곤 했습니다.'
+        : '고전 필적학에서는 중간 정도의 힘을 ‘균형 잡힌 집중’으로 보았습니다.',
+      q: lvP === 'high' ? ['오늘 힘이 들어간 순간이 있었나요?', '지금 어깨와 손의 힘을 잠시 풀어 볼까요?']
+        : lvP === 'low' ? ['오늘 마음이 가볍게 흐른 순간이 있었나요?', '조금 더 힘을 실어 보고 싶은 일이 있나요?']
+        : ['오늘 내 에너지는 어디에 가장 많이 쓰였나요?']
+    });
+
+    return cards;
+  }
+
+  /* ── 사진 모드 UI ── */
+  var hwMode = 'write';
+  function setHwMode(mode) {
+    hwMode = mode === 'photo' ? 'photo' : 'write';
+    var isPhoto = hwMode === 'photo';
+    $('hwModeWrite').classList.toggle('on', !isPhoto);
+    $('hwModePhoto').classList.toggle('on', isPhoto);
+    $('hwModeWrite').setAttribute('aria-selected', isPhoto ? 'false' : 'true');
+    $('hwModePhoto').setAttribute('aria-selected', isPhoto ? 'true' : 'false');
+    $('hwWritePane').hidden = isPhoto;
+    $('hwPhotoPane').hidden = !isPhoto;
+    if (!isPhoto) requestAnimationFrame(function () { resizeAll(); });
+  }
+  $('hwModeWrite').addEventListener('click', function () { setHwMode('write'); });
+  $('hwModePhoto').addEventListener('click', function () { setHwMode('photo'); });
+
+  function photoSetMsg(text, ok) {
+    var el = $('hwPhotoMsg'); if (!el) return;
+    if (!text) { el.hidden = true; return; }
+    el.textContent = text;
+    el.classList.toggle('ok', !!ok);
+    el.hidden = false;
+  }
+
+  function photoPrepareBase() {
+    if (!photo.src) return;
+    var g = photoBuildGray(photo.src, photo.rot);
+    photo.base = { gray: g.gray, W: g.W, H: g.H, valid: g.valid };
+    photo.integral = photoMakeIntegral(g.gray, g.W, g.H, g.valid);
+  }
+
+  function photoUpdateInfo() {
+    var info = $('hwPhotoInfo'); if (!info) return;
+    var res = photo.res;
+    if (!res) { info.textContent = '줄 0개 · 글자 덩어리 0개'; return; }
+    if (!res.ok) {
+      info.textContent = res.reason === 'few' ? '글씨로 읽히는 부분이 적어요 — 임계값을 낮춰 보세요.' : '글씨를 찾지 못했어요 — 임계값을 조절해 보세요.';
+      return;
+    }
+    var m = res.metrics;
+    info.textContent = '줄 ' + m.lineCount + '개 · 글자 덩어리 ' + m.charCount + '개 · 글씨 비율 ' + m.sizeRelPct.toFixed(1) + '%';
+  }
+
+  function photoRecompute() {
+    if (!photo.base) return;
+    var b = photo.base;
+    photo.res = photoAnalyzeGray(b.gray, b.W, b.H, photo.integral, photo.thr);
+    photoDrawPreview();
+    photoUpdateInfo();
+  }
+
+  function photoReset() {
+    photo.src = null; photo.base = null; photo.integral = null; photo.res = null; photo.rot = 0; photo.thr = 50;
+    $('hwPhotoEditor').hidden = true;
+    photoSetMsg('', false);
+    $('hwPhotoThr').value = '50'; $('hwPhotoThrVal').textContent = '50';
+    $('hwPhotoRot').value = '0'; $('hwPhotoRotVal').textContent = '0°';
+    if (lastAnalysis && lastAnalysis.source === 'photo') { $('hwResult').hidden = true; $('hwResult').innerHTML = ''; lastAnalysis = null; }
+  }
+
+  function photoLoadFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type || '')) { photoSetMsg('이미지 파일만 고를 수 있어요. (JPG·PNG·HEIC 등)', false); return; }
+    photoSetMsg('사진을 읽는 중…', true);
+    var url = '';
+    try { url = URL.createObjectURL(file); } catch (e) { url = ''; }
+    if (!url) { photoSetMsg('사진을 불러오지 못했어요. 다른 사진으로 다시 해 보세요.', false); return; }
+    var img = new Image();
+    img.onload = function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      var sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+      if (!sw || !sh) { photoSetMsg('사진 크기를 읽지 못했어요. 다른 사진으로 다시 해 보세요.', false); return; }
+      var sc = Math.min(1, PHOTO_MAX_DIM / Math.max(sw, sh));
+      var w = Math.max(1, Math.round(sw * sc)), h = Math.max(1, Math.round(sh * sc));
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var g = c.getContext('2d');
+      g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h);
+      g.drawImage(img, 0, 0, w, h);
+      photo.src = c; photo.srcW = sw; photo.srcH = sh; photo.rot = 0; photo.thr = 50;
+      $('hwPhotoThr').value = '50'; $('hwPhotoThrVal').textContent = '50';
+      $('hwPhotoRot').value = '0'; $('hwPhotoRotVal').textContent = '0°';
+      photoPrepareBase();
+      photoRecompute();
+      $('hwPhotoEditor').hidden = false;
+      if (photo.res && photo.res.ok) {
+        photoSetMsg('사진에서 글씨를 추출했어요. 미리보기를 보고 필요하면 임계값·기울기를 조절한 뒤 분석해 주세요.', true);
+      } else {
+        photoSetMsg('글씨가 또렷하게 잡히지 않았어요. 밝기 임계값을 조절하거나, 흰 종이에 쓴 글씨를 밝은 곳에서 정면으로 다시 찍어 주세요.', false);
+      }
+    };
+    img.onerror = function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      photoSetMsg('사진을 불러오지 못했어요. 다른 사진으로 다시 해 보세요.', false);
+    };
+    img.src = url;
+  }
+
+  var photoThrTimer = null;
+  $('hwPhotoThr').addEventListener('input', function () {
+    photo.thr = +this.value;
+    $('hwPhotoThrVal').textContent = this.value;
+    if (photoThrTimer) clearTimeout(photoThrTimer);
+    photoThrTimer = setTimeout(function () { photoThrTimer = null; photoRecompute(); }, 90);
   });
+  var photoRotTimer = null;
+  $('hwPhotoRot').addEventListener('input', function () {
+    photo.rot = +this.value;
+    $('hwPhotoRotVal').textContent = (photo.rot > 0 ? '+' : '') + photo.rot + '°';
+    if (photoRotTimer) clearTimeout(photoRotTimer);
+    photoRotTimer = setTimeout(function () {
+      photoRotTimer = null;
+      if (!photo.src) return;
+      photoPrepareBase();
+      photoRecompute();
+    }, 180);
+  });
+  $('hwPhotoCameraBtn').addEventListener('click', function () { $('hwPhotoCamera').click(); });
+  $('hwPhotoAlbumBtn').addEventListener('click', function () { $('hwPhotoAlbum').click(); });
+  function onPhotoInputChange(e) {
+    var f = e.target.files && e.target.files[0];
+    try { e.target.value = ''; } catch (err) {}
+    photoLoadFile(f);
+  }
+  $('hwPhotoCamera').addEventListener('change', onPhotoInputChange);
+  $('hwPhotoAlbum').addEventListener('change', onPhotoInputChange);
+  $('hwPhotoReset').addEventListener('click', function () { photoReset(); });
+  $('hwPhotoAnalyze').addEventListener('click', function () { runPhotoAnalysis(); });
+
+  function runPhotoAnalysis() {
+    if (!photo.res || !photo.res.ok) {
+      photoSetMsg('분석할 글씨가 부족해요. 미리보기에서 글씨가 잘 보이도록 밝기 임계값을 조절하거나 다른 사진으로 다시 찍어 주세요.', false);
+      toast('사진에서 글씨를 조금 더 또렷하게 잡아 주세요.');
+      return;
+    }
+    var res = photo.res, m = res.metrics, axes = res.axes;
+    var store = loadStore();
+    var prevSessions = store.sessions.filter(function (s) { return s.source === 'photo'; });
+    var todayKey = localDateKey(new Date());
+    var earlier = prevSessions.filter(function (s) { return s.date && s.date < todayKey; });
+    earlier.sort(function (a, b) { return (a.at < b.at ? 1 : -1); });
+    var sameDay = prevSessions.filter(function (s) { return s.date === todayKey; });
+    sameDay.sort(function (a, b) { return (a.at < b.at ? 1 : -1); });
+    var prevSession = earlier[0] || sameDay[0] || null;
+    var prevLabel = !prevSession ? '' : (earlier[0] ? '지난 사진 ' + prevSession.date.slice(5) : '직전 사진');
+    var base = baselineMap(prevSessions, PHOTO_DEFS);
+    var now = new Date();
+    var cards = interpretPhoto(axes, m, base);
+    var analysis = {
+      source: 'photo', defs: PHOTO_DEFS,
+      dateKey: todayKey, dateLabel: todayKey, timeLabel: pad2(now.getHours()) + ':' + pad2(now.getMinutes()),
+      sentenceLabel: '사진 속 글씨', sentenceText: '',
+      deviceLabel: '사진 분석(브라우저 내 픽셀 분석)',
+      axes: axes, metrics: m, cards: cards, signInfo: null,
+      baseline: base, prevSession: prevSession, prevLabel: prevLabel
+    };
+    var session = {
+      at: now.toISOString(), date: todayKey, source: 'photo',
+      sentence: 'photo', sentenceText: '사진 분석', device: 'photo', deviceLabel: '사진 분석(픽셀)',
+      stylusPressure: false, axes: axes, metrics: m, hasSign: false, sign: null
+    };
+    lastAnalysis = analysis;
+    renderResult(analysis);
+    store.sessions.push(session);
+    var saved = saveStore(store);
+    if (saved) toast('사진 분석 기록을 이 기기에 저장했습니다(사진 원본·서버 전송 없음).');
+    renderHistory();
+  }
+
+  /* ═══════════ 초기화 ═══════════ */
+  var resizePending = false;
+
+  /* 캔버스 표시 크기가 실제로 바뀐 경우에만 비트맵을 다시 잡고, 획은 지우지 않은 채 비례 보정해 다시 그린다. */
+  function resizePad(pad) {
+    if (pad.cur) { resizePending = true; return false; }
+    pad.ctx = sizeCanvas(pad.canvas);
+    var res = pad.canvas._lastResize;
+    if (!res) return false;
+    rescalePadStrokes(pad, res.w, res.h, pad.canvas._cssW, pad.canvas._cssH);
+    redrawPad(pad);
+    return true;
+  }
+
+  function resizeAll() {
+    // 그리는 도중에는 크기를 건드리지 않고 미룬다. 손을 뗀 뒤 한 번에 맞춘다.
+    if (mainPad.cur || signPad.cur) { resizePending = true; return; }
+    resizePending = false;
+    var a = resizePad(mainPad);
+    var b = resizePad(signPad);
+    if (a || b) { updatePadBadge(mainPad); updatePadBadge(signPad); }
+  }
+
+  function flushPendingResize() {
+    if (!resizePending) return;
+    setTimeout(resizeAll, 0);
+  }
+
+  var resizeTimer = null;
+  function scheduleResize() {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { resizeTimer = null; resizeAll(); }, 120);
+  }
+  window.addEventListener('resize', scheduleResize);
+  window.addEventListener('orientationchange', scheduleResize);
+  if (window.visualViewport) {
+    try { window.visualViewport.addEventListener('resize', scheduleResize); } catch (e) {}
+  }
+  if (window.ResizeObserver) {
+    try {
+      var ro = new ResizeObserver(scheduleResize);
+      ro.observe(mainPad.canvas); ro.observe(signPad.canvas);
+    } catch (e) {}
+  }
 
   window.addEventListener('load', function () {
-    mainPad.ctx = sizeCanvas($('hwCanvas'));
-    signPad.ctx = sizeCanvas($('hwSignCanvas'));
-    redrawPad(mainPad); redrawPad(signPad);
-    updatePadBadge(mainPad); updatePadBadge(signPad); updateDeviceBadge();
+    resizeAll();
+    updateDeviceBadge();
   });
   // 다크 모드가 바뀌면 캔버스의 가이드 글씨와 이미 그린 획을 새 색으로 다시 그린다.
   try {
