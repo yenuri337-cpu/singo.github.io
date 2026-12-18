@@ -10,6 +10,24 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.20 (2026-12-18) ✍️ 손글씨 메뉴 개편(글씨심리→손글씨) · 4탭(손글씨 분석·손글씨 자가진단·필적학 자료·글꼴만들기) · 필기도구 5종 아이콘 2-1-1-1-2 · 두 번째 메뉴 줄 38px 통일 (캐시 v3.37)
+
+사용자의 확정 지시(`#9828`·`#10026`·`#10077`·`#10089`·`#10105`)를 `singo.kr` v3.37 한 번의 배포로 반영했습니다. `data.json`·`pen-ink/data/`·다른 페이지 데이터(3.8)는 그대로입니다. 사이트 커밋 `1f9e71d`.
+
+- **상단 메뉴명 `글씨심리` → `손글씨`** — 6개 페이지 템플릿(`/`·`/info/`·`/life/`·`/handwriting/`·`/pen-ink/`·`/fortune/`)과 약관·개인정보 헤더, `assets/singo-common.js` 통합검색 라벨·그룹·부제를 `손글씨`로 바꿨습니다(검색어에는 `글씨심리`도 남김). 360px 상단 6메뉴(3글자) 간격 균일.
+- **`/handwriting/` 4탭** — `손글씨 분석` · `손글씨 자가진단` · `필적학 자료` · `글꼴만들기`(우측, `ti-typography`). 내부 제목 `종이 글씨 8문항 자가진단` → **`손글씨 자가진단`**, `필적학 아카이브` → **`필적학 자료`**. 기존 `#archive`·`#check` 링크 유지, 새 `#font`(`?tab=font`) 추가.
+- **`글꼴만들기` 탭 구현** — `work/handwriting_font/` 엔진·앱을 `handwriting/font/`(index.html·app.js·engine/*.js·template_meta.js·template_a4.pdf·template_a4.svg)에 통합해 `/handwriting/` 4번째 탭의 같은 출처 iframe으로 열립니다(서버·외부 라이브러리 0, 100% 브라우저).
+  - ① 화면에서 123자 쓰기(만년필·붓·펜, `fm:strokes:*` 자동 저장·이어쓰기) ② 종이 사진 업로드(4모서리 마커 정렬→123칸 자동 추출, 합성 사진 123/123·약 0.95초) ③ A4 템플릿 PDF 저장(`template_a4.pdf`, 281,309바이트·`application/pdf` 200) ④ 글꼴 이름 → 실시간 `@font-face` 미리보기 → `.ttf` 다운로드(123자 채우면 글리프 11,297개·한글 11,172자·2.64MB·빌드 약 0.38초).
+  - singo 라이트/다크 모드 자동 동기화(iframe 높이는 앱이 `postMessage`로 알려 자동 조절), 입력칸은 30px 규칙(`familyName`·`previewInput`), 토스트는 페이지 공통 `SingoToast` 사용.
+- **필기도구 5종 아이콘 `2-1-1-1-2`(모두 ↙ 방향)** — 만년필 2번(블랙&골드 시가)·연필 1번(노랑 육각연필)·볼펜 1번(블루 클릭 볼펜)·붓 1번(원목 동양붓)·색연필 2번(크림슨 원목 색연필) SVG(`viewBox 0 0 36 36`, `rotate(-135 18 18)`)를 별도 줄에서 **본문 캔버스 하단 바의 `0획`과 `[⌄] [⌃]` 사이**로 옮겨 한 줄을 아꼈습니다. 360px·320px·큰 글씨 모드에서 겹침·넘침 0, 첫 터치 레이아웃 시프트 0.
+- **두 번째 메뉴 줄 전 페이지 통일** — `/handwriting/`(4탭)·`/pen-ink/`(5탭)·`/fortune/`(6탭)의 탭 바를 같은 규격으로 맞췄습니다: **줄 높이 38px, 글자 12px(모바일)·13px(PC), 아이콘 13px(모바일)·15px(PC), 본문 위 여백 6px**, 360px에서 모두 한 줄·가로 넘침 0. `/fortune/`은 ≤430px에서 아이콘 위·글자 아래 2줄(44px)이던 것을 한 줄(아이콘+짧은 이름)로 바꿨습니다. `/`·`/info/`·`/life/`에는 두 번째 탭 메뉴 줄이 없습니다(내용 필터칩만).
+- **필기 캔버스 터치 제스처 차단(`#10105`)** — 필기 캔버스(`#hwCanvas`·서명 캔버스·글꼴만들기 패드)와 `글씨심리` 미니앱 패드의 `touchstart`·`touchmove`(·`touchend`·`touchcancel`) 리스너(`passive:false`)에 `preventDefault()`와 **`stopPropagation()`**을 함께 걸어 왼쪽→오른쪽 필기 때 피클 앱 왼쪽 메뉴 스와이프로 이벤트가 새지 않게 했습니다(기존 `pointer*` 필기 정상). 캔버스 왼쪽 여백은 화면 끝에서 사이트 25px·미니앱 26px(≥20px).
+- **미니앱(`글씨심리`, `dd2b39d9-23b0-4c08-a962-c21163ba65c8`)** — 필기도구 5종 SVG를 같은 `2-1-1-1-2` 조합으로 교체하고 터치 차단을 보강해 `mini-app update`(업로드 바이트 검증, `mini-app pull` SHA-256 `b6f6341e…f849` 로컬과 일치).
+- **약관·개인정보 처리방침** — `글꼴만들기`의 브라우저 내 처리(필기 스트로크·사진 미전송), 기기 저장 항목(스트로크 좌표·글꼴 이름·미리보기 문장, 사진 미저장), 삭제 방법(`전체 비우기`)을 추가하고 탭 이름(`손글씨 분석`·`손글씨 자가진단`·`필적학 자료`)을 반영했습니다(시행일 2026-12-18 유지).
+- **빌드·배포(2026-12-18)** — `build.py`·`build_saju.py`·`build_life.py`·`build_handwriting.py`·`build_penink.py`·`build_policy.py`·`build_chatbot.py` 재빌드, `sw.js` `VERSION = 'singo-v3.37'` + 글꼴만들기 자산 10개 프리캐시. 변경 파일: `index.html`, `info/index.html`, `life/index.html`, `handwriting/index.html`, `handwriting/font/*`(신규), `pen-ink/index.html`, `fortune/index.html`, `terms/index.html`, `privacy/index.html`, `assets/singo-common.js`, `sw.js`. GitHub Pages `built`(커밋 `1f9e71d`), 신규 자산 10개 모두 라이브 HTTP 200.
+- **라이브 검증(2026-12-18, 360×800·실제 `https://singo.kr`, Playwright)** — 8개 페이지 상단 메뉴 `손글씨`·가로 넘침 0, 콘솔·페이지 오류 0·4xx/5xx 0. 두 번째 메뉴 줄 실측: `/handwriting/`·`/pen-ink/`·`/fortune/` 모두 **fontSize 12px · 아이콘 13px · 줄 높이 38px · 한 줄 · scrollWidth=360**. `/handwriting/` 하단 바 `0획`~`⌄⌃` 사이 5개 아이콘 한 줄·겹침 0, 캔버스 왼쪽 25px, 첫 터치 레이아웃 이동 0·`touchstart/touchmove` 기본동작 차단+전파 차단 확인. `글꼴만들기` 탭에서 123자 채워 **TTF 11,297글리프·한글 11,172자·2.64MB** 생성·`@font-face` 로드·미리보기, **템플릿 PDF 다운로드(200 OK)**, 사진 업로드 123칸 추출, iframe 다크 모드 동기화·입력칸 30px 확인. 스크린샷: `downloads/singo-live-2026-12-18/v337-handwriting-360.png`, `v337-fontmaker-360.png`, `v337-handwriting-padfoot-360.png`, `v337-fortune-360.png`, `v337-penink-360.png`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.37`로 활성화된 다음 방문부터 새 화면을 봅니다. `/fortune/`은 320px에서 생년월일 입력폼의 시진 선택 칸(`.field.f-pick`) 때문에 가로 넘침(333px)이 남아 있으며(이번 탭 바 변경과 무관한 기존 항목), 360px에서는 정상입니다.
+
 ## 3.19 (2026-12-18) ⚡ 모바일 헤더 아이콘 줄 깜빡임 제거 · 만년필 도감 5탭(파카 제조일 판별) · 종류별 필터 · 명칭 정리 · 몽블랑 149/146 사진 (캐시 v3.36, 카탈로그 v2026.12.18-3)
 
 사용자 제보(`#9869`·`#9891`·`#9924`·`#9940`·`#9951`·`#9992`·`#10005`)를 `singo.kr` v3.36 한 번의 배포로 반영했습니다. `data.json`·다른 페이지의 데이터(3.8)는 그대로이고, 공통 자산(`assets/singo-common.css`·`assets/singo-common.js`)과 `pen-ink/`·`terms/`·`sw.js`가 바뀌었습니다.
