@@ -5,7 +5,7 @@
  *          · 초성 19 + 중성 21 + 겹받침 11
  *            (단순 받침 16자는 초성 글리프를 그대로 축소해 재사용)
  *          · 영문 대문자 26 + 소문자 26 + 숫자 10 + 문장부호 10
- *   출력: 유니코드 한글 완성형 11,172자(0xAC00~0xD7A3)를 8가지 레이아웃 템플릿
+ *   출력: 유니코드 한글 완성형 11,172자(0xAC00~0xD7A3)를 9가지 레이아웃 템플릿
  *          (세로모음/가로모음/겹모음 × 받침 없음/단순받침/겹받침)으로 자동 합성한
  *          TrueType(.ttf) 바이트 배열
  *   + 호환용 자모(U+3131~U+3163) 51자도 함께 매핑
@@ -78,11 +78,11 @@
       jung: { x: 0.51, y: 0.02, w: 0.45, h: 0.63 },
       jong: { x: 0.19, y: 0.66, w: 0.62, h: 0.32, maxStretch: 1.25 }
     },
-    // 세로모음 · 겹받침 (값, 앉 …)
+    // 세로모음 · 겹받침 (값, 앉 …) — 겹받침은 가로·세로를 모두 키워 또렷하게
     V_JJ: {
-      cho: { x: 0.04, y: 0.03, w: 0.44, h: 0.60 },
-      jung: { x: 0.51, y: 0.02, w: 0.45, h: 0.63 },
-      jong: { x: 0.11, y: 0.66, w: 0.78, h: 0.32, maxStretch: 1.20 }
+      cho: { x: 0.04, y: 0.03, w: 0.44, h: 0.58 },
+      jung: { x: 0.51, y: 0.02, w: 0.45, h: 0.61 },
+      jong: { x: 0.08, y: 0.635, w: 0.84, h: 0.35, maxStretch: 1.5 }
     },
     // 가로모음 · 받침 없음 (고, 노 …)
     H_N: {
@@ -99,18 +99,38 @@
     H_JJ: {
       cho: { x: 0.15, y: 0.03, w: 0.70, h: 0.42 },
       jung: { x: 0.05, y: 0.39, w: 0.90, h: 0.30 },
-      jong: { x: 0.11, y: 0.69, w: 0.78, h: 0.29, maxStretch: 1.20 }
+      jong: { x: 0.08, y: 0.665, w: 0.84, h: 0.32, maxStretch: 1.5 }
     },
     // 겹모음 · 받침 없음 (과, 놔 …)
+    //   겹모음(ㅘㅙㅚㅝㅞㅟㅢ)은 초성과 겹치지 않게 놓는다:
+    //   · 초성은 왼쪽 위 상단(cho)
+    //   · 겹모음 글리프를 덩어리로 나눠 가로모음 조각(ㅗ·ㅜ·ㅡ)은 초성 아래 왼쪽(jungH),
+    //     세로모음 조각(ㅏ·ㅐ·ㅓ·ㅔ·ㅣ)은 오른쪽 세로(jungV)에 놓는다
+    //   · 나눌 수 없는 통짜 글리프는 초성 오른쪽·아래를 감싸는 jungFull 슬롯에 놓는다
     M_N: {
-      cho: { x: 0.04, y: 0.05, w: 0.42, h: 0.88 },
-      jung: { x: 0.47, y: 0.02, w: 0.52, h: 0.95, maxStretch: 1.75 }
+      cho: { x: 0.07, y: 0.05, w: 0.40, h: 0.44 },
+      jungH: { x: 0.06, y: 0.50, w: 0.50, h: 0.44, maxStretch: 1.25 },
+      jungV: { x: 0.57, y: 0.02, w: 0.41, h: 0.95, maxStretch: 1.5 },
+      jungFull: { x: 0.04, y: 0.02, w: 0.93, h: 0.95, maxStretch: 1.0 },
+      jung: { x: 0.04, y: 0.02, w: 0.93, h: 0.95, maxStretch: 1.0 }
     },
-    // 겹모음 · 받침 (관, 괜 …)  — 단순·겹받침 공용
+    // 겹모음 · 단순 받침 (관, 괜 …)
     M_J: {
-      cho: { x: 0.04, y: 0.03, w: 0.42, h: 0.60 },
-      jung: { x: 0.45, y: 0.02, w: 0.54, h: 0.63, maxStretch: 1.75 },
+      cho: { x: 0.06, y: 0.03, w: 0.40, h: 0.38 },
+      jungH: { x: 0.05, y: 0.415, w: 0.48, h: 0.22, maxStretch: 1.25 },
+      jungV: { x: 0.55, y: 0.02, w: 0.43, h: 0.62, maxStretch: 1.5 },
+      jungFull: { x: 0.04, y: 0.02, w: 0.93, h: 0.62, maxStretch: 1.0 },
+      jung: { x: 0.04, y: 0.02, w: 0.93, h: 0.62, maxStretch: 1.0 },
       jong: { x: 0.19, y: 0.66, w: 0.62, h: 0.32, maxStretch: 1.25 }
+    },
+    // 겹모음 · 겹받침 (꿇, 핱 …)
+    M_JJ: {
+      cho: { x: 0.06, y: 0.03, w: 0.40, h: 0.38 },
+      jungH: { x: 0.05, y: 0.415, w: 0.48, h: 0.22, maxStretch: 1.25 },
+      jungV: { x: 0.55, y: 0.02, w: 0.43, h: 0.62, maxStretch: 1.5 },
+      jungFull: { x: 0.04, y: 0.02, w: 0.93, h: 0.62, maxStretch: 1.0 },
+      jung: { x: 0.04, y: 0.02, w: 0.93, h: 0.62, maxStretch: 1.0 },
+      jong: { x: 0.08, y: 0.665, w: 0.84, h: 0.32, maxStretch: 1.5 }
     }
   };
 
@@ -123,8 +143,8 @@
   function templateName(jungChar, jongIdx) {
     var vc = VOWEL_CLASS[jungChar];
     if (jongIdx === 0) return vc + '_N';
-    if (vc === 'M') return 'M_J';
     var isCompound = JONG_COMPOUND.indexOf(JONG[jongIdx]) >= 0;
+    if (vc === 'M') return isCompound ? 'M_JJ' : 'M_J';
     if (vc === 'V') return isCompound ? 'V_JJ' : 'V_J';
     return isCompound ? 'H_JJ' : 'H_J';
   }
@@ -270,6 +290,134 @@
     return { x: s.x, y: s.y, w: s.w, h: s.h, maxStretch: s.maxStretch, alignX: ax };
   }
 
+  /* 윤곽선을 연결 요소(붓획 덩어리)로 묶는다.
+     윤곽선을 작은 래스터로 그려 잉크가 맞닿은 픽셀끼리 플러드필로 묶은 뒤,
+     각 윤곽선을 가장 가까운 잉크 픽셀의 덩어리에 배정한다(속 빈 구멍 윤곽은 둘러싼 덩어리에 속한다).
+     바운딩박스만 비교하면 ㅝ의 ㅓ 가로획처럼 ㅜ 끝에 살짝 닿는 경우까지 합쳐져 버린다. */
+  function clusterContoursByBBox(contours) {
+    var n = contours.length, i;
+    if (!n) return [];
+    var parent = [];
+    for (i = 0; i < n; i++) parent.push(i);
+    function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+    function union(a, b) { var ra = find(a), rb = find(b); if (ra !== rb) parent[ra] = rb; }
+    var boxes = contours.map(function (ct) { return Vec.contoursBBox([ct]); });
+    var TOL = 0.012;
+    for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) {
+      var A = boxes[a], B = boxes[b];
+      if (!A || !B) continue;
+      var ox = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0);
+      var oy = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0);
+      if (ox > -TOL && oy > -TOL) union(a, b);
+    }
+    var map = {}, out = [];
+    for (i = 0; i < n; i++) {
+      var r = find(i);
+      if (!map[r]) { map[r] = { contours: [] }; out.push(map[r]); }
+      map[r].contours.push(contours[i]);
+    }
+    out.forEach(function (c) { c.bbox = Vec.contoursBBox(c.contours); });
+    return out;
+  }
+
+  function clusterContours(contours) {
+    var n = contours.length;
+    if (!n) return [];
+    if (typeof document === 'undefined' || !document.createElement) return clusterContoursByBBox(contours);
+    var all = Vec.contoursBBox(contours);
+    if (!all) return [];
+    var bw = all.x1 - all.x0, bh = all.y1 - all.y0;
+    if (bw <= 1e-9 || bh <= 1e-9) return clusterContoursByBBox(contours);
+    var R = 144, span = Math.max(bw, bh), pad = 2;
+    var sc = (R - pad * 2) / span;
+    var offX = (R - bw * sc) / 2 - all.x0 * sc, offY = (R - bh * sc) / 2 - all.y0 * sc;
+    var cv = document.createElement('canvas'); cv.width = R; cv.height = R;
+    var ctx = cv.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return clusterContoursByBBox(contours);
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    for (var i = 0; i < n; i++) {
+      var ct = contours[i];
+      for (var k = 0; k < ct.length; k++) {
+        var x = ct[k].x * sc + offX, y = ct[k].y * sc + offY;
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+    ctx.fill('evenodd');
+    var data = ctx.getImageData(0, 0, R, R).data;
+    var labels = new Int32Array(R * R);
+    for (i = 0; i < R * R; i++) labels[i] = -1;
+    var count = 0, stack = [];
+    for (var s = 0; s < R * R; s++) {
+      if (labels[s] !== -1 || data[s * 4 + 3] < 128) continue;
+      labels[s] = count; stack.push(s);
+      while (stack.length) {
+        var q = stack.pop(), qx = q % R, qy = (q - qx) / R;
+        if (qx > 0 && labels[q - 1] === -1 && data[(q - 1) * 4 + 3] >= 128) { labels[q - 1] = count; stack.push(q - 1); }
+        if (qx < R - 1 && labels[q + 1] === -1 && data[(q + 1) * 4 + 3] >= 128) { labels[q + 1] = count; stack.push(q + 1); }
+        if (qy > 0 && labels[q - R] === -1 && data[(q - R) * 4 + 3] >= 128) { labels[q - R] = count; stack.push(q - R); }
+        if (qy < R - 1 && labels[q + R] === -1 && data[(q + R) * 4 + 3] >= 128) { labels[q + R] = count; stack.push(q + R); }
+      }
+      count++;
+    }
+    if (count <= 1) return [{ contours: contours.slice(), bbox: all }];
+    var buckets = {};
+    for (var c = 0; c < n; c++) {
+      var pts = contours[c], lab = -1;
+      var step = Math.max(1, Math.floor(pts.length / 16));
+      for (var pi = 0; pi < pts.length && lab < 0; pi += step) {
+        var px = Math.round(pts[pi].x * sc + offX), py = Math.round(pts[pi].y * sc + offY);
+        for (var r = 1; r <= 4 && lab < 0; r++) {
+          for (var dy = -r; dy <= r && lab < 0; dy++) for (var dx = -r; dx <= r; dx++) {
+            var xx = px + dx, yy = py + dy;
+            if (xx < 0 || yy < 0 || xx >= R || yy >= R) continue;
+            var l = labels[yy * R + xx];
+            if (l >= 0) { lab = l; break; }
+          }
+        }
+      }
+      if (lab < 0) lab = 0;
+      (buckets[lab] = buckets[lab] || []).push(contours[c]);
+    }
+    return Object.keys(buckets).map(function (k) {
+      var cs = buckets[k];
+      return { contours: cs, bbox: Vec.contoursBBox(cs) };
+    });
+  }
+
+  /** 겹모음(ㅘㅙㅚㅝㅞㅟㅢ) 자모 글리프 배치 → 윤곽선 배열들
+   *  글리프를 덩어리로 나눠 가로모음 조각(ㅗ·ㅜ·ㅡ)은 초성 아래 왼쪽(jungH),
+   *  세로모음 조각(ㅏ·ㅐ·ㅓ·ㅔ·ㅣ)은 오른쪽 세로(jungV) 슬롯에 놓는다.
+   *  나눌 수 없으면(획이 한 덩어리로 붙어 있으면) 통짜 글리프를 jungFull 슬롯에 놓는다. */
+  function placeCompoundJung(gJung, tpl, unit) {
+    // 같은 겹모음 글리프는 빌드 내내 여러 음절에 재사용되므로 분할 결과를 글리프에 캐시한다.
+    var comps = gJung._mCluster;
+    if (comps === undefined) { comps = clusterContours(gJung.contours); gJung._mCluster = comps; }
+    if (comps.length >= 2) {
+      var groupH = { contours: [] }, groupV = { contours: [] };
+      for (var i = 0; i < comps.length; i++) {
+        var c = comps[i], bb = c.bbox;
+        if (!bb) continue;
+        var w = bb.x1 - bb.x0, h = bb.y1 - bb.y0;
+        var cx = (bb.x0 + bb.x1) / 2;
+        // 세로모음 조각: 세로로 길거나 오른쪽에 있는 조각
+        var isVertical = (h >= w * 1.15) || cx >= 0.56;
+        var grp = isVertical ? groupV : groupH;
+        for (var k = 0; k < c.contours.length; k++) grp.contours.push(c.contours[k]);
+      }
+      if (groupH.contours.length && groupV.contours.length && tpl.jungH && tpl.jungV) {
+        groupH.bbox = Vec.contoursBBox(groupH.contours);
+        groupV.bbox = Vec.contoursBBox(groupV.contours);
+        return [
+          placeInSlot({ contours: groupH.contours, bbox: groupH.bbox }, tpl.jungH, unit),
+          placeInSlot({ contours: groupV.contours, bbox: groupV.bbox }, tpl.jungV, unit)
+        ];
+      }
+    }
+    return [placeInSlot(gJung, tpl.jungFull || tpl.jung, unit)];
+  }
+
   function composeSyllableParts(choChar, jungChar, jongChar, glyphs) {
     var tplName = templateName(jungChar, jongChar ? JONG.indexOf(jongChar) : 0);
     var tpl = TEMPLATES[tplName];
@@ -280,7 +428,12 @@
     var parts = [placeInSlot(gCho, slotForCho(tpl, choChar), unit)];
     var gJung = glyphs[jungChar];
     if (!gJung || !gJung.bbox) return null;
-    parts.push(placeInSlot(gJung, slotForJung(tpl, jungChar), unit));
+    if (VOWEL_CLASS[jungChar] === 'M') {
+      var mparts = placeCompoundJung(gJung, tpl, unit);
+      for (var mi = 0; mi < mparts.length; mi++) parts.push(mparts[mi]);
+    } else {
+      parts.push(placeInSlot(gJung, slotForJung(tpl, jungChar), unit));
+    }
     if (jongChar) {
       var gJong = glyphs[jongChar];
       if (!gJong || !gJong.bbox) return null;
@@ -337,8 +490,8 @@
     ')': { boxW: 260, boxH: 740, anchor: 'middle', anchorY: 340, minAdv: 320 }
   };
 
-  function placePunctuation(ch, glyph) {
-    var sp = PUNCT_SPEC[ch];
+  function placePunctuation(ch, glyph, specOverride) {
+    var sp = specOverride || PUNCT_SPEC[ch];
     var bb = glyph.bbox, gw = bb.x1 - bb.x0, gh = bb.y1 - bb.y0;
     var s = Math.min(sp.boxW / gw, sp.boxH / gh);
     var inkW = gw * s, inkH = gh * s;
@@ -482,7 +635,7 @@
     var ALIAS = {
       "'": [0x2018, 0x2019],
       '"': [0x201C, 0x201D],
-      '-': [0x2013, 0x2014, 0x00B7]
+      '-': [0x2013, 0x2014]
     };
     PUNCT.forEach(function (ch) {
       var g = madeContours(glyphs, ch);
@@ -491,6 +644,13 @@
       var unis = [ch.charCodeAt(0)].concat(ALIAS[ch] || []);
       outGlyphs.push({ name: 'uni' + hex4(ch.charCodeAt(0)), unicodes: unis, advance: pl.advance, contours: pl.contours });
     });
+    // 가운뎃점(·, U+00B7)은 줄표(-) 모양을 빌리지 않고, 마침표(.) 글리프를 가운데 높이에 작게 놓아 만든다.
+    var gMid = madeContours(glyphs, '.');
+    if (gMid) {
+      var MIDDOT_SPEC = { boxW: 220, boxH: 220, anchor: 'middle', anchorY: 400, minAdv: 260 };
+      var plMid = placePunctuation('.', gMid, MIDDOT_SPEC);
+      outGlyphs.push({ name: 'uni00B7', unicodes: [0x00B7], advance: plMid.advance, contours: plMid.contours });
+    }
 
     var spec = {
       familyName: opts.familyName || '내 손글씨',
@@ -543,6 +703,7 @@
     dilateMask: dilateMask, glyphVariantsFromMask: glyphVariantsFromMask,
     glyphFromContoursNormalized: glyphFromContoursNormalized,
     composeSyllable: composeSyllable, composeSyllableParts: composeSyllableParts,
+    clusterContours: clusterContours, placeCompoundJung: placeCompoundJung,
     placeInSlot: placeInSlot, placeLatin: placeLatin, placePunctuation: placePunctuation,
     placeStandaloneJamo: placeStandaloneJamo,
     buildFontFromGlyphs: buildFontFromGlyphs, exportSpecForTemplate: exportSpecForTemplate,

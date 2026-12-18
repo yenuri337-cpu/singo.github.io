@@ -116,16 +116,21 @@ html[data-theme="dark"]{color-scheme:dark; background:var(--card);}
 .ed-char{font-size:32px; font-weight:800; line-height:1.1; letter-spacing:-.02em}
 .ed-meta{font-size:12px; color:var(--quiet); margin-top:2px}
 .pad-wrap{width:100%; max-width:470px; margin:0 auto; padding:0 var(--pad-inset);
-  touch-action:none; overscroll-behavior:none; user-select:none; -webkit-user-select:none}
+  touch-action:none !important; overscroll-behavior:none !important; user-select:none; -webkit-user-select:none; -webkit-user-drag:none}
 #pad{display:block; width:100%; height:auto; border-radius:14px; background:var(--fill);
-  touch-action:none; overscroll-behavior:none;
-  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:crosshair}
+  touch-action:none !important; overscroll-behavior:none !important;
+  user-select:none; -webkit-user-select:none; -webkit-user-drag:none; -webkit-touch-callout:none; cursor:crosshair}
 .tools{display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin:10px auto 0; max-width:470px;
   padding:0 var(--pad-inset)}
 .tool{min-height:44px; border-radius:12px; background:var(--fill); color:var(--text); font-size:13.5px; font-weight:650;
   display:flex; align-items:center; justify-content:center; transition:transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out}
 .tool:active{transform:scale(.97)}
 .tool[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.thick-row{display:flex; align-items:center; justify-content:center; gap:8px; margin:8px auto 0; max-width:470px;
+  padding:0 var(--pad-inset)}
+.thick-lbl{flex:0 0 auto; font-size:12.5px; font-weight:650; letter-spacing:-.01em; color:var(--quiet)}
+.thick-row .seg.sm{flex:1 1 auto; max-width:280px; min-width:0; grid-template-columns:repeat(3, minmax(0, 1fr))}
+.thick-row .seg.sm button{padding:0 6px; white-space:nowrap}
 .ed-actions{display:flex; gap:4px; margin:8px auto 0; max-width:470px; align-items:stretch;
   padding:0 8px}
 .ed-actions .btn{flex:1 1 auto; min-width:0; padding:0 8px; gap:4px; font-size:12.5px; white-space:nowrap}
@@ -275,6 +280,14 @@ body{background:var(--card); font-family:'Noto Sans KR',-apple-system,BlinkMacSy
             <canvas id="pad" width="768" height="768" aria-label="글자를 쓰는 칸"></canvas>
           </div>
           <div class="tools" id="toolBar" role="group" aria-label="필기도구"></div>
+          <div class="thick-row" id="thickRow">
+            <span class="thick-lbl">굵기</span>
+            <div class="seg sm" id="thickSeg" role="group" aria-label="획 굵기 조절">
+              <button type="button" data-thick="0.6" aria-pressed="false">가늘게</button>
+              <button type="button" data-thick="1" aria-pressed="true">보통</button>
+              <button type="button" data-thick="1.5" aria-pressed="false">굵게</button>
+            </div>
+          </div>
           <div class="ed-actions">
             <button type="button" class="btn" id="btnUndo"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg><span>되돌리기</span></button>
             <button type="button" class="btn" id="btnClearCell"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg><span>칸 비우기</span></button>
@@ -291,6 +304,7 @@ body{background:var(--card); font-family:'Noto Sans KR',-apple-system,BlinkMacSy
         <div class="card gridcard">
           <div class="grid-head"><h2>글자 고르기</h2><span class="sec-count" id="gridNote">123칸</span></div>
           <div id="cellGrid"></div>
+          <button type="button" class="btn key big" id="btnGridBuild"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg><span id="btnGridBuildLabel">이 글씨로 글꼴 만들기 (.ttf) →</span></button>
         </div>
       </div>
     </section>

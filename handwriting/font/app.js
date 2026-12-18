@@ -6,7 +6,12 @@
   'use strict';
   var HW = window.HW, ENG = HW.engine;
   var PAD = 768;
-  var LS = { stroke: 'fm:strokes:', name: 'fm:name', preview: 'fm:preview' };
+  var LS = { stroke: 'fm:strokes:', name: 'fm:name', preview: 'fm:preview', thick: 'fm:thick' };
+  var THICK_LEVELS = [
+    { id: 'thin', label: '가늘게', scale: 0.6 },
+    { id: 'normal', label: '보통', scale: 1.0 },
+    { id: 'thick', label: '굵게', scale: 1.5 }
+  ];
   var GROUP_SHORT = { choseong: '초성', jungseong: '중성', jong_extra: '겹받침', upper: '영문 대문자', lower: '영문 소문자', digit: '숫자', punct: '문장부호' };
 
   var state = {
@@ -14,6 +19,7 @@
     cells: [],
     cur: 0,
     tool: 'fountain',
+    thickness: 1.0,       // 획 굵기 배율(가늘게 0.6 · 보통 1.0 · 굵게 1.5) — 그리기·글리프 생성에 함께 곱한다
     strokes: {},          // char -> [{tool, points:[{x,y,w}]}]
     canvasGlyphs: {},     // char -> glyph (화면에서 쓴 글자)
     importedGlyphs: {},   // char -> glyph (사진에서 추출)
@@ -232,7 +238,7 @@
 
     var strokes = state.strokes[c.char] || [];
     if (strokes.length) {
-      HW.stroke.drawStrokes(ctx, strokes, PAD, cssVar('--text'));
+      HW.stroke.drawStrokes(ctx, strokes, PAD, cssVar('--text'), state.thickness);
     } else if (state.importedGlyphs[c.char]) {
       ctx.save(); ctx.globalAlpha = 0.3;
       paintGlyph(ctx, PAD, state.importedGlyphs[c.char], cssVar('--quiet'));
@@ -250,15 +256,27 @@
   }
 
   /* ---------------- pointer writing ---------------- */
-  var drawing = null;
-  function normPadPoint(e) {
+  /* 한 번에 포인터 하나(activePointerId)만 획을 그린다.
+     두 번째 손가락·손바닥이 닿아도 pointerdown 을 무시하고, move/up/cancel 은
+     그 포인터의 이벤트만 받는다(예전에는 다른 포인터 좌표가 섞여 대각선으로 튀었다). */
+  var drawing = null;          // 현재 획 { ch, stroke, lastT, speed, pressure, pointerId, rect }
+  var activePointerId = null;
+  var STROKE_MIN_STEP = 0.004;
+
+  function padRectNow() {
     var r = pad.getBoundingClientRect();
+    return { left: r.left, top: r.top, width: Math.max(1, r.width), height: Math.max(1, r.height) };
+  }
+  function normPadPoint(e, rect) {
+    var r = rect || padRectNow();
     var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     return { x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) };
   }
   function pressureOf(e) {
-    if (e.pointerType === 'pen' && e.pressure > 0.02 && e.pressure < 1.0) return e.pressure;
-    if (e.pointerType === 'pen' && e.pressure >= 1.0) return 0.9;
+    // 스타일러스는 실제 필압(0~1)을 쓰고, 손가락·마우스는 중립값 0.5(굵기 계수 1.0)
+    if (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0.02) {
+      return Math.min(1, e.pressure);
+    }
     return 0.5;
   }
   function bindPadEvents() {
@@ -273,42 +291,74 @@
     pad.addEventListener('touchend', blockGesture, { passive: false });
     pad.addEventListener('touchcancel', blockGesture, { passive: false });
     pad.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
     pad.addEventListener('pointerdown', function (e) {
-      if (e.button !== undefined && e.button > 0) return;
+      if (activePointerId !== null) return;                     // 이미 그리는 포인터가 있으면 무시(멀티터치·손바닥)
+      if (e.pointerType === 'mouse' && e.button > 0) return;
       e.preventDefault();
+      activePointerId = e.pointerId;
+      var rect = padRectNow();                                   // 획이 끝날 때까지 이 좌표계로 고정한다
       try { pad.setPointerCapture(e.pointerId); } catch (err) {}
-      var p = normPadPoint(e);
-      var w = HW.stroke.pointWidth(state.tool, pressureOf(e), 0);
+      var p = normPadPoint(e, rect);
+      var pr = pressureOf(e);
+      var w = HW.stroke.pointWidth(state.tool, pr, 0);
       var ch = state.cells[state.cur].char;
       if (!state.strokes[ch]) state.strokes[ch] = [];
       var st = { tool: state.tool, points: [{ x: p.x, y: p.y, w: w }] };
       state.strokes[ch].push(st);
-      drawing = { ch: ch, stroke: st, lastT: (e.timeStamp || performance.now()) };
+      drawing = { ch: ch, stroke: st, lastT: (e.timeStamp || performance.now()), speed: 0, pressure: pr, pointerId: e.pointerId, rect: rect };
       drawPad();
     });
     pad.addEventListener('pointermove', function (e) {
-      if (!drawing) return;
+      if (!drawing || e.pointerId !== activePointerId) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endStroke(e); return; }
+      // 일부 안드로이드 웹뷰가 취소 순간에 보내는 (0,0) 좌표는 버린다.
+      if (e.clientX === 0 && e.clientY === 0 && drawing.rect.left > 1) return;
       e.preventDefault();
-      var p = normPadPoint(e);
+      var p = normPadPoint(e, drawing.rect);
       var pts = drawing.stroke.points, last = pts[pts.length - 1];
       var d = Math.hypot(p.x - last.x, p.y - last.y);
-      if (d < 0.004) return;
+      if (d < STROKE_MIN_STEP) return;
       var now = e.timeStamp || performance.now();
       var dt = Math.max(1, now - drawing.lastT);
-      var speed = d / dt; // 셀 / ms
-      var w = HW.stroke.pointWidth(drawing.stroke.tool, pressureOf(e), speed);
-      w = last.w * 0.5 + w * 0.5; // 굵기 변화 완만하게
+      // 비정상 점프 가드: 사람 손으로는 나올 수 없는 한 이벤트 이동은 버린다.
+      if (d > 0.3 && d / dt > 0.25) return;
+      var inst = d / dt;                                         // 셀 / ms
+      if (pts.length === 1) drawing.speed = inst;                 // 첫 이동은 측정값 그대로
+      else drawing.speed = drawing.speed * 0.5 + inst * 0.5;     // 이후 속도 평활(EMA)
+      var pr = pressureOf(e);
+      drawing.pressure = pr;
+      var w = HW.stroke.pointWidth(drawing.stroke.tool, pr, drawing.speed);
+      if (pts.length === 1) {
+        // 첫 점의 굵기도 첫 이동 속도로 다시 잡는다(빠르게 휙 그을 때 시작점이 뭉치지 않게)
+        pts[0].w = w;
+      } else {
+        w = last.w * 0.5 + w * 0.5;                              // 굵기 변화 완만하게
+      }
       pts.push({ x: p.x, y: p.y, w: w });
       drawing.lastT = now;
       drawPad();
     });
     pad.addEventListener('pointerup', endStroke);
     pad.addEventListener('pointercancel', endStroke);
-    pad.addEventListener('pointerleave', function (e) { if (drawing && e.buttons === 0) endStroke(e); });
+    pad.addEventListener('lostpointercapture', function (e) {
+      if (drawing && e.pointerId === activePointerId) endStroke(e);
+    });
+    pad.addEventListener('pointerleave', function (e) {
+      if (!drawing || e.pointerId !== activePointerId) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) endStroke(e);
+    });
+    // 패드 밖에서 손을 뗐거나 앱이 가려져도 그리던 획을 깔끔히 마무리한다.
+    window.addEventListener('pointerup', endStroke);
+    window.addEventListener('pointercancel', endStroke);
+    window.addEventListener('blur', function () { if (drawing) endStroke(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden && drawing) endStroke(); });
   }
-  function endStroke() {
+  function endStroke(e) {
     if (!drawing) return;
-    var d = drawing; drawing = null;
+    if (e && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+    var d = drawing; drawing = null; activePointerId = null;
+    try { if (pad.releasePointerCapture && pad.hasPointerCapture && pad.hasPointerCapture(d.pointerId)) pad.releasePointerCapture(d.pointerId); } catch (err) {}
     if (d.stroke.points.length === 1) d.stroke.points[0].w = Math.max(d.stroke.points[0].w, 0.024);
     recomputeGlyph(d.ch); saveStrokes(d.ch);
     refresh(); drawPad(); markGlyphsChanged();
@@ -319,7 +369,7 @@
     var s = state.strokes[ch];
     var g = null;
     if (s && s.length) {
-      try { g = HW.stroke.strokesToGlyph(s, { tolerance: 1.2, thickRadius: 1, size: 256 }); } catch (e) { g = null; }
+      try { g = HW.stroke.strokesToGlyph(s, { tolerance: 1.2, thickRadius: 1, size: 256, widthScale: state.thickness }); } catch (e) { g = null; }
     }
     if (g && g.contours && g.contours.length) state.canvasGlyphs[ch] = g;
     else delete state.canvasGlyphs[ch];
@@ -332,6 +382,8 @@
   }
   function restoreSaved() {
     try {
+      var th = parseFloat(localStorage.getItem(LS.thick));
+      if (isFinite(th) && th >= 0.5 && th <= 2) state.thickness = th;
       var pfx = LS.stroke;
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
@@ -349,13 +401,18 @@
       if (pv) { state.previewText = pv; $('previewInput').value = pv; }
     } catch (e) {}
   }
-  function pumpRestore() {
+  /* 스트로크가 있는 모든 칸의 글리프를 다시 만든다(복원 직후 · 굵기 조절을 바꿧을 때).
+     한 번에 몇 칸씩 나눠 처리해 화면이 멎지 않게 한다. */
+  var recomputeToken = 0;
+  function recomputeAllGlyphs() {
+    var token = ++recomputeToken;
     var q = Object.keys(state.strokes).filter(function (ch) { return !!cellByChar[ch]; });
-    if (!q.length) return;
+    if (!q.length) { updateProgress(); updateFontReady(); drawPad(); return; }
     var i = 0;
     (function step() {
+      if (token !== recomputeToken) return;
       var n = 0;
-      while (i < q.length && n < 6) {
+      while (i < q.length && n < 4) {
         var ch = q[i++]; recomputeGlyph(ch);
         var c = cellByChar[ch];
         if (c) refreshCellVisual(c);
@@ -365,6 +422,27 @@
       if (i < q.length) setTimeout(step, 0);
       else { drawPad(); }
     })();
+  }
+  function pumpRestore() { recomputeAllGlyphs(); }
+
+  /* ---------------- thickness (굵기 조절) ---------------- */
+  function updateThickUI() {
+    var seg = $('thickSeg');
+    if (!seg) return;
+    Array.prototype.forEach.call(seg.children, function (b) {
+      var on = Math.abs(parseFloat(b.dataset.thick) - state.thickness) < 0.001;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setThickness(scale, skipSave) {
+    scale = parseFloat(scale);
+    if (!isFinite(scale) || scale < 0.5 || scale > 2) scale = 1.0;
+    if (Math.abs(scale - state.thickness) < 0.001) { updateThickUI(); return; }
+    state.thickness = scale;
+    if (!skipSave) { try { localStorage.setItem(LS.thick, String(scale)); } catch (e) {} }
+    updateThickUI();
+    recomputeAllGlyphs();   // 이미 쓴 획도 새 굵기로 다시 그린다(그리기·글리프 생성 모두에 곱해짐)
+    refresh(); drawPad(); markGlyphsChanged();
   }
   function markGlyphsChanged() {
     if (state.font) {
@@ -647,6 +725,10 @@
     $('btnNext').addEventListener('click', function () { selectCell(state.cur + 1); });
     $('btnUndo').addEventListener('click', undoStroke);
     $('btnClearCell').addEventListener('click', clearCell);
+    var thickSeg = $('thickSeg');
+    if (thickSeg) Array.prototype.forEach.call(thickSeg.children, function (b) {
+      b.addEventListener('click', function () { setThickness(b.dataset.thick); });
+    });
     $('btnClearAll').addEventListener('click', function () { if (!state.confirmClear) openConfirm(); });
     $('btnConfirmNo').addEventListener('click', closeConfirm);
     $('btnConfirmYes').addEventListener('click', function () { clearAll(); closeConfirm(); });
@@ -657,6 +739,12 @@
       if (f) handlePhotoFile(f);
     });
     $('btnPhotoBuild').addEventListener('click', function () { showTab('font'); buildFont(); });
+    $('btnGridBuild').addEventListener('click', function () {
+      var n = glyphCounts().total;
+      showTab('font');
+      if (n > 0) buildFont();
+      else toast('아직 쓴 글자가 없습니다. 먼저 글자를 쓰거나 사진을 변환해 주세요.');
+    });
     $('btnPhotoToWrite').addEventListener('click', function () { showTab('write'); toast('칸을 다시 쓰면 그 칸만 새 글자로 덮어씁니다.'); });
     $('btnOverlayToggle').addEventListener('click', function () {
       if (!state.photo) return;
@@ -699,7 +787,7 @@
     bindPadEvents();
     bindEvents();
     restoreSaved();
-    updateEditorHeader(); refresh(); drawPad();
+    updateEditorHeader(); updateThickUI(); refresh(); drawPad();
     pumpRestore();
     renderPreview();
     var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -712,6 +800,7 @@
   window.HWApp = {
     state: state,
     selectCell: selectCell, showTab: showTab, buildFont: buildFont, handlePhotoFile: handlePhotoFile,
+    setThickness: setThickness, activePointerId: function () { return activePointerId; }, drawing: function () { return drawing; },
     setStrokes: function (ch, strokes) {
       state.strokes[ch] = strokes.slice();
       recomputeGlyph(ch); saveStrokes(ch);

@@ -10,6 +10,17 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.24 (2026-12-18) 🐛 글꼴만들기 필기 대각선 튐 버그 수정 · 속도·필압 가변 굵기 · 굵기 조절 · 한글 겹모음·겹받침 배치 (캐시 v3.41)
+
+사용자 제보 스크린샷(`#10436` 필기 대각선 튐)과 추가 요청(`#10448` 굵기 조절, `#10459`·`#10470` 속도·필압 가변 굵기, `#10498` 글꼴 만들기 버튼, `#10517` 겹모음·겹받침·가운뎃점)을 `singo.kr` v3.41과 미니앱 `글꼴만들기`(`37d55c0e-98ea-41db-bf48-f4f0e875992f`)에 함께 반영했습니다. `data.json`·`pen-ink/data/`와 다른 페이지는 건드리지 않았습니다.
+
+- **필기 대각선 튐 수정** — `handwriting/font/app.js`의 패드 입력이 포인터를 하나만 추적하지 않아, 손바닥·두 번째 손가락이나 `pointercancel` 뒤 좌표가 섞여 큰 획이 대각선으로 튀었습니다. `activePointerId` 하나만 추적하고(`pointerdown`은 그리는 포인터가 없을 때만, `move/up/cancel/lostpointercapture`는 그 `pointerId`만), `pointercancel`·`lostpointercapture`·`blur`·`visibilitychange`에서 획을 깔끔히 종료합니다. 획 좌표계는 `pointerdown` 시 고정한 `pad.getBoundingClientRect()`를 쓰고 비정상 점프·(0,0) 좌표는 버립니다. `#pad`·`.pad-wrap` `touch-action:none !important`, `overscroll-behavior:none !important`, `touchstart/touchmove` `{passive:false}` `preventDefault` 확인.
+- **속도·필압 가변 굵기** — `engine/stroke_tools.js` `pointWidth`를 손가락 터치(pressure 0.5 고정)에서도 포인터 이동 속도(`dist/dt`)만으로 확실히 변하도록 튜닝: 붓 느림 ~1.65x ↔ 빠름 ~0.45x(3.6배 차이), 만년필 ~1.35x ↔ ~0.65x(2.0배), 펜 일정 1.0x. 스타일러스는 실제 `e.pressure`도 반영. `drawStrokes`에 획 끝 테이퍼(끝 ~10% 구간 0.32배까지) 추가 — 미리보기와 `.ttf` 글리프가 같은 함수를 씀.
+- **굵기 조절 UI** — `만년필·붓·펜` 아래 `굵기: 가늘게(0.6x)·보통(1.0x)·굵게(1.5x)` 3단 세그먼트. `localStorage` `fm:thick`에 저장·복원, `drawPad` 렌더링과 `strokesToGlyph(widthScale)` `.ttf` 생성에 함께 곱해집니다(기존에 쓴 획도 다시 계산).
+- **쓰기 탭 하단 `이 글씨로 글꼴 만들기 (.ttf) →` 버튼** — 123칸 격자 바로 아래에 추가. 글자가 1개 이상이면 글꼴 탭으로 가서 바로 `.ttf`를 만들어 미리보기를 보여 주고, 없으면 글꼴 탭에서 안내 문구를 띄웁니다.
+- **한글 조합 배치(`engine/font_engine.js`)** — 겹모음 `ㅘㅙㅚㅝㅞㅟㅢ`는 초성을 왼쪽 위(0.07,0.05,0.40×0.44)에 놓고, 글리프를 연결 요소로 나눠 가로모음 조각(ㅗㅜㅡ)은 초성 아래 왼쪽·세로모음 조각(ㅏㅐㅓㅔㅣ)은 오른쪽 세로 슬롯에 배치(나눌 수 없으면 초성 오른쪽·아래를 감싸는 `jungFull`). 겹받침 슬롯을 키우고 `M_JJ` 템플릿 추가. 가운뎃점 `·`(U+00B7)은 줄표 별칭을 떼고 마침표 글리프로 220×220 크기 중간 높이 점을 따로 생성.
+- **배포 검증** — Playwright 모바일 터치 30항목 통과(멀티터치·손바닥, pointercancel, 스크롤 중 필기, 붓·만년필·펜 굵기 비율, 굵기 UI·저장·글리프 반영, 하단 버튼, iframe 내 필기). 합성 손글씨로 `.ttf`를 빌드해 Playwright `@font-face` 렌더·fontTools로 검사: 값앉않닭·과괘괴뭐·궈궤귀긔·관괜곽괼·뷁 겹침 0건(이전 `관` 계열 초성×중성 겹침 2209·`뷁` 3557), `·` 전용 글리프 생성. 미니앱도 같은 테스트 통과 후 `mini-app update`.
+
 ## 3.23 (2026-12-18) 🏷️ /handwriting/ 브라우저 제목·메타 옛 명칭 '손글씨' 통일 · '오늘의 글씨'→'손글씨 분석' (캐시 v3.40)
 
 사용자가 보낸 스크린샷 제보(`#10383`)와 추가 요청(`#10395`)을 `singo.kr` v3.40에 반영했습니다. `data.json`·`pen-ink/data/`와 다른 페이지 데이터(3.8)는 그대로입니다(빌드 전후 SHA-256 동일). 사이트 커밋 `f77a105`.
