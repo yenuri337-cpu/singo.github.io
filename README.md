@@ -5,10 +5,21 @@
 
 - 사이트: <https://singo.kr>
 - 정보검색: <https://singo.kr/info/>
-- 글씨심리: <https://singo.kr/handwriting/>
+- 손글씨: <https://singo.kr/handwriting/>
 - 만년필 도감: <https://singo.kr/pen-ink/>
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
+
+## 3.23 (2026-12-18) 🏷️ /handwriting/ 브라우저 제목·메타 옛 명칭 '손글씨' 통일 · '오늘의 글씨'→'손글씨 분석' (캐시 v3.40)
+
+사용자가 보낸 스크린샷 제보(`#10383`)와 추가 요청(`#10395`)을 `singo.kr` v3.40에 반영했습니다. `data.json`·`pen-ink/data/`와 다른 페이지 데이터(3.8)는 그대로입니다(빌드 전후 SHA-256 동일). 사이트 커밋 `f77a105`.
+
+- **`/handwriting/` 제목·메타 통일** — `<title>`, `meta description`, `meta keywords`, `og:title`, `og:description`, `twitter:title`, `twitter:description`, JSON-LD(`WebApplication.name`)에서 `글씨심리` → **`손글씨`**, `체험 분석` → **`손글씨 분석`**, `체크리스트` → **`손글씨 자가진단`**, `아카이브` → **`필적학 자료`**로 바꾸고 **`글꼴만들기`**를 포함했습니다. 새 제목은 `손글씨 — 손글씨 분석 · 손글씨 자가진단 · 필적학 자료 · 글꼴만들기 | singo.kr`.
+- **본문 첫 카드 제목 `오늘의 글씨` → `손글씨 분석`** — 헤더 부제 `글씨심리 · 필적학` → `손글씨 · 필적학`, `<h1>` `글씨심리` → `손글씨`, 자가진단 안내의 `자기성찰용 체크리스트` → `손글씨 자가진단`, 푸터 `글씨심리 콘텐츠`·`글씨심리 기준일` → `손글씨 …`. 결과 제목(`손글씨 분석 — 4가지 흐름`), 요약 텍스트, 결과 이미지 헤더(`손글씨 분석` / `손글씨 · singo.kr`), 저장 파일명(`손글씨-YYYY-MM-DD.png`), 공유 제목·문구, 기록 삭제 확인·토스트, 자가진단 초기화 토스트도 함께 정리했습니다.
+- **약관·개인정보·통합검색** — `terms/`·`privacy/` 메타 설명과 본문(제1조~제3조, 저장 항목 표·삭제 방법·쿠키 안내 등)의 `글씨심리`를 `손글씨`로 통일하고, 서비스 목록은 `손글씨(손글씨 분석·손글씨 자가진단·필적학 자료·글꼴만들기)`로 적었습니다(`_build/build_policy.py` 재빌드). `assets/singo-common.js` 통합검색 항목 설명 `오늘의 글씨를 …` → `손글씨를 …`; 검색 호환을 위해 동의어 키워드 `w`의 `글씨심리`·`체크리스트`·`아카이브`는 그대로 두었습니다(검색 `글씨심리` → 손글씨 결과 1건 확인).
+- **빌드·배포** — `build_handwriting.py`·`build_policy.py` 재빌드, `sw.js` `VERSION = 'singo-v3.40'`. 변경 파일: `handwriting/index.html`, `terms/index.html`, `privacy/index.html`, `assets/singo-common.js`, `assets/singo-common.css`(주석), `sw.js`. GitHub Pages 빌드 `built`(커밋 `f77a105`).
+- **라이브 검증(360×800·1280×900 Playwright)** — `https://singo.kr/handwriting/` HTTP 200, `document.title` = 새 제목, 메타 7종·JSON-LD 확인, 첫 카드 제목 `손글씨 분석`, 4탭 전환, 필기 분석 결과 제목 `손글씨 분석 — 4가지 흐름`, 글꼴만들기 iframe 정상, 서비스워커 활성 캐시 `['singo-v3.40']`, 콘솔·페이지 오류 0·4xx/5xx 0, 360px 가로 넘침 0. 전 8개 페이지(모바일·데스크톱) 200·오류 0·옛 명칭 `글씨심리`/`글씨 체험 분석`/`필적학 아카이브` 노출 0. 스크린샷: `downloads/singo-live-2026-12-18/v340-handwriting-360-top.png`, `v340-handwriting-check-360.png`, `v340-handwriting-1280.png`; 결과 JSON `downloads/singo-live-2026-12-18/v340-verify.json`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.40`으로 활성화된 다음 방문부터 새 제목·화면을 봅니다.
 
 ## 3.22 (2026-12-18) 🛠️ 글꼴만들기 탭 검은 배경·버튼 줄바꿈·2차 탭 여백 수정 · 손글씨 분석 탭 아이콘 복구 (캐시 v3.39)
 
