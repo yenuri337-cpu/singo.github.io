@@ -12,7 +12,7 @@
 
 ## 3.24 (2026-12-18) 🐛 글꼴만들기 필기 대각선 튐 버그 수정 · 속도·필압 가변 굵기 · 굵기 조절 · 한글 겹모음·겹받침 배치 (캐시 v3.41)
 
-사용자 제보 스크린샷(`#10436` 필기 대각선 튐)과 추가 요청(`#10448` 굵기 조절, `#10459`·`#10470` 속도·필압 가변 굵기, `#10498` 글꼴 만들기 버튼, `#10517` 겹모음·겹받침·가운뎃점)을 `singo.kr` v3.41과 미니앱 `글꼴만들기`(`37d55c0e-98ea-41db-bf48-f4f0e875992f`)에 함께 반영했습니다. `data.json`·`pen-ink/data/`와 다른 페이지는 건드리지 않았습니다.
+사용자 제보 스크린샷(`#10436` 필기 대각선 튐)과 추가 요청(`#10448` 굵기 조절, `#10459`·`#10470` 속도·필압 가변 굵기, `#10498` 글꼴 만들기 버튼, `#10517` 겹모음·겹받침·가운뎃점)을 `singo.kr` v3.41과 미니앱 `글꼴만들기`(`37d55c0e-98ea-41db-bf48-f4f0e875992f`)에 함께 반영했습니다. `data.json`·`pen-ink/data/`와 다른 페이지는 건드리지 않았습니다. 사이트 커밋 `9bda8e6`, GitHub Pages 빌드 `built`, 캐시 `singo-v3.41`.
 
 - **필기 대각선 튐 수정** — `handwriting/font/app.js`의 패드 입력이 포인터를 하나만 추적하지 않아, 손바닥·두 번째 손가락이나 `pointercancel` 뒤 좌표가 섞여 큰 획이 대각선으로 튀었습니다. `activePointerId` 하나만 추적하고(`pointerdown`은 그리는 포인터가 없을 때만, `move/up/cancel/lostpointercapture`는 그 `pointerId`만), `pointercancel`·`lostpointercapture`·`blur`·`visibilitychange`에서 획을 깔끔히 종료합니다. 획 좌표계는 `pointerdown` 시 고정한 `pad.getBoundingClientRect()`를 쓰고 비정상 점프·(0,0) 좌표는 버립니다. `#pad`·`.pad-wrap` `touch-action:none !important`, `overscroll-behavior:none !important`, `touchstart/touchmove` `{passive:false}` `preventDefault` 확인.
 - **속도·필압 가변 굵기** — `engine/stroke_tools.js` `pointWidth`를 손가락 터치(pressure 0.5 고정)에서도 포인터 이동 속도(`dist/dt`)만으로 확실히 변하도록 튜닝: 붓 느림 ~1.65x ↔ 빠름 ~0.45x(3.6배 차이), 만년필 ~1.35x ↔ ~0.65x(2.0배), 펜 일정 1.0x. 스타일러스는 실제 `e.pressure`도 반영. `drawStrokes`에 획 끝 테이퍼(끝 ~10% 구간 0.32배까지) 추가 — 미리보기와 `.ttf` 글리프가 같은 함수를 씀.
