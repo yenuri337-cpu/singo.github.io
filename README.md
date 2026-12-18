@@ -10,6 +10,16 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.12 (2026-12-18) 🔤 큰 글씨 버튼 `가+` ↔ `가-` 토글 (캐시 v3.29, 데이터 3.8 그대로)
+
+큰 글씨 모드를 켜도 유틸 바 버튼이 계속 `가+`로 보이던 것을 **켜짐 `가-` / 꺼짐 `가+`** 토글로 바꿨습니다. `data.json`은 그대로입니다.
+
+- **버튼 표시** — `assets/singo-common.js`의 `applyBig(on)`이 `html.bigtext` 상태에 맞춰 버튼을 함께 갱신합니다. 켜짐: `가-` · `기본 글씨` · `aria-label="기본 글씨 크기"` · `aria-pressed="true"` · `title="기본 글씨 크기로 되돌리기"`, 꺼짐: `가+` · `큰 글씨` · `aria-label="큰 글씨"` · `aria-pressed="false"` · 원래 `title` 복원. 360px 모바일에서는 라벨이 숨겨지고 `가+`/`가-`만 보입니다.
+- **초기 마크업·복원** — 전 페이지 템플릿(`index`·`saju`·`life`·`pen-ink`·`handwriting`·`build_policy.py`)의 버튼 초기 `aria-label`을 `큰 글씨`로 맞추고, `<head>` 인라인 스크립트에서 테마와 함께 `localStorage(singo.bigtext.v1)==='1'`이면 곧바로 `html.bigtext`를 붙여 새로고침·재방문 때 첫 화면부터 큰 글씨와 `가-` 상태로 시작합니다.
+- **빌드·배포(2026-12-18)** — `build.py`·`build_saju.py`·`build_life.py`·`build_handwriting.py`·`build_penink.py`·`build_policy.py` 재빌드, `sw.js` `VERSION = 'singo-v3.29'`. 변경 파일: `assets/singo-common.js`, `index.html`, `info/index.html`, `fortune/index.html`, `life/index.html`, `handwriting/index.html`, `pen-ink/index.html`, `terms/index.html`, `privacy/index.html`, `sw.js`, `README.md`(`pen-ink/data/`는 건드리지 않음). 커밋 `94b4e40`, GitHub Pages 빌드 `built`.
+- **라이브 검증(360×800 모바일 에뮬레이션, `https://singo.kr`)** — 8개 페이지(`/`·`/info/`·`/fortune/`·`/life/`·`/handwriting/`·`/pen-ink/`·`/terms/`·`/privacy/`) 모두 초기 `가+`·`큰 글씨`·`false` → 클릭 후 `가-`·`기본 글씨 크기`·`true`·`zoom 1.2` → 새로고침 직후 `가-`·`big=True` 유지 → 재클릭 시 `가+`·`false`·`zoom 1` 복귀, 콘솔·페이지 오류 0건. `sw.js` `singo-v3.29` HTTP 200, 활성 캐시 `singo-v3.29`. 스크린샷: `downloads/singo-live-2026-12-18/v329-bigtext-minus-360.png`(켜짐 `가-`), `v329-bigtext-minus-reload-360.png`(새로고침 후 `가-`).
+- **남은 주의** — 재방문자는 배포 직후 첫 방문에서 서비스워커의 옛 JS(`singo-v3.28`, 캐시 우선)를 먼저 실행해 한 번은 옛 버튼을 볼 수 있고, `singo-v3.29`가 활성화된 다음 방문부터 새 토글이 적용됩니다.
+
 ## 3.11 (2026-12-18) ✍️ 글씨심리 첫 획 튕김 수정 · 챗봇 메인 전용 (캐시 v3.27, 데이터 3.8 그대로)
 
 사용자가 폰으로 글씨를 쓰다가 겪은 두 가지를 고쳤습니다. `data.json`은 그대로입니다.
