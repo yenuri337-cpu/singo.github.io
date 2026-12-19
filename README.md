@@ -10,6 +10,18 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.38 (2026-12-19) 🖋️ 만년필 도감 — 자유 라이선스 사진 59장 추가(만년필 15종 31장·잉크 22색 28장) (데이터·캐시 v3.55)
+
+`work/pen_ink_media_expand2/`의 2차 추가 수집·검수 사진을 `projects/singo/pen-ink/`에 병합해 `singo.kr` **v3.55**로 배포했습니다. 데이터 병합은 `_build/merge_penink_media_expand2_2026_12_19.py`, 기존 미디어 백업은 `pen-ink/data/pen_ink_media.json.bak-2026-12-19-v354`입니다.
+
+- **만년필 사진 +15종 31장** — 대표 전체 사진(`primary_full`) 7종: 몽블랑 파트론 오브 아트 2017 시피오네 보르게세·2018 루트비히 2세, 몽블랑 그레이트 캐릭터스 2015 존 F. 케네디, 펠리칸 토레도 M700(5장), 카웨코 스포츠 클래식(4장)·알 스포츠(2장), 파카 21(3장). 상세 모달 전용(`detail_only`) 8종: 몽블랑 그레이트 캐릭터스 2021 엔초 페라리(2장), 펠리칸 토레도 M900·트위스트, 펠리칸 100N(닙 3장)·140(닙 3장), 워터맨 엑스퍼트(2장), 파일럿 카쿠노, 파카 61. 모두 Wikimedia Commons·Flickr의 CC BY/BY-SA/CC0/PDM 자료이며 원본을 육안 확인해 모델을 검수했습니다(긴 변 최대 1,200px WebP).
+- **잉크 사진 +22색 28장** — 병 사진 7색 8장(이로시주쿠 월야·송로, 펠리칸 4001 브릴리언트 레드·브라운, 펠리칸 에델슈타인 오닉스, 몽블랑 미스터리 블랙, 디아민 옥스퍼드 블루)과 시필 15색 20장(이로시주쿠 반딧불이·취옥·나팔꽃·수국·맑은하늘·깊은바다·산밤, 디아민 에인션트 코퍼·매제스틱 블루·임페리얼 퍼플·얼 그레이, J.허빈 베르 앙피르, 워터맨 하바나·앱솔루트 브라운, 파카 퀸크 블루 블랙). 병이 있는 색은 병 사진을 목록 대표로 쓰고, 없는 색은 시필을 씁니다.
+- **미디어 counts** — 만년필 54→69모델(목록 대표 45→52, 상세 전용 9→17, 사진 79→110장), 잉크 34→56색(병 33→40색·40→48장, 시필 3→20색·3→23장, 사진 43→71장), 로고 14개 제조사(현행 16·시대 22), 전체 파일 159→218개. 카탈로그(378종·323색·제조사 25곳)와 `dataset_hash`는 그대로입니다.
+- **빌드·배포** — `build_penink.py` 재빌드로 `pen-ink/index.html` 2,382,726바이트(378종·323색, 옛 표기 0건), `data.json` `site.version` 3.55·`sw.js` `VERSION = 'singo-v3.55'`, `_build/build.py`로 `index.html` 365,086 · `info/index.html` 365,018바이트 재생성. 사이트 커밋 `f130fd2`(65개 파일: 수정 6 + 신규 WebP 59), GitHub Pages `pages build and deployment` success(`f130fd2`).
+- **라이브 검증(360×800·1280×900 Playwright, `https://singo.kr/pen-ink/`)** — HTTP 200, `/data.json` 3.55, `/sw.js` `singo-v3.55`, `/pen-ink/` HTML에 378종·323색·데이터 해시·새 사진 경로 포함, 옛 표기(`파커` 등) 0건. `/pen-ink/data/pen_ink_media.json` counts 만년필 69모델·잉크 56색·파일 218개, `generated_at` 2026-12-19T20:10:00+09:00. 새 WebP 59장 전부 HTTP 200·바이트 일치. 첫 화면 701건·카드 701장·사진 카드 108장(대표 만년필 52 + 잉크 56). 새 만년필 7종의 목록 카드·상세 사진(총 17장)과 세부 전용 8종의 상세 사진(총 14장), 새 잉크 22색의 카드·상세 사진(총 28장) 모두 `naturalWidth>0`. `디아민` 잉크 검색 12건, 잉크 323건·만년필 378건. 콘솔·페이지 오류 0, 4xx/5xx·실패 요청 0, 가로 넘침 0(360/1280). 첫 로드 1.9초.
+- **스크린샷** — `downloads/singo-live-2026-12-18/v355-penink-expand2-360.png`, `v355-penink-expand2-1280.png`, `v355-penink-toledo-list-360.png`, `v355-penink-toledo-detail-360.png`, `v355-penink-tsukiyo-detail-360.png`, `v355-penink-inks-360.png`, `v355-penink-toledo-1280.png`, 결과 JSON `v355-live-result.json`, 검증 스크립트 `projects/singo/_build/tests/v355_live_check_2026_12_19.py`·`v355_local_check_2026_12_19.py`.
+- **남은 주의** — ① 재방문자는 서비스워커 캐시가 `singo-v3.55`로 활성화된 다음 방문부터 새 화면을 봅니다. ② 사진이 있는 만년필은 54종→69종(목록 대표 52종), 잉크는 56색으로 늘었지만 나머지 미확보 모델·색은 그대로 `실제 사진 없음`·대표색 칩으로 표시됩니다. ③ `work/pen_ink_media_expand2/REPORT.md`에 따르면 Flickr CC 검색이 중단돼 남은 522개 질의와 보류 후보(Sailor Pro Gear Realo, Parker 25 등)는 추가 확보 여지가 있습니다.
+
 ## 3.37 (2026-12-19) 🏛️ 만년필 도감 — 그라프 폰 파버카스텔·한정판 220종·잉크 230색 통합(만년필 378종·잉크 323색·제조사 25곳) (캐시 v3.54, 카탈로그 v2026.12.19-1)
 
 `work/pen_ink_expansion1/`의 신규 조사 자료를 `projects/singo/pen-ink/`에 병합해 `singo.kr` **v3.54**로 배포했습니다. 데이터 병합은 `_build/merge_penink_expansion_2026_12_19.py`, 기존 카탈로그·미디어 백업은 `pen-ink/data/*.bak-2026-12-18-v353`입니다.
