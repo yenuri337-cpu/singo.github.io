@@ -10,6 +10,20 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.37 (2026-12-19) 🏛️ 만년필 도감 — 그라프 폰 파버카스텔·한정판 220종·잉크 230색 통합(만년필 378종·잉크 323색·제조사 25곳) (캐시 v3.54, 카탈로그 v2026.12.19-1)
+
+`work/pen_ink_expansion1/`의 신규 조사 자료를 `projects/singo/pen-ink/`에 병합해 `singo.kr` **v3.54**로 배포했습니다. 데이터 병합은 `_build/merge_penink_expansion_2026_12_19.py`, 기존 카탈로그·미디어 백업은 `pen-ink/data/*.bak-2026-12-18-v353`입니다.
+
+- **만년필 158 → 378종(+220)** — 그라프 폰 파버카스텔 44종(일반 14·한정 30, Pen of the Year 21 포함)·몽블랑 +110·파카 +42·워터맨 +24. 상태 분포 현행 65·한정 210·단종 103. 신규 220종은 모두 `line_type`(regular 14·limited 206)과 `model_changes`·`key_features`·`price_note`·`uncertainty` 등을 포함합니다.
+- **잉크 93 → 323색(+230)** — 몽블랑 162·파카 41·워터맨 27. 상태 분포 현행 123·한정 133·단종 67. 잉크 라인(브랜드) 14 → 33개(+19: 몽블랑 14·파카 5). `montblanc-seasons-greetings` 시리즈(시즌즈 그리팅 8색) 포함.
+- **제조사 24 → 25곳** — `mfr:graf-von-faber-castell`(그라프 폰 파버카스텔, 1993년 출범, Faber-Castell AG 럭셔리 브랜드) 추가. 1761년 파버카스텔 연혁부터 2026년 Bloom까지 연표 17건·`generation_story`·로고 3장(현행 2·시대 문장 1)을 넣었습니다.
+- **사진·로고 31장 병합** — 신규 WebP 31장을 `pen-ink/media/`에 복사하고 저작자·라이선스·출처 메타데이터를 유지했습니다. 만년필 7장(6모델: 몽블랑 5모델·파카 듀오폴드 Legacy of Flight), 잉크 21장(14색 신규 + 기존 `Quink Black`·`Serenity Blue` 추가 사진, 병 19·시필 2), GvFC 로고 3장. 미디어 counts: 만년필 미디어 54모델(목록 대표 `primary_full` 45·상세 전용 9, 사진 79장), 잉크 사진 34색 43장(병 40·시필 3), 로고 14개 제조사(현행 16·시대 22), 전체 파일 159개.
+- **표기·화면** — 전체 JSON·HTML에서 옛 표기(`파커` 등) 0건 확인. `pen-ink.template.html` 메타 설명을 378종·323색·그라프 폰 파버카스텔 기준으로 고치고, 기준일을 2026-12-19로 갱신했습니다. 상세의 몸통 재질 라벨에 wood·stone·amber·leather·ivory·horsehair·porcelain을 추가했고, `build_penink.py` 검수 기준을 ≥378종·≥323색으로 올렸습니다.
+- **빌드·배포** — 카탈로그 `v2026.12.19-1`·해시 `sha256:f192ed3bc9d601d31975a93457db17930da16d5fe8f7eac859bd49f80e016045`, `pen-ink/index.html` 2,316,145바이트. `data.json` `site.version` 3.54·`updated` 2026-12-19, `sw.js` `VERSION = 'singo-v3.54'`, `_build/build.py` 재빌드(`index.html` 365,086 · `info/index.html` 365,018바이트). 사이트 커밋 `85c1e0b`(38개 파일: 수정 7 + 신규 WebP 31), GitHub Pages `pages build and deployment` success(`85c1e0b`).
+- **라이브 검증(360×800·1280×900 Playwright, `https://singo.kr/pen-ink/`)** — HTTP 200, `/data.json` 3.54·`/sw.js` `singo-v3.54`, HTML에 378종·323색·데이터 해시·GvFC 포함·옛 표기 0건. 첫 화면 **701건**(만년필 378 + 잉크 323) 카드 701장, `378종 · 323색 · 기준일 2026-12-19`. `그라프 폰 파버카스텔`·`GvFC` 검색 44건, GvFC 연혁 모달(로고 3장 로드·연표·관련 만년필)과 `클래식 에보니` 상세(제조사 연혁·핵심 특징) 확인. 만년필 상태 필터 한정 210·단종 103·현행 65, 잉크 상태 필터 한정 133·단종 67·현행 123. `시즌즈 그리팅` 잉크 8건 검색·상세 열기 확인. 사진 표시: 가이우스 마이케나스(한정·목록/상세), 세피아(잉크), Quink Black 2장, Serenity Blue 1장 모두 `naturalWidth>0`. 연대기 852건(제조사 25곳·만년필 378종) 175ms 렌더, 잉크색 찾기 323색 선택·결과 15건, 보관함 추가 목록 702개(만년필 378·잉크 323). 콘솔·페이지 오류 0, 4xx/5xx·실패 요청 0, 가로 넘침 0(360/1280). 첫 로드 2.3초.
+- **스크린샷** — `downloads/singo-live-2026-12-18/v354-penink-gvfc-360.png`(GvFC 연혁 모달), `v354-penink-inks-360.png`(시즌즈 그리팅 잉크 검색), `v354-penink-1280.png`, `v354-penink-gvfc-list-360.png`, `v354-penink-gvfc-pen-360.png`, `v354-penink-limited-360.png`, `v354-penink-limited-photo-360.png`, `v354-penink-ink-photo-360.png`, `v354-penink-all-360.png`, 결과 JSON `v354-live-result.json`, 검증 스크립트 `projects/singo/_build/tests/v354_live_check_2026_12_19.py`·`v354_local_check_2026_12_19.py`.
+- **남은 주의** — ① 재방문자는 서비스워커 캐시가 `singo-v3.54`로 활성화된 다음 방문부터 새 화면을 봅니다. ② 공개 라이선스 사진 한계로 실제 사진이 있는 만년필은 54종(목록 대표 45종)뿐이며 신규 220종 중에는 6종만 사진이 있습니다(잉크는 34색 43장). 사진이 없는 항목은 기존처럼 `실제 사진 없음`·대표색 칩으로 표시됩니다. ③ 신규 220종은 닙 굵기 실측 옵션(`nib_options`)이 비어 있어 상세에 “닙 굵기별 실측 폭 정보가 아직 등록되지 않았습니다.”로 표시되고, 가격도 대부분 `price_note`만 있어 상세 가격은 `가격 정보 없음`으로 보입니다.
+
 ## 3.36 (2026-12-18) 📋 손글씨 자가진단 `결과보기`·`다시하기` 버튼 개편 (데이터 3.53, 캐시 v3.53)
 
 사용자 요청(`#10989`·`#10994`)으로 `/handwriting/`의 **손글씨 자가진단** 탭을 바꿨습니다. `글씨심리` 미니앱(`dd2b39d9-23b0-4c08-a962-c21163ba65c8`)은 원래 별도의 체크박스형 `체크리스트` 탭이라 이번 개편에서는 건드리지 않았습니다.
