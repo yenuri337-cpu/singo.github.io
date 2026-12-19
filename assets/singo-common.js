@@ -59,6 +59,81 @@
   }
   window.SingoCopy = copyText;
 
+  /* ═══ 팝업 히스토리 연동 (v3.56) — 뒤로가기로 팝업만 닫기 ═══
+     - 팝업을 열 때 현재 주소 그대로 history 항목 하나를 쌓는다(pushState).
+     - 뒤로가기(popstate)가 오면 페이지를 벗어나지 않고 가장 위에 열린 팝업만 닫는다.
+     - × · 배경 클릭 · ESC 등으로 직접 닫으면 history.state 가 우리 팝업 항목일 때
+       history.back() 으로 그 항목을 치운다. 같은 틱에 다른 팝업이 이어서 열리면
+       예약을 취소하고 그 항목을 새 팝업이 그대로 이어받아 쓴다.
+     - 팝업이 닫힌 상태에서 뒤로가기를 누르면 원래 하던 페이지 이동이 그대로 일어난다. */
+  var MH_KEY = '__singoModal';
+  var mhStack = [];
+  var mhSeq = 0;
+  var mhExpectBack = 0;
+  var mhCleanup = null;
+
+  function mhState() {
+    try { return history.state && typeof history.state === 'object' ? history.state : null; } catch (e) { return null; }
+  }
+  function mhCopy(st) {
+    var out = {}, k;
+    if (st) for (k in st) { if (Object.prototype.hasOwnProperty.call(st, k)) out[k] = st[k]; }
+    return out;
+  }
+  function mhFind(el) {
+    for (var i = mhStack.length - 1; i >= 0; i--) { if (mhStack[i].el === el) return i; }
+    return -1;
+  }
+  function mhOpen(el, closeFn) {
+    if (!el) return;
+    var i = mhFind(el);
+    if (i > -1) {
+      if (closeFn) mhStack[i].close = closeFn;
+      return;
+    }
+    var token = ++mhSeq;
+    mhStack.push({ token: token, el: el, close: closeFn || function () { el.hidden = true; } });
+    try {
+      if (mhCleanup) {
+        clearTimeout(mhCleanup);
+        mhCleanup = null;
+        var cur = mhState();
+        if (cur && cur[MH_KEY]) {
+          var adopt = mhCopy(cur); adopt[MH_KEY] = token;
+          history.replaceState(adopt, '', location.href);
+          return;
+        }
+      }
+      var next = mhCopy(mhState()); next[MH_KEY] = token;
+      history.pushState(next, '', location.href);
+    } catch (e) {}
+  }
+  function mhClose(el, skipHistory) {
+    var i = mhFind(el);
+    if (i < 0) return;
+    var entry = mhStack.splice(i, 1)[0];
+    if (skipHistory) return;
+    var st = mhState();
+    if (!st || st[MH_KEY] !== entry.token) return; // popstate로 이미 정리됐거나 다른 항목이 위에 있음
+    if (mhCleanup) { clearTimeout(mhCleanup); mhCleanup = null; }
+    var token = entry.token;
+    mhCleanup = setTimeout(function () {
+      mhCleanup = null;
+      var now = mhState();
+      if (now && now[MH_KEY] === token) {
+        mhExpectBack++;
+        try { history.back(); } catch (e) { mhExpectBack = Math.max(0, mhExpectBack - 1); }
+      }
+    }, 0);
+  }
+  window.addEventListener('popstate', function () {
+    if (mhExpectBack > 0) { mhExpectBack--; return; }
+    if (!mhStack.length) return; // 열린 팝업이 없으면 원래 하던 페이지 이동
+    var top = mhStack.pop();
+    try { top.close(); } catch (e) {}
+  });
+  window.SingoModalHistory = { open: mhOpen, close: mhClose, count: function () { return mhStack.length; } };
+
   /* ── 큰 글씨 모드 ── */
   function bigOn() {
     try { return window.localStorage.getItem(LS_BIG) === '1'; } catch (e) { return false; }
@@ -130,6 +205,7 @@
     m.innerHTML =
       '<div class="inst-card">' +
         '<h2 id="installTitle">📱 홈 화면에 앱처럼 추가</h2>' +
+        '<div class="inst-body">' +
         '<p class="sub">주소를 매번 찾지 않아도 되고, 인터넷이 잠깐 끊겨도 안내 화면이 열립니다. 설치비 없이 1분이면 됩니다.</p>' +
         '<div class="os-title">안드로이드 · 크롬</div>' +
         '<ol>' +
@@ -148,6 +224,7 @@
           '<button type="button" data-install-close>닫기</button>' +
         '</div>' +
         '<p class="inst-note">앱처럼 보이지만 별도 앱스토어 설치가 아닙니다. 저장되는 것은 글씨 크기·즐겨찾기 같은 화면 설정뿐이고, 어떤 정보도 서버로 보내지 않습니다.</p>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(m);
     m.addEventListener('click', function (e) {
@@ -167,6 +244,7 @@
     if (now) now.hidden = !deferredPrompt;
     m.hidden = false;
     document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(m, function () { closeInstall(); });
   }
   function closeInstall() {
     var m = document.getElementById('installModal');
@@ -174,6 +252,7 @@
     if (!document.querySelector('.modal:not([hidden]), .inst-modal:not([hidden]), .sg-modal:not([hidden])')) {
       document.body.classList.remove('modal-open');
     }
+    if (m && window.SingoModalHistory) window.SingoModalHistory.close(m);
   }
 
   /* ── 긴급 연결 펼치기 ── */
@@ -395,6 +474,7 @@
         '<div class="sg-head"><div><div class="sg-title" id="sgQrTitle">QR 코드로 공유</div>' +
         '<div class="sg-sub">휴대폰 카메라로 찍으면 이 화면이 바로 열립니다.</div></div>' +
         '<button type="button" class="sg-close" data-sg-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
+        '<div class="sg-body">' +
         '<div class="sg-qr-wrap"><canvas id="sgQrCanvas" width="280" height="280" aria-label="현재 페이지 QR 코드"></canvas>' +
         '<div class="sg-url" id="sgQrUrl"></div></div>' +
         '<div class="sg-actions">' +
@@ -403,6 +483,7 @@
           '<button type="button" class="sg-btn" data-sg-qr-share><i class="ti ti-share" aria-hidden="true"></i>공유</button>' +
         '</div>' +
         '<div class="sg-note" id="sgQrNote">기관 이름·전화번호가 담긴 화면은 그대로 공유해도 됩니다. 생년월일 같은 개인 정보가 주소에 들어 있으면 QR에도 담기니, 공유 전에 주소를 확인하세요.</div>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(m);
     m.addEventListener('click', function (e) {
@@ -461,6 +542,7 @@
       : '기관 이름·전화번호가 담긴 화면은 그대로 공유해도 됩니다. 주소에 개인 정보가 들어 있지 않은지 한 번만 확인하세요.';
     m.hidden = false;
     document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(m, function () { closeSgModal(m); });
   }
 
   /* ── 오류 제보 · 새 기관 제안 모달 ── */
@@ -478,6 +560,7 @@
         '<div class="sg-head"><div><div class="sg-title" id="sgReportTitle">오류 제보 · 새 기관 제안</div>' +
         '<div class="sg-sub">바뀐 전화번호·주소, 잘못된 안내, 추가하면 좋을 기관을 알려 주세요. 확인 후 고치겠습니다.</div></div>' +
         '<button type="button" class="sg-close" data-sg-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
+        '<div class="sg-body">' +
         '<label class="sg-label" for="sgReportKind">제보 종류</label>' +
         '<select class="sg-select" id="sgReportKind">' +
           '<option value="오류">안내 오류 (전화번호·주소·운영시간)</option>' +
@@ -493,6 +576,7 @@
           '<button type="button" class="sg-btn" id="sgReportCopy"><i class="ti ti-copy" aria-hidden="true"></i>양식 복사</button>' +
         '</div>' +
         '<div class="sg-note">이 사이트는 회원가입·서버가 없는 정적 사이트라, 제보는 메일로 받습니다. 메일 앱이 안 열리면 양식을 복사해 보내 주세요. 개인정보(주민등록번호 등)는 적지 마세요. 보내기 전에 메일 앱에서 내용을 한 번 더 확인할 수 있습니다.</div>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(m);
     var kind = m.querySelector('#sgReportKind');
@@ -535,15 +619,17 @@
     m._refresh();
     m.hidden = false;
     document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(m, function () { closeSgModal(m); });
     setTimeout(function () { var b = document.getElementById('sgReportBody'); if (b) b.focus(); }, 40);
   }
 
-  function closeSgModal(m) {
+  function closeSgModal(m, skipHistory) {
     if (!m) return;
     m.hidden = true;
     if (!document.querySelector('.modal:not([hidden]), .inst-modal:not([hidden]), .sg-modal:not([hidden])')) {
       document.body.classList.remove('modal-open');
     }
+    if (window.SingoModalHistory) window.SingoModalHistory.close(m, skipHistory);
   }
 
   /* ═══════════════════════════════════════════════════════════
@@ -657,11 +743,13 @@
         '<div class="sg-head"><div><div class="sg-title" id="sgSearchTitle">사이트 통합 검색</div>' +
         '<div class="sg-sub" id="sgSearchSub">기관 166곳 · 정보검색 17곳 · 생활도구 19가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
         '<button type="button" class="sg-close" data-sg-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
+        '<div class="sg-body">' +
         '<label class="sg-label" for="sgSearchInput" style="margin-top:2px">무엇을 찾으시나요?</label>' +
         '<input class="sg-input" id="sgSearchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 먹튀, 임금체불, 연차, 내용증명, 전세, 스미싱">' +
         '<div id="sgSearchQuick" class="sg-quick"></div>' +
         '<div id="sgSearchResults" class="sg-results"><p class="sg-empty">기관 이름을 몰라도 상황을 짧게 적으면 됩니다. (예: 먹튀, 소음, 환불)</p></div>' +
         '<div class="sg-note">검색은 이 브라우저 안에서만 이뤄지며 입력한 말을 서버로 보내지 않습니다. 결과를 누르면 해당 기관 카드나 도구로 바로 이동합니다.</div>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(m);
     var input = m.querySelector('#sgSearchInput');
@@ -677,8 +765,18 @@
       render();
     });
     function go(url) {
-      closeSgModal(m);
-      location.href = url;
+      // 팝업 히스토리 항목을 정리하면서 이동한다.
+      // · 해시만 바뀌는 같은 문서 이동: 팝업만 닫고 해시로 이동
+      // · 다른 페이지: 현재 팝업 항목을 새 주소로 바꿔치기(location.replace)해 기록이 꼬이지 않게
+      try {
+        var u = new URL(url, location.href);
+        if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search) {
+          closeSgModal(m, true);
+          try { location.replace(u.href); } catch (e2) { location.href = url; }
+          return;
+        }
+      } catch (e) {}
+      try { location.replace(url); } catch (e3) { closeSgModal(m, true); location.href = url; }
     }
     function render() {
       var q = input.value.trim();
@@ -723,6 +821,7 @@
     var m = document.getElementById('sgSearchModal') || buildSearchModal();
     m.hidden = false;
     document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(m, function () { closeSgModal(m); });
     loadSearchData(function () { if (m._input && m._input.value) m._render(); });
     setTimeout(function () {
       if (prefill) { m._input.value = prefill; m._render(); }
@@ -821,6 +920,7 @@
       b.setAttribute('aria-expanded', 'false');
       if (restoreFocus) { try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
     }
+    if (window.SingoModalHistory) window.SingoModalHistory.close(sgSheet);
   }
 
   function sgChoose(option) {
@@ -902,6 +1002,7 @@
         list.scrollTop += (cr.top - lr.top) - list.clientHeight / 2 + current.offsetHeight / 2;
       }
     }
+    if (window.SingoModalHistory) window.SingoModalHistory.open(s, function () { sgCloseSheet(false); });
   }
 
   function sgSyncSelect(sel) {

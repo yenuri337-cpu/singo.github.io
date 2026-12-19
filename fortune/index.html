@@ -5099,7 +5099,7 @@ var VSOP87_R = [
         '<div class="sg-card" style="max-width:520px">' +
           '<div class="sg-head"><div class="sg-title" id="sgImgModalTitle">결과 이미지 저장</div>' +
           '<button type="button" class="sg-close" data-img-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
-          '<div class="imgpv-body"></div>' +
+          '<div class="imgpv-body sg-body"></div>' +
         '</div>';
       document.body.appendChild(m);
       m.addEventListener('click', function (e) {
@@ -5129,6 +5129,7 @@ var VSOP87_R = [
       '<p class="imgpv-alert" data-img-alert hidden></p>';
     m.hidden = false;
     document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(m, function () { closeImagePreview(); });
     // 인앱 브라우저에서 공유 시트도 쓸 수 없으면 안내를 처음부터 보여 준다.
     if (inApp && !shareOk) showImgAlert(INAPP_SAVE_MSG);
   }
@@ -5191,6 +5192,7 @@ var VSOP87_R = [
     if (!document.querySelector('.modal:not([hidden]), .inst-modal:not([hidden]), .sg-modal:not([hidden])')) {
       document.body.classList.remove('modal-open');
     }
+    if (window.SingoModalHistory) window.SingoModalHistory.close(m);
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-saveimg]') : null;

@@ -263,7 +263,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 60px; }
 .pk-nib-est td:first-child { font-weight: 700; color: var(--green-ink); }
 
 /* ── 상세 모달 ── */
-.pk-modal-card { max-width: 660px !important; max-height: 88vh; overflow-y: auto; }
+.pk-modal-card { max-width: 660px !important; max-height: 88vh; max-height: 88dvh; overflow: hidden; }
 .pk-modal-visual { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0 10px; background: #F5F1E8; position: relative; }
 .pk-modal-visual svg { display: block; width: 100%; height: auto; }
 .pk-media-block { margin: 8px 0 10px; }
@@ -1921,7 +1921,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     m.innerHTML = '<div class="sg-card pk-modal-card">' +
       '<div class="sg-head"><div><div class="sg-title" id="pkModalTitle">상세</div><div class="sg-sub" id="pkModalSub"></div></div>' +
       '<button type="button" class="sg-close" data-pk-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
-      '<div id="pkModalBody"></div></div>';
+      '<div id="pkModalBody" class="sg-body"></div></div>';
     document.body.appendChild(m);
     m.addEventListener('click', function (e) {
       if (e.target === m || (e.target.closest && e.target.closest('[data-pk-close]'))) closeModal();
@@ -1935,6 +1935,8 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     m.scrollTop = 0;
     var c = m.querySelector('.pk-modal-card');
     if (c) c.scrollTop = 0;
+    var b = $('pkModalBody');
+    if (b) b.scrollTop = 0;
   }
   function closeModal() {
     var m = $('pkModal');
@@ -1942,6 +1944,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     m.hidden = true;
     resetModalScroll();
     document.body.classList.remove('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.close(m);
   }
 
   function tlTypeLabel(t) { return TL_TYPE_LABEL[t] || '사건'; }
@@ -2030,6 +2033,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     resetModalScroll();
     if (window.requestAnimationFrame) window.requestAnimationFrame(resetModalScroll);
     document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(modal, function () { closeModal(); });
   }
 
   function penLineageHtml(d) {
@@ -2183,6 +2187,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     resetModalScroll();
     if (window.requestAnimationFrame) window.requestAnimationFrame(resetModalScroll);
     document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(m, function () { closeModal(); });
   }
 
   function addCatalogItem(kind, catalogId, addState) {
@@ -2555,7 +2560,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
       m.className = 'sg-modal'; m.id = 'pkFillModal'; m.hidden = true;
       m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'pkFillTitle');
       m.innerHTML = '<div class="sg-card pk-modal-card" style="max-width:480px"><div class="sg-head"><div class="sg-title" id="pkFillTitle">잉크 주입 기록</div>' +
-        '<button type="button" class="sg-close" data-pk-fill-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div><div id="pkFillBody"></div></div>';
+        '<button type="button" class="sg-close" data-pk-fill-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div><div id="pkFillBody" class="sg-body"></div></div>';
       document.body.appendChild(m);
       m.addEventListener('click', function (e) {
         if (e.target === m || (e.target.closest && e.target.closest('[data-pk-fill-close]'))) closeFillModal();
@@ -2592,11 +2597,13 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     });
     m.hidden = false;
     document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(m, function () { closeFillModal(); });
   }
   function closeFillModal() {
     var m = $('pkFillModal');
     if (m) m.hidden = true;
     if (!$('pkModal') || $('pkModal').hidden) document.body.classList.remove('modal-open');
+    if (m && window.SingoModalHistory) window.SingoModalHistory.close(m);
   }
   function submitFill(penItemId, inkVal, dateStr, note) {
     ensureUser();

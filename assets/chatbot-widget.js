@@ -1462,6 +1462,7 @@ function open() {
   if (!isMobile()) {
     try { input.focus(); } catch (e) {}
   }
+  if (window.SingoModalHistory) window.SingoModalHistory.open(host, function () { close(true); });
 }
 
 function close(returnFocus) {
@@ -1475,6 +1476,7 @@ function close(returnFocus) {
   if (returnFocus) {
     try { launchBtn.focus(); } catch (e) {}
   }
+  if (window.SingoModalHistory) window.SingoModalHistory.close(host);
 }
 
 launchBtn.addEventListener('click', open);

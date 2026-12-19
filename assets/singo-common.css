@@ -222,6 +222,7 @@ html.bigtext .card-tip { line-height: 1.65; }
   justify-content: center;
   padding: 18px;
   z-index: 400;
+  overflow: hidden;
 }
 .inst-modal[hidden] { display: none; }
 .inst-card {
@@ -232,7 +233,19 @@ html.bigtext .card-tip { line-height: 1.65; }
   padding: 20px 20px 16px;
   box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
   max-height: 86vh;
-  overflow: auto;
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* v3.56: 제목(h2)은 위에 고정하고 본문만 내부 스크롤 */
+.inst-card > h2 { flex: 0 0 auto; }
+.inst-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 .inst-card h2 {
   font-size: 16.5px;
@@ -534,20 +547,29 @@ html[data-theme="dark"] .sf-desc li::before { background: #4F8A6D; }
 .ub-icon .ub-txt { display: inline; }
 @media (max-width: 430px) { .ub-icon .ub-txt { display: none; } }
 
-/* ── 공통 모달 (QR · 오류 제보) ─────────────────────────── */
+/* ── 공통 모달 (QR · 오류 제보 · 통합검색 · 도감 상세 · 결과 이미지) ─────────── */
 .sg-modal {
   position: fixed; inset: 0; z-index: 420; display: flex;
-  align-items: flex-start; justify-content: center; padding: 32px 14px;
+  align-items: center; justify-content: center; padding: 32px 14px;
   background: rgba(12,28,22,.6); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-  overflow-y: auto;
+  overflow: hidden;
 }
 .sg-modal[hidden] { display: none; }
+/* v3.56: 모달 상자는 통째로 스크롤하지 않는다. 제목·× 버튼(.sg-head)은 고정,
+   본문(.sg-body)만 내부 스크롤되어 스크롤해도 닫기 버튼이 화면 위로 사라지지 않는다. */
 .sg-card {
   background: var(--surface, #fff); color: var(--text-main, #1A1A1A);
   border-radius: 16px; width: 100%; max-width: 480px; padding: 20px 20px 18px;
   box-shadow: var(--shadow-lg, 0 18px 48px rgba(0,0,0,.3)); margin: auto 0;
+  display: flex; flex-direction: column;
+  max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px);
+  overflow: hidden;
 }
-.sg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.sg-head { flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.sg-body {
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+}
 .sg-title { font-size: 18px; font-weight: 700; letter-spacing: -.4px; }
 .sg-sub { font-size: 12.5px; color: var(--text-muted, #7C8A84); line-height: 1.55; margin-bottom: 12px; }
 .sg-close { background: none; border: none; cursor: pointer; color: var(--text-muted, #7C8A84); font-size: 20px; line-height: 1; padding: 2px 4px; border-radius: 50%; }
@@ -844,8 +866,7 @@ html.bigtext .sg-modal,
 html.bigtext .modal {
   align-items: flex-start;
   justify-content: center;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
   padding: 12px 10px;
 }
 html.bigtext .inst-modal > .inst-card,
@@ -854,13 +875,12 @@ html.bigtext .modal > .modal-card,
 html.bigtext .modal > .pk-modal-card {
   max-height: calc(86vh / 1.2);
   max-height: calc(86dvh / 1.2);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  overflow: hidden;
   margin-top: auto;
   margin-bottom: auto;
   box-sizing: border-box;
 }
+/* v3.56: 큰 글씨 모드에서도 상자 전체가 아니라 본문(.sg-body·.modal-body·.inst-body)만 스크롤된다. */
 /* 바텀시트(셀렉트 메뉴)·챗봇 시트도 화면 위로 넘치지 않게 */
 html.bigtext .sg-sheet-panel {
   max-height: calc(86vh / 1.2);
