@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-18T16:30:00+09:00",
- "source": "Wikimedia Commons (commons.wikimedia.org) + Flickr (CC BY 2.0, Openverse 경유)",
+ "generated_at": "2026-12-19T12:00:00+09:00",
+ "source": "Wikimedia Commons (commons.wikimedia.org) + Flickr (CC BY 2.0 / CC BY-SA 2.0, Openverse 경유)",
  "license_policy": "CC0 / CC BY / CC BY-SA / Public Domain / PDM / BSD 계열만 채택. NC·ND·GFDL 단독·불명확 라이선스 제외.",
  "note": "만년필은 전체 모습이 확인되는 primary_full 사진만 목록 카드 대표로 쓰고, 닙 접사·부분 크롭·단체샷 등 detail_only 사진은 상세 모달에서만 보여 줍니다. 잉크는 Wikimedia Commons·Flickr의 자유 라이선스 실제 병·시필 사진만 싣고, 사진이 없는 색은 대표색 칩으로 구분합니다. 원본을 웹 표시용 WebP(긴 변 840px 이하)로 축소·변환했습니다.",
  "counts": {
-  "pen_models": 48,
-  "pen_models_primary_full": 39,
+  "pen_models": 54,
+  "pen_models_primary_full": 45,
   "pen_models_detail_only": 9,
-  "pen_photos": 72,
-  "ink_colors": 19,
-  "ink_colors_bottle": 19,
-  "ink_colors_swatch_test": 1,
-  "ink_photos": 22,
-  "ink_photos_bottle": 21,
-  "ink_photos_swatch_test": 1,
-  "manufacturers_with_logos": 13,
-  "current_logos": 14,
-  "era_items": 21,
-  "era_manufacturers": 9,
-  "total_files": 128
+  "pen_photos": 79,
+  "ink_colors": 34,
+  "ink_colors_bottle": 33,
+  "ink_colors_swatch_test": 3,
+  "ink_photos": 43,
+  "ink_photos_bottle": 40,
+  "ink_photos_swatch_test": 3,
+  "manufacturers_with_logos": 14,
+  "current_logos": 16,
+  "era_items": 22,
+  "era_manufacturers": 10,
+  "total_files": 159
  },
  "pens": {
   "pen:delta:dolcevita": {
@@ -3000,6 +3000,295 @@
      "source_note": "캡을 연 Preface"
     }
    ]
+  },
+  "pen:montblanc:patron-2011-gaius-maecenas": {
+   "status": "primary_full",
+   "primary_full": {
+    "role": "model",
+    "framing": "full",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc_Patron_of_Art_888_%22Gaius_Maecenas%22_fountain_pen.jpg",
+    "source_file": "File:Montblanc Patron of Art 888 \"Gaius Maecenas\" fountain pen.jpg",
+    "artist": "Pen Club Of India",
+    "credit": "Own work Also published (\"uploaded by: business owner\") here (archive) around the same time it was uploaded to Commons; see also: [1] (a.), [2] (a.)",
+    "description": "Montblanc Patron of Art 888 \"Gaius Maecenas\" fountain pen[1]",
+    "date": "2019-05-14",
+    "note": "골드 오픈워크 캡의 'MAECENAS' 레터링과 화이트 마블 배럴 — 2011 파트론 오브 아트 888 에디션",
+    "src": "media/pens/pen_montblanc-patron-2011-gaius-maecenas_1.webp",
+    "bytes": 17134,
+    "w": 720,
+    "h": 1280
+   },
+   "detail_only": [],
+   "photos": [
+    {
+     "role": "model",
+     "framing": "full",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc_Patron_of_Art_888_%22Gaius_Maecenas%22_fountain_pen.jpg",
+     "source_file": "File:Montblanc Patron of Art 888 \"Gaius Maecenas\" fountain pen.jpg",
+     "artist": "Pen Club Of India",
+     "credit": "Own work Also published (\"uploaded by: business owner\") here (archive) around the same time it was uploaded to Commons; see also: [1] (a.), [2] (a.)",
+     "description": "Montblanc Patron of Art 888 \"Gaius Maecenas\" fountain pen[1]",
+     "date": "2019-05-14",
+     "note": "골드 오픈워크 캡의 'MAECENAS' 레터링과 화이트 마블 배럴 — 2011 파트론 오브 아트 888 에디션",
+     "src": "media/pens/pen_montblanc-patron-2011-gaius-maecenas_1.webp",
+     "bytes": 17134,
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  "pen:montblanc:patron-2015-luciano-pavarotti": {
+   "status": "primary_full",
+   "primary_full": {
+    "role": "model",
+    "framing": "full",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_Fountain_Pen.jpg",
+    "source_file": "File:Mont Blanc Fountain Pen.jpg",
+    "artist": "Aditya Oberai",
+    "credit": "Own work",
+    "description": "The Mont Blanc Patron of Art Luciano Pavarotti Limited Edition (LE 98) Fountain Pen",
+    "date": "2019-05-14 16:03:01",
+    "note": "금장 필리그리 오픈워크 캡·배럴과 레드 레진 — 2015 파트론 오브 아트 루치아노 파바로티(LE 98)",
+    "src": "media/pens/pen_montblanc-patron-2015-luciano-pavarotti_1.webp",
+    "bytes": 116864,
+    "w": 1280,
+    "h": 1707
+   },
+   "detail_only": [],
+   "photos": [
+    {
+     "role": "model",
+     "framing": "full",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_Fountain_Pen.jpg",
+     "source_file": "File:Mont Blanc Fountain Pen.jpg",
+     "artist": "Aditya Oberai",
+     "credit": "Own work",
+     "description": "The Mont Blanc Patron of Art Luciano Pavarotti Limited Edition (LE 98) Fountain Pen",
+     "date": "2019-05-14 16:03:01",
+     "note": "금장 필리그리 오픈워크 캡·배럴과 레드 레진 — 2015 파트론 오브 아트 루치아노 파바로티(LE 98)",
+     "src": "media/pens/pen_montblanc-patron-2015-luciano-pavarotti_1.webp",
+     "bytes": 116864,
+     "w": 1280,
+     "h": 1707
+    }
+   ]
+  },
+  "pen:montblanc:writers-2005-cervantes": {
+   "status": "primary_full",
+   "primary_full": {
+    "role": "model",
+    "framing": "full",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc_Writers_Edition_2005_%22Miguel_de_Cervantes%22_fountain_pen.jpg",
+    "source_file": "File:Montblanc Writers Edition 2005 \"Miguel de Cervantes\" fountain pen.jpg",
+    "artist": "Pen Club Of India",
+    "credit": "Own work",
+    "description": "Montblanc Writers Edition 2005 \"Miguel de Cervantes\" fountain pen[1]",
+    "date": "2019-05-07",
+    "note": "브라운 마블 배럴과 골드 트림 — 2005 작가 에디션 미겔 데 세르반테스",
+    "src": "media/pens/pen_montblanc-writers-2005-cervantes_1.webp",
+    "bytes": 21628,
+    "w": 720,
+    "h": 1280
+   },
+   "detail_only": [],
+   "photos": [
+    {
+     "role": "model",
+     "framing": "full",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc_Writers_Edition_2005_%22Miguel_de_Cervantes%22_fountain_pen.jpg",
+     "source_file": "File:Montblanc Writers Edition 2005 \"Miguel de Cervantes\" fountain pen.jpg",
+     "artist": "Pen Club Of India",
+     "credit": "Own work",
+     "description": "Montblanc Writers Edition 2005 \"Miguel de Cervantes\" fountain pen[1]",
+     "date": "2019-05-07",
+     "note": "브라운 마블 배럴과 골드 트림 — 2005 작가 에디션 미겔 데 세르반테스",
+     "src": "media/pens/pen_montblanc-writers-2005-cervantes_1.webp",
+     "bytes": 21628,
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  "pen:montblanc:patron-2003-nicolaus-copernicus": {
+   "status": "primary_full",
+   "primary_full": {
+    "role": "model",
+    "framing": "full",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "usage_terms": "Creative Commons Attribution 2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Nicolau_Copernicus_fountain_pen_(5252353176).jpg",
+    "source_file": "File:Nicolau Copernicus fountain pen (5252353176).jpg",
+    "artist": "Jose Camões Silva",
+    "credit": "Nicolau Copernicus fountain pen",
+    "description": "I wrote a post about &lt;a href=\"http://sitacuisses.blogspot.com/2010/01/why-write-with-fountain-pen.html\" rel=\"nofollow\"&gt;why I write with a fountain pen&lt;/a&gt; sometime ago.",
+    "date": "2010-01-16 11:28",
+    "note": "블랙 배럴에 실버 링 장식 — 2003 파트론 오브 아트 니콜라우스 코페르니쿠스",
+    "src": "media/pens/pen_montblanc-patron-2003-nicolaus-copernicus_1.webp",
+    "bytes": 45472,
+    "w": 1280,
+    "h": 908
+   },
+   "detail_only": [
+    {
+     "role": "nib",
+     "framing": "nib_macro",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "usage_terms": "Creative Commons Attribution 2.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Nib_of_Montblanc_Nicolau_Copernicus_(5254531137).jpg",
+     "source_file": "File:Nib of Montblanc Nicolau Copernicus (5254531137).jpg",
+     "artist": "Jose Camões Silva",
+     "credit": "Nib of Montblanc Nicolau Copernicus",
+     "description": "Showing some wear from over-use.",
+     "date": "2010-12-12 10:35",
+     "note": "닙에 새겨진 해·달 얼굴 각인 접사 — 2003 파트론 오브 아트 코페르니쿠스",
+     "src": "media/pens/pen_montblanc-patron-2003-nicolaus-copernicus_2.webp",
+     "bytes": 37912,
+     "w": 1280,
+     "h": 1880
+    }
+   ],
+   "photos": [
+    {
+     "role": "model",
+     "framing": "full",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "usage_terms": "Creative Commons Attribution 2.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Nicolau_Copernicus_fountain_pen_(5252353176).jpg",
+     "source_file": "File:Nicolau Copernicus fountain pen (5252353176).jpg",
+     "artist": "Jose Camões Silva",
+     "credit": "Nicolau Copernicus fountain pen",
+     "description": "I wrote a post about &lt;a href=\"http://sitacuisses.blogspot.com/2010/01/why-write-with-fountain-pen.html\" rel=\"nofollow\"&gt;why I write with a fountain pen&lt;/a&gt; sometime ago.",
+     "date": "2010-01-16 11:28",
+     "note": "블랙 배럴에 실버 링 장식 — 2003 파트론 오브 아트 니콜라우스 코페르니쿠스",
+     "src": "media/pens/pen_montblanc-patron-2003-nicolaus-copernicus_1.webp",
+     "bytes": 45472,
+     "w": 1280,
+     "h": 908
+    },
+    {
+     "role": "nib",
+     "framing": "nib_macro",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "usage_terms": "Creative Commons Attribution 2.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Nib_of_Montblanc_Nicolau_Copernicus_(5254531137).jpg",
+     "source_file": "File:Nib of Montblanc Nicolau Copernicus (5254531137).jpg",
+     "artist": "Jose Camões Silva",
+     "credit": "Nib of Montblanc Nicolau Copernicus",
+     "description": "Showing some wear from over-use.",
+     "date": "2010-12-12 10:35",
+     "note": "닙에 새겨진 해·달 얼굴 각인 접사 — 2003 파트론 오브 아트 코페르니쿠스",
+     "src": "media/pens/pen_montblanc-patron-2003-nicolaus-copernicus_2.webp",
+     "bytes": 37912,
+     "w": 1280,
+     "h": 1880
+    }
+   ]
+  },
+  "pen:montblanc:meisterstuck-ultra-black": {
+   "status": "primary_full",
+   "primary_full": {
+    "role": "model",
+    "framing": "full",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "usage_terms": "Creative Commons Attribution 2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:MontBlanc_Ultra_Black_(37878236901).jpg",
+    "source_file": "File:MontBlanc Ultra Black (37878236901).jpg",
+    "artist": "M Dreibelbis from Cleveland Ohio",
+    "credit": "MontBlanc Ultra Black",
+    "description": "The matte black version of the 146. A classy modern look.",
+    "date": "2017-10-22 14:47",
+    "note": "매트 블랙 레진·루테늄 트림 — 마이스터스튁 울트라 블랙(르그랑 146)",
+    "src": "media/pens/pen_montblanc-meisterstuck-ultra-black_1.webp",
+    "bytes": 22576,
+    "w": 1280,
+    "h": 510
+   },
+   "detail_only": [],
+   "photos": [
+    {
+     "role": "model",
+     "framing": "full",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "usage_terms": "Creative Commons Attribution 2.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:MontBlanc_Ultra_Black_(37878236901).jpg",
+     "source_file": "File:MontBlanc Ultra Black (37878236901).jpg",
+     "artist": "M Dreibelbis from Cleveland Ohio",
+     "credit": "MontBlanc Ultra Black",
+     "description": "The matte black version of the 146. A classy modern look.",
+     "date": "2017-10-22 14:47",
+     "note": "매트 블랙 레진·루테늄 트림 — 마이스터스튁 울트라 블랙(르그랑 146)",
+     "src": "media/pens/pen_montblanc-meisterstuck-ultra-black_1.webp",
+     "bytes": 22576,
+     "w": 1280,
+     "h": 510
+    }
+   ]
+  },
+  "pen:parker:duofold-legacy-of-flight": {
+   "status": "primary_full",
+   "primary_full": {
+    "role": "model",
+    "framing": "full",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Makoba_pen_store,_Bengaluru_(2026)_21.jpg",
+    "source_file": "File:Makoba pen store, Bengaluru (2026) 21.jpg",
+    "artist": "Gpkp",
+    "credit": "Own work",
+    "description": "Parker (Duofold Legacy of Flight) pens Makoba Pen Store, HM Towers, 58, Brigade Road, Ashok Nagar, Bengaluru, Karnataka 560025",
+    "date": "2026-09-03 12:48:48",
+    "note": "나침반 문양 진열 케이스에 담긴 듀오폴드 레거시 오브 플라이트(2026) — 매장 진열 사진",
+    "src": "media/pens/pen_parker-duofold-legacy-of-flight_1.webp",
+    "bytes": 55826,
+    "w": 1280,
+    "h": 964
+   },
+   "detail_only": [],
+   "photos": [
+    {
+     "role": "model",
+     "framing": "full",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Makoba_pen_store,_Bengaluru_(2026)_21.jpg",
+     "source_file": "File:Makoba pen store, Bengaluru (2026) 21.jpg",
+     "artist": "Gpkp",
+     "credit": "Own work",
+     "description": "Parker (Duofold Legacy of Flight) pens Makoba Pen Store, HM Towers, 58, Brigade Road, Ashok Nagar, Bengaluru, Karnataka 560025",
+     "date": "2026-09-03 12:48:48",
+     "note": "나침반 문양 진열 케이스에 담긴 듀오폴드 레거시 오브 플라이트(2026) — 매장 진열 사진",
+     "src": "media/pens/pen_parker-duofold-legacy-of-flight_1.webp",
+     "bytes": 55826,
+     "w": 1280,
+     "h": 964
+    }
+   ]
   }
  },
  "inks": {
@@ -3146,6 +3435,28 @@
      "bytes": 49068,
      "w": 1200,
      "h": 1151
+    },
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "usage_terms": "",
+     "source_page": "https://www.flickr.com/photos/76863882@N05/8877059027",
+     "source_file": "Parker Quink",
+     "source": "flickr (openverse 경유)",
+     "artist": "Nickipicki18",
+     "credit": "Parker Quink",
+     "description": "",
+     "date": "",
+     "note": "검정 라벨 'PARKER Quink' 병 접사(현행/근대 57ml). 기존 수록 ink:parker:parker-quink:quink-black의 추가 사진. 육안 확인.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_parker-parker-quink-quink-black_extra_1.webp",
+     "bytes": 38210,
+     "w": 840,
+     "h": 630
     }
    ]
   },
@@ -3538,6 +3849,506 @@
      "bytes": 79812,
      "w": 3024,
      "h": 3024
+    }
+   ]
+  },
+  "ink:montblanc:montblanc-standard:sepia": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "Creative Commons Attribution 2.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Montblanc_Sepia_Ink_(3168568583).jpg",
+     "source_file": "File:Montblanc Sepia Ink (3168568583).jpg",
+     "source": "wikimedia_commons",
+     "artist": "dailylifeofmojo from San Francisco, USA",
+     "credit": "Montblanc Sepia Ink",
+     "description": "In one of the best bottles made for fountain pens. The little \"shoe\" design makes it so when the ink is low you can still fill a pen by raising the level of the remainder in the little reservoir.",
+     "date": "2009-01-04 18:10",
+     "note": "구형 50ml '셰이프' 병. 라벨에 MONTBLANC와 Sepia 색명 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_montblanc-montblanc-standard-sepia_1.webp",
+     "bytes": 22204,
+     "w": 840,
+     "h": 561
+    }
+   ]
+  },
+  "ink:montblanc:montblanc-standard:black": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Mont-blanc-tintenfass.jpg",
+     "source_file": "File:Mont-blanc-tintenfass.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Pascua Theus alias Körnerbrötchen",
+     "credit": "Own work",
+     "description": "An inkpot of Mont Blanc with black ink.",
+     "date": "2007-09-17",
+     "note": "구형 50ml 셰이프 병에 검정 잉크. 설명 'An inkpot of Mont Blanc with black ink'와 육안 일치.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_montblanc-montblanc-standard-black_1.webp",
+     "bytes": 25908,
+     "w": 840,
+     "h": 524
+    }
+   ]
+  },
+  "ink:montblanc:montblanc-standard:modena-red": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "group_shelf",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Makoba_pen_store,_Bengaluru_(2026)_12.jpg",
+     "source_file": "File:Makoba pen store, Bengaluru (2026) 12.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Gpkp",
+     "credit": "Own work",
+     "description": "Montblanc notebooks, ink bottles (Modena red, Manganese Orange, Black Permanent, Royal Blue) Makoba Pen Store, HM Towers, 58, Brigade Road, Ashok Nagar, Bengaluru, Karnataka 560025",
+     "date": "2026-09-03 12:22:49",
+     "note": "매장 진열 4병 단체 사진. 왼쪽 위 병 라벨 'MODENA RED' 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_montblanc-montblanc-standard-modena-red_1.webp",
+     "bytes": 69308,
+     "w": 840,
+     "h": 633
+    }
+   ]
+  },
+  "ink:montblanc:montblanc-standard:manganese-orange": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "group_shelf",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Makoba_pen_store,_Bengaluru_(2026)_12.jpg",
+     "source_file": "File:Makoba pen store, Bengaluru (2026) 12.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Gpkp",
+     "credit": "Own work",
+     "description": "Montblanc notebooks, ink bottles (Modena red, Manganese Orange, Black Permanent, Royal Blue) Makoba Pen Store, HM Towers, 58, Brigade Road, Ashok Nagar, Bengaluru, Karnataka 560025",
+     "date": "2026-09-03 12:22:49",
+     "note": "매장 진열 4병 단체 사진. 왼쪽 아래 병 라벨 'MANGANESE ORANGE' 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_montblanc-montblanc-standard-manganese-orange_1.webp",
+     "bytes": 69308,
+     "w": 840,
+     "h": 633
+    }
+   ]
+  },
+  "ink:montblanc:montblanc-standard:permanent-black": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "group_shelf",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Makoba_pen_store,_Bengaluru_(2026)_12.jpg",
+     "source_file": "File:Makoba pen store, Bengaluru (2026) 12.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Gpkp",
+     "credit": "Own work",
+     "description": "Montblanc notebooks, ink bottles (Modena red, Manganese Orange, Black Permanent, Royal Blue) Makoba Pen Store, HM Towers, 58, Brigade Road, Ashok Nagar, Bengaluru, Karnataka 560025",
+     "date": "2026-09-03 12:22:49",
+     "note": "매장 진열 4병 단체 사진. 오른쪽 위 병 라벨 'BLACK PERMANENT' 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_montblanc-montblanc-standard-permanent-black_1.webp",
+     "bytes": 69308,
+     "w": 840,
+     "h": 633
+    }
+   ]
+  },
+  "ink:montblanc:montblanc-standard:royal-blue": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "group_shelf",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Makoba_pen_store,_Bengaluru_(2026)_12.jpg",
+     "source_file": "File:Makoba pen store, Bengaluru (2026) 12.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Gpkp",
+     "credit": "Own work",
+     "description": "Montblanc notebooks, ink bottles (Modena red, Manganese Orange, Black Permanent, Royal Blue) Makoba Pen Store, HM Towers, 58, Brigade Road, Ashok Nagar, Bengaluru, Karnataka 560025",
+     "date": "2026-09-03 12:22:49",
+     "note": "매장 진열 4병 단체 사진. 오른쪽 아래 병 라벨 'ROYAL BLUE' 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_montblanc-montblanc-standard-royal-blue_1.webp",
+     "bytes": 69308,
+     "w": 840,
+     "h": 633
+    }
+   ]
+  },
+  "ink:parker:parker-quink:quink-blue": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Parker_quink_bottle.jpg",
+     "source_file": "File:Parker quink bottle.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Fma12",
+     "credit": "Own work",
+     "description": "a Parker Quink",
+     "date": "2025-10-07 16:26:42",
+     "note": "현행 57ml 파란 라벨 퀸크 병(청색). 설명 'a Parker Quink'·파란 잉크색 육안 확인.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_parker-parker-quink-quink-blue_1.webp",
+     "bytes": 31108,
+     "w": 840,
+     "h": 774
+    },
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Parker_quink_box_and_bottle.jpg",
+     "source_file": "File:Parker quink box and bottle.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Fma12",
+     "credit": "Own work",
+     "description": "a Parker Quink",
+     "date": "2025-10-07 16:26:33",
+     "note": "현행 퀸크 박스+파란 라벨 병. 육안 확인.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_parker-parker-quink-quink-blue_2.webp",
+     "bytes": 31688,
+     "w": 840,
+     "h": 556
+    }
+   ]
+  },
+  "ink:parker:parker-super-quink:super-quink-blue-black": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "Creative Commons Attribution 2.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Parker_Super_Quink_(51878474082).jpg",
+     "source_file": "File:Parker Super Quink (51878474082).jpg",
+     "source": "wikimedia_commons",
+     "artist": "Joost J. Bakker IJmuiden",
+     "credit": "Parker Super Quink",
+     "description": "Parker Super Quink",
+     "date": "2022-02-13 08:47",
+     "note": "'SUPER Quink PERMANENT BLUE-BLACK INK' 박스·병(1970년대 표기, SOLV-X) 라벨 육안 확인.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_parker-parker-super-quink-super-quink-blue-black_1.webp",
+     "bytes": 81188,
+     "w": 840,
+     "h": 543
+    },
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "Creative Commons Attribution 2.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Parker_fountain_pens_and_Quink_permanent_Blue-Black_ink_Solv-X_(51885917227).jpg",
+     "source_file": "File:Parker fountain pens and Quink permanent Blue-Black ink Solv-X (51885917227).jpg",
+     "source": "wikimedia_commons",
+     "artist": "Joost J. Bakker IJmuiden",
+     "credit": "Parker fountain pens and Quink permanent Blue-Black ink Solv-X",
+     "description": "Parker fountain pens and Quink permanent Blue-Black ink Solv-X",
+     "date": "2022-02-17 02:23",
+     "note": "'Quink permanent Blue-Black ink Solv-X' 병+만년필 2자루+SUPER Quink 박스. 라벨 육안 확인.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_parker-parker-super-quink-super-quink-blue-black_2.webp",
+     "bytes": 67504,
+     "w": 840,
+     "h": 545
+    }
+   ]
+  },
+  "ink:parker:parker-quink:quink-solv-x-black": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Parker_Quink_Bottle.jpg",
+     "source_file": "File:Parker Quink Bottle.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Mike Burger",
+     "credit": "Own work",
+     "description": "Classic bottle of Parker Quink with the label notation SOLV-X",
+     "date": "2011-06-03",
+     "note": "'Quink SOLV-X PARKER' 라벨의 고전 병. 색상명 표기는 없으나 병 속 잉크가 검정색임을 육안 확인.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_parker-parker-quink-quink-solv-x-black_1.webp",
+     "bytes": 82058,
+     "w": 800,
+     "h": 800
+    }
+   ]
+  },
+  "ink:waterman:waterman:florida-blue": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Encre_bleu_Waterman_-_ID-0202-0008_-_Mus%C3%A9e_Postes_restantes_-_Mission_Postale.jpg",
+     "source_file": "File:Encre bleu Waterman - ID-0202-0008 - Musée Postes restantes - Mission Postale.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Photograph: Léna, development: M0tty",
+     "credit": "Own work",
+     "description": "Encre bleu Waterman - 50mL",
+     "date": "2026-06-27 10:57",
+     "note": "50ml 병 라벨 'ENCRE BLEU EFFAÇABLE / FLORIDA BLUE INK' 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-florida-blue_1.webp",
+     "bytes": 22052,
+     "w": 840,
+     "h": 818
+    }
+   ]
+  },
+  "ink:waterman:waterman:black-old": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "",
+     "source_page": "https://www.flickr.com/photos/72992351@N00/56806656",
+     "source_file": "Refill Waterman",
+     "source": "flickr (openverse 경유)",
+     "artist": "racatumba",
+     "credit": "Refill Waterman",
+     "description": "",
+     "date": "",
+     "note": "50ml 병 라벨 'ENCRE NOIRE / BLACK INK' 판독 확인(육안 검수). 펜과 함께.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-black-old_1.webp",
+     "bytes": 56524,
+     "w": 840,
+     "h": 630
+    }
+   ]
+  },
+  "ink:waterman:waterman:blue-black-old": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Encre_Waterman_Bleu-Noire-40207.jpg",
+     "source_file": "File:Encre Waterman Bleu-Noire-40207.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Raimond Spekking",
+     "credit": "Own work",
+     "description": "Waterman ink \"Bleu-Noire\", made in 1977 by JiF S.A., Zurich",
+     "date": "2023-10-26",
+     "note": "1977년 JIF S.A. 취리히제 'Encre Waterman Bleu-Noir' 병+박스 라벨 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-blue-black-old_1.webp",
+     "bytes": 49518,
+     "w": 840,
+     "h": 630
+    },
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "",
+     "source_page": "https://www.flickr.com/photos/76758469@N00/74133863",
+     "source_file": "waterman blue-black ink",
+     "source": "flickr (openverse 경유)",
+     "artist": "Yuya Tamai",
+     "credit": "waterman blue-black ink",
+     "description": "",
+     "date": "",
+     "note": "50ml 병 라벨 'ENCRE BLEU-NOIR / BLUE BLACK INK' 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-blue-black-old_2.webp",
+     "bytes": 31268,
+     "w": 840,
+     "h": 630
+    },
+    {
+     "role": "swatch_test",
+     "kind": "swatch_test",
+     "framing": "swatch_card",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "",
+     "source_page": "https://www.flickr.com/photos/44124393840@N01/5654879413",
+     "source_file": "Waterman Blue Black - 1",
+     "source": "flickr (openverse 경유)",
+     "artist": "redspotted",
+     "credit": "Waterman Blue Black - 1",
+     "description": "",
+     "date": "",
+     "note": "손필기 시필 카드. 첫 줄 'Waterman Blue Black in a Lamy Safari with 1.9mm italic nib ...' 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-blue-black-old_swatch.webp",
+     "bytes": 45010,
+     "w": 443,
+     "h": 500
+    },
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Encore_Ideal_Waterman_-_ID-0209-0016_-_Mus%C3%A9e_Postes_restantes_-_Mission_Postale.jpg",
+     "source_file": "File:Encore Ideal Waterman - ID-0209-0016 - Musée Postes restantes - Mission Postale.jpg",
+     "source": "wikimedia_commons",
+     "artist": "Photograph: Léna, development: M0tty",
+     "credit": "Own work",
+     "description": "Encore Ideal Waterman - Bleue noire",
+     "date": "2026-06-27 11:17",
+     "note": "빈티지 'Encre Ideal Waterman — Bleue Noire' 병(뚜껑 부식). 라벨 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-blue-black-old_3.webp",
+     "bytes": 40228,
+     "w": 840,
+     "h": 818
+    }
+   ]
+  },
+  "ink:waterman:waterman:mysterious-blue": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "",
+     "source_page": "https://www.flickr.com/photos/76758469@N00/74133863",
+     "source_file": "waterman blue-black ink",
+     "source": "flickr (openverse 경유)",
+     "artist": "Yuya Tamai",
+     "credit": "waterman blue-black ink",
+     "description": "",
+     "date": "",
+     "note": "구명 'BLEU-NOIR / BLUE BLACK INK' 라벨 병. 현행 Mysterious Blue와 동일 잉크(2012년 개명)임을 근거로 채택(육안 확인).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-mysterious-blue_1.webp",
+     "bytes": 31268,
+     "w": 840,
+     "h": 630
+    }
+   ]
+  },
+  "ink:waterman:waterman:audacious-red": {
+   "photos": [
+    {
+     "role": "swatch_test",
+     "kind": "swatch_test",
+     "framing": "swatch_card",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "",
+     "source_page": "https://www.flickr.com/photos/42769910@N00/10077773126",
+     "source_file": "Waterman Audacious Red (ink swatch)",
+     "source": "flickr (openverse 경유)",
+     "artist": "ChrisL_AK",
+     "credit": "Waterman Audacious Red (ink swatch)",
+     "description": "",
+     "date": "",
+     "note": "손글씨 'WATERMAN Audacious Red' + 붓칠 스와치 카드 판독 확인(육안 검수).",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-audacious-red_swatch.webp",
+     "bytes": 70494,
+     "w": 402,
+     "h": 840
+    }
+   ]
+  },
+  "ink:waterman:waterman:serenity-blue": {
+   "photos": [
+    {
+     "role": "bottle",
+     "kind": "bottle",
+     "framing": "bottle",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "usage_terms": "",
+     "source_page": "https://www.flickr.com/photos/24364103@N04/12372716373",
+     "source_file": "Shipment #1",
+     "source": "flickr (openverse 경유)",
+     "artist": "mpclemens",
+     "credit": "Shipment #1",
+     "description": "",
+     "date": "",
+     "note": "50ml 병 라벨 'Encre Bleu Sérénité / Serenity Blue Ink' 판독 확인(육안 검수). 기존 수록 ink:waterman:waterman:serenity-blue용 신규 사진.",
+     "origin": "new",
+     "verified": "visual",
+     "src": "media/inks/ink_waterman-waterman-serenity-blue_extra_1.webp",
+     "bytes": 80398,
+     "w": 840,
+     "h": 630
     }
    ]
   }
@@ -4227,6 +5038,66 @@
      "era": "1920s",
      "src": "media/logos/logo_onoto_3.webp",
      "bytes": 29942
+    }
+   ]
+  },
+  "mfr:graf-von-faber-castell": {
+   "current": [
+    {
+     "role": "current",
+     "framing": "logo",
+     "license": "Public domain",
+     "license_url": "",
+     "usage_terms": "Public domain",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Graf_von_fabercastell_logo.png",
+     "source_file": "File:Graf von fabercastell logo.png",
+     "artist": "Unknown",
+     "credit": "Here",
+     "description": "Logo of the brand",
+     "date": "2022",
+     "note": "현행 GvFC 로고 — 백작 왕관·방패 문장과 'Graf von Faber-Castell' 워드마크",
+     "src": "media/logos/logo_graf-von-faber-castell_1.webp",
+     "bytes": 5934,
+     "w": 1165,
+     "h": 376
+    },
+    {
+     "role": "current_alt",
+     "framing": "logo",
+     "license": "Public domain",
+     "license_url": "",
+     "usage_terms": "Public domain",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Logo_gvfc.jpg",
+     "source_file": "File:Logo gvfc.jpg",
+     "artist": "Graf von Faber-Castell",
+     "credit": "Graf von Faber-Castell",
+     "description": "logo of Graf von Faber-Castell",
+     "date": "2011-11-25",
+     "note": "현행 GvFC 로고(소형 파일)",
+     "src": "media/logos/logo_graf-von-faber-castell_2.webp",
+     "bytes": 1140,
+     "w": 300,
+     "h": 70
+    }
+   ],
+   "era": [
+    {
+     "role": "historical:1898",
+     "framing": "logo",
+     "license": "Public domain",
+     "license_url": "",
+     "usage_terms": "Public domain",
+     "source_page": "https://commons.wikimedia.org/wiki/File:Wappen_Faber-Castell.jpg",
+     "source_file": "File:Wappen Faber-Castell.jpg",
+     "artist": "Unknown authorUnknown author",
+     "credit": "Here",
+     "description": "Coat of arms of Faber-Castell.",
+     "date": "1898",
+     "note": "파버-카스텔 가문 문장(1898년 혼인으로 성립) — GvFC 캡 엠블럼의 원형",
+     "src": "media/logos/logo_graf-von-faber-castell_3.webp",
+     "bytes": 39224,
+     "w": 363,
+     "h": 478
     }
    ]
   }
