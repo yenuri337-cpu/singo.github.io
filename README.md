@@ -10,6 +10,18 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.41 (2026-12-20) 🔙 생활도구(`/life/`) 카드 진입 후 뒤로가기 → 도구 목록 복귀(히스토리 연동) (데이터 3.58, 캐시 v3.58)
+
+사용자 제보(`/life/` 실생활 계산기 화면 스크린샷: "생활도구에서 카드를 선택후 들어간 다음 이전으로 돌아가기 누르면 정보검색으로 가고 있어")로 생활도구 상세 화면의 브라우저·안드로이드 뒤로가기를 고쳤습니다.
+
+- **원인** — 도구를 열 때 주소만 `history.replaceState`로 `#id`로 바꿔 히스토리 항목을 쌓지 않아, 뒤로가기가 도구 목록(`/life/`)이 아니라 직전 페이지(`/info/` 등)로 빠져나갔습니다.
+- **수정(`_build/life.page.js`)** — 목록에서 도구 카드를 누르면 `history.pushState({__singoLifeTool:id, __singoLifeOwn:true}, '', '#'+id)`로 항목을 쌓고, `popstate`에서 페이지 이동 없이 도구 목록으로 돌아오며 목록 맨 위로 스크롤을 맞춥니다. `도구 목록` 버튼으로 직접 나올 때는 우리가 쌓은 항목이면 `history.back()`으로 치워, 목록에서 뒤로가기를 누르면 `/info/` 등 원래 이전 페이지로 정상 이동합니다. 도구 안에서 다른 도구로 전환(데스크톱 `.tool-bar`)은 새 항목을 쌓지 않고 `replaceState`로 같은 항목을 바꿔 뒤로가기가 목록으로 가게 했고, `#도구` 직접 주소 진입·앞으로가기·QR 모달(`SingoModalHistory`) 중첩에서도 도구 상세가 유지됩니다.
+- **빌드·배포** — `data.json` `site.version` 3.57 → **3.58**·`updated` 2026-12-20, `sw.js` `VERSION = 'singo-v3.58'`. `_build/build_life.py`(`life/index.html` 219,775바이트)와 `_build/build.py`(`index.html`·`info/index.html`) 재빌드. 사이트 커밋 `9865a08`(5개 파일: `data.json`·`sw.js`·`index.html`·`info/index.html`·`life/index.html`), GitHub Pages `pages build and deployment` `built`(`9865a08`, 00:16:29Z). v3.57(`/pen-ink/` 푸터)과는 파일이 겹치지 않습니다(`pen-ink/` 파일은 손대지 않음).
+- **라이브 검증(360×800·1280×900 Playwright, `https://singo.kr`)** — `/data.json` 3.58·updated 2026-12-20, `/sw.js` `singo-v3.58`, `/life/` 200 및 새 코드 포함. `/info/` → 상단 메뉴 `생활도구` → `실생활 계산기` 카드 진입(`/life/#calc`, `history.state.__singoLifeTool='calc'`) → 뒤로가기: 같은 문서(`stay=true`)에서 URL `/life/`, 해시 없음, 도구 목록 표시, `scrollY=0` → 한 번 더 뒤로가기: `/info/`. `도구 목록` 버튼으로 닫으면 URL `/life/`·`history.state=null` 후 뒤로가기 → `/info/`. 도구 상세 위 QR 모달: 뒤로가기 1회 모달만 닫힘(`/life/#calc` 유지), 2회 목록, 3회 `/info/`. 콘솔·페이지 오류 0, 같은 출처 4xx/5xx 0.
+- **로컬 검증 추가 통과** — 스크롤 내린 목록에서 카드 진입 후 뒤로가기 시 목록 맨 위(`scrollY≤1`), 데스크톱 도구 빠른 전환 후 뒤로가기 → 목록, `#age` 직접 주소 진입 후 `도구 목록` → `/life/` → 뒤로가기 `/info/`, 뒤로가기→앞으로가기로 도구 복귀 후 `도구 목록` → 목록 → 뒤로가기 `/info/`, QR을 ×로 닫은 뒤 뒤로가기 → 목록 → `/info/`(360×800·1280×900 모두).
+- **검증 자료** — 스크린샷 `downloads/singo-live-2026-12-18/v358-life-back-to-list-360.png`(지정 파일), `v358-live-tool-open-360x800.png`·`v358-live-tool-open-1280x900.png`, `v358-live-closebtn-list-360x800.png`·`v358-live-closebtn-list-1280x900.png`, 로컬 `v358-local-*-tool-open.png`·`v358-local-*-back-to-list.png`·`v358-local-*-tool-qr.png`·`v358-local-*-closebtn-list.png`; 결과 JSON `downloads/singo-live-2026-12-18/v358-live-result.json`·`v358-local-life-back-result.json`; 스크립트 `projects/singo/_build/tests/v358_live_check_2026_12_20.py`·`v358_local_life_back_check_2026_12_20.py`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.58`으로 활성화된 다음 방문부터 새 동작을 봅니다(HTML은 네트워크 우선). 모바일(≤620px)에서는 도구 빠른 전환 바(`.tool-bar`)가 원래 숨김이라 도구 간 직접 전환 UI는 없고, 뒤로가기·`도구 목록` 버튼만으로 목록↔상세를 오갑니다. 상세 안의 계산기 탭 전환(연봉 실수령액·퇴직금 등)은 히스토리 항목을 만들지 않습니다.
+
 ## 3.40 (2026-12-20) 🧹 만년필 도감(`/pen-ink/`) 하단 안내문구 간소화 · 3문단 줄바꿈 (데이터 3.57, 캐시 v3.57)
 
 사용자 요청(`/pen-ink/` 하단 푸터 스크린샷: "하단 안내문구 변경, 줄바꿈")으로 `singo.kr/pen-ink/` 하단 푸터의 세 번째 긴 불릿(가격·스펙·출시연도·단종 여부 ~ 실제 각인·모델 단서와 함께 확인해 주세요.)과 그 아래 `카탈로그 v2026.12.19-1 · … · 데이터 해시 sha256:… · 모든 기록은 이 브라우저에만 저장됩니다.` 줄을 아래 3개 문단으로 교체했습니다. 상단 두 불릿(`이 사이트는 정부·공공·민간기관의…`, `만년필 도감 정보는 참고값이며…`)은 그대로 둡니다.
