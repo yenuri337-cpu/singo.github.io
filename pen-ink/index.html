@@ -637,6 +637,9 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   .tab { padding: 0 1px; font-size: 11px; gap: 1px; letter-spacing: -.3px; }
   .tab i { font-size: 11px; }
 }
+/* v3.57: 만년필 도감 하단 안내 — 세 문단(참고값·사진 출처·저장 안내)을 줄바꿈으로 분리 */
+.site-foot .sf-note { max-width: 780px; margin: 0 0 8px; }
+.site-foot .sf-note:last-of-type { margin-bottom: 12px; }
 @media print { .site-head, .tabs-wrap, .hero, .site-foot, .actions, .pk-search-row, .pk-filters { display: none !important; } }
 </style>
 </head>
@@ -1121,9 +1124,10 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     <ul class="sf-desc">
       <li>이 사이트는 정부·공공·민간기관의 신고·민원·정보검색 서비스를 안내하기 위해 만든 민간 사이트입니다.</li>
       <li>만년필 도감 정보는 참고값이며, 공식 사양·가격·구매는 제조사·판매처에서 한 번 더 확인해 주세요.</li>
-      <li>가격·스펙·출시연도·단종 여부는 2026-12-19 확인 시점의 공개 자료를 정리한 참고값이며 판매처·환율·입고에 따라 달라집니다. 실제 사진은 Wikimedia Commons와 Flickr(CC BY 2.0)의 자유 라이선스·퍼블릭 도메인 자료 중 모델·색상이 정확히 일치하는 것만 실었고, 만년필 목록에는 한 자루 전체 모습이 확인되는 전체 사진만 대표로 쓰며 닙 접사·부분 사진은 상세 모달에서만 보여 줍니다. 사진이 없는 항목은 ‘실제 사진 없음’으로 표시하고, 잉크는 사진이 없는 색을 작은 대표색 칩으로 구분합니다. 잉크 대표색 칩·스와치 바는 HEX 기반 색상 지표로 실제 사진·실제 발색과 다를 수 있습니다. 제조사 로고와 시대별 광고는 역사 자료·참고용이며 상표권은 각 제조사에 있습니다. 파카 제조일(Date Code) 판별 결과는 공개 자료에 기반한 참고값이므로 실제 각인·모델 단서와 함께 확인해 주세요.</li>
     </ul>
-    <p class="sf-meta" id="pkCatalogMeta">카탈로그 불러오는 중…</p>
+    <p class="sf-note">가격·스펙·출시연도·단종 여부는 2026-12-19 확인 시점의 공개 자료를 정리한 참고값이며 판매처·환율·입고에 따라 달라집니다.</p>
+    <p class="sf-note">사진 출처 : Wikimedia Commons와 Flickr(CC BY 2.0)의 자유 라이선스·퍼블릭 도메인 자료</p>
+    <p class="sf-note">모든 기록은 이 브라우저에만 저장됩니다.</p>
     <nav class="sf-links" aria-label="약관 및 정책">
       <a href="/terms/">이용약관</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보 처리방침</a><span aria-hidden="true">·</span><button type="button" class="sf-report" data-action="report">오류 제보·기관 추가</button>
     </nav>
@@ -1846,7 +1850,6 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     var emptyBtn = $('pkEmptyReset');
     if (emptyBtn) emptyBtn.addEventListener('click', resetFilters);
     $('pkCatalogSub').textContent = (catalog.pen_models || []).length + '종 · ' + (catalog.ink_colors || []).length + '색 · 기준일 2026-12-19';
-    $('pkCatalogMeta').textContent = '카탈로그 v' + catalog.catalog_version + ' · 만년필 ' + catalog.pen_models.length + '종 · 잉크 ' + catalog.ink_colors.length + '색 · 데이터 해시 ' + String(catalog.dataset_hash || '').slice(0, 23) + '… · 2026-12-19 기준 · 모든 기록은 이 브라우저에만 저장됩니다.';
   }
 
   function resetFilters() {
