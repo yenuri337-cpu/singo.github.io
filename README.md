@@ -10,6 +10,17 @@
 - 운세보기: <https://singo.kr/fortune/>
 - 생활도구: <https://singo.kr/life/>
 
+## 3.40 (2026-12-20) 🧹 만년필 도감(`/pen-ink/`) 하단 안내문구 간소화 · 3문단 줄바꿈 (데이터 3.57, 캐시 v3.57)
+
+사용자 요청(`/pen-ink/` 하단 푸터 스크린샷: "하단 안내문구 변경, 줄바꿈")으로 `singo.kr/pen-ink/` 하단 푸터의 세 번째 긴 불릿(가격·스펙·출시연도·단종 여부 ~ 실제 각인·모델 단서와 함께 확인해 주세요.)과 그 아래 `카탈로그 v2026.12.19-1 · … · 데이터 해시 sha256:… · 모든 기록은 이 브라우저에만 저장됩니다.` 줄을 아래 3개 문단으로 교체했습니다. 상단 두 불릿(`이 사이트는 정부·공공·민간기관의…`, `만년필 도감 정보는 참고값이며…`)은 그대로 둡니다.
+
+- **하단 안내 3문단** — `가격·스펙·출시연도·단종 여부는 2026-12-19 확인 시점의 공개 자료를 정리한 참고값이며 판매처·환율·입고에 따라 달라집니다.` / `사진 출처 : Wikimedia Commons와 Flickr(CC BY 2.0)의 자유 라이선스·퍼블릭 도메인 자료` / `모든 기록은 이 브라우저에만 저장됩니다.` 각각 `<p class="sf-note">`로 분리하고 `margin: 0 0 8px`(마지막 문단 12px)으로 문단 사이 여백을 두어 줄바꿈이 뚜렷하게 보입니다(12px·줄높이 1.75, 상단 불릿과 같은 글자색). 360px에서 세 문단 모두 화면 안에 들어옵니다.
+- **동적 문구 정리** — 푸터의 `#pkCatalogMeta` 요소와 `penink.js`의 `카탈로그 v… · 만년필 N종 · 잉크 N색 · 데이터 해시 … · 2026-12-19 기준 · 모든 기록은…` 대입 줄을 제거했습니다. 카탈로그·미디어 데이터와 `dataset_hash`(`sha256:f192ed3bc9d601d319…`)는 그대로이며 `build_penink.py` 해시 검증(378종·323색)도 통과합니다.
+- **빌드·배포** — `data.json` `site.version` 3.56 → **3.57**·`updated` 2026-12-20, `sw.js` `VERSION = 'singo-v3.57'`. `_build/build_penink.py`(`pen-ink/index.html` 2,382,453바이트)와 `_build/build.py`(`index.html`·`info/index.html`) 재빌드. 사이트 커밋 `c771602`(5개 파일: `data.json`·`sw.js`·`index.html`·`info/index.html`·`pen-ink/index.html`), GitHub Pages `pages build and deployment` `built`(`c771602`, 2026-12-20T00:10:53Z).
+- **라이브 검증(360×800·1280×900 Playwright, `https://singo.kr/pen-ink/`)** — HTTP 200, `/data.json` 3.57·updated 2026-12-20, `/sw.js` `singo-v3.57`. 라이브 HTML에 `p.sf-note` 3개, 새 문구 3개 각 1회, `#pkCatalogMeta`·`데이터 해시`·`실제 각인·모델 단서`·`카탈로그 v` 0건. 상단 두 불릿 그대로. 360px 하단으로 스크롤해 세 문단(top 620–683·691–733·741–762, 화면 높이 800) 모두 화면 안에 표시, 문단 간격 8px·마지막 문단↔링크 12px. `#pkCatalogSub`·카드 701장 정상(스크립트 변경 영향 없음). 콘솔·페이지 오류 0, 4xx/5xx·실패 요청 0, 가로 넘침 0(360·1280). `/`·`/info/`·`/life/`·`/fortune/`·`/handwriting/`·`/terms/`·`/privacy/` 모두 200.
+- **검증 자료** — 스크린샷 `downloads/singo-live-2026-12-18/v357-penink-footer-360.png`(지정 파일)·`v357-penink-footer-1280.png`, 결과 JSON `downloads/singo-live-2026-12-18/v357-live-result.json`(로컬 `v357-local-result.json`), 스크립트 `projects/singo/_build/tests/v357_live_check_2026_12_20.py`·`v357_local_check_2026_12_20.py`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.57`로 활성화된 다음 방문부터 새 안내문을 봅니다(HTML은 네트워크 우선). 카탈로그 버전·데이터 해시는 이제 화면에 표시되지 않으며 `pen-ink/data/pen_ink_catalog.json`과 `window.__PENINK_CATALOG__`에는 그대로 남아 있습니다.
+
 ## 3.39 (2026-12-20) 🛠️ 팝업 닫기 버튼 고정 · 뒤로가기로 팝업만 닫힘(히스토리 연동) (데이터 3.56, 캐시 v3.56)
 
 사용자 제보(`/pen-ink/` 상세 팝업 스크린샷: "팝업창 닫기버튼이 스크롤하면 위로 올라가네.", "뒤로가기를 누르면 전체가 상위메뉴로 가버리고.")로 `singo.kr` 전 페이지의 팝업·모달·바텀시트·챗봇을 전수 점검해 두 동작을 고쳤습니다.
