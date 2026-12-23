@@ -3,7 +3,7 @@
    · CSS·JS·이미지는 저장본 우선 → 두 번째 방문부터 빠릅니다.
    · /chinese/ 는 자체 서비스 워커(/chinese/sw.js, 캐시 chinesewords-*)가 따로 관리한다.
      이 워커는 /chinese/ 요청을 건드리지 않고, 정리할 때도 singo-* 캐시만 지운다. */
-var VERSION = 'singo-v3.59';
+var VERSION = 'singo-v3.60';
 var PRECACHE = [
   '/',
   '/info/',
