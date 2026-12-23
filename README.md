@@ -11,6 +11,19 @@
 - 생활도구: <https://singo.kr/life/>
 - 중국어 단어장: <https://singo.kr/chinese/>
 
+## 3.43 (2026-12-23) ✏️ 상단 7메뉴 라벨 단축·순서 변경 — `만년필`·`운세` (데이터·캐시 v3.60)
+
+사용자 요청(`#14254`·`#14266`·`#14277`)으로 전 페이지 공통 상단 메뉴 라벨을 **`만년필 도감` → `만년필`**, **`운세보기` → `운세`**로 줄이고, **`중국어` 다음에 `운세`**가 오도록 순서를 바꿨습니다. 최종 7개 라벨·순서는 **`신고/민원 · 정보검색 · 생활도구 · 손글씨 · 만년필 · 중국어 · 운세`** (`/`·`/info/`·`/life/`·`/handwriting/`·`/pen-ink/`·`/fortune/`·`/terms/`·`/privacy/` 8개 페이지 공통)입니다.
+
+- **상단 내비게이션 라벨만 변경** — 템플릿 6곳(`_build/index.template.html`·`life.template.html`·`handwriting.template.html`·`pen-ink.template.html`·`saju.template.html`·`build_policy.py`)의 `.site-nav .nav-btn` 라벨과 순서만 바꾸고 8개 페이지를 재빌드했습니다. 링크 순서는 `/`·`/info/`·`/life/`·`/handwriting/`·`/pen-ink/`·`/chinese/`·`/fortune/`, 각 페이지의 활성(`active`·`aria-current`) 표시도 그대로 유지됩니다.
+- **유지한 것** — 페이지 본문 제목(`/pen-ink/` h1 `만년필 도감`, `/fortune/` h1 `운세보기`), `<title>`·meta·JSON-LD, 탭 `aria-label`, 헤더 로고 아래 `<small>` 문구(`만년필 도감 · 잉크`·`운세보기 · 사주 · 타로`), `title` 툴팁(`만년필 · 잉크 도감`·`운세보기 · 사주 · 타로 · 별자리`), 통합검색 색인 제목(`만년필 도감`)·그룹 라벨(`만년필 도감`·`운세보기`)·검색어(별칭)는 바꾸지 않았습니다. 통합검색에서 `만년필`·`만년필 도감` 둘 다 `/pen-ink/` 결과가 나오고 `운세`는 `/fortune/` 4건이 나옵니다.
+- **CSS 변경 없음** — 라벨이 짧아져 기존 7메뉴 규칙(`assets/singo-common.css`)만으로 여유가 늘었습니다(360px 헤더 60px·글자 11.16px, 1280px 헤더 54px·글자 13px).
+- **`/chinese/` 미변경** — 별도 빌드 중인 중국어 단어장 v1.5.2(`chinese/index.html` sha256 `77331f12…4077`, `chinese/sw.js` `26931b36…712c`)는 손대지 않았고 배포 diff에도 없습니다.
+- **빌드·배포** — `data.json` `site.version` 3.59 → **3.60**·`updated` 2026-12-23, `sw.js` `VERSION = 'singo-v3.60'`. 파일 크기: `index.html` 367,302 · `info/index.html` 367,234 · `life/index.html` 219,940 · `handwriting/index.html` 230,926 · `pen-ink/index.html` 2,382,618 · `fortune/index.html` 419,204 · `terms/index.html` 33,273 · `privacy/index.html` 33,250바이트. 사이트 커밋 **`e4798d1`**(10개 파일, +20/−20: `data.json`·`sw.js`·8개 페이지), GitHub Pages `pages build and deployment` **`built`**(`e4798d1`, 2026-12-23T11:50:49Z), 작업 트리 clean.
+- **라이브 검증(360×780·1280×800 Playwright, `https://singo.kr`)** — 8개 페이지 모두 200·`/chinese/` 200·`/saju/` 200, `/data.json` 3.60·2026-12-23, `/sw.js` `singo-v3.60`. 8개 페이지 × 360·1280(16조합) 모두 7메뉴 라벨·순서·링크 일치(구 라벨 `만년필 도감`·`운세보기` 0건), 겹침·줄바꿈·가로 넘침 0, JS 오류·4xx/5xx 0. 헤더 폭 스윕 320~1440px 13개 폭 × normal/bigtext 모두 통과. 메뉴 클릭 → `만년필` `/pen-ink/`, `중국어` `/chinese/`, `운세` `/fortune/`. 본문 h1은 `/pen-ink/` `만년필 도감`, `/fortune/` `운세보기` 그대로. 통합검색 `만년필`·`만년필 도감` → `만년필 도감`(`/pen-ink/`), `운세` → 사주풀이·토정비결·타로카드·12별자리(`/fortune/`).
+- **검증 자료** — 지정 스크린샷 `downloads/singo-v360-nav/01_메인_7메뉴_만년필_360.png`·`02_메인_7메뉴_만년필_PC_1280.png`, 부가 `extra-live-*-360.png`(pen-ink·fortune·terms), 결과 JSON `downloads/singo-v360-nav/live_check_result.json`·`local_check_result.json`, 스크립트 `projects/singo/_build/tests/v360_local_check_2026_12_23.py`·`v360_live_check_2026_12_23.py`, 백업 `work/singo_v360_backup/`.
+- **남은 주의** — 재방문자는 서비스워커 캐시가 `singo-v3.60`으로 활성화된 다음 방문부터 새 라벨을 봅니다(HTML은 네트워크 우선). `assets/singo-common.css`의 상단 메뉴 주석(`6메뉴`·`7메뉴 v3.59` 문구)은 이력 메모로 남겨 두었고 화면에는 영향이 없습니다. 통합검색에서 `운세보기` 단독 검색은 이번 변경 전부터 결과가 없습니다(색인 항목 제목이 사주풀이·토정비결 등, `운세` 검색은 4건).
+
 ## 3.42 (2026-12-23) 🇨🇳 중국어 단어장(`/chinese/`) v1.5.2 배포 · 상단 7번째 메뉴 `중국어` · 첫 화면 깜빡임 2건 수정 (데이터 3.59, 캐시 v3.59)
 
 사용자 승인으로 **중국어 단어장 v1.5.2**(PWA 판)를 `/chinese/`에 올리고 전 페이지 상단 메뉴에 7번째 **`중국어`**를 추가했습니다. 같은 배포에 사용자가 고른(`1) 같이 수정해서 한 번에 배포하기`) 메인 첫 화면 깜빡임 2건도 함께 넣었습니다.
