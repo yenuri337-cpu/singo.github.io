@@ -11,6 +11,17 @@
 - 생활도구: <https://singo.kr/life/>
 - 중국어 단어장: <https://singo.kr/chinese/>
 
+## 3.44 (2026-12-23) 🇨🇳 중국어 단어장(`/chinese/`) v1.5.4 — 한시 TW-Kai 단일 해서체 · 붓 모필 엔진(필압·속도·머무르기) (캐시 `chinesewords-v1.5.4`)
+
+사용자 확정(`#14386`·`#14423` "1) TW-Kai 全字庫正楷體")과 추가 피드백(`#14445` "붓이 너무 굵게 나와", `#14456` "필압, 속도, 머무르기 인식해서 붓글씨처럼")으로 중국어 단어장 v1.5.4를 `/chinese/`에 배포했습니다. 이번 커밋은 `chinese/` 3개 파일만 바꿨고 다른 8개 페이지·루트 `sw.js`·`data.json`은 그대로입니다.
+
+- **한시 해서체 TW-Kai 단일 서브셋** — `PoemBrush`(Ma Shan Zheng) + `PoemKai`(LXGW WenKai) 혼합 폴백을 제거하고, 대만 數位發展部 `CNS11643 中文標準交換碼全字庫` 공식 `TW-Kai-98_1.ttf`(Version 11508.01)에서 한시 89수 표시 글자 **1,540/1,540자 100% 단일 커버(누락 0자)** woff2 **769,160 bytes**를 CSS family `PoemKai` 하나로 HTML에 인라인했습니다. 적용 범위는 한시 목록 제목/첫 구·상세 제목/원문·`한시 1장` 1080×1440 PNG에만(UI·병음·독음·풀이는 기존 산세리프). 원본 고지가 허용한 두 라이선스(OGDL 1.0 / OFL 1.1) 중 **SIL OFL 1.1**을 적용해 `chinese/TW-Kai-License.txt`(6,000 bytes)와 HTML `#font-license-TWKai`에 전문·출처·수정 고지를 넣었습니다. v1.5.3의 `chinese/OFL.txt`는 삭제.
+- **붓 모필 엔진** — 기본 굵기 14 → **6.5px(약 54% 감소)**, 단일 점 10 → 4.0px, 1.0~9.0px 클램프. 스타일러스(`pen`)·실제 압력 터치만 `pressure` 반영하고 일반 손가락·마우스(0.5 고정)는 속도 EMA와 머무르기만으로 변화. 빠른 삐침 ≈2.1px / 느린 가로 ≈8.3px / 머무르기(돈필)는 상한 9.0px 안에서 번짐, 짧은 점은 0.55~1.0배 추가 축소(雨 4점·丶 뭉개짐 해소). 볼펜·만년필·되돌리기·지우기·다크모드 대비 유지.
+- **v1.5.3 기능 보존** — Android TTS 수정(`<queries> TTS_SERVICE`·권한 0개·`zh-TW→zh-CN` 폴백·`USAGE_MEDIA`·설정 TTS 진단/테스트 박스·전체 낭독 즉시 정지+토스트), 하단 5탭, ⚙️ 설정, `간체⇄번체`, `가/가+/가++`, `100dvh` 셸, 선택 시트, `📋 복사`, 단어 5,368·문장구조 145·실생활 202·한시 89수.
+- **빌드·배포** — `_build/build_chinese.py`를 `downloads/중국어단어장-PWA-v1.5.4.zip`(SHA-256 `70116b8c…f515`) 기준으로 실행 → `chinese/index.html` **3,304,715바이트`(← singo.kr` 복귀 링크·canonical·설명 포함), `chinese/sw.js` 984바이트(`chinesewords-v1.5.4`, activate 정리는 `chinesewords-*`만), `chinese/TW-Kai-License.txt` 6,000바이트. 사이트 커밋 **`5539ba1`**(3개 파일, `fd75ec4` 위에 푸시), GitHub Pages `built`(12:46:27Z).
+- **라이브 검증(360×780 Playwright, `https://singo.kr/chinese/`)** — `/chinese/` 200(3,304,715) · `/chinese/sw.js` 200(`chinesewords-v1.5.4`) · `/chinese/TW-Kai-License.txt` 200 · `/chinese/manifest.json` 200. 앱 버전 `1.5.4`, `← singo.kr` 복귀 링크 1개(`/`), 서비스워커 캐시 `chinesewords-v1.5.4`, 한시 상세 제목 `静夜思`·첫 구 `床前明月光`가 `PoemKai`(TW-Kai)로 로드, JS 오류·실패 요청 0. 메인 `/` 200·7메뉴 `신고/민원·정보검색·생활도구·손글씨·만년필·중국어·운세` 그대로, `/sw.js` `singo-v3.60`·`/data.json` 3.60 그대로. 스크린샷 `downloads/singo-chinese-v154-live/01_한시상세_TWKai_360.png`·`01b_한시상세_정야사_번체_TWKai_360.png`·`02_한시목록_TWKai_360.png`·`03_메인_7메뉴_360.png`, 결과 `live_check_result.json`.
+- **남은 주의** — 재방문자는 `/chinese/` 서비스워커 캐시가 `chinesewords-v1.5.4`로 활성화된 다음 방문부터 새 화면을 봅니다. 실기기 Android TTS·스타일러스 필압은 사용자 확인이 필요합니다.
+
 ## 3.43 (2026-12-23) ✏️ 상단 7메뉴 라벨 단축·순서 변경 — `만년필`·`운세` (데이터·캐시 v3.60)
 
 사용자 요청(`#14254`·`#14266`·`#14277`)으로 전 페이지 공통 상단 메뉴 라벨을 **`만년필 도감` → `만년필`**, **`운세보기` → `운세`**로 줄이고, **`중국어` 다음에 `운세`**가 오도록 순서를 바꿨습니다. 최종 7개 라벨·순서는 **`신고/민원 · 정보검색 · 생활도구 · 손글씨 · 만년필 · 중국어 · 운세`** (`/`·`/info/`·`/life/`·`/handwriting/`·`/pen-ink/`·`/fortune/`·`/terms/`·`/privacy/` 8개 페이지 공통)입니다.
