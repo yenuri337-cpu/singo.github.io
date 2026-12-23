@@ -766,6 +766,48 @@ html.bigtext .site-head .nav-btn { font-size: 11.5px; }
 }
 
 /* ─────────────────────────────────────────────────────────────
+   상단 7메뉴 (2026-12-23 v3.59) — 신고/민원 · 정보검색 · 생활도구 ·
+   손글씨 · 만년필 도감 · 운세보기 · 중국어
+   · 320~430px: 글자 크기를 화면 폭에 맞춰 줄여 7개가 한 줄에 들어가게
+   · 431~520px: 이모지 숨김 · 761~1100px: 머리 검색 숨김(본문 검색으로 대체)
+   · 1041px~: 패딩·간격을 줄여 1100px 머리 폭에서도 넘치지 않게
+   · 큰 글씨 모드(zoom 1.2): 머리 검색·이모지를 접고 메뉴 글자를 한 단계 더 줄임
+   ───────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) { .site-head .head-search { display: none !important; } }
+@media (max-width: 900px) { .site-head .nav-btn .emoji { display: none !important; } }
+@media (min-width: 1041px) {
+  .site-head .nav-btn { padding: 8px 7px; gap: 3px; }
+}
+@media (max-width: 760px) {
+  .site-head .site-nav { gap: 0; }
+  .site-head .nav-btn { padding: 4px 4px; font-size: 12.5px; letter-spacing: -.3px; gap: 3px; }
+}
+@media (max-width: 520px) {
+  .site-head .nav-btn { padding: 4px 3px; }
+  .site-head .nav-btn .emoji { display: none !important; }
+}
+@media (max-width: 430px) {
+  .site-head .nav-btn { font-size: clamp(10px, 3.1vw, 12.5px); padding: 4px 1px; letter-spacing: -.5px; gap: 0; }
+}
+html.bigtext .site-head .head-search { display: none !important; }
+html.bigtext .site-head .nav-btn .emoji { display: none !important; }
+@media (max-width: 1100px) {
+  html.bigtext .site-head .nav-btn { font-size: 10.5px; letter-spacing: -.4px; padding-left: 4px; padding-right: 4px; }
+}
+@media (max-width: 860px) {
+  html.bigtext .site-head .nav-btn { font-size: 10.5px; letter-spacing: -.5px; padding-left: 3px; padding-right: 3px; }
+}
+@media (max-width: 520px) {
+  html.bigtext .site-head .nav-btn { font-size: 10.5px; letter-spacing: -.6px; padding-left: 1px; padding-right: 1px; }
+}
+@media (max-width: 380px) {
+  html.bigtext .site-head .nav-btn { font-size: 10px; letter-spacing: -.6px; padding-left: 1px; padding-right: 1px; }
+}
+@media (max-width: 345px) {
+  html.bigtext .site-head .nav-btn { font-size: 9.5px; letter-spacing: -.6px; padding-left: 1px; padding-right: 1px; }
+}
+
+/* ─────────────────────────────────────────────────────────────
    모바일 2줄 상단 헤더 (2026-12-18 v3.31)
    - 1줄: singo.kr 로고 + 유틸 아이콘(오른쪽)  ← singo-common.js 가 .util-right 를 .hi 안으로 옮긴다
    - 2줄: 6개 메뉴

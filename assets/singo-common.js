@@ -671,6 +671,8 @@
     { k: 'handwriting', t: '글꼴만들기', d: '123자를 쓰면 한글 11,172자가 담긴 .ttf 손글씨 글꼴 만들기', u: '/handwriting/#font', w: '글꼴만들기 글꼴 만들기 폰트 ttf 손글씨 폰트제작 내글꼴 손글씨체 글씨체' },
     { k: 'penink', t: '만년필 도감', d: '만년필·잉크 카탈로그, 내 보유 관리, 잉크색 찾기·닙 굵기', u: '/pen-ink/', w: '만년필 도감 잉크 도감 파이롯트 세일러 플래티넘 라미 펠리칸 몽블랑 트위스비 카웨코 이로시주쿠 디아민 에델슈타인' },
     { k: 'penink', t: '잉크색 찾기 · 닙 굵기 시뮬레이터', d: 'ΔE2000으로 닮은 잉크 색을 찾고 닙 굵기로 쓴 모습 미리보기', u: '/pen-ink/#tools', w: '잉크색 찾기 유사 잉크 매처 델타E 닙 굵기 시뮬레이터 만년필 잉크 색 비교' },
+    /* 중국어 */
+    { k: 'chinese', t: '중국어 단어장', d: 'HSK 1~6급 단어 5,368개 · 문장구조 · 한시 · 퀴즈', u: '/chinese/', w: '중국어 단어장 중국어 단어 중국어 공부 병음 간체 번체 한시 HSK 퀴즈' },
     /* 서식·진단·사례 */
     { k: 'feat', t: '내용증명 작성', d: '빈칸 채우고 인쇄·PDF 저장', u: '/?open=doc&tpl=notice', w: '내용증명 서식 우편 발송' },
     { k: 'feat', t: '사건경위서 작성', d: '경찰·기관 제출용 경위서', u: '/?open=doc&tpl=incident', w: '사건경위서 경위서 신고서' },
@@ -741,7 +743,7 @@
     m.innerHTML =
       '<div class="sg-card" style="max-width:560px">' +
         '<div class="sg-head"><div><div class="sg-title" id="sgSearchTitle">사이트 통합 검색</div>' +
-        '<div class="sg-sub" id="sgSearchSub">기관 166곳 · 정보검색 17곳 · 생활도구 19가지 · 손글씨 · 만년필 도감 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
+        '<div class="sg-sub" id="sgSearchSub">기관 166곳 · 정보검색 17곳 · 생활도구 19가지 · 손글씨 · 만년필 도감 · 중국어 단어장 · 운세 6가지 · 서식·진단·사기 사례를 한 번에 찾습니다.</div></div>' +
         '<button type="button" class="sg-close" data-sg-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
         '<div class="sg-body">' +
         '<label class="sg-label" for="sgSearchInput" style="margin-top:2px">무엇을 찾으시나요?</label>' +
@@ -789,7 +791,7 @@
         box.innerHTML = '<p class="sg-empty">“' + q.replace(/[<>&]/g, '') + '”에 맞는 결과가 없습니다. 더 짧은 말로 다시 찾아보세요.</p>';
         return;
       }
-      var groups = { org: '기관', info: '정보검색', tool: '생활도구', saju: '운세보기', handwriting: '손글씨', penink: '만년필 도감', feat: '서식·진단·사례' };
+      var groups = { org: '기관', info: '정보검색', tool: '생활도구', saju: '운세보기', handwriting: '손글씨', penink: '만년필 도감', chinese: '중국어', feat: '서식·진단·사례' };
       var html = '', last = '';
       list.forEach(function (e) {
         if (e.k !== last) { html += '<div class="sg-group">' + groups[e.k] + '</div>'; last = e.k; }

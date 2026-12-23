@@ -1339,7 +1339,12 @@ host.setAttribute('data-open', '0');
 
 var root = host.attachShadow({ mode: 'open' });
 
+/* v3.59: Shadow DOM 안의 외부 스타일시트(/assets/chatbot-widget.css)가 늦게 도착하는 동안
+   .panel 이 기본(보임) 상태로 첫 페인트됐다가 transition(.18s)으로 숨는 깜빡임을 막는다.
+   스타일이 붙기 전에는 인라인 <style>이 패널·스크림을 숨겨 두고, 스타일이 도착하면
+   :host([data-ready="1"])·:host([data-open="1"]) 규칙으로 정상 표시된다. */
 root.innerHTML =
+  '<style>:host{visibility:hidden}.panel{opacity:0;visibility:hidden;transform:translateY(100%)}.scrim{opacity:0}</style>' +
   '<link rel="stylesheet" href="/assets/chatbot-widget.css">' +
   '<button class="launch" id="launch" type="button" aria-expanded="false" aria-controls="panel" aria-label="분쟁조정·이용자 정보 제공청구 안내 챗봇 열기">' +
     '<span class="launch-ico" aria-hidden="true"><img class="launch-face" src="/assets/chatbot-avatar.png" alt="" width="26" height="26" decoding="async"></span>' +
