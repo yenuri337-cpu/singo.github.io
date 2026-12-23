@@ -1,11 +1,32 @@
-Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'. [ADDITIONAL PERMISSION] The Reserved Font Names '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW' may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
-Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+TW-Kai · 全字庫正楷體 (TW-Kai-98_1.ttf, Version 11508.01)
+====================================================================
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://openfontlicense.org
+Copyright (c) 2026 數位發展部 (Ministry of Digital Affairs, Taiwan).
+Original font: TW-Kai / 全字庫正楷體, Version 11508.01 (file: TW-Kai-98_1.ttf)
+Source: 數位發展部 CNS11643 中文標準交換碼全字庫 (全字庫開放資料)
+  https://www.cns11643.gov.tw/opendata/Fonts_Kai.zip
+  https://data.gov.tw/dataset/5961  (資料集 5961, 2026-10-28 갱신)
+Original file SHA-256: d5e8d7d8743c5cf816bdeb393a443f65105a8130266a04c19560e1d3401b28f0
 
+License (original copyright notice lets the user choose either):
+  "(c)2026 Ministry of Digital Affairs. You can use any of the following terms as
+   needed. 1. Open Government Data License, version 1.0 (https://data.gov.tw/en/license).
+   2. the SIL Open Font License, version 1.1 (https://scripts.sil.org/OFL)"
 
+  This project (중국어 단어장 / singo.kr/chinese/) applies the
+  SIL Open Font License, Version 1.1 (OFL 1.1) of the two options above.
+  (원문: 數位發展部가 제시한 두 라이선스 「政府資料開放授權條款 第1版(OGDL 1.0)」와
+   「SIL Open Font License 1.1」 중 OFL 1.1을 적용합니다.)
+
+Modification notice (OFL 1.1, condition 2 — Modified Versions):
+  - Subsetted to the characters displayed in the 89 classical poems
+    (제목·원문 간체/번체 · 작가 한자 · 인장 '詩' · 문장부호) of 중국어 단어장 v1.5.4.
+  - Converted to WOFF2 and embedded (base64 data URL) as CSS family 'PoemKai'
+    by projects/chinesewords/tools/build_tw_kai_font.py (fontTools pyftsubset).
+  - Original glyph outlines and copyright/license name records are unchanged;
+    only the character subset and the WOFF2 packaging differ from the original.
+
+--------------------------------------------------------------------
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
