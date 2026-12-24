@@ -4,7 +4,7 @@
    · /chinese/ 는 자체 서비스 워커(/chinese/sw.js, 캐시 chinesewords-*)가, /idiom/ 은
      /idiom/sw.js(캐시 idiom-*)가 따로 관리한다. 이 워커는 두 경로의 요청을 건드리지 않고,
      정리할 때도 singo-* 캐시만 지운다. */
-var VERSION = 'singo-v3.61';
+var VERSION = 'singo-v3.62';
 var PRECACHE = [
   '/',
   '/info/',

@@ -1,4 +1,4 @@
-/* singo.kr 전체 메뉴 서랍 (v3.61 · 2026-12-24)
+/* singo.kr 전체 메뉴 서랍 (v3.62 · 2026-12-24)
    - #siteMenuBtn(☰ 전체) → #siteDrawer 열기 / ✕ · 배경 · ESC · 뒤로가기로 닫기
    - 뒤로가기는 history 항목을 하나 쌓아 페이지를 벗어나지 않고 서랍만 닫는다.
    - 학습도구 그룹 접기 상태는 localStorage('singo.drawer.learn')에 기억한다. */
