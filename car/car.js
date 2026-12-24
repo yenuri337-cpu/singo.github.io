@@ -788,10 +788,10 @@
     S.modalKind = kind || '';
     $('cwModalTitle').textContent = title;
     $('cwModalBody').innerHTML = html;
-    $('cwModalBody').scrollTop = 0;
     clearTimeout(modalTimer);
     $('cwBackdrop').hidden = false;
     $('cwModal').hidden = false;
+    $('cwModalBody').scrollTop = 0;   /* hidden 해제 뒤에 초기화해야 실제로 맨 위로 돌아간다 */
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         $('cwBackdrop').classList.add('open');
