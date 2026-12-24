@@ -1,0 +1,29 @@
+{
+ "name": "고사성어 — 사자성어 도감",
+ "short_name": "고사성어",
+ "description": "고사성어(사자성어) 2501선 — 훈음·겉뜻·속뜻·유래·출전·예문·속담·중국어 병음·퀴즈·따라쓰기",
+ "lang": "ko",
+ "start_url": "/idiom/",
+ "scope": "/idiom/",
+ "display": "standalone",
+ "background_color": "#F7FAFA",
+ "theme_color": "#1B4D3E",
+ "icons": [
+  {
+   "src": "/idiom/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/idiom/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/idiom/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

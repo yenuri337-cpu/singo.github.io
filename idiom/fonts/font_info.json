@@ -1,0 +1,12 @@
+{
+ "family": "IdiomKai",
+ "source": "TW-Kai 全字庫正楷體 (TW-Kai-98_1.ttf, Version 11508.01)",
+ "sourceOrg": "數位發展部 (Taiwan) CNS11643 中文標準交換碼全字庫",
+ "sourceUrl": "https://www.cns11643.gov.tw/opendata/Fonts_Kai.zip",
+ "license": "SIL Open Font License 1.1",
+ "subsetChars": 2560,
+ "missingInSource": 0,
+ "missingInSubset": 0,
+ "woff2Bytes": 1300984,
+ "woff2Sha256": "2b6525619e29a06f307c721422820c667dd257199bc89aeab80736be1de13c00"
+}

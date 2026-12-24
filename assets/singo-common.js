@@ -1128,7 +1128,8 @@
     var wizHead = wizardBox ? wizardBox.querySelector('.wizard-head') : null;
     var narrow = mqNarrow ? mqNarrow.matches : false;
     if (narrow) {
-      if (utilRight.parentNode !== hi) hi.appendChild(utilRight);
+      /* v3.61 서랍 헤더: util-right 는 머리로 올리지 않고 유틸 바에 그대로 둔다(상단 1줄 유지) */
+      if (utilRight.parentNode !== utilbar) utilbar.appendChild(utilRight);
       if (sosBtn && sosPanel && wizHead && wizardBox) {
         var wizHelp = wizHead.querySelector('.wizard-help');
         if (sosBtn.parentNode !== wizHead) wizHead.insertBefore(sosBtn, wizHelp || null);

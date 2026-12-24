@@ -1,9 +1,10 @@
 /* singo.kr 서비스 워커 — 오프라인에서도 기본 화면이 열리게 하는 가벼운 캐시
    · 화면(HTML)은 네트워크 우선 → 새 내용을 바로 받고, 끊기면 저장본을 보여줍니다.
    · CSS·JS·이미지는 저장본 우선 → 두 번째 방문부터 빠릅니다.
-   · /chinese/ 는 자체 서비스 워커(/chinese/sw.js, 캐시 chinesewords-*)가 따로 관리한다.
-     이 워커는 /chinese/ 요청을 건드리지 않고, 정리할 때도 singo-* 캐시만 지운다. */
-var VERSION = 'singo-v3.60';
+   · /chinese/ 는 자체 서비스 워커(/chinese/sw.js, 캐시 chinesewords-*)가, /idiom/ 은
+     /idiom/sw.js(캐시 idiom-*)가 따로 관리한다. 이 워커는 두 경로의 요청을 건드리지 않고,
+     정리할 때도 singo-* 캐시만 지운다. */
+var VERSION = 'singo-v3.61';
 var PRECACHE = [
   '/',
   '/info/',
@@ -51,7 +52,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        // 같은 출처의 다른 서비스 워커(/chinese/ 의 chinesewords-* 캐시)는 지우지 않는다
+        // 같은 출처의 다른 서비스 워커(/chinese/ 의 chinesewords-*, /idiom/ 의 idiom-* 캐시)는 지우지 않는다
         if (k !== VERSION && k.indexOf('singo-') === 0) return caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
@@ -64,6 +65,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // 폰트·아이콘 CDN은 그대로 둔다
   if (url.pathname.indexOf('/chinese/') === 0) return; // /chinese/ 는 전용 서비스 워커가 관리한다
+  if (url.pathname.indexOf('/idiom/') === 0) return;   // /idiom/ 도 전용 서비스 워커(idiom-*)가 관리한다
 
   // 화면 이동: 네트워크 우선, 실패하면 캐시 → 오프라인 안내
   if (req.mode === 'navigate') {

@@ -36,6 +36,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D3E'/%3E%3Cpath d='M15 46c7-2 11-10 17-20 3-5 7-8 11-8 4 0 6 3 6 7 0 8-7 14-16 17-6 2-11 2-16 4' fill='none' stroke='%2327AE72' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='45' cy='25' r='3' fill='%23E0A21A'/%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/assets/singo-common.css">
+<link rel="stylesheet" href="/assets/singo-drawer.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=optional" rel="stylesheet">
@@ -563,17 +564,40 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
       <span class="lf-mini">singo<b>.kr</b></span>
       <small>손글씨 · 필적학</small>
     </a>
-    <nav class="site-nav" aria-label="주 메뉴">
-      <a class="nav-btn" href="/"><i class="ti ti-alert-circle" aria-hidden="true"></i>신고/민원</a>
-      <a class="nav-btn" href="/info/"><i class="ti ti-search" aria-hidden="true"></i>정보검색</a>
-      <a class="nav-btn" href="/life/" title="생활도구 18가지"><span class="emoji" aria-hidden="true">🧰</span>생활도구</a>
-      <a class="nav-btn active" href="/handwriting/" aria-current="page" title="손글씨 분석 · 손글씨 자가진단 · 필적학 자료 · 글꼴만들기"><span class="emoji" aria-hidden="true">✍️</span>손글씨</a>
-      <a class="nav-btn" href="/pen-ink/" title="만년필 · 잉크 도감"><span class="emoji" aria-hidden="true">🖋️</span>만년필</a>
-      <a class="nav-btn" href="/chinese/" title="중국어 단어장 · HSK 단어 · 문장 · 한시 · 퀴즈"><span class="emoji" aria-hidden="true">🀄</span>중국어</a>
-      <a class="nav-btn" href="/fortune/" title="운세보기 · 사주 · 타로 · 별자리"><span class="emoji" aria-hidden="true">🔮</span>운세</a>
+    <nav class="site-nav" aria-label="바로 가기">
+      <a class="nav-btn" href="/" title="상황별 신고·민원 기관 찾기"><i class="ti ti-alert-circle" aria-hidden="true"></i>신고/민원</a>
+      <a class="nav-btn" href="/info/" title="기관·생활 정보 검색"><i class="ti ti-search" aria-hidden="true"></i>정보검색</a>
+      <a class="nav-btn" href="/life/" title="생활도구 19가지"><span class="emoji" aria-hidden="true">🧰</span>생활도구</a>
     </nav>
+    <button type="button" class="menu-toggle" id="siteMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteDrawer"><span class="mt-ic" aria-hidden="true">☰</span><span class="mt-lb">전체</span></button>
   </div>
 </header>
+
+<div class="site-drawer-backdrop" id="siteDrawerBackdrop" hidden></div>
+<aside class="site-drawer" id="siteDrawer" role="dialog" aria-modal="true" aria-label="전체 메뉴" hidden>
+  <div class="sd-head">
+    <a class="sd-logo" href="/" aria-label="singo.kr 홈">singo<b>.kr</b></a>
+    <button type="button" class="sd-close" id="siteMenuClose" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <nav class="sd-nav" aria-label="전체 메뉴">
+    <ul class="sd-list">
+      <li><a class="sd-item" href="/"><span class="sd-ic" aria-hidden="true">📢</span><span class="sd-tx"><b>신고·민원</b><small>상황별 신고처·민원 기관</small></span></a></li>
+      <li><a class="sd-item" href="/info/"><span class="sd-ic" aria-hidden="true">🔎</span><span class="sd-tx"><b>정보검색</b><small>기관·생활 정보 검색</small></span></a></li>
+      <li><a class="sd-item" href="/life/"><span class="sd-ic" aria-hidden="true">🧰</span><span class="sd-tx"><b>생활도구</b><small>날짜·계산·변환 도구 19가지</small></span></a></li>
+      <li><a class="sd-item" href="/pen-ink/"><span class="sd-ic" aria-hidden="true">🖋️</span><span class="sd-tx"><b>만년필</b><small>만년필·잉크 도감</small></span></a></li>
+      <li><a class="sd-item active" href="/handwriting/" aria-current="page"><span class="sd-ic" aria-hidden="true">✍️</span><span class="sd-tx"><b>손글씨</b><small>손글씨 분석·글꼴만들기</small></span></a></li>
+      <li class="sd-group" id="sdGroupLearn" data-current="0">
+        <button type="button" class="sd-group-btn" id="sdGroupLearnBtn" aria-expanded="true" aria-controls="sdLearnList"><span class="sd-ic" aria-hidden="true">📚</span><span class="sd-tx"><b>학습도구</b></span><span class="sd-chev" aria-hidden="true">▾</span></button>
+        <ul class="sd-sub" id="sdLearnList">
+        <li><a class="sd-item" href="/chinese/"><span class="sd-ic" aria-hidden="true">🀄</span><span class="sd-tx"><b>중국어</b><small>HSK 단어·문장·한시·퀴즈</small></span></a></li>
+        <li><a class="sd-item" href="/idiom/"><span class="sd-ic" aria-hidden="true">📜</span><span class="sd-tx"><b>고사성어</b><small>사자성어 도감</small></span></a></li>
+        </ul>
+      </li>
+      <li><a class="sd-item" href="/fortune/"><span class="sd-ic" aria-hidden="true">🔮</span><span class="sd-tx"><b>운세</b><small>사주·타로·별자리</small></span></a></li>
+    </ul>
+  </nav>
+  <div class="sd-foot">singo.kr · 신고·민원부터 고사성어까지 한 곳에서</div>
+</aside>
 
 <div class="hero">
   <h1>손글씨</h1>
@@ -960,7 +984,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 
 <script>/* 좁은 화면(≤760px) 첫 페인트 전에 유틸 아이콘과 긴급 연결 버튼을 최종 자리로 옮긴다 (v3.38).
   singo-common.js(defer)보다 먼저 실행되어, 아이콘이 아래 줄에 있다가 머리로 올라오는 깜빡임을 없앤다. */
-(function(){try{var d=document.documentElement;if(!window.matchMedia||!matchMedia('(max-width:760px)').matches)return;var hi=document.querySelector('.site-head .hi'),ur=document.querySelector('.util-right');if(!hi||!ur)return;if(ur.parentNode!==hi)hi.appendChild(ur);var sos=document.querySelector('.sos-btn'),sp=document.querySelector('.sos-panel'),wb=document.getElementById('wizardBox'),wh=wb?wb.querySelector('.wizard-head'):null;if(sos&&sp&&wh){var help=wh.querySelector('.wizard-help');if(sos.parentNode!==wh)wh.insertBefore(sos,help||null);if(sp.parentNode!==wb)wh.insertAdjacentElement('afterend',sp);}d.classList.add('sg-hdr-util');}catch(e){}})();
+(function(){try{var d=document.documentElement;if(!window.matchMedia||!matchMedia('(max-width:760px)').matches)return;var hi=document.querySelector('.site-head .hi'),ur=document.querySelector('.util-right');if(!hi||!ur)return;/* v3.61 서랍 헤더: util-right 를 머리로 옮기지 않는다 */var sos=document.querySelector('.sos-btn'),sp=document.querySelector('.sos-panel'),wb=document.getElementById('wizardBox'),wh=wb?wb.querySelector('.wizard-head'):null;if(sos&&sp&&wh){var help=wh.querySelector('.wizard-help');if(sos.parentNode!==wh)wh.insertBefore(sos,help||null);if(sp.parentNode!==wb)wh.insertAdjacentElement('afterend',sp);}d.classList.add('sg-hdr-util');}catch(e){}})();
 </script>
 
 <script src="/assets/singo-common.js" defer></script>
@@ -3802,5 +3826,6 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 })();
 
 </script>
+<script src="/assets/singo-drawer.js" defer></script>
 </body>
 </html>
