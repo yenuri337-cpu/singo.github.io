@@ -1,0 +1,29 @@
+{
+ "name": "자동차 도감 — 역사·기술·제조사·명차",
+ "short_name": "자동차 도감",
+ "description": "8시대 역사·연표 89·기술 49·SAE 자율주행·제조사 50곳 로고 변천사·명차 60대 사진과 제원·용어 39개",
+ "lang": "ko",
+ "start_url": "/car/",
+ "scope": "/car/",
+ "display": "standalone",
+ "background_color": "#F4F7F6",
+ "theme_color": "#1B4D3E",
+ "icons": [
+  {
+   "src": "/car/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/car/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/car/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
