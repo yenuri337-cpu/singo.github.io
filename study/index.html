@@ -665,12 +665,7 @@ html[data-theme] .sheet .s9{--tc:#a21caf;--tb:#fbe9fc}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="공부메이트">
-<style>/* singo.kr 배포용(/study/) — singo.kr 복귀 링크. 480px 이하에서는 폭을 차지하지 않게 ← 아이콘만 보인다. */
-.site-back{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:34px;padding:0 9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-size:12.5px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;flex:none}
-.site-back:hover{color:var(--accent);border-color:var(--accent)}
-.site-back .sb-ar{font-size:16px;line-height:1}
-@media(max-width:480px){.site-back{width:34px;padding:0}.site-back .sb-lb{display:none}}
-@media(max-width:360px){.site-back{width:30px;height:30px;border-radius:9px}}
+<style>/* singo.kr 배포용(/study/) — 헤더 버튼·복귀 링크 공통 규격은 APP_HDR_CSS(v3.72) 를 따른다. */
 .sb-back{display:inline-block;margin-top:6px;color:var(--muted);font-weight:700;text-decoration:none}
 .sb-back:hover{color:var(--accent)}
 .site-back-full{display:flex;align-items:center;justify-content:center;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:13px;text-decoration:none}
@@ -712,23 +707,51 @@ html[data-theme] .sheet .s9{--tc:#a21caf;--tb:#fbe9fc}
 .site-drawer .sd-sub .sd-item{padding:6px;font-size:13px;gap:5px;border-radius:8px}
 .site-drawer .sd-sub .sd-item .sd-ic{width:16px;font-size:13px}
 html.sd-lock,html.sd-lock body{overflow:hidden !important}
+</style><style>/* v3.72 앱형 3페이지(/study/ · /chinese/ · /arduino/) 상단 헤더 아이콘 통일 — 같은 32×32 박스·선형 SVG(18)·중립 슬레이트 색·5px 간격.
+   이모지 없이 모두 같은 선형 SVG(<svg class="hdr-svg">)와 .app-hdr-btn 박스를 쓴다. 크기·모서리·색·간격은 이 3페이지에서 같다. */
+:root{--hdr-btn-bg:#ffffff;--hdr-btn-bd:#d5dce8;--hdr-btn-bd-h:#94a3b8;--hdr-btn-fg:#475569}
+html[data-theme="dark"]{--hdr-btn-bg:var(--card, var(--surface, #1e293b));--hdr-btn-bd:var(--line, #334155);--hdr-btn-bd-h:#64748b;--hdr-btn-fg:#cbd5e1}
+#app .app-hdr-btn{box-sizing:border-box;width:32px;height:32px;min-width:32px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:9px;border:1px solid var(--hdr-btn-bd);background:var(--hdr-btn-bg);color:var(--hdr-btn-fg);font-size:0;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;vertical-align:middle;box-shadow:none;-webkit-tap-highlight-color:transparent}
+#app .app-hdr-btn:hover,#app .app-hdr-btn:active{background:var(--hdr-btn-bg);border-color:var(--hdr-btn-bd-h);color:var(--hdr-btn-fg)}
+#app .app-hdr-btn:focus-visible{outline:2px solid var(--hdr-btn-bd-h);outline-offset:1px}
+#app .app-hdr-btn[hidden]{display:none !important}
+#app .app-hdr-btn .hdr-svg{display:block;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#app .app-hdr-btn .mt-ic,#app .app-hdr-btn .sb-ar{display:inline-flex;align-items:center;justify-content:center;font-size:0;line-height:1}
+/* /arduino/ 상세 즐겨찾기 — 켜진 ★ 하나만 포인트 컬러 */
+#app #favBtn.on{color:#eab308;background:var(--hdr-btn-bg);border-color:var(--hdr-btn-bd)}
+#app #favBtn.on .hdr-svg{fill:currentColor}
+/* /chinese/ 설정 탭이 열려 있을 때 설정 버튼 강조 */
+#app .app-hdr-btn.on{background:var(--primary, var(--accent, #475569));border-color:var(--primary, var(--accent, #475569));color:var(--primary-ink, var(--accent-ink, #ffffff))}
+/* singo.kr 복귀 링크(←): 좁은 화면은 아이콘만, 481px 이상은 'singo.kr' 글자도 함께 */
+@media(max-width:480px){#app .app-hdr-btn .sb-lb{display:none}}
+@media(min-width:481px){#app a.site-back.app-hdr-btn{width:auto;min-width:0;padding:0 9px;gap:3px;font-size:12.5px}}
+/* 프로필 칩 — 아이콘 버튼과 같은 높이(32px, 320px 30px)로 한 줄 정렬 */
+#app #topbar .chip-current,#app .topbar .profile-chip{box-sizing:border-box;height:32px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;border:1px solid var(--hdr-btn-bd);background:var(--hdr-btn-bg);color:var(--text);line-height:1;font-weight:700;white-space:nowrap;flex:none}
+/* 우측 버튼 묶음 간격 5px (320px 4px) */
+#app #topbar .row,#app #topbar .top-actions,#app .topbar .top-actions{gap:5px}
+@media(max-width:345px){
+  #app .app-hdr-btn{width:30px;height:30px;min-width:30px}
+  #app #topbar .chip-current,#app .topbar .profile-chip{height:30px}
+  #app #topbar .row,#app #topbar .top-actions,#app .topbar .top-actions{gap:4px !important}
+}
 </style><style>
-.menu-toggle{width:34px;height:34px;border-radius:10px}
-@media(max-width:480px){.menu-toggle{width:34px;height:34px}}
-@media(max-width:360px){.menu-toggle{width:30px;height:30px;border-radius:9px}}
 .sb-menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.2;cursor:pointer}
 .sb-menu-btn:hover{color:var(--accent);border-color:var(--accent)}
 /* 320px처럼 아주 좁은 화면에서도 ☰ 를 넣고 브랜드 이름·프로필 칩이 한 줄에 들어가게 */
 @media(max-width:345px){
   #topbar{gap:4px}
-  .brand{gap:6px}
-  .brand-logo{width:28px;height:28px;font-size:15px}
-  .brand-name{font-size:15px;white-space:nowrap}
-  #topbar .row{gap:4px !important}
-  .chip-current{max-width:62px;padding:4px 7px;font-size:11.5px}
+  #topbar .brand{gap:6px}
+  #topbar .brand-logo{width:26px;height:26px;font-size:14px}
+  #topbar .brand-name{font-size:14.5px;white-space:nowrap}
+  #topbar .chip-current{max-width:62px;padding-left:7px;padding-right:7px;font-size:11.5px}
 }
 </style>
-<script>/* v3.69 서랍 뒤로가기 가드 — 앱 자체 popstate(공부계획 탭 전환)보다 먼저 등록해 서랍 닫기만 처리한다 */
+<script>/* v3.72 앱형 3페이지 상단 헤더 아이콘 통일 — 다시 그려도 같은 선형 SVG */
+window.__singoHdrSvg = function (name) {
+  var P = {"moon": "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4\"/>", "star": "<path d=\"M12 2.8l2.95 5.98 6.6 0.96-4.78 4.66 1.13 6.57L12 17.87l-5.9 3.1 1.13-6.57L2.45 9.74l6.6-0.96z\"/>"};
+  return '<svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (P[name] || '') + '</svg>';
+};
+</script><script>/* v3.69 서랍 뒤로가기 가드 — 앱 자체 popstate(공부계획 탭 전환)보다 먼저 등록해 서랍 닫기만 처리한다 */
 window.__sgDrawerPop = null;
 window.addEventListener('popstate', function (e) {
   if (typeof window.__sgDrawerPop === 'function' && window.__sgDrawerPop(e) === true) {
@@ -749,11 +772,11 @@ window.addEventListener('popstate', function (e) {
   <div id="main">
     <header id="topbar">
       <div class="brand"><span class="brand-logo">📚</span><span class="brand-name">공부메이트</span></div>
-      <div class="row nowrap" style="gap:6px">
+      <div class="row nowrap" style="gap:5px">
         <button class="chip-current" id="topProfile" onclick="setTab('today')"></button>
-        <button class="icon-btn" id="themeQuick" onclick="toggleThemeQuick()" title="다크모드 전환" aria-label="테마 전환"></button>
-        <a class="site-back" href="/" title="singo.kr로 돌아가기" aria-label="singo.kr로 돌아가기"><span class="sb-ar" aria-hidden="true">←</span><span class="sb-lb">singo.kr</span></a>
-        <button type="button" class="menu-toggle" id="siteMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteDrawer"><span class="mt-ic" aria-hidden="true">☰</span></button>
+        <button class="icon-btn app-hdr-btn" id="themeQuick" onclick="toggleThemeQuick()" title="다크모드 전환" aria-label="테마 전환"></button>
+        <a class="site-back app-hdr-btn" href="/" title="singo.kr로 돌아가기" aria-label="singo.kr로 돌아가기"><span class="sb-ar" aria-hidden="true"><svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span><span class="sb-lb">singo.kr</span></a>
+        <button type="button" class="menu-toggle app-hdr-btn" id="siteMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteDrawer"><span class="mt-ic" aria-hidden="true"><svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button>
       </div>
     </header>
     <main id="views">
@@ -1050,7 +1073,7 @@ function applyTheme() {
   const r = resolvedTheme();
   document.documentElement.dataset.theme = r;
   applyAccent();
-  const th = document.getElementById('themeQuick'); if (th) th.innerHTML = icon(r === 'dark' ? 'sun' : 'moon');
+  const th = document.getElementById('themeQuick'); if (th) th.innerHTML = window.__singoHdrSvg(r === 'dark' ? 'sun' : 'moon');
   if (window.Android && window.Android.setThemeChrome) { try { window.Android.setThemeChrome(r === 'dark'); } catch (e) { } }
 }
 function toggleThemeQuick() {
@@ -1139,7 +1162,7 @@ function renderChrome() {
   const tp = document.getElementById('topProfile');
   if (tp) tp.innerHTML = '<span class="dot" style="background:' + colorOf(p).hex + '"></span>' + esc(p.name);
   const th = document.getElementById('themeQuick');
-  if (th) th.innerHTML = icon(resolvedTheme() === 'dark' ? 'sun' : 'moon');
+  if (th) th.innerHTML = window.__singoHdrSvg(resolvedTheme() === 'dark' ? 'sun' : 'moon');
   applyAccent();
 }
 function setTab(t, fromHistory) {
