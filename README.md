@@ -12,6 +12,23 @@
 - 중국어 단어장: <https://singo.kr/chinese/>
 - 고사성어: <https://singo.kr/idiom/>
 - 자동차 도감: <https://singo.kr/car/>
+- 공부계획: <https://singo.kr/study/>
+
+## 3.48 (2026-12-25) 📝 공부계획(`/study/`) — 공부메이트 v1.3 · 학습도구 서랍에 공부계획 추가 · 캐시 singo-v3.64 / study-v1.3
+
+`공부메이트 v1.3`(PWA 판, `downloads/공부메이트-PWA-v1.3.zip`)을 **`singo.kr/study/`**에 **`공부계획`**으로 배포하고, 전 페이지 서랍(`학습도구`)에 항목을 추가했습니다(사이트 커밋 `a257b09`, GitHub Pages `built` 2026-12-25T04:22:52Z).
+
+- **`/study/` 공부계획(공부메이트 v1.3)** — 앱 기능은 그대로: 오늘(목록 | 주간 시간표 | 월간 달력 · 프로필 전환 · 오늘 할 일), 타이머(뽀모도로), 시험·교재(D-day·수행평가·교재·오답·암기장·성적), 통계, 설정(프로필·테마·시험 D-14 집중 모드·PIN·JSON 백업/동기화 코드·예시 데이터/초기화). A4 인쇄/PDF, 시간표 프리셋(학기중·방학·시험기간), 외부 라이브러리·외부 요청·GA4 **0**, 100% 오프라인. 데이터는 브라우저 `localStorage('studymate.v1')`에만 저장.
+  - **← singo.kr 복귀 링크**(`/chinese/` 패턴): 상단 바 `← singo.kr`(≤480px 아이콘 34px, ≤360px 30px, 480px 초과 라벨 포함), 설정 맨 아래 `← singo.kr로 돌아가기`, PC 가로(≥900px) 사이드바 하단 `← singo.kr`.
+  - **독립 PWA**: `study/manifest.json`(start_url·scope·id `/study/`, short_name `공부계획`, 아이콘 `/study/icon-*.png` 3종 + apple-touch-icon), `study/sw.js` **`study-v1.3`**(`study-*` 캐시만 정리, `/study/` 범위만 처리 — HTML 네트워크 우선·나머지 저장본 우선).
+  - 머리 메타: 제목 `공부계획 — 중·고등 공부관리 (할 일·시간표·뽀모도로·시험·성적) | singo.kr`, 설명·canonical(`https://singo.kr/study/`)·OG/Twitter·JSON-LD `WebApplication`.
+  - **개인정보 점검**: `study/index.html`·`manifest.json`·`sw.js`에서 이메일·휴대폰·주민번호·API 키·계정 식별값 0. 기본 프로필은 `중등 1`·`중등 2`·`고등 1`(일반 이름), 예시 데이터도 일반 내용(학교 수업·수학 학원 등)만.
+- **서랍 메뉴(v3.64)** — `_build/menu_drawer.py` 학습도구 그룹에 **`공부계획`(`/study/`, 📝)** 추가: `신고·민원 → 정보검색 → 생활도구 → 만년필 → 손글씨 → 자동차 → 학습도구(중국어 · 고사성어 · 공부계획) → 운세`(11항목). 템플릿 5곳·`build_policy.py` HEADER를 `patch_drawer_v362_2026_12_24.py`로 다시 만들고 10페이지 재빌드(`build.py`·`build_life`·`build_saju`·`build_handwriting`·`build_penink`·`build_policy`·`build_idiom`·`build_car --singo`). 168px 슬림 폭·`space-evenly` 상단 바·설명 0·푸터 0 유지, 360×640에서 `운세` bottom **419.2px** — 11줄 모두 스크롤 없이 한 화면.
+- **서비스 워커·버전** — 루트 `sw.js` `VERSION = 'singo-v3.64'`, `/study/` 요청 우회(정리는 `singo-*`만). `data.json` `site.version` 3.63 → **3.64**·`updated` 2026-12-25, `sitemap.xml`에 `/study/`(2026-12-25) 추가. `/assets/singo-drawer.js` 주석만 v3.64. 기존 `/chinese/`(`chinesewords-v1.5.4`)·`/idiom/`(`idiom-v1.0.0`)·`/car/`(`car-v1.0.0`) 워커·캐시는 그대로 — 라이브에서 5종 캐시(`singo-v3.64`·`study-v1.3`·`chinesewords-v1.5.4`·`idiom-v1.0.0`·`car-v1.0.0`) 분리 공존 확인.
+- **빌드** — `_build/build_study.py`(zip SHA-256 `db81e933…62b0`, 치환 9곳 정확히 1회 매치) → `study/index.html` **343,733 B** · `study/sw.js` 2,225 B · `study/manifest.json` 1,014 B · `study/icon-192.png`·`icon-512.png`·`icon-maskable-512.png`·`apple-touch-icon.png`. 변경 파일 21개(수정 14 + 신규 `study/` 7).
+- **검증** — 로컬 **80/80 PASS**(`_build/tests/v364_local_check_2026_12_25.py`): 12페이지 360px 로드·JS 오류 0, 10페이지 서랍 11항목·폭 168px·잘림 0, 360×640 한 화면, 320~1440px 19폭 × 10페이지 상단 바 1줄·겹침 0, `/study/` 320/360/390/768/1280px 넘침 0·상단 바 겹침 0·복귀 링크, 탭 5개·주간 시간표·월간 달력·프로필 전환·외부 요청 0, `← singo.kr`·서랍 링크 이동, 캐시 공존·오프라인 새로고침·온라인 새로고침 2회. 라이브 **60/60 PASS**(`_build/tests/v364_live_check_2026_12_25.py`): 27개 URL 200, 12페이지 × 320/360/768/1280px 회귀 0, `/study/` 기능·외부 요청 0, SW 5종 공존·오프라인 열림.
+- **스크린샷(`/workspace/downloads/singo-study-live/`)** — `01_메인_서랍_공부계획_360.png` · `02_공부계획_첫화면_360.png` · `03_공부계획_주간시간표_360.png` · `04_공부계획_PC_1280.png` + `01b_메인_상단바_360.png` · `01c_메인_서랍_1280.png` · `05_공부계획_월간달력_360.png` · `06_공부계획_설정_복귀링크_360.png` · `07_공부계획_주간시간표_1280.png` · `01_메인_서랍_공부계획_360x640.png` · `v364_live_result.json` (로컬 컷·결과는 `downloads/singo-study-local/`).
+- **남은 주의** — 재방문자는 루트 캐시가 `singo-v3.64`로 활성화된 다음 방문부터 새 서랍을 봅니다(HTML 네트워크 우선). `/study/` 기록은 **그 기기·그 브라우저의 localStorage에만** 저장되고 서버 동기화가 없으므로, 다른 기기와 나누려면 앱 설정의 JSON 백업/동기화 코드를 씁니다. `/study/`에는 GA4를 넣지 않았고, `/terms/`·`/privacy/` 저장 항목 표에 `공부계획`을 추가할지는 사용자 확인이 남습니다. 실기기 PWA 설치·홈 화면 추가·Android 인쇄/PDF는 실기기 확인 몫입니다.
 
 ## 3.47 (2026-12-24) 🚗 자동차 도감(`/car/`) v1.0 — 역사·기술·제조사·명차·용어·출처 · 상단 바로가기 균등 배치·서랍 168px 슬림화 (데이터·캐시 v3.63)
 
