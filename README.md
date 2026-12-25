@@ -13,6 +13,26 @@
 - 고사성어: <https://singo.kr/idiom/>
 - 자동차 도감: <https://singo.kr/car/>
 - 공부계획: <https://singo.kr/study/>
+- 아두이노 개발 도구: <https://singo.kr/arduino/>
+
+## 3.50 (2026-12-25) 🔌 아두이노 개발 도구(`/arduino/`) v1.0 — 학습도구 서랍에 아두이노 추가 · 약관 `19종` 정정 · 개인정보 저장 표·sitemap (데이터·캐시 v3.66)
+
+`아두이노 개발 도구 v1.0` 오프라인 단독 HTML(`downloads/아두이노-개발도구-v1.0.html`, 406,624 B, SHA-256 `c89e63ca…9b9edb`)을 **`singo.kr/arduino/`**에 배포하고, 전 페이지 서랍(`학습도구`)에 **`아두이노`**를 추가했습니다(사이트 커밋 `1e8937c`, GitHub Pages `built` 2026-12-25T08:04:28Z).
+
+- **`/arduino/` 아두이노 개발 도구 v1.0** — 앱 기능·화면·데이터는 원본 그대로(30종: 핀맵·파손 방지 15규칙·배선도·스펙 비교·문법·I2C 맵·SPI·코드조각·드라이버 / 전원·LED 저항·레벨 변환·배터리·2점 보정·I2C 풀업·모터·비동기/AVR·ESP32 타이머·버튼·FSM·비트·CRC·CLI·시리얼·BLE·JSON·FreeRTOS·파티션·딥슬립·저항 색따). `const BUILD = '1.0.0'`, 하단 탭 3개(홈·도구·참고), 도구 탭 21장·참고 탭 9장.
+  - **← singo.kr 복귀 링크**(`/study/`·`/chinese/` 앱형 패턴): 상단 바 오른쪽 `← singo.kr`(≤480px 아이콘 34px, ≤360px 30px, 480px 초과 라벨 포함), 설정 시트 맨 아래 `← singo.kr로 돌아가기`. 앱 자체가 52px 상단 바+하단 3탭 고정 셸이라 singo 서랍 헤더는 넣지 않고 `/study/`·`/chinese/`처럼 앱 헤더를 유지했습니다(사이트 다른 10페이지는 서랍 헤더 그대로).
+  - **독립 PWA**: `arduino/manifest.webmanifest`(start_url·scope·id `/arduino/`, short_name `아두이노 도구`, 아이콘 `/arduino/icon-*.png` 3종), `arduino/sw.js` **`arduino-v1.0.0`**(`arduino-*` 캐시만 정리, `/arduino/` 범위만 처리 — HTML 네트워크 우선·오프라인 폴백), `apple-touch-icon.png`(180). 아이콘 4종은 APK 런처 아이콘과 같은 청록 MCU 칩 도안을 `build_arduino.py`가 PIL로 생성.
+  - 머리 메타: 제목 `아두이노 개발 도구 — 핀맵·회로 계산·코드 30종 | singo.kr`, 설명·canonical(`https://singo.kr/arduino/`)·OG/Twitter·JSON-LD `WebApplication`·manifest/apple 링크·`/arduino/sw.js` 등록.
+  - **개인정보 점검**: `arduino/index.html`·`manifest.webmanifest`·`sw.js`에서 이메일·휴대폰·주민번호·API 키·계정 식별값 0. **GA4 없음, 외부 스크립트·스타일·요청 0**(`fetch`·`XMLHttpRequest`·`sendBeacon` 0). `localStorage` 키는 **`arduino_tool.v1.settings`·`arduino_tool.v1.favorites`·`arduino_tool.v1.recent`·`arduino_tool.v1.calcHistory`** 4종이며 서버 전송이 없습니다.
+  - 빌드: `_build/build_arduino.py`(원본 SHA-256 확인, 치환 6곳 정확히 1회 매치) → `arduino/index.html` **410,490 B** · `sw.js` 2,259 B · `manifest.webmanifest` 1,110 B · `icon-192.png`·`icon-512.png`·`icon-maskable-512.png`·`apple-touch-icon.png`.
+- **서랍 메뉴(v3.66)** — `_build/menu_drawer.py` 학습도구 그룹에 **`아두이노`(`/arduino/`, 🔌)** 추가: `신고·민원 → 정보검색 → 생활도구 → 만년필 → 손글씨 → 자동차 → 학습도구(중국어 · 고사성어 · 공부계획 · 아두이노) → 운세`(12항목). 템플릿 5곳 + `build_policy.py` HEADER 갱신 후 10페이지 재빌드. 168px 슬림 폭·상단 바로가기 4개·`space-evenly` 유지, **360×640에서 `운세` bottom 447.8px** — 12줄 모두 스크롤 없이 한 화면.
+- **`/terms/`** — 제2조 생활도구 **`18가지` → `19종`으로 정정**, 제1조 목적·적용 페이지 목록(`/arduino/` 포함 13개)·제2조 서비스 항목(아두이노 개발 도구)·제4조 참고용 고지 추가. 시행일 `2026년 12월 25일` 유지.
+- **`/privacy/`** — 제2조 기기 내 저장 표에 **`아두이노 개발 도구 설정·기록` 행 추가**(키 `arduino_tool.v1.settings`·`arduino_tool.v1.favorites`·`arduino_tool.v1.recent`·`arduino_tool.v1.calcHistory`, **기기 안에만 저장·서버 전송 없음·GA4 없음**; 데이터 행 15 → **16**), 제1조·제3조의 **GA4 미사용 페이지** 목록에 추가, 삭제 방법(`아두이노 개발 도구 설정의 초기화`) 추가. 시행일 `2026년 12월 25일` 유지.
+- **`sitemap.xml`** — **`/arduino/`(lastmod 2026-12-25)** 추가, 13 URL 중복·누락 0.
+- **버전·캐시** — 루트 `sw.js` `VERSION = 'singo-v3.66'`(`/chinese/`·`/idiom/`·`/car/`·`/study/`·`/arduino/` 우회 유지, 정리는 `singo-*`만), `data.json` `site.version` 3.65 → **3.66**(updated 2026-12-25), `build.py` 재빌드로 `index.html`·`info/index.html` inlineData 버전 갱신. 전용 워커 5종(`idiom-v1.0.0`·`chinesewords-v1.5.4`·`car-v1.0.0`·`study-v1.3`·`arduino-v1.0.0`) 유지.
+- **검증** — 로컬 **88/88 PASS**(`_build/tests/v366_local_check_2026_12_25.py`), 라이브 **68/68 PASS**(`_build/tests/v366_live_check_2026_12_25.py`): 13페이지+자산 200, 10페이지 서랍 12항목·폭 168px·잘림 0, 360×640 한 화면, 320~1440px 19폭 × 10페이지 상단 바 1줄·겹침 0, `/arduino/` 30개 기능 전부 진입·JS 오류 0·외부 요청 0, 홈·도구 320~1280px 넘침 0·상단 바 겹침 0, localStorage 4키 기록→설정 `초기화` 삭제, `← singo.kr` 복귀·서랍→`/arduino/` 이동, 캐시 6종 공존(`singo-v3.66` + 전용 5종)·이전 `singo-v3.65`만 정리·`/arduino/`는 `/arduino/sw.js` 제어·오프라인 새로고침·온라인 새로고침 2회 정상, `/terms/`·`/privacy/` 360·1280px 넘침·잘림 0, 라이브 `/arduino/` 로컬 빌드와 바이트 동일.
+- **스크린샷(`/workspace/downloads/singo-arduino-live/`)** — `01_메인_서랍_아두이노_360.png` · `02_아두이노_첫화면_360.png` · `03_아두이노_도구_360.png` · `04_아두이노_PC_1280.png` + `05_privacy_arduino_row_360.png` · `06_terms_services_360.png` · `v366_live_result.json` (로컬 컷·결과는 `downloads/singo-arduino-local/`).
+- **남은 주의** — 재방문자는 루트 캐시가 `singo-v3.66`로 활성화된 다음 방문부터 새 서랍(아두이노)을 봅니다(HTML 네트워크 우선). `/arduino/`의 설정·기록은 그 기기·그 브라우저의 `localStorage`에만 저장됩니다. 실기기 PWA 홈 화면 추가는 사용자 확인이 남아 있습니다. 루트 `manifest.json` 설명의 `생활도구 18가지`는 이번 범위 밖이라 그대로 두었습니다.
 
 ## 3.49 (2026-12-25) 📝 약관·개인정보 저장 항목 표 보강 — 공부계획·중국어·고사성어·자동차 도감 · `sitemap.xml`에 `/idiom/` 추가 (데이터·캐시 v3.65)
 
