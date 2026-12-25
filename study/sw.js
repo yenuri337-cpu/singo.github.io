@@ -1,7 +1,7 @@
 /* singo.kr /study/ 서비스 워커 — 공부계획(공부메이트 v1.3) 오프라인 캐시 (study-* 전용)
    · 루트 서비스 워커(singo-*)와 캐시 공간을 나눈다: activate 정리는 study-* 만 지운다.
    · 화면(HTML)은 네트워크 우선, 그 밖의 파일(아이콘·매니페스트)은 저장본 우선 + 뒤에서 갱신. */
-var VERSION = 'study-v1.3';
+var VERSION = 'study-v1.3.1';
 var PRECACHE = [
   "/study/",
   "/study/index.html",

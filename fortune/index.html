@@ -64,7 +64,7 @@
   --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
   --shadow-md: 0 4px 16px rgba(0,0,0,.08);
 }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 body {
   font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
   background: var(--surface-alt); color: var(--text-main); line-height: 1.6;
@@ -98,34 +98,33 @@ header {
 /* ── 히어로 (배경은 /assets/singo-common.css 한 곳에서만 정한다 — 메인과 같은 색) ── */
 .hero h1 em { font-style: normal; color: #F3DDB0; }
 
-/* ── 탭 ── */
-/* ── 두 번째 메뉴 줄(탭 바) — 전 페이지 공통 규격 (v3.37): 높이 38px · 글자 13px(모바일 12px) · 아이콘 15px(모바일 13px) ── */
-.tabs-wrap {
-  position: sticky; top: 54px; z-index: 90; background: var(--surface);
-  border-bottom: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,.04);
+/* ── 하단 고정 컬러 탭바 (v3.69) — /car/·/pen-ink/·/handwriting/ 과 같은 2줄 구조: 위 컬러 아이콘 · 아래 짧은 라벨 ── */
+.bnav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+  background: var(--surface); border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+  padding: 3px 4px calc(3px + env(safe-area-inset-bottom, 0px));
 }
-.tabs {
-  max-width: 1100px; margin: 0 auto; padding: 0 10px;
-  display: flex; align-items: stretch; gap: 2px; overflow-x: auto; scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+.bnav-in { max-width: 1100px; margin: 0 auto; display: flex; align-items: stretch; gap: 2px; }
+.bn-tab {
+  flex: 1 1 0; min-width: 0; position: relative;
+  height: 52px; padding: 0 2px; border: none; background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--text-muted); font-size: 11.5px; font-weight: 600; line-height: 1.1;
+  letter-spacing: -.3px; border-radius: 10px;
 }
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
-  flex: 0 0 auto; height: 38px; min-height: 38px; box-sizing: border-box;
-  background: none; border: none; cursor: pointer;
-  padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted);
-  border-bottom: 3px solid transparent; white-space: nowrap; line-height: 1;
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-}
-.tab i { font-size: 15px; line-height: 1; }
-.tab .t-short { display: none; }
-.tab.on { color: var(--green-ink); border-bottom-color: var(--accent); font-weight: 700; }
-.tab:hover { color: var(--green-ink); }
+.bn-tab .bn-ic { position: relative; z-index: 1; font-style: normal; font-size: 18px; line-height: 1; }
+.bn-tab .bn-lb { position: relative; z-index: 1; display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bn-tab:hover { color: var(--green-ink); }
+.bn-tab.on { color: var(--green-ink); font-weight: 800; }
+.bn-tab.on::after { content: ""; position: absolute; top: 4px; bottom: 4px; left: 50%; width: min(calc(100% - 6px), 58px); transform: translateX(-50%); border-radius: 12px; background: var(--green-pale); }
+.bn-tab.on::before { content: ""; position: absolute; z-index: 2; top: -4px; left: 50%; width: 32px; transform: translateX(-50%); height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+.bn-tab.on .bn-ic { transform: translateY(-1px); }
 
 /* ── 본문 ── */
-main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 60px; }
-#sajuResult, #tjResult, #ghResult, #gdResult { scroll-margin-top: 116px; }
-.card { scroll-margin-top: 116px; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 16px calc(84px + env(safe-area-inset-bottom, 0px)); }
+#sajuResult, #tjResult, #ghResult, #gdResult { scroll-margin-top: 64px; }
+.card { scroll-margin-top: 64px; }
 .panel { display: none; }
 .panel.on { display: block; }
 .lead { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.6; }
@@ -662,6 +661,8 @@ footer {
   background: var(--green-dark); color: rgba(255,255,255,.6);
   padding: 24px 20px 28px; font-size: 12px; line-height: 1.8; text-align: center;
 }
+/* v3.69: 하단 고정 탭바에 푸터가 가리지 않게 푸터 아래 여백을 탭바 높이만큼 확보 */
+.site-foot { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 footer strong { color: rgba(255,255,255,.9); }
 footer a { color: rgba(255,255,255,.85); }
 .footer-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 11.5px; }
@@ -683,8 +684,7 @@ footer a { color: rgba(255,255,255,.85); }
   .header-inner { padding: 0 14px; height: 50px; }
   .logo { font-size: 16px; }
   .logo small { display: none; }
-  .tabs-wrap { top: 50px; }
-  main { padding: 6px 12px 56px; }
+  main { padding: 6px 12px calc(80px + env(safe-area-inset-bottom, 0px)); }
   .card { padding: 12px; border-radius: 12px; }
   .card h2 { font-size: 15px; margin-bottom: 2px; }
   .card > .hint { font-size: 11.5px; line-height: 1.55; margin-bottom: 8px; }
@@ -694,18 +694,12 @@ footer a { color: rgba(255,255,255,.85); }
   .hanja { font-size: 23px; }
   .pillars { gap: 5px; }
   .pillar { padding: 8px 3px 10px; }
-  /* 두 번째 메뉴 줄 — 모바일 공통 규격: 높이 38px · 글자 12px · 아이콘 13px, 한 줄 유지 */
-  .tabs { padding: 0 10px; gap: 2px; justify-content: space-between; }
-  .tab { flex: 0 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; gap: 2px; letter-spacing: -.2px; }
-  .tab i { font-size: 12px; }
+  /* 하단 탭바 — 모바일: 높이 50px · 글자 11px · 아이콘 17px, 360px·320px에서도 한 줄 */
+  .bn-tab { height: 50px; font-size: 11px; gap: 1px; }
+  .bn-tab .bn-ic { font-size: 17px; }
   .zsign-grid { grid-template-columns: repeat(4, 1fr); }
   .person { padding: 10px; }
   .person h3 { margin-bottom: 6px; }
-}
-@media (max-width: 560px) {
-  /* 6개 탭이 좁은 화면에서도 넘치지 않게 짧은 이름으로 */
-  .tab .t-long { display: none; }
-  .tab .t-short { display: inline; }
 }
 @media (max-width: 430px) {
   .logo span { display: none; }
@@ -768,18 +762,21 @@ footer a { color: rgba(255,255,255,.85); }
 .imgpv-loading { font-size: 12.5px; color: var(--text-muted); padding: 18px 0; text-align: center; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-/* 320px처럼 가장 좁은 화면에서도 좌우 여백을 지키며 두 번째 메뉴 줄 한 줄 유지 */
+/* 320px처럼 가장 좁은 화면에서도 하단 탭 한 줄 유지 */
 @media (max-width: 345px) {
   /* v3.61: 320px에서도 연·월·일·시진 한 줄이 화면을 넘지 않게 최소 폭을 줄인다 */
   .birth-form .row-ymd { grid-template-columns: minmax(48px, .85fr) minmax(52px, .9fr) minmax(54px, .95fr) minmax(92px, 1.45fr); gap: 3px; }
   .birth-form .row-ymd.c3 { grid-template-columns: minmax(48px, 1fr) minmax(66px, 1.15fr) minmax(66px, 1.15fr); }
 
-  .tab { padding: 0 1px; font-size: 11px; gap: 1px; letter-spacing: -.3px; }
-  .tab i { font-size: 11px; }
+  .bnav { padding-left: 2px; padding-right: 2px; }
+  .bnav-in { gap: 1px; }
+  .bn-tab { padding: 0 1px; font-size: 10.5px; letter-spacing: -.4px; }
+  .bn-tab .bn-ic { font-size: 16px; }
 }
 @media print {
-  header, .tabs-wrap, .hero, footer, .btn, .actions { display: none !important; }
+  header, .bnav, .hero, footer, .btn, .actions { display: none !important; }
   body { background: #fff; }
+  main { padding-bottom: 0 !important; }
   .card { break-inside: avoid; box-shadow: none; }
 }
 </style>
@@ -857,17 +854,6 @@ footer a { color: rgba(255,255,255,.85); }
         <i class="ti ti-device-mobile" aria-hidden="true"></i><span class="ub-txt">홈 화면에 추가</span>
       </button>
     </div>
-  </div>
-</div>
-
-<div class="tabs-wrap">
-  <div class="tabs" role="tablist" aria-label="운세보기 메뉴">
-    <button class="tab on" role="tab" data-tab="saju" aria-selected="true" aria-label="사주풀이"><i class="ti ti-yin-yang" aria-hidden="true"></i><span class="t-long">사주풀이</span><span class="t-short">사주</span></button>
-    <button class="tab" role="tab" data-tab="tojeong" aria-selected="false" aria-label="토정비결"><i class="ti ti-book" aria-hidden="true"></i><span class="t-long">토정비결</span><span class="t-short">토정</span></button>
-    <button class="tab" role="tab" data-tab="gunghap" aria-selected="false" aria-label="궁합"><i class="ti ti-heart" aria-hidden="true"></i><span class="t-long">궁합</span><span class="t-short">궁합</span></button>
-    <button class="tab" role="tab" data-tab="gilday" aria-selected="false" aria-label="길일 찾기"><i class="ti ti-calendar-event" aria-hidden="true"></i><span class="t-long">길일</span><span class="t-short">길일</span></button>
-    <button class="tab" role="tab" data-tab="tarot" aria-selected="false" aria-label="타로카드"><i class="ti ti-cards" aria-hidden="true"></i><span class="t-long">타로</span><span class="t-short">타로</span></button>
-    <button class="tab" role="tab" data-tab="zodiac" aria-selected="false" aria-label="12별자리 오늘의 운세"><i class="ti ti-star" aria-hidden="true"></i><span class="t-long">별자리</span><span class="t-short">별자리</span></button>
   </div>
 </div>
 
@@ -1013,6 +999,17 @@ footer a { color: rgba(255,255,255,.85); }
     </nav>
   </div>
 </footer>
+
+<nav class="bnav" aria-label="운세 메뉴">
+  <div class="bnav-in" role="tablist">
+    <button type="button" class="bn-tab on" role="tab" data-tab="saju" aria-selected="true" aria-controls="panel-saju" aria-label="사주풀이"><i class="bn-ic" aria-hidden="true">☯️</i><span class="bn-lb">사주</span></button>
+    <button type="button" class="bn-tab" role="tab" data-tab="tojeong" aria-selected="false" aria-controls="panel-tojeong" aria-label="토정비결"><i class="bn-ic" aria-hidden="true">📖</i><span class="bn-lb">토정</span></button>
+    <button type="button" class="bn-tab" role="tab" data-tab="gunghap" aria-selected="false" aria-controls="panel-gunghap" aria-label="궁합"><i class="bn-ic" aria-hidden="true">💕</i><span class="bn-lb">궁합</span></button>
+    <button type="button" class="bn-tab" role="tab" data-tab="gilday" aria-selected="false" aria-controls="panel-gilday" aria-label="길일 찾기"><i class="bn-ic" aria-hidden="true">📅</i><span class="bn-lb">길일</span></button>
+    <button type="button" class="bn-tab" role="tab" data-tab="tarot" aria-selected="false" aria-controls="panel-tarot" aria-label="타로카드"><i class="bn-ic" aria-hidden="true">🃏</i><span class="bn-lb">타로</span></button>
+    <button type="button" class="bn-tab" role="tab" data-tab="zodiac" aria-selected="false" aria-controls="panel-zodiac" aria-label="12별자리 오늘의 운세"><i class="bn-ic" aria-hidden="true">⭐</i><span class="bn-lb">별자리</span></button>
+  </div>
+</nav>
 
 <script>/* 좁은 화면(≤760px) 첫 페인트 전에 유틸 아이콘과 긴급 연결 버튼을 최종 자리로 옮긴다 (v3.38).
   singo-common.js(defer)보다 먼저 실행되어, 아이콘이 아래 줄에 있다가 머리로 올라오는 깜빡임을 없앤다. */
@@ -5237,7 +5234,7 @@ var VSOP87_R = [
   /* ── 탭 ─────────────────────────────────────────────── */
   function showTab(name, push) {
     state.tab = name;
-    document.querySelectorAll('.tab').forEach(function (t) {
+    document.querySelectorAll('.bn-tab').forEach(function (t) {
       var on = t.getAttribute('data-tab') === name;
       t.classList.toggle('on', on);
       t.setAttribute('aria-selected', String(on));
@@ -5378,7 +5375,7 @@ var VSOP87_R = [
     $('signOut').innerHTML = '';
     $('signDate').textContent = '';
 
-    document.querySelectorAll('.tab').forEach(function (t) {
+    document.querySelectorAll('.bn-tab').forEach(function (t) {
       t.addEventListener('click', function () { showTab(t.getAttribute('data-tab'), true); });
     });
 

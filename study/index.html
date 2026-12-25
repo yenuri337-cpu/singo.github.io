@@ -676,7 +676,66 @@ html[data-theme] .sheet .s9{--tc:#a21caf;--tb:#fbe9fc}
 .site-back-full{display:flex;align-items:center;justify-content:center;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:13px;text-decoration:none}
 .site-back-full:hover{filter:brightness(.97)}
 </style>
-</head>
+<style>/* singo.kr 전체 메뉴 서랍 (앱형 페이지 인라인 · v3.69) — 168px 슬림 서랍 12항목.
+   외부 요청 없이 앱 셸·하단 탭바 위에 fixed(z 1090/1100)로 얹는다. 색은 각 앱의 CSS 변수를 따른다. */
+.menu-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:12px;border:1px solid var(--line, #D8E6DF);background:var(--surface, var(--card, #FFFFFF));color:var(--muted, #4A4A4A);font:inherit;font-size:17px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
+.menu-toggle .mt-ic{font-size:17px;line-height:1}
+.menu-toggle:hover,.menu-toggle:focus-visible{color:var(--primary, var(--accent, #1B4D3E));border-color:var(--primary, var(--accent, #27AE72))}
+.site-drawer-backdrop{position:fixed;inset:0;z-index:1090;background:rgba(8,20,15,.48);opacity:0;transition:opacity .18s ease}
+.site-drawer-backdrop.open{opacity:1}
+.site-drawer{position:fixed;top:0;right:0;bottom:0;width:min(168px, 48vw);min-width:156px;z-index:1100;display:flex;flex-direction:column;background:var(--surface, var(--card, #FFFFFF));color:var(--text, #1A1A1A);box-shadow:-10px 0 28px rgba(0,0,0,.24);transform:translateX(103%);visibility:hidden;transition:transform .22s ease, visibility 0s linear .22s;padding-bottom:env(safe-area-inset-bottom, 0px);overflow:hidden;box-sizing:border-box}
+.site-drawer *{box-sizing:border-box}
+.site-drawer.open{transform:none;visibility:visible;transition:transform .22s ease, visibility 0s}
+.site-drawer[hidden],.site-drawer-backdrop[hidden]{display:none !important}
+.site-drawer .sd-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 5px 9px}
+.site-drawer .sd-logo{font-size:17px;font-weight:800;color:var(--primary, var(--accent, #1B4D3E));text-decoration:none;letter-spacing:-.4px;line-height:1.1;white-space:nowrap}
+.site-drawer .sd-logo b{color:var(--primary, var(--accent, #27AE72));font-weight:800}
+.site-drawer .sd-close{width:28px;height:28px;border-radius:50%;border:1px solid var(--line, #D8E6DF);background:var(--surface2, var(--card2, #F7FAFA));color:var(--muted, #4A4A4A);font-size:12px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0}
+.site-drawer .sd-close:focus-visible,.site-drawer .sd-item:focus-visible,.site-drawer .sd-group-btn:focus-visible{outline:2px solid var(--primary, var(--accent, #27AE72));outline-offset:1px}
+.site-drawer .sd-nav{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 5px 6px}
+.site-drawer .sd-list,.site-drawer .sd-sub{list-style:none;margin:0;padding:0}
+.site-drawer .sd-list{display:grid;gap:1px}
+.site-drawer .sd-item{display:flex;align-items:center;gap:7px;padding:7px;border-radius:9px;color:var(--text, #1A1A1A);text-decoration:none;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
+.site-drawer .sd-item:hover{background:var(--surface2, var(--card2, #F2F8F5))}
+.site-drawer .sd-item.active{background:var(--primary-soft, var(--accent-soft, #E6F2ED));color:var(--primary, var(--accent, #1B4D3E));font-weight:800}
+.site-drawer .sd-item .sd-ic{width:20px;text-align:center;font-size:15px;line-height:1;flex:0 0 auto}
+.site-drawer .sd-item .sd-tx{display:flex;align-items:center;min-width:0}
+.site-drawer .sd-item .sd-tx b,.site-drawer .sd-group-btn .sd-tx b{font-weight:inherit}
+.site-drawer .sd-group-btn{width:100%;display:flex;align-items:center;gap:7px;padding:7px;border:none;border-radius:9px;background:none;font-family:inherit;font-size:14px;font-weight:600;color:var(--text, #1A1A1A);text-align:left;cursor:pointer;line-height:1.2;white-space:nowrap}
+.site-drawer .sd-group-btn:hover{background:var(--surface2, var(--card2, #F2F8F5))}
+.site-drawer .sd-group-btn .sd-ic{width:20px;text-align:center;font-size:15px;line-height:1;flex:0 0 auto}
+.site-drawer .sd-group-btn .sd-tx{display:flex;align-items:center;min-width:0}
+.site-drawer .sd-chev{margin-left:auto;font-size:11px;color:var(--muted, #7C8A84);transition:transform .18s ease}
+.site-drawer .sd-group.collapsed .sd-chev{transform:rotate(-90deg)}
+.site-drawer .sd-group.collapsed .sd-sub{display:none}
+.site-drawer .sd-sub{margin:0 0 1px 13px;padding:0 0 0 4px;border-left:2px solid var(--line, #D8E6DF);display:grid;gap:1px}
+.site-drawer .sd-sub .sd-item{padding:6px;font-size:13px;gap:5px;border-radius:8px}
+.site-drawer .sd-sub .sd-item .sd-ic{width:16px;font-size:13px}
+html.sd-lock,html.sd-lock body{overflow:hidden !important}
+</style><style>
+.menu-toggle{width:34px;height:34px;border-radius:10px}
+@media(max-width:480px){.menu-toggle{width:34px;height:34px}}
+@media(max-width:360px){.menu-toggle{width:30px;height:30px;border-radius:9px}}
+.sb-menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.2;cursor:pointer}
+.sb-menu-btn:hover{color:var(--accent);border-color:var(--accent)}
+/* 320px처럼 아주 좁은 화면에서도 ☰ 를 넣고 브랜드 이름·프로필 칩이 한 줄에 들어가게 */
+@media(max-width:345px){
+  #topbar{gap:4px}
+  .brand{gap:6px}
+  .brand-logo{width:28px;height:28px;font-size:15px}
+  .brand-name{font-size:15px;white-space:nowrap}
+  #topbar .row{gap:4px !important}
+  .chip-current{max-width:62px;padding:4px 7px;font-size:11.5px}
+}
+</style>
+<script>/* v3.69 서랍 뒤로가기 가드 — 앱 자체 popstate(공부계획 탭 전환)보다 먼저 등록해 서랍 닫기만 처리한다 */
+window.__sgDrawerPop = null;
+window.addEventListener('popstate', function (e) {
+  if (typeof window.__sgDrawerPop === 'function' && window.__sgDrawerPop(e) === true) {
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+  }
+}, true);
+</script></head>
 <body>
 <div id="app">
   <aside id="sidebar">
@@ -685,13 +744,14 @@ html[data-theme] .sheet .s9{--tc:#a21caf;--tb:#fbe9fc}
     <div id="sbProfiles" class="sb-profiles"></div>
     <div class="sb-label">메뉴</div>
     <nav id="sbNav" class="sb-nav"></nav>
-    <div class="sb-foot">v1.3 · 이 기기에만 저장<br>인터넷 없이도 동작해요<br><a class="sb-back" href="/" title="singo.kr로 돌아가기" aria-label="singo.kr로 돌아가기">← singo.kr</a></div>
+    <div class="sb-foot">v1.3 · 이 기기에만 저장<br>인터넷 없이도 동작해요<br><a class="sb-back" href="/" title="singo.kr로 돌아가기" aria-label="singo.kr로 돌아가기">← singo.kr</a><br><button type="button" class="sb-menu-btn" data-drawer-open="1" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteDrawer">☰ 전체 메뉴</button></div>
   </aside>
   <div id="main">
     <header id="topbar">
       <div class="brand"><span class="brand-logo">📚</span><span class="brand-name">공부메이트</span></div>
       <div class="row nowrap" style="gap:6px">
         <a class="site-back" href="/" title="singo.kr로 돌아가기" aria-label="singo.kr로 돌아가기"><span class="sb-ar" aria-hidden="true">←</span><span class="sb-lb">singo.kr</span></a>
+        <button type="button" class="menu-toggle" id="siteMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteDrawer"><span class="mt-ic" aria-hidden="true">☰</span></button>
         <button class="icon-btn" id="themeQuick" onclick="toggleThemeQuick()" title="다크모드 전환" aria-label="테마 전환"></button>
         <button class="chip-current" id="topProfile" onclick="setTab('today')"></button>
       </div>
@@ -4324,6 +4384,154 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     navigator.serviceWorker.register('/study/sw.js', { scope: '/study/' }).catch(function () {});
   });
 }
+</script>
+<div class="site-drawer-backdrop" id="siteDrawerBackdrop" hidden></div>
+<aside class="site-drawer" id="siteDrawer" role="dialog" aria-modal="true" aria-label="전체 메뉴" hidden>
+  <div class="sd-head">
+    <a class="sd-logo" href="/" aria-label="singo.kr 홈">singo<b>.kr</b></a>
+    <button type="button" class="sd-close" id="siteMenuClose" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <nav class="sd-nav" aria-label="전체 메뉴">
+    <ul class="sd-list">
+      <li><a class="sd-item" href="/"><span class="sd-ic" aria-hidden="true">📢</span><span class="sd-tx"><b>신고·민원</b></span></a></li>
+      <li><a class="sd-item" href="/info/"><span class="sd-ic" aria-hidden="true">🔎</span><span class="sd-tx"><b>정보검색</b></span></a></li>
+      <li><a class="sd-item" href="/life/"><span class="sd-ic" aria-hidden="true">🧰</span><span class="sd-tx"><b>생활도구</b></span></a></li>
+      <li><a class="sd-item" href="/pen-ink/"><span class="sd-ic" aria-hidden="true">🖋️</span><span class="sd-tx"><b>만년필</b></span></a></li>
+      <li><a class="sd-item" href="/handwriting/"><span class="sd-ic" aria-hidden="true">✍️</span><span class="sd-tx"><b>손글씨</b></span></a></li>
+      <li><a class="sd-item" href="/car/"><span class="sd-ic" aria-hidden="true">🚗</span><span class="sd-tx"><b>자동차</b></span></a></li>
+      <li class="sd-group" id="sdGroupLearn" data-current="1">
+        <button type="button" class="sd-group-btn" id="sdGroupLearnBtn" aria-expanded="true" aria-controls="sdLearnList"><span class="sd-ic" aria-hidden="true">📚</span><span class="sd-tx"><b>학습도구</b></span><span class="sd-chev" aria-hidden="true">▾</span></button>
+        <ul class="sd-sub" id="sdLearnList">
+        <li><a class="sd-item" href="/chinese/"><span class="sd-ic" aria-hidden="true">🀄</span><span class="sd-tx"><b>중국어</b></span></a></li>
+        <li><a class="sd-item" href="/idiom/"><span class="sd-ic" aria-hidden="true">📜</span><span class="sd-tx"><b>고사성어</b></span></a></li>
+        <li><a class="sd-item active" href="/study/" aria-current="page"><span class="sd-ic" aria-hidden="true">📝</span><span class="sd-tx"><b>공부계획</b></span></a></li>
+        <li><a class="sd-item" href="/arduino/"><span class="sd-ic" aria-hidden="true">🔌</span><span class="sd-tx"><b>아두이노</b></span></a></li>
+        </ul>
+      </li>
+      <li><a class="sd-item" href="/fortune/"><span class="sd-ic" aria-hidden="true">🔮</span><span class="sd-tx"><b>운세</b></span></a></li>
+    </ul>
+  </nav>
+</aside>
+
+<script>/* singo.kr 전체 메뉴 서랍 (앱형 페이지 인라인 · v3.69) — ☰ → 168px 서랍 열기/닫기, ESC·배경·뒤로가기로 닫기 */
+(function () {
+  var LS_GROUP = 'singo.drawer.learn';
+  var drawer = document.getElementById('siteDrawer');
+  var back = document.getElementById('siteDrawerBackdrop');
+  var closeBtn = document.getElementById('siteMenuClose');
+  if (!drawer) return;
+
+  var OPEN = 'open';
+  var closeTimer = 0;
+  var pushed = false;
+  var swallowing = false;
+
+  function triggers() { return document.querySelectorAll('#siteMenuBtn,[data-drawer-open]'); }
+  function isOpen() { return drawer.classList.contains(OPEN); }
+  function setExpanded(v) { triggers().forEach(function (b) { b.setAttribute('aria-expanded', v); }); }
+
+  function focusables() {
+    return Array.prototype.filter.call(
+      drawer.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])'),
+      function (el) { return el.offsetParent !== null; }
+    );
+  }
+
+  function open() {
+    if (isOpen()) return;
+    clearTimeout(closeTimer);
+    drawer.hidden = false;
+    if (back) back.hidden = false;
+    document.documentElement.classList.add('sd-lock');
+    setExpanded('true');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        drawer.classList.add(OPEN);
+        if (back) back.classList.add(OPEN);
+      });
+    });
+    try {
+      var st = history.state && typeof history.state === 'object' ? history.state : {};
+      var next = {};
+      for (var k in st) { if (Object.prototype.hasOwnProperty.call(st, k)) next[k] = st[k]; }
+      next.__singoDrawer = 1;
+      history.pushState(next, '', location.href);
+      pushed = true;
+    } catch (e) { pushed = false; }
+    var f = drawer.querySelector('.sd-item,.sd-close,.sd-group-btn');
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+  }
+
+  function closeVisual() {
+    if (!isOpen()) return;
+    drawer.classList.remove(OPEN);
+    if (back) back.classList.remove(OPEN);
+    document.documentElement.classList.remove('sd-lock');
+    setExpanded('false');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      if (isOpen()) return;
+      drawer.hidden = true;
+      if (back) back.hidden = true;
+    }, 240);
+    var t = triggers()[0];
+    if (t) { try { t.focus({ preventScroll: true }); } catch (e) { } }
+  }
+
+  function close(fromPop) {
+    if (!isOpen()) return;
+    closeVisual();
+    if (fromPop) { pushed = false; return; }
+    if (pushed) {
+      pushed = false;
+      swallowing = true;
+      try { history.back(); } catch (e) { swallowing = false; }
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('#siteMenuBtn,[data-drawer-open]') : null;
+    if (!t) return;
+    e.preventDefault();
+    if (isOpen()) close(false); else open();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', function () { close(false); });
+  if (back) back.addEventListener('click', function () { close(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(false); return; }
+    if (e.key === 'Tab') {
+      var list = focusables();
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  /* 뒤로가기로 서랍만 닫는다. 이 함수는 <head> 의 조기 가드(APP_DRAWER_EARLY_JS)가 앱 자체 popstate 보다 먼저 부른다. */
+  window.__sgDrawerPop = function () {
+    if (swallowing) { swallowing = false; return true; }
+    if (pushed) { pushed = false; closeVisual(); return true; }
+    return false;
+  };
+
+  /* 학습도구 접이식 그룹 */
+  var group = document.getElementById('sdGroupLearn');
+  var gbtn = document.getElementById('sdGroupLearnBtn');
+  if (group && gbtn) {
+    var saved = null;
+    try { saved = localStorage.getItem(LS_GROUP); } catch (e) { }
+    if (group.getAttribute('data-current') === '1') saved = '1';
+    var expanded = saved !== '0';
+    group.classList.toggle('collapsed', !expanded);
+    gbtn.setAttribute('aria-expanded', String(expanded));
+    gbtn.addEventListener('click', function () {
+      var now = group.classList.toggle('collapsed');
+      gbtn.setAttribute('aria-expanded', String(!now));
+      try { localStorage.setItem(LS_GROUP, now ? '0' : '1'); } catch (e) { }
+    });
+  }
+})();
 </script>
 </body>
 </html>
