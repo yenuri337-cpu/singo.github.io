@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0d9488">
-<meta name="description" content="아두이노·ESP32 개발 도구 30종을 한 곳에 — 보드 핀맵, 파손 방지 15규칙, 배선도, 전원·LED 저항·레벨 변환 계산, AVR/ESP32 타이머, CRC·IEEE 754, ArduinoJson·FreeRTOS, 시리얼 모니터·BLE 터미널. 모든 계산과 기록은 이 브라우저에만 저장되고 외부 요청이 없습니다.">
+<meta name="description" content="아두이노·ESP32 개발 도구 40종을 한 곳에 — 보드 핀맵, 파손 방지 15규칙, 배선도, 전원·LED 저항·레벨 변환 계산, AVR/ESP32 타이머, CRC·IEEE 754, ArduinoJson·FreeRTOS, SMD 코드 판독, 레귤레이터 발열, WS2812 전력, NTC LUT, PCB 패턴 폭, 서보·스텝모터, 핀 충돌 검사, 바이트 프레임 디코더, ADC·EMA, 내 부품·BOM, 시리얼 모니터·BLE 터미널. 모든 계산과 기록은 이 브라우저에만 저장되고 외부 요청이 없습니다.">
 <link rel="canonical" href="https://singo.kr/arduino/">
 <link rel="manifest" href="/arduino/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/arduino/apple-touch-icon.png">
@@ -13,17 +13,17 @@
 <meta name="apple-mobile-web-app-title" content="아두이노 도구">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="신고 생활정보 사이트 모음">
-<meta property="og:title" content="아두이노 개발 도구 — 핀맵·회로 계산·코드 30종">
-<meta property="og:description" content="핀맵·파손 방지·배선도·회로 계산·타이머·CRC·시리얼 모니터까지 아두이노·ESP32 개발 도구 30종. 100% 오프라인, 설정·기록은 이 기기에만 저장.">
+<meta property="og:title" content="아두이노 개발 도구 — 핀맵·회로 계산·코드 40종">
+<meta property="og:description" content="핀맵·파손 방지·배선도·회로 계산·타이머·CRC·SMD 판독·발열·BOM·시리얼 모니터까지 아두이노·ESP32 개발 도구 40종. 100% 오프라인, 설정·기록은 이 기기에만 저장.">
 <meta property="og:url" content="https://singo.kr/arduino/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="아두이노 개발 도구 — 핀맵·회로 계산·코드 30종">
-<meta name="twitter:description" content="핀맵·파손 방지·배선도·회로 계산·타이머·CRC·시리얼 모니터까지 아두이노·ESP32 개발 도구 30종. 100% 오프라인, 설정·기록은 이 기기에만 저장.">
+<meta name="twitter:title" content="아두이노 개발 도구 — 핀맵·회로 계산·코드 40종">
+<meta name="twitter:description" content="핀맵·파손 방지·배선도·회로 계산·타이머·CRC·SMD 판독·발열·BOM·시리얼 모니터까지 아두이노·ESP32 개발 도구 40종. 100% 오프라인, 설정·기록은 이 기기에만 저장.">
 <meta property="og:image" content="https://singo.kr/assets/og-image.png">
 <meta name="twitter:image" content="https://singo.kr/assets/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "아두이노 개발 도구", "url": "https://singo.kr/arduino/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "신고 생활정보 사이트 모음", "url": "https://singo.kr"}}</script>
-<title>아두이노 개발 도구 — 핀맵·회로 계산·코드 30종 | singo.kr</title>
+<title>아두이노 개발 도구 — 핀맵·회로 계산·코드 40종 | singo.kr</title>
 <style>
 :root{
   --bg:#f1f5f9; --card:#ffffff; --card2:#f8fafc; --line:#e2e8f0; --text:#0f172a; --muted:#64748b;
@@ -141,7 +141,7 @@ textarea.inp{font-family:var(--mono);font-size:.82rem;line-height:1.5;resize:ver
 .pick{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pick .pk-v{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pick .pk-arrow{color:var(--muted);flex:0 0 auto}
-.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-size:.88rem;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-size:.88rem;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .btn.ghost{background:var(--card);color:var(--text);border:1.5px solid var(--line)}
 .btn.soft{background:var(--accent-soft);color:var(--accent)}
 .btn.danger{background:var(--danger);color:#fff}
@@ -160,6 +160,8 @@ textarea.inp{font-family:var(--mono);font-size:.82rem;line-height:1.5;resize:ver
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:transparent;padding:6px 11px;font-size:.82rem;font-weight:700;color:var(--muted)}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
+.seg.sm button{padding:5px 6px;font-size:.74rem}
+.seg button+button{border-left:1.5px solid var(--line)}
 
 /* 출력 */
 .result{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
@@ -307,20 +309,20 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
 <div id="toastRoot"></div>
 <script>
 
-/* ===== 데이터 0: 30개 기능 레지스트리 & 카테고리 ===== */
+/* ===== 데이터 0: 40개 기능 레지스트리 & 카테고리 (v1.1) ===== */
 (function () {
   const D = (window._AB = window._AB || {});
 
   D.categories = [
-    { id: 'safety', no: 1, name: '안전 & 핀맵', emoji: '🛡️', color: '#dc2626', range: '01–05' },
-    { id: 'circuits', no: 2, name: '회로 & 계산', emoji: '🧮', color: '#16a34a', range: '06–12' },
-    { id: 'code', no: 3, name: '코드 & 디버깅', emoji: '💻', color: '#2563eb', range: '13–19' },
-    { id: 'comm', no: 4, name: '통신 & 고급', emoji: '📡', color: '#7c3aed', range: '20–24' },
-    { id: 'esp', no: 5, name: 'ESP32 & 유틸', emoji: '🔧', color: '#d97706', range: '25–30' },
+    { id: 'safety', no: 1, name: '안전 & 핀맵', emoji: '🛡️', color: '#dc2626', range: '01–05 · 37' },
+    { id: 'circuits', no: 2, name: '회로 & 계산', emoji: '🧮', color: '#16a34a', range: '06–12 · 31–36' },
+    { id: 'code', no: 3, name: '코드 & 디버깅', emoji: '💻', color: '#2563eb', range: '13–19 · 39' },
+    { id: 'comm', no: 4, name: '통신 & 고급', emoji: '📡', color: '#7c3aed', range: '20–24 · 38' },
+    { id: 'esp', no: 5, name: 'ESP32 & 유틸', emoji: '🔧', color: '#d97706', range: '25–30 · 40' },
   ];
 
-  // tab: 'tools'(실행형 21개) | 'ref'(조회형 9개)
-  // lvl: basic(기초 11) | mid(중급 16) | adv(고급 3)
+  // tab: 'tools'(실행형 31개) | 'ref'(조회형 9개)
+  // lvl: basic(기초 13) | mid(중급 22) | adv(고급 5)
   D.tools = [
     { no: '01', id: 'pinmap', name: '보드 핀맵 보기', cat: 'safety', lvl: 'basic', tab: 'ref', icon: '📌', sim: false,
       desc: 'Uno·Nano·Mega·ESP32·C3·S3·Pico·Pico 2·ESP8266의 핀 기능(PWM·ADC·SPI·I2C), 3.3V 핀, Strapping/USB 핀을 그림과 3열 표로 확인',
@@ -442,6 +444,47 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
       desc: 'CH340·CP2102·FTDI 드라이버 안내, 포트 미인식·Failed to connect to ESP32·BOOTSEL 복구 순서, VID/PID 표',
       why: '처음 꽂았는데 포트가 안 잡히거나 업로드 에러가 날 때',
       kw: ['드라이버', 'ch340', 'cp2102', 'ftdi', '포트', '인식', 'bootsel', '업로드', '시리얼포트', 'usb'] },
+    // ===== v1.1 추가 10종 (31~40) =====
+    { no: '31', id: 'smd', name: 'SMD 저항·커패시터 판독', cat: 'circuits', lvl: 'basic', tab: 'tools', icon: '🔠', sim: false,
+      desc: '3자리(103→10kΩ)·4자리(4702→47kΩ)·R 소수점(4R7→4.7Ω)·EIA-96(01C→10kΩ ±1%) 칩 저항과 104→100nF 커패시터 코드를 양방향 판독·역산',
+      why: '0.1mm 크기 SMD 부품의 코드를 읽어 저항·커패시터 값을 확인하고, 가진 값의 코드도 찾기',
+      kw: ['smd', '저항코드', '칩저항', 'eia96', 'eia-96', 'eia', '104', '103', '4702', '4r7', 'r22', '커패시터', '캐패시터', '콘덴서', '커패시터코드', '커패시터 코드', 'nf', 'uf'] },
+    { no: '32', id: 'regheat', name: '레귤레이터 발열 계산', cat: 'circuits', lvl: 'mid', tab: 'tools', icon: '🔥', sim: false,
+      desc: '7805·7803·AMS1117·LM317 프리셋, P = (Vin − Vout) × I, 패키지별 열저항(TO-220·SOT-223·TO-92), 주변온도 → 예상 접합온도 Tj와 방열판 필요/위험 경고',
+      why: '9V·12V를 5V로 떨어뜨리다 LDO가 뜨거워져 리셋되거나 타는 문제를 미리 계산',
+      kw: ['레귤레이터', '발열', '7805', '7803', 'ams1117', 'lm317', 'ldo', '방열판', '열저항', '접합온도', 'tj', '발열계산', '레귤레이터 발열', '전원ic'] },
+    { no: '33', id: 'neopixel', name: 'WS2812/네오픽셀 전력', cat: 'circuits', lvl: 'mid', tab: 'tools', icon: '🌈', sim: false,
+      desc: 'LED 개수·칩(WS2812B RGB 3B / SK6812 RGBW 4B)·밝기 → 최대 전류(A)·권장 5V 전원·SRAM 사용량(보드 초과 경고)·전원선 굵기·전원 주입 권장 지점',
+      why: '60개 화이트 = 3.6A — 전원 부족으로 LED 색이 노랗게 뜨거나 보드가 리셋되는 것을 방지',
+      kw: ['ws2812', 'ws2812b', '네오픽셀', 'neopixel', 'sk6812', 'led스트립', 'led전력', '픽셀', 'rgbw', '전원주입', 'power injection', 'sram', '아두이노 led'] },
+    { no: '34', id: 'ntc', name: 'NTC 써미스터 온도·LUT', cat: 'circuits', lvl: 'mid', tab: 'tools', icon: '🌡️', sim: false,
+      desc: 'R0(10k/100k)·B값(3950/3435)·분압 저항·ADC 비트 → 온도↔ADC 표와 B-파라미터 온도 계산, 아두이노 C++ PROGMEM 룩업테이블 코드 복사',
+      why: '10k NTC 한 개로 −20~100℃를 잴 때 ADC 값이 몇 도인지 표와 코드로 만들기',
+      kw: ['ntc', '써미스터', '서미스터', 'thermistor', 'lut', '룩업테이블', 'progmem', 'b값', '3950', '3435', '온도센서', '분압', '온도'] },
+    { no: '35', id: 'pcbtrace', name: 'PCB 패턴 폭 계산(IPC-2221)', cat: 'circuits', lvl: 'adv', tab: 'tools', icon: '🛤️', sim: false,
+      desc: '전류(A)·동박 두께(0.5/1/2oz)·허용 온도상승 ΔT(10/20/30℃)·외층(k=0.048)/내층(k=0.024) → IPC-2221 최소 패턴 폭(mm·mil)과 저항·전압강하',
+      why: '1A·1oz·ΔT 10℃ 외층 ≈ 0.3mm — PCB 제작 전에 가는 선폭으로 인한 발열·전압강하를 막기',
+      kw: ['pcb', '트레이스', '패턴폭', '선폭', 'ipc-2221', 'ipc2221', 'ipc', '동박', 'oz', '전압강하', '배선폭', '패턴'] },
+    { no: '36', id: 'steppulse', name: '서보·스텝모터 펄스 계산', cat: 'circuits', lvl: 'mid', tab: 'tools', icon: '🎯', sim: false,
+      desc: '스텝각(1.8°/0.9°)·마이크로스텝(1~256)·기어비·RPM → 초당 스텝(Hz)·펄스 주기(µs), A4988/TMC2209 Vref 계산, 서보 500~2500µs ↔ 각도',
+      why: '스텝모터를 원하는 속도로 돌리는 펄스 주파수와 드라이버 전류 제한 Vref 설정',
+      kw: ['서보', '스텝모터', '스텝', 'a4988', 'tmc2209', 'drv8825', 'vref', '마이크로스텝', '펄스', 'rpm', 'pwm', 'sg90', '각도', '모터속도'] },
+    { no: '37', id: 'pincheck', name: '프로젝트 핀 충돌 검사기', cat: 'safety', lvl: 'mid', tab: 'tools', icon: '🚦', sim: false,
+      desc: '선택한 보드 기준으로 LED·버튼·I2C OLED·SPI SD·UART GPS·서보·DHT22·릴레이 등을 체크 → 중복 핀·PWM 부족·I2C 주소/버스 충돌·Strapping 핀·3.3V/5V 충돌 자동 경고와 대안 핀 제안',
+      why: '모듈을 여러 개 붙이기 전에 핀 배치가 겹치거나 5V가 3.3V 핀에 들어가는 실수 예방',
+      kw: ['핀충돌', '핀 충돌', '충돌검사', '핀배치', '핀검사', 'pincheck', 'strapping', 'i2c주소', 'pwm부족', '대안핀', '모듈', '핀', '충돌'] },
+    { no: '38', id: 'framedec', name: '바이트 프레임 디코더', cat: 'comm', lvl: 'mid', tab: 'tools', icon: '🔬', sim: false,
+      desc: 'HEX 문자열(02 01 0A 00 3F 03 · 0x·콤마 자동 파싱) → 바이트 수·ASCII·2진수·부호/무부호 정수, 합계/XOR/CRC-8/CRC-16 Modbus 일치 여부, Modbus RTU 프레임 간이 해석',
+      why: '시리얼·UART·I2C에서 받은 HEX 덩어리가 무슨 뜻인지, CRC가 맞는지 바로 확인',
+      kw: ['프레임', '디코더', 'hex', '바이트', 'uart', 'modbus', 'rtu', 'crc8', 'crc16', '체크섬', '파싱', '프레임해석', '디코딩', '패킷'] },
+    { no: '39', id: 'adcsim', name: 'ADC 오차·노이즈·이동평균', cat: 'code', lvl: 'adv', tab: 'tools', icon: '📉', sim: false,
+      desc: 'ADC 비트·기준전압·분압 저항 오차(0.1/1/5%)·노이즈(LSB) → 양자화 오차(mV)·최악 오차·간이 유효 해상도(ENOB), EMA 필터 α별 응답 SVG 그래프와 C++ 코드',
+      why: 'ADC 값이 흔들릴 때 이동평균 α를 얼마로 할지, 실제 유효 비트가 몇 개인지 판단',
+      kw: ['adc', '노이즈', '이동평균', 'ema', '필터', 'enob', '양자화', '오차', '평균필터', '저역통과', '필터계수', '노이즈제거'] },
+    { no: '40', id: 'bom', name: '내 부품·BOM 체크리스트', cat: 'esp', lvl: 'basic', tab: 'tools', icon: '📦', sim: false,
+      desc: '내 부품 재고(카테고리·규격·수량·단가·최소재고 경고)와 프로젝트별 BOM·예산 합계·배선/검수 체크리스트를 저장하고 CSV 내보내기(백업 JSON 포함)',
+      why: '아두이노 부품 재고와 프로젝트별 구매 목록·예산, 납땜 전 점검 항목을 한 곳에서 관리',
+      kw: ['부품', '재고', 'bom', '체크리스트', '예산', '단가', 'csv', '내부품', '부품관리', '구매목록', '발주', '내 부품'] },
   ];
   D.toolById = {};
   D.tools.forEach(function (t) { D.toolById[t.id] = t; });
@@ -1588,6 +1631,153 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
   D.driverChipsRef = D.driverChips;
 })();
 
+/* ===== 데이터 v1.1: 31~40번 기능용 프리셋·모듈·템플릿 ===== */
+(function () {
+  const D = (window._AB = window._AB || {});
+
+  // ---------- 31 SMD 예시 ----------
+  D.smdResExamples = ['103', '4702', '4R7', 'R22', '01C', '68X', '0R0'];
+  D.smdCapExamples = ['104', '220', '475', '102', '473', '106'];
+  D.smdRefTable = {
+    res: [
+      ['103', '10 × 10³ Ω', '10 kΩ (±5% 일반)'],
+      ['472', '47 × 10² Ω', '4.7 kΩ'],
+      ['4702', '470 × 10² Ω', '47 kΩ (1%)'],
+      ['1001', '100 × 10¹ Ω', '1 kΩ (1%)'],
+      ['4R7', '4.7 Ω (R = 소수점)', '4.7 Ω'],
+      ['R22', '0.22 Ω', '0.22 Ω (션스 저항)'],
+      ['01C', 'EIA-96 01=100 × C(×100)', '10 kΩ ±1%'],
+      ['68X', 'EIA-96 68=499 × X(×0.1)', '49.9 Ω ±1%'],
+      ['0R0 / 000', '0 Ω', '점퍼(0Ω 링크)'],
+    ],
+    cap: [
+      ['100', '10 × 10⁰ pF', '10 pF'],
+      ['220', '22 × 10⁰ pF', '22 pF'],
+      ['102', '10 × 10² pF', '1 nF (0.001 µF)'],
+      ['103', '10 × 10³ pF', '10 nF (0.01 µF)'],
+      ['104', '10 × 10⁴ pF', '100 nF (0.1 µF) 대표 디커플링'],
+      ['475', '47 × 10⁵ pF', '4.7 µF'],
+      ['106', '10 × 10⁶ pF', '10 µF'],
+      ['107', '10 × 10⁷ pF', '100 µF'],
+    ],
+  };
+
+  // ---------- 32 레귤레이터 프리셋 ----------
+  // thetaJA: 패키지 단품 무방열판·일반 PCB 기준 대표값 (데이터시트·보드 조건에 따라 크게 달라짐)
+  D.regPackages = [
+    { id: 'to220', name: 'TO-220 (무방열판)', thetaJA: 50, note: '7805·LM317 등. ST L7805 TO-220 RθJA ≈ 50℃/W' },
+    { id: 'to220hs', name: 'TO-220 + 소형 방열판', thetaJA: 20, note: '소형 알루미늄 방열판(약 15~25℃/W) 가정' },
+    { id: 'sot223', name: 'SOT-223', thetaJA: 90, note: 'AMS1117 SOT-223 데이터시트 RθJA 90℃/W(구리 면적 작을 때)' },
+    { id: 'sot223cu', name: 'SOT-223 + 넓은 구리(10cm²)', thetaJA: 55, note: '탭에 1000mm² 구리 연결 시 46~65℃/W' },
+    { id: 'to92', name: 'TO-92', thetaJA: 182, note: '78L05 등 소형. TI 78L05 TO-92 RθJA ≈ 182℃/W' },
+  ];
+  D.regPresets = [
+    { id: '7805', name: '7805 · 5.0V 1A (TO-220)', vout: 5.0, dropout: 2.0, pkg: 'to220', iMax: 1.0, iDefault: 0.5 },
+    { id: '7803', name: '7803 · 3.3V 1A (TO-220)', vout: 3.3, dropout: 2.0, pkg: 'to220', iMax: 1.0, iDefault: 0.5 },
+    { id: 'ams1117_33', name: 'AMS1117-3.3 · 3.3V 1A (SOT-223)', vout: 3.3, dropout: 1.1, pkg: 'sot223', iMax: 1.0, iDefault: 0.5 },
+    { id: 'ams1117_50', name: 'AMS1117-5.0 · 5.0V 1A (SOT-223)', vout: 5.0, dropout: 1.1, pkg: 'sot223', iMax: 1.0, iDefault: 0.5 },
+    { id: 'lm317', name: 'LM317 · 가변 (TO-220)', vout: null, dropout: 2.0, pkg: 'to220', iMax: 1.5, iDefault: 0.5 },
+    { id: 'lm78l05', name: '78L05 · 5.0V 100mA (TO-92)', vout: 5.0, dropout: 2.0, pkg: 'to92', iMax: 0.1, iDefault: 0.1 },
+    { id: 'custom', name: '커스텀 (직접 입력)', vout: null, dropout: 1.0, pkg: 'custom', iMax: 5, iDefault: 0.5 },
+  ];
+
+  // ---------- 33 네오픽셀 칩 ----------
+  D.npChips = [
+    { id: 'ws2812b', name: 'WS2812B (RGB, 3바이트)', bytes: 3, whiteMa: 60, avgMa: 20, note: '최대 화이트 60mA/LED · 평균 색상 패턴 약 20mA/LED' },
+    { id: 'sk6812', name: 'SK6812 RGBW (4바이트)', bytes: 4, whiteMa: 80, avgMa: 28, note: 'RGBW 최대 화이트 80mA/LED · 평균 패턴 약 28mA/LED' },
+  ];
+  // 전원선 굵기(보수적 지침 — 짧은 배선·5V 저전압 기준)
+  D.npWireTable = [
+    { maxA: 0.5, awg: 24 }, { maxA: 1.0, awg: 22 }, { maxA: 2.0, awg: 20 }, { maxA: 3.5, awg: 18 },
+    { maxA: 5.5, awg: 16 }, { maxA: 8.0, awg: 14 }, { maxA: 12.0, awg: 12 }, { maxA: 20.0, awg: 10 },
+  ];
+
+  // ---------- 34 NTC 프리셋 ----------
+  D.ntcPresets = [
+    { id: '10k3950', name: '10kΩ · B3950 (일반 방수 프로브)', r0: 10000, b: 3950 },
+    { id: '100k3950', name: '100kΩ · B3950', r0: 100000, b: 3950 },
+    { id: '10k3435', name: '10kΩ · B3435 (NTCLE100)', r0: 10000, b: 3435 },
+    { id: '100k3950b25', name: '100kΩ · B3950 (B25/85)', r0: 100000, b: 3950 },
+    { id: 'custom', name: '커스텀 (R0·B 직접 입력)', r0: null, b: null },
+  ];
+
+  // ---------- 35 PCB ----------
+  D.pcbOz = [0.5, 1, 2];
+  D.pcbDeltaT = [10, 20, 30];
+
+  // ---------- 36 스텝·서보 ----------
+  D.stepAngles = [{ v: 1.8, name: '1.8° (200스텝/회전 · NEMA17 표준)' }, { v: 0.9, name: '0.9° (400스텝/회전)' }];
+  D.microsteps = [1, 2, 4, 8, 16, 32, 64, 128, 256];
+  D.a4988Rs = [0.05, 0.068, 0.1];
+  D.tmc2209Rs = [0.11, 0.1, 0.15];
+
+  // ---------- 37 핀 충돌 검사기 모듈 ----------
+  // voltage: 'both' | '3.3' (3.3V 전용 → 5V 보드에서 위험) | '5' (5V 모듈 → 3.3V 보드에서 주의)
+  // roles[].cap: GPIO | PWM | ADC | I2C_SDA | I2C_SCL | SPI_SCK | SPI_MOSI | SPI_MISO | SPI_SS | UART_RX | UART_TX
+  const R_SDA = { id: 'sda', label: 'SDA', cap: 'I2C_SDA' };
+  const R_SCL = { id: 'scl', label: 'SCL', cap: 'I2C_SCL' };
+  D.pinModules = [
+    { id: 'led', name: 'LED (단색)', emoji: '💡', voltage: 'both', roles: [{ id: 'sig', label: '신호', cap: 'GPIO' }], note: '저항 220~330Ω 경유' },
+    { id: 'button', name: '버튼 (택트)', emoji: '🔘', voltage: 'both', roles: [{ id: 'sig', label: '신호', cap: 'GPIO' }], note: 'INPUT_PULLUP 권장' },
+    { id: 'i2c_oled', name: 'I2C OLED SSD1306 (0x3C)', emoji: '🖥️', voltage: 'both', i2c: '0x3C', roles: [R_SDA, R_SCL] },
+    { id: 'i2c_lcd', name: 'I2C LCD1602 PCF8574 (0x27)', emoji: '📟', voltage: 'both', i2c: '0x27', roles: [R_SDA, R_SCL] },
+    { id: 'i2c_bme280', name: 'BME280 온습도·기압 (0x76)', emoji: '🌤️', voltage: 'both', i2c: '0x76', roles: [R_SDA, R_SCL] },
+    { id: 'i2c_mpu6050', name: 'MPU6050 가속도·자이로 (0x68)', emoji: '🎢', voltage: 'both', i2c: '0x68', roles: [R_SDA, R_SCL] },
+    { id: 'i2c_ds3231', name: 'DS3231 RTC (0x68)', emoji: '⏰', voltage: 'both', i2c: '0x68', roles: [R_SDA, R_SCL] },
+    { id: 'spi_sd', name: 'SD 카드 모듈 (SPI)', emoji: '💾', voltage: 'both',
+      roles: [{ id: 'sck', label: 'SCK', cap: 'SPI_SCK' }, { id: 'mosi', label: 'MOSI', cap: 'SPI_MOSI' }, { id: 'miso', label: 'MISO', cap: 'SPI_MISO' }, { id: 'cs', label: 'CS', cap: 'SPI_SS' }] },
+    { id: 'uart_gps', name: 'GPS NEO-6M (UART)', emoji: '🛰️', voltage: 'both',
+      roles: [{ id: 'tx', label: '모듈 TX → MCU RX', cap: 'UART_RX' }, { id: 'rx', label: '모듈 RX → MCU TX', cap: 'UART_TX' }] },
+    { id: 'servo', name: '서보모터 SG90 (PWM)', emoji: '🦾', voltage: '5', roles: [{ id: 'sig', label: '신호', cap: 'PWM' }], note: '전원은 5V 별도(피크 500mA)' },
+    { id: 'dht22', name: 'DHT22 온습도', emoji: '💧', voltage: 'both', roles: [{ id: 'sig', label: 'DATA', cap: 'GPIO' }] },
+    { id: 'relay', name: '릴레이 모듈 1채널', emoji: '🔌', voltage: '5', roles: [{ id: 'sig', label: 'IN', cap: 'GPIO' }], note: '5V 코일 · 70mA' },
+    { id: 'hc_sr04', name: 'HC-SR04 초음파', emoji: '📡', voltage: '5',
+      roles: [{ id: 'trig', label: 'TRIG', cap: 'GPIO' }, { id: 'echo', label: 'ECHO', cap: 'GPIO' }], note: 'ECHO는 5V 출력 → 3.3V 보드는 분압 필요' },
+    { id: 'neopixel', name: 'WS2812B LED 스트립', emoji: '🌈', voltage: '5', roles: [{ id: 'din', label: 'DIN', cap: 'GPIO' }], note: '전원 5V 별도 · 60mA/LED' },
+    { id: 'pot', name: '가변저항 10k (ADC)', emoji: '🎚️', voltage: 'both', roles: [{ id: 'adc', label: 'AO', cap: 'ADC' }] },
+    { id: 'buzzer', name: '수동 부저 (PWM)', emoji: '🔔', voltage: 'both', roles: [{ id: 'sig', label: '신호', cap: 'PWM' }] },
+    { id: 'esp01', name: 'ESP-01 Wi-Fi (3.3V 전용)', emoji: '📶', voltage: '3.3',
+      roles: [{ id: 'tx', label: '모듈 TX → MCU RX', cap: 'UART_RX' }, { id: 'rx', label: '모듈 RX → MCU TX', cap: 'UART_TX' }], note: '3.3V 전용 · 피크 300mA 별도 LDO' },
+    { id: 'stepper', name: '스텝모터 드라이버 (STEP/DIR/EN)', emoji: '⚙️', voltage: 'both',
+      roles: [{ id: 'step', label: 'STEP', cap: 'GPIO' }, { id: 'dir', label: 'DIR', cap: 'GPIO' }, { id: 'en', label: 'EN (선택)', cap: 'GPIO', optional: true }] },
+  ];
+
+  // ---------- 38 프레임 디코더 예시 ----------
+  D.framedecExamples = [
+    { label: 'Modbus 03 요청 (CRC OK)', hex: '01 03 00 00 00 0A C5 CD' },
+    { label: '예시 02 01 0A 00 3F 03', hex: '02 01 0A 00 3F 03' },
+    { label: 'ASCII "OK" + 체크섬', hex: '4F 4B 00' },
+    { label: '센서 패킷 (0x 접두·콤마)', hex: '0xAA, 0x55, 0x01, 0x02, 0x03, 0x00' },
+  ];
+
+  // ---------- 39 ADC 필터 α 선택지 ----------
+  D.adcAlphas = [0.05, 0.1, 0.2, 0.5];
+
+  // ---------- 40 부품·BOM ----------
+  D.bomCats = ['저항', '커패시터', 'IC·반도체', '모듈·보드', '커넥터·케이블', '전원', '기구·기타'];
+  D.bomChecklistTemplate = [
+    '전원 극성(+/−)과 전압(5V/3.3V)을 멀티미터로 확인',
+    '모든 모듈의 GND를 공통으로 연결(그라운드 루프 확인)',
+    '3.3V 전용 핀에 5V가 들어가지 않는지 확인 (RULE_01)',
+    '전원 인가 전 VCC–GND 단락을 멀티미터 연속성 모드로 확인',
+    '서보·모터는 별도 전원 + 플라이백 다이오드 확인 (RULE_04/07)',
+    '업로드 포트·보드(FQBN) 선택 후 컴파일 성공 확인',
+    '전원 인가 후 1분간 발열·연기 냄새·리셋 반복 없는지 관찰',
+    '배선·부품이 이 BOM 목록과 일치하는지 최종 대조',
+  ];
+  D.bomSamples = [
+    { name: '저항 220Ω 1/4W', cat: '저항', spec: '탄소피막 5%', qty: 50, price: 10, minQty: 10 },
+    { name: '저항 10kΩ 1/4W', cat: '저항', spec: '탄소피막 5%', qty: 40, price: 10, minQty: 10 },
+    { name: '세라믹 커패시터 100nF', cat: '커패시터', spec: '104 · 50V', qty: 30, price: 20, minQty: 10 },
+    { name: '전해 커패시터 470µF', cat: '커패시터', spec: '16V · 105℃', qty: 4, price: 120, minQty: 5 },
+    { name: 'LED 빨강 5mm', cat: 'IC·반도체', spec: 'Vf 2.0V · 20mA', qty: 20, price: 30, minQty: 5 },
+    { name: 'Arduino Uno R3 호환', cat: '모듈·보드', spec: 'ATmega328P · CH340', qty: 1, price: 8500, minQty: 1 },
+    { name: 'SG90 서보모터', cat: '모듈·보드', spec: '5V · 500mA 피크', qty: 2, price: 3200, minQty: 1 },
+    { name: '브레드보드 830핀', cat: '기구·기타', spec: 'MB-102', qty: 1, price: 1500, minQty: 1 },
+    { name: '점퍼선 M-M 40핀', cat: '커넥터·케이블', spec: '20cm', qty: 2, price: 900, minQty: 1 },
+  ];
+})();
+
 /* ===== 계산 엔진 (순수 함수, eval 금지) ===== */
 (function () {
   const E24 = [1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
@@ -1951,6 +2141,603 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
   };
 })();
 
+/* ===== 계산 엔진 v1.1: 31~40번 순수 함수 (eval 금지) ===== */
+(function () {
+  const C = window.ArduinoCalc;
+
+  // ---------- 31. SMD 저항(EIA-96·3/4자리·R) / 커패시터 코드 ----------
+  const E96 = [100, 102, 105, 107, 110, 113, 115, 118, 121, 124, 127, 130, 133, 137, 140, 143, 147, 150, 154, 158,
+    162, 165, 169, 174, 178, 182, 187, 191, 196, 200, 205, 210, 215, 221, 226, 232, 237, 243, 249, 255,
+    261, 267, 274, 280, 287, 294, 301, 309, 316, 324, 332, 340, 348, 357, 365, 374, 383, 392, 402, 412,
+    422, 432, 442, 453, 464, 475, 487, 499, 511, 523, 536, 549, 562, 576, 590, 604, 619, 634, 649, 665,
+    681, 698, 715, 732, 750, 768, 787, 806, 825, 845, 866, 887, 909, 931, 953, 976];
+  const EIA96_MULT = { Z: 0.001, Y: 0.01, R: 0.01, X: 0.1, S: 0.1, A: 1, B: 10, H: 10, C: 100, D: 1000, E: 10000, F: 100000 };
+  const EIA96_LETTER = { '-3': 'Z', '-2': 'Y', '-1': 'X', '0': 'A', '1': 'B', '2': 'C', '3': 'D', '4': 'E', '5': 'F' };
+  function trimN(v) { return String(Number(Number(v).toPrecision(6))); }
+  function decPos(v) { return Number(v.toPrecision(12)); }
+
+  function smdResistorDecode(code) {
+    const c = String(code == null ? '' : code).trim().toUpperCase().replace(/\s+/g, '');
+    if (!c) return { valid: false, error: '코드를 입력하세요. 예: 103, 4702, 4R7, 01C' };
+    let m = c.match(/^(\d*)R(\d*)$/);
+    if (m && (m[1] || m[2])) {
+      const val = parseFloat((m[1] || '0') + '.' + (m[2] || '0'));
+      if (!isFinite(val)) return { valid: false, error: 'R 표기 오류' };
+      return { valid: true, kind: 'r', code: c, value: decPos(val), tolPct: null, steps: 'R = 소수점 위치 (예: 4R7 → 4.7Ω)' };
+    }
+    m = c.match(/^(\d{2})([A-Z])$/);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      const mult = EIA96_MULT[m[2]];
+      if (mult == null) return { valid: false, error: 'EIA-96 배수 문자 오류: ' + m[2] + ' (Z·Y·X·A·B·C·D·E·F)' };
+      if (!(n >= 1 && n <= 96)) return { valid: false, error: 'EIA-96 코드는 01~96' };
+      const base = E96[n - 1];
+      return { valid: true, kind: 'eia96', code: c, value: decPos(base * mult), tolPct: 1, base: base, mult: mult, steps: 'EIA-96 ' + m[1] + ' → ' + base + ' × ' + m[2] + '(' + mult + ') = ' + trimN(decPos(base * mult)) + 'Ω ±1%' };
+    }
+    if (/^\d{3}$/.test(c)) {
+      const v = (Number(c[0]) * 10 + Number(c[1])) * Math.pow(10, Number(c[2]));
+      return { valid: true, kind: '3digit', code: c, value: decPos(v), tolPct: null, steps: c.slice(0, 2) + ' × 10^' + c[2] + ' = ' + trimN(decPos(v)) + 'Ω', note: v === 0 ? '0Ω 점퍼(링크)' : '일반적으로 ±5% (표기 없음)' };
+    }
+    if (/^\d{4}$/.test(c)) {
+      const v = (Number(c[0]) * 100 + Number(c[1]) * 10 + Number(c[2])) * Math.pow(10, Number(c[3]));
+      return { valid: true, kind: '4digit', code: c, value: decPos(v), tolPct: 1, steps: c.slice(0, 3) + ' × 10^' + c[3] + ' = ' + trimN(decPos(v)) + 'Ω ±1%' };
+    }
+    return { valid: false, error: '알 수 없는 형식: ' + c + ' (3자리 103 · 4자리 4702 · R 표기 4R7 · EIA-96 01C)' };
+  }
+  function smdResistorEncode(value) {
+    if (!(value > 0) || !isFinite(value)) return { valid: false };
+    const out = { valid: true, value: value, eia96: null, code3: null, code4: null, rCode: null };
+    // EIA-96
+    const k = Math.floor(Math.log10(value)) - 2;
+    const base = value / Math.pow(10, k);
+    let bi = 0, bd = Infinity;
+    for (let i = 0; i < E96.length; i++) { const d = Math.abs(E96[i] - base); if (d < bd) { bd = d; bi = i; } }
+    const eiaVal = decPos(E96[bi] * Math.pow(10, k));
+    const eiaErr = (eiaVal - value) / value * 100;
+    const letter = EIA96_LETTER[String(k)];
+    if (letter && Math.abs(eiaErr) <= 0.5) out.eia96 = { code: String(bi + 1).padStart(2, '0') + letter, value: eiaVal, errPct: eiaErr };
+    // 3자리 (유효 2자리)
+    const e3 = Math.floor(Math.log10(value)) - 1;
+    let m3 = Math.round(value / Math.pow(10, e3));
+    let x3 = e3;
+    if (m3 >= 100) { m3 = Math.round(m3 / 10); x3 += 1; }
+    if (m3 >= 10 && m3 <= 99 && x3 >= 0 && x3 <= 9) {
+      const v = decPos(m3 * Math.pow(10, x3));
+      out.code3 = { code: String(m3) + String(x3), value: v, errPct: (v - value) / value * 100 };
+    }
+    // 4자리 (유효 3자리)
+    const e4 = Math.floor(Math.log10(value)) - 2;
+    let m4 = Math.round(value / Math.pow(10, e4));
+    let x4 = e4;
+    if (m4 >= 1000) { m4 = Math.round(m4 / 10); x4 += 1; }
+    if (m4 >= 100 && m4 <= 999 && x4 >= 0 && x4 <= 9) {
+      const v = decPos(m4 * Math.pow(10, x4));
+      out.code4 = { code: String(m4) + String(x4), value: v, errPct: (v - value) / value * 100 };
+    }
+    // R 표기 (10Ω 미만)
+    if (value < 10) {
+      const s = String(Number(value.toPrecision(3)));
+      if (value < 1) out.rCode = { code: 'R' + s.split('.')[1], value: value };
+      else if (s.indexOf('.') >= 0) out.rCode = { code: s.replace('.', 'R'), value: value };
+    }
+    return out;
+  }
+  function capFormat(pf) {
+    if (!(pf >= 0)) return '—';
+    if (pf >= 1e6) return trimN(decPos(pf / 1e6)) + ' µF';
+    if (pf >= 1000) return trimN(decPos(pf / 1000)) + ' nF';
+    return trimN(decPos(pf)) + ' pF';
+  }
+  function capFormatAll(pf) {
+    const parts = [capFormat(pf)];
+    if (pf >= 1000 && pf < 1e6) parts.push(trimN(decPos(pf / 1e6)) + ' µF');
+    if (pf >= 100 && pf < 1000) parts.push(trimN(decPos(pf / 1000)) + ' nF');
+    if (pf >= 1000 && pf < 1e6) parts.push(trimN(decPos(pf)) + ' pF');
+    return parts.join(' = ');
+  }
+  function capDecode(code) {
+    let c = String(code == null ? '' : code).trim().toUpperCase().replace(/\s+/g, '');
+    if (!c) return { valid: false, error: '코드를 입력하세요. 예: 104, 220, 475' };
+    const TOL = { J: 5, K: 10, M: 20 };
+    let tolPct = null, body = c;
+    if (/^\d{3}[JKMZ]$/.test(c)) { tolPct = TOL[c[3]] == null ? null : TOL[c[3]]; body = c.slice(0, 3); }
+    let m = body.match(/^(\d{3})$/);
+    if (m) {
+      const pf = (Number(body[0]) * 10 + Number(body[1])) * Math.pow(10, Number(body[2]));
+      return { valid: true, kind: '3digit', code: c, pf: pf, tolPct: tolPct, steps: body.slice(0, 2) + ' × 10^' + body[2] + ' pF = ' + capFormat(pf) };
+    }
+    m = body.match(/^(\d*)([PNU])(\d*)$/);
+    if (m && (m[1] || m[3])) {
+      const val = parseFloat((m[1] || '0') + '.' + (m[3] || '0'));
+      const unit = m[2] === 'P' ? 1 : (m[2] === 'N' ? 1e3 : 1e6);
+      if (!(val > 0)) return { valid: false, error: '값이 0입니다.' };
+      return { valid: true, kind: 'unit', code: c, pf: decPos(val * unit), tolPct: tolPct, steps: trimN(val) + (m[2] === 'P' ? ' pF' : m[2] === 'N' ? ' nF' : ' µF') + ' → ' + capFormat(decPos(val * unit)) };
+    }
+    return { valid: false, error: '알 수 없는 형식: ' + c + ' (예: 104 · 220 · 475 · 100n · 4u7)' };
+  }
+  function capEncode(pf) {
+    if (!(pf > 0) || !isFinite(pf)) return { valid: false };
+    let e = Math.floor(Math.log10(pf)) - 1;
+    let mant = Math.round(pf / Math.pow(10, e));
+    if (mant >= 100) { mant = Math.round(mant / 10); e += 1; }
+    if (mant >= 10 && mant <= 99 && e >= 0 && e <= 9) {
+      const v = decPos(mant * Math.pow(10, e));
+      return { valid: true, code: String(mant) + String(e), value: v, errPct: (v - pf) / pf * 100 };
+    }
+    return { valid: false };
+  }
+
+  // ---------- 32. 레귤레이터 발열 ----------
+  function regulatorHeat(vin, vout, iA, thetaJA, ta) {
+    if (!(vin > vout) || !(iA > 0) || !(thetaJA > 0)) return { valid: false };
+    if (ta == null || isNaN(ta)) ta = 25;
+    const powerW = (vin - vout) * iA;
+    const tempRise = powerW * thetaJA;
+    const tj = ta + tempRise;
+    const status = tj > 125 ? 'danger' : (tj > 100 ? 'warn' : 'ok');
+    const pMax125 = Math.max(0, (125 - ta) / thetaJA);
+    const iMax125 = powerW > 0 ? pMax125 / (vin - vout) : Infinity;
+    const neededThetaJA125 = powerW > 0 ? (125 - ta) / powerW : Infinity;
+    const neededThetaJA100 = powerW > 0 ? (100 - ta) / powerW : Infinity;
+    return { valid: true, powerW: powerW, tempRise: tempRise, tj: tj, status: status, pMax125: pMax125, iMax125: iMax125, neededThetaJA125: neededThetaJA125, neededThetaJA100: neededThetaJA100, dV: vin - vout };
+  }
+
+  // ---------- 33. WS2812/네오픽셀 ----------
+  function neopixelCalc(o) {
+    const count = Math.max(0, Math.floor(o.count || 0));
+    const bytes = o.bytes || 3;
+    const whiteMa = o.whiteMa || 60;
+    const avgMa = o.avgMa || 20;
+    const brightness = Math.max(0, Math.min(255, o.brightness == null ? 255 : o.brightness));
+    const isAvg = o.mode === 'avg';
+    const scale = brightness / 255;
+    const perLedWhiteMa = whiteMa * scale;
+    const perLedMa = (isAvg ? avgMa : whiteMa) * scale;
+    const fullWhiteA = count * whiteMa / 1000;
+    const brightnessWhiteA = count * perLedWhiteMa / 1000;
+    const totalA = count * perLedMa / 1000;
+    const supplyA = totalA * 1.2;
+    const sramBytes = count * bytes;
+    let wire = null;
+    for (let i = 0; i < D_NP_WIRE.length; i++) { if (totalA <= D_NP_WIRE[i].maxA) { wire = D_NP_WIRE[i]; break; } }
+    if (!wire) wire = D_NP_WIRE[D_NP_WIRE.length - 1];
+    // 전원 주입 권장 지점: 100개마다 또는 4A마다
+    let n = Math.max(1, Math.ceil(count / 100));
+    if (fullWhiteA > 4) n = Math.max(n, Math.ceil(fullWhiteA / 4));
+    if (n > count && count > 0) n = count;
+    const points = [];
+    if (count > 0) {
+      if (n === 1) points.push({ led: 1, label: '시작(첫 LED)' });
+      else for (let i = 0; i < n; i++) { const led = 1 + Math.round(i * (count - 1) / (n - 1)); points.push({ led: led, label: led + '번째 LED' + (i === 0 ? ' (시작)' : i === n - 1 ? ' (끝)' : '') }); }
+    }
+    return { count: count, brightness: brightness, scale: scale, perLedMa: perLedMa, perLedWhiteMa: perLedWhiteMa, fullWhiteA: fullWhiteA, brightnessWhiteA: brightnessWhiteA, totalA: totalA, supplyA: supplyA, powerW: totalA * 5, sramBytes: sramBytes, wire: wire, injectCount: n, injectPoints: points, injectEvery: 100, injectAmps: 4 };
+  }
+  const D_NP_WIRE = [
+    { maxA: 0.5, awg: 24 }, { maxA: 1.0, awg: 22 }, { maxA: 2.0, awg: 20 }, { maxA: 3.5, awg: 18 },
+    { maxA: 5.5, awg: 16 }, { maxA: 8.0, awg: 14 }, { maxA: 12.0, awg: 12 }, { maxA: 20.0, awg: 10 },
+  ];
+
+  // ---------- 34. NTC 써미스터 ----------
+  function ntcResistance(tempC, r0, b, t0C) {
+    const T = tempC + 273.15, T0 = (t0C == null ? 25 : t0C) + 273.15;
+    if (!(r0 > 0) || !(b > 0)) return NaN;
+    return r0 * Math.exp(b * (1 / T - 1 / T0));
+  }
+  function ntcTemp(r, r0, b, t0C) {
+    if (!(r > 0) || !(r0 > 0) || !(b > 0)) return NaN;
+    const T0 = (t0C == null ? 25 : t0C) + 273.15;
+    const T = 1 / (1 / T0 + Math.log(r / r0) / b);
+    return T - 273.15;
+  }
+  function ntcDividerFrac(rNtc, rSeries, ntcHigh) {
+    if (!(rNtc > 0) || !(rSeries > 0)) return 0;
+    return ntcHigh ? rSeries / (rNtc + rSeries) : rNtc / (rNtc + rSeries);
+  }
+  function ntcAdcFromTemp(tempC, o) {
+    const r = ntcResistance(tempC, o.r0, o.b, o.t0);
+    const frac = ntcDividerFrac(r, o.rSeries, o.ntcHigh);
+    const max = Math.pow(2, o.adcBits) - 1;
+    return { r: r, v: frac * o.vcc, frac: frac, adc: Math.round(frac * max) };
+  }
+  function ntcTempFromAdc(adc, o) {
+    const max = Math.pow(2, o.adcBits) - 1;
+    const a = Math.max(0, Math.min(max, adc));
+    const frac = a / max;
+    const v = frac * o.vcc;
+    if (!(v > 0) || !(v < o.vcc)) return { adc: a, v: v, r: NaN, tempC: NaN };
+    const r = o.ntcHigh ? o.rSeries * (o.vcc - v) / v : o.rSeries * v / (o.vcc - v);
+    return { adc: a, v: v, r: r, tempC: ntcTemp(r, o.r0, o.b, o.t0) };
+  }
+  function ntcLut(o) {
+    const rows = [];
+    const step = o.tStep > 0 ? o.tStep : 5;
+    const n = Math.floor((o.tMax - o.tMin) / step + 1e-9);
+    for (let i = 0; i <= n; i++) {
+      const t = Math.round((o.tMin + i * step) * 10) / 10;
+      const x = ntcAdcFromTemp(t, o);
+      rows.push({ t: t, r: x.r, v: x.v, adc: x.adc });
+    }
+    return rows;
+  }
+  function ntcLutCode(o, rows) {
+    const cell = rows.map(function (r) { return '  { ' + r.adc + ', ' + Math.round(r.t * 10) + ' },'; }).join('\n');
+    return '// NTC 룩업 테이블: ' + (o.r0 >= 1000 ? (o.r0 / 1000) + 'kΩ' : o.r0 + 'Ω') + ' · B' + o.b + ' · 분압 ' + (o.rSeries >= 1000 ? (o.rSeries / 1000) + 'kΩ' : o.rSeries + 'Ω') + ' · ' + o.vcc + 'V · ' + o.adcBits + '비트 ADC\n' +
+      '// 배치: ' + (o.ntcHigh ? 'NTC → Vcc, 분압저항 → GND (온도↑ → ADC↑)' : '분압저항 → Vcc, NTC → GND (온도↑ → ADC↓)') + '\n' +
+      '// ' + o.tMin + '℃ ~ ' + o.tMax + '℃ / ' + o.tStep + '℃ 간격, ' + rows.length + '점 — { ADC, 온도(℃×10) }\n' +
+      '#include <avr/pgmspace.h>\n\n' +
+      'const uint16_t NTC_LUT[' + rows.length + '][2] PROGMEM = {\n' + cell + '\n};\n\n' +
+      '// ADC 값 → 온도(℃×10). 테이블 두 점 사이는 선형 보간\n' +
+      'int16_t ntcAdcToTempC10(int adc) {\n' +
+      '  const int n = sizeof(NTC_LUT) / sizeof(NTC_LUT[0]);\n' +
+      '  for (int i = 1; i < n; i++) {\n' +
+      '    int a0 = (int)pgm_read_word(&NTC_LUT[i - 1][0]);\n' +
+      '    int a1 = (int)pgm_read_word(&NTC_LUT[i][0]);\n' +
+      '    if ((adc >= a0 && adc <= a1) || (adc <= a0 && adc >= a1)) {\n' +
+      '      int t0 = (int)pgm_read_word(&NTC_LUT[i - 1][1]);\n' +
+      '      int t1 = (int)pgm_read_word(&NTC_LUT[i][1]);\n' +
+      '      if (a1 == a0) return (int16_t)t0;\n' +
+      '      return (int16_t)(t0 + (long)(t1 - t0) * (adc - a0) / (a1 - a0));\n' +
+      '    }\n' +
+      '  }\n' +
+      '  return (int16_t)pgm_read_word(&NTC_LUT[n - 1][1]); // 측정 범위 밖\n' +
+      '}\n\n' +
+      'void setup() {\n  Serial.begin(115200);\n}\n\n' +
+      'void loop() {\n' +
+      '  int adc = analogRead(A0);\n' +
+      '  int t10 = ntcAdcToTempC10(adc);\n' +
+      '  Serial.print(adc); Serial.print(F(" → "));\n' +
+      '  Serial.print(t10 / 10.0, 1); Serial.println(F(" °C"));\n' +
+      '  delay(500);\n}';
+  }
+
+  // ---------- 35. PCB 패턴 폭 (IPC-2221) ----------
+  function pcbTrace(currentA, oz, deltaT, layer, lengthMm) {
+    if (!(currentA > 0) || !(oz > 0) || !(deltaT > 0)) return { valid: false };
+    const k = layer === 'int' ? 0.024 : 0.048;
+    const areaMil2 = Math.pow(currentA / (k * Math.pow(deltaT, 0.44)), 1 / 0.725);
+    const thicknessMil = oz * 1.378;
+    const widthMil = areaMil2 / thicknessMil;
+    const widthMm = widthMil * 0.0254;
+    const thicknessMm = oz * 0.035;
+    const L = Math.max(0, lengthMm || 0) / 1000;
+    const rho = 1.72e-8; // 구리 비저항 Ω·m (20℃)
+    const resistance = L > 0 ? rho * L / ((widthMm / 1000) * (thicknessMm / 1000)) : 0;
+    return { valid: true, k: k, areaMil2: areaMil2, thicknessMil: thicknessMil, widthMil: widthMil, widthMm: widthMm, thicknessMm: thicknessMm, resistance: resistance, dropV: currentA * resistance, powerW: currentA * currentA * resistance };
+  }
+
+  // ---------- 36. 서보·스텝모터 ----------
+  function stepperPulse(o) {
+    const stepAngle = o.stepAngle > 0 ? o.stepAngle : 1.8;
+    const micro = o.microstep > 0 ? o.microstep : 1;
+    const gear = o.gearRatio > 0 ? o.gearRatio : 1;
+    const stepsPerRev = (360 / stepAngle) * micro * gear;
+    const rpm = o.rpm > 0 ? o.rpm : 0;
+    const hz = stepsPerRev * rpm / 60;
+    const periodUs = hz > 0 ? 1e6 / hz : NaN;
+    const angle = o.angle > 0 ? o.angle : 0;
+    const stepsForAngle = angle / 360 * stepsPerRev;
+    const timeMsForAngle = hz > 0 ? stepsForAngle / hz * 1000 : NaN;
+    return { stepsPerRev: stepsPerRev, hz: hz, periodUs: periodUs, stepsForAngle: stepsForAngle, timeMsForAngle: timeMsForAngle };
+  }
+  function a4988Vref(iA, rs) { return iA * 8 * rs; }
+  function tmc2209Vref(iRms, rs) { return iRms * Math.SQRT2 * 2.5 * (rs + 0.02) / 0.325; }
+  function tmc2209Current(vref, rs) { return (0.325 / (rs + 0.02)) * (1 / Math.SQRT2) * (vref / 2.5); }
+  function servoPulseUs(angle, minUs, maxUs) {
+    minUs = minUs == null ? 500 : minUs; maxUs = maxUs == null ? 2500 : maxUs;
+    const a = Math.max(0, Math.min(180, angle));
+    return minUs + (maxUs - minUs) * a / 180;
+  }
+  function servoAngleDeg(pulseUs, minUs, maxUs) {
+    minUs = minUs == null ? 500 : minUs; maxUs = maxUs == null ? 2500 : maxUs;
+    const a = (pulseUs - minUs) / (maxUs - minUs) * 180;
+    return Math.max(0, Math.min(180, a));
+  }
+
+  // ---------- 38. 바이트 프레임 디코더 ----------
+  function parseHexBytes(str) {
+    let s = String(str == null ? '' : str).trim();
+    if (!s) return { bytes: [], error: 'HEX 문자열을 입력하세요. 예: 01 03 00 00 00 0A C5 CD' };
+    s = s.replace(/0x/gi, ' ').replace(/[,;:\-\n\r\t]+/g, ' ');
+    const toks = s.trim().split(/\s+/).filter(Boolean);
+    const bytes = [];
+    if (toks.length === 1 && /^[0-9a-f]+$/i.test(toks[0]) && toks[0].length > 2) {
+      if (toks[0].length % 2 !== 0) return { bytes: [], error: '붙여 쓴 HEX는 글자 수가 짝수여야 합니다 (예: 01030000000AC5CD)' };
+      for (let i = 0; i < toks[0].length; i += 2) bytes.push(parseInt(toks[0].slice(i, i + 2), 16));
+      return { bytes: bytes, error: null };
+    }
+    for (let i = 0; i < toks.length; i++) {
+      if (!/^[0-9a-f]{1,2}$/i.test(toks[i])) return { bytes: [], error: "HEX 형식 오류: '" + toks[i] + "' — 00~FF 2자리 16진수만" };
+      bytes.push(parseInt(toks[i], 16));
+    }
+    return { bytes: bytes, error: null };
+  }
+  function hex4(n) { let s = Number(n).toString(16).toUpperCase(); while (s.length < 4) s = '0' + s; return s; }
+  function modbusParse(bytes) {
+    const n = bytes.length;
+    if (n < 4) return null;
+    const slave = bytes[0], fn = bytes[1];
+    const names = { 1: 'Read Coils (코일 읽기)', 2: 'Read Discrete Inputs (디지털 입력 읽기)', 3: 'Read Holding Registers (홀딩 레지스터 읽기)', 4: 'Read Input Registers (입력 레지스터 읽기)', 5: 'Write Single Coil (코일 1개 쓰기)', 6: 'Write Single Register (레지스터 1개 쓰기)', 15: 'Write Multiple Coils (코일 여러 개 쓰기)', 16: 'Write Multiple Registers (레지스터 여러 개 쓰기)' };
+    if (!(slave >= 1 && slave <= 247) || !names[fn]) return null;
+    const crcCalc = C.crc16Modbus(bytes.slice(0, n - 2));
+    const crcOk = bytes[n - 2] === (crcCalc & 0xFF) && bytes[n - 1] === (crcCalc >> 8);
+    const detail = [];
+    let kind = '기타';
+    if (n === 8 && [1, 2, 3, 4, 5, 6].indexOf(fn) >= 0) {
+      const a = (bytes[2] << 8) | bytes[3], b = (bytes[4] << 8) | bytes[5];
+      kind = '요청 (마스터 → 슬레이브)';
+      if (fn === 3 || fn === 4) detail.push('시작 주소 0x' + hex4(a) + ' (' + a + ')', '읽을 개수 ' + b + '개 (0x' + hex4(b) + ')');
+      else if (fn === 6) detail.push('레지스터 주소 0x' + hex4(a) + ' (' + a + ')', '쓰기 값 0x' + hex4(b) + ' (' + b + ')');
+      else if (fn === 5) detail.push('코일 주소 0x' + hex4(a) + ' (' + a + ')', '값 ' + (b === 0xFF00 ? 'ON (0xFF00)' : b === 0x0000 ? 'OFF (0x0000)' : '0x' + hex4(b) + ' (보통 FF00/0000)'));
+      else detail.push('시작 주소 0x' + hex4(a) + ' (' + a + ')', '읽을 개수 ' + b + '개');
+    } else if (fn === 16 && n >= 9) {
+      const a = (bytes[2] << 8) | bytes[3], q = (bytes[4] << 8) | bytes[5], bc = bytes[6];
+      kind = '요청 (마스터 → 슬레이브)';
+      detail.push('시작 주소 0x' + hex4(a), '쓸 레지스터 ' + q + '개 (바이트 수 ' + bc + ')');
+      if (bc !== q * 2 || n !== 9 + bc) detail.push('⚠ 바이트 수 불일치: 예상 ' + (9 + q * 2) + '바이트, 실제 ' + n + '바이트');
+    } else if (fn === 15 && n >= 9) {
+      const a = (bytes[2] << 8) | bytes[3], q = (bytes[4] << 8) | bytes[5], bc = bytes[6];
+      kind = '요청 (마스터 → 슬레이브)';
+      detail.push('시작 코일 0x' + hex4(a), '코일 ' + q + '개 (바이트 수 ' + bc + ')');
+      if (n !== 9 + bc) detail.push('⚠ 바이트 수 불일치: 예상 ' + (9 + bc) + '바이트, 실제 ' + n + '바이트');
+    } else if ([1, 2, 3, 4].indexOf(fn) >= 0 && n >= 5 && bytes[2] === n - 5) {
+      kind = '응답 (슬레이브 → 마스터)';
+      detail.push('응답 데이터 ' + bytes[2] + '바이트');
+      if (fn === 3 || fn === 4) {
+        const regs = [];
+        for (let i = 0; i + 1 < bytes[2]; i += 2) regs.push((bytes[3 + i] << 8) | bytes[4 + i]);
+        if (regs.length) detail.push('레지스터 값: ' + regs.slice(0, 8).map(function (r) { return r + ' (0x' + hex4(r) + ')'; }).join(', ') + (regs.length > 8 ? ' …' : ''));
+      }
+    } else {
+      detail.push('데이터 ' + Math.max(0, n - 4) + '바이트 — 표준 요청(8·9+바이트)·응답 형식과 다릅니다');
+    }
+    return { slave: slave, fn: fn, fnName: names[fn], crcOk: crcOk, crcCalc: crcCalc, detail: detail, kind: kind };
+  }
+  function frameDecode(bytes) {
+    const n = bytes.length;
+    const out = { count: n, bytes: bytes.slice() };
+    out.hex = bytes.map(function (b) { return b.toString(16).toUpperCase().padStart(2, '0'); });
+    out.binary = bytes.map(function (b) { return b.toString(2).padStart(8, '0'); });
+    out.ascii = bytes.map(function (b) { return b >= 0x20 && b <= 0x7E ? String.fromCharCode(b) : '.'; }).join('');
+    out.int8 = bytes.map(function (b) { return b > 127 ? b - 256 : b; });
+    if (n >= 2) {
+      out.int16le = []; out.int16be = []; out.uint16le = []; out.uint16be = [];
+      for (let i = 0; i + 1 < n; i += 2) {
+        const le = bytes[i] | (bytes[i + 1] << 8), be = (bytes[i] << 8) | bytes[i + 1];
+        out.uint16le.push(le); out.uint16be.push(be);
+        out.int16le.push(le > 0x7FFF ? le - 0x10000 : le); out.int16be.push(be > 0x7FFF ? be - 0x10000 : be);
+      }
+    }
+    if (n >= 4) {
+      const dv = new DataView(new ArrayBuffer(4));
+      out.int32le = []; out.int32be = []; out.uint32le = []; out.uint32be = []; out.float32le = [];
+      for (let i = 0; i + 3 < n; i += 4) {
+        const be = ((bytes[i] << 24) | (bytes[i + 1] << 16) | (bytes[i + 2] << 8) | bytes[i + 3]) >>> 0;
+        const le = ((bytes[i + 3] << 24) | (bytes[i + 2] << 16) | (bytes[i + 1] << 8) | bytes[i]) >>> 0;
+        out.uint32be.push(be); out.uint32le.push(le);
+        out.int32be.push(be > 0x7FFFFFFF ? be - 0x100000000 : be);
+        out.int32le.push(le > 0x7FFFFFFF ? le - 0x100000000 : le);
+        dv.setUint32(0, le, false); out.float32le.push(dv.getFloat32(0, false));
+      }
+    }
+    out.sum8 = C.sumChecksum(bytes);
+    out.xor = C.xorChecksum(bytes);
+    out.crc8 = C.crc8(bytes);
+    out.crc16 = C.crc16Modbus(bytes);
+    out.crc8Calc = n >= 2 ? C.crc8(bytes.slice(0, n - 1)) : null;
+    out.crc8LastMatch = n >= 2 && out.crc8Calc === bytes[n - 1];
+    if (n >= 3) {
+      const c = C.crc16Modbus(bytes.slice(0, n - 2));
+      out.crc16FrameLo = c & 0xFF; out.crc16FrameHi = c >> 8;
+      out.crc16LastMatch = bytes[n - 2] === (c & 0xFF) && bytes[n - 1] === (c >> 8);
+      out.crc16LastMatchBE = bytes[n - 2] === (c >> 8) && bytes[n - 1] === (c & 0xFF);
+    }
+    out.modbus = modbusParse(bytes);
+    return out;
+  }
+
+  // ---------- 39. ADC 오차·노이즈·EMA ----------
+  function adcError(o) {
+    const bits = o.bits || 10, vref = o.vref || 5;
+    const e = (o.dividerErrPct || 0) / 100;
+    const noise = Math.max(0, o.noiseLsb || 0);
+    const lsbMv = vref / Math.pow(2, bits) * 1000;
+    const quantMv = lsbMv / 2;
+    const worstDivPct = e > 0 ? ((1 + e) / (1 - e) - 1) * 100 : 0;
+    const worstDivMv = vref * worstDivPct / 100 * 1000;
+    const noiseMv = noise * lsbMv;
+    const noiseRmsLsb = Math.sqrt(noise * noise + 1 / 12);
+    const enob = Math.max(0, bits - Math.log2(noiseRmsLsb * Math.sqrt(12)));
+    return { bits: bits, vref: vref, lsbMv: lsbMv, quantMv: quantMv, worstDivPct: worstDivPct, worstDivMv: worstDivMv, noiseMv: noiseMv, noiseRmsLsb: noiseRmsLsb, enob: enob, snrDb: 6.02 * enob + 1.76, totalWorstMv: quantMv + worstDivMv + noiseMv, fullScaleMv: vref * 1000 };
+  }
+  function emaStep(alpha, n, target) {
+    const y = []; let v = 0;
+    const t = target == null ? 1023 : target;
+    for (let i = 0; i < n; i++) { v = v + alpha * (t - v); y.push(v); }
+    return y;
+  }
+  function emaSettleSamples(alpha, frac) {
+    if (!(alpha > 0) || !(alpha < 1)) return NaN;
+    frac = frac == null ? 0.9 : frac;
+    return Math.log(1 - frac) / Math.log(1 - alpha);
+  }
+  function emaNoiseGain(alpha) { return Math.sqrt(alpha / (2 - alpha)); }
+  function emaSim(alpha, n, seed, noisePp) {
+    const raw = [], filt = [];
+    let s = (seed == null ? 12345 : seed) >>> 0;
+    let prev = 0;
+    const amp = noisePp == null ? 40 : noisePp;
+    for (let i = 0; i < n; i++) {
+      s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+      const r = (s % 1000) / 1000 - 0.5;
+      const target = i < 8 ? 200 : 800;
+      const x = target + r * amp;
+      prev = prev + alpha * (x - prev);
+      raw.push(x); filt.push(prev);
+    }
+    return { raw: raw, filt: filt };
+  }
+
+  // ---------- 37. 핀 충돌 검사 ----------
+  const CAP_NAMES = { GPIO: 'GPIO', PWM: 'PWM', ADC: 'ADC', I2C_SDA: 'I2C SDA', I2C_SCL: 'I2C SCL', SPI_SCK: 'SPI SCK', SPI_MOSI: 'SPI MOSI', SPI_MISO: 'SPI MISO', SPI_SS: 'SPI SS', UART_RX: 'UART RX', UART_TX: 'UART TX' };
+  function capName(cap) { return CAP_NAMES[cap] || cap; }
+  function pinHasCap(pin, req) {
+    const caps = pin.caps;
+    if (req === 'GPIO') return caps.indexOf('GPIO') >= 0;
+    if (req === 'PWM') return caps.indexOf('PWM') >= 0;
+    if (req === 'ADC') return caps.some(function (c) { return /^ADC/.test(c); });
+    if (req === 'I2C_SDA') return caps.some(function (c) { return /^I2C\d?_SDA$/.test(c); });
+    if (req === 'I2C_SCL') return caps.some(function (c) { return /^I2C\d?_SCL$/.test(c); });
+    if (req === 'SPI_SCK') return caps.some(function (c) { return /^SPI\d?_SCK$/.test(c); });
+    if (req === 'SPI_MOSI') return caps.some(function (c) { return /^SPI\d?_MOSI$/.test(c); });
+    if (req === 'SPI_MISO') return caps.some(function (c) { return /^SPI\d?_MISO$/.test(c); });
+    if (req === 'SPI_SS') return caps.some(function (c) { return /^SPI\d?_SS$/.test(c); });
+    if (req === 'UART_RX') return caps.some(function (c) { return /^UART\d?_RX$/.test(c); });
+    if (req === 'UART_TX') return caps.some(function (c) { return /^UART\d?_TX$/.test(c); });
+    return true;
+  }
+  function boardGpioList(board) {
+    const out = [];
+    const strapping = board.strapping || [];
+    // 일부 3.3V 보드(ESP32 클래식)는 핀 데이터에 PWM 표기가 없지만, LEDC로 모든 출력 GPIO에 PWM을 쓸 수 있다.
+    const anyPwm = board.pins.some(function (p) { return p.caps.indexOf('PWM') >= 0; }) === false && board.logicV === 3.3;
+    board.pins.forEach(function (p, idx) {
+      if (p.caps.indexOf('GPIO') < 0) return;
+      const caps = p.caps.slice();
+      if (anyPwm && caps.indexOf('INPUT_ONLY') < 0 && caps.indexOf('PWM') < 0) caps.push('PWM');
+      const g = String(p.gpio);
+      let key, num = null;
+      if (/^\d+$/.test(g)) { num = Number(g); key = 'GPIO' + g; }
+      else if (/^GPIO\d+$/.test(g)) { num = Number(g.slice(4)); key = g; }
+      else if (/^GP\d+$/.test(g)) { num = Number(g.slice(2)); key = g; }
+      else { key = p.alias.split('/')[0].trim(); }
+      const alt = p.alias.split('/').map(function (s) { return s.trim(); }).filter(function (s) { return s && s !== key; });
+      out.push({
+        key: key, label: key, alt: alt, gpio: g, num: num, caps: caps, idx: idx,
+        strapping: num != null && strapping.indexOf(num) >= 0,
+        inputOnly: p.caps.indexOf('INPUT_ONLY') >= 0,
+        uart0: p.caps.some(function (c) { return /^UART0_[RT]X$/.test(c) || c === 'UART_RX' || c === 'UART_TX'; }),
+        isLed: p.caps.indexOf('LED') >= 0,
+        notes: p.notes || '',
+      });
+    });
+    return out;
+  }
+  function boardI2cBuses(board) {
+    if (board.id === 'esp32_devkit_v1' || board.id === 'esp32_s3_devkitc1') return 2;
+    if (board.id.indexOf('pico') === 0) return 2;
+    return 1; // Uno·Nano·Mega·C3·ESP8266
+  }
+  function pinAssignAndCheck(board, modules, enabledIds, overrides) {
+    const gpios = boardGpioList(board);
+    const byKey = {}; gpios.forEach(function (p) { byKey[p.key] = p; });
+    const used = {};
+    const assignments = [];
+    overrides = overrides || {};
+    const penalty = function (p) { let s = 0; if (p.isLed) s += 1; if (p.caps.indexOf('ADC') >= 0) s += 2; if (p.uart0) s += 4; if (p.inputOnly) s += 3; if (p.strapping) s += 6; return s; };
+    const mods = modules.filter(function (m) { return enabledIds.indexOf(m.id) >= 0; });
+    const i2cAssigned = function (cap) {
+      for (let i = 0; i < assignments.length; i++) if (assignments[i].cap === cap && assignments[i].pin) return byKey[assignments[i].pin];
+      return null;
+    };
+    mods.forEach(function (m) {
+      m.roles.forEach(function (r) {
+        const ok = m.id + ':' + r.id;
+        let pin = null, fromOverride = false;
+        if (overrides[ok] != null) {
+          if (overrides[ok] === '' ) { pin = null; fromOverride = false; }
+          else if (byKey[overrides[ok]]) { pin = byKey[overrides[ok]]; fromOverride = true; }
+          else pin = null;
+        } else {
+          if (r.cap.indexOf('I2C') === 0) pin = i2cAssigned(r.cap);
+          if (!pin) {
+            let best = null, bestScore = Infinity;
+            gpios.forEach(function (p) {
+              if (used[p.key] || !pinHasCap(p, r.cap)) return;
+              const sc = penalty(p) * 1000 + p.idx;
+              if (sc < bestScore) { bestScore = sc; best = p; }
+            });
+            pin = best;
+          }
+        }
+        const entry = { modId: m.id, modName: m.name, roleId: r.id, roleLabel: r.label, cap: r.cap, optional: !!r.optional, pin: pin ? pin.key : null, fromOverride: fromOverride, mod: m };
+        if (pin) (used[pin.key] = used[pin.key] || []).push(entry);
+        assignments.push(entry);
+      });
+    });
+    const issues = [];
+    const add = function (sev, code, title, detail, suggestion) { issues.push({ sev: sev, code: code, title: title, detail: detail || '', suggestion: suggestion || '' }); };
+    const suggestFor = function (a, excludeKey) {
+      if (!a) return '';
+      const cand = gpios.filter(function (p) { return p.key !== a.pin && p.key !== excludeKey && !used[p.key] && pinHasCap(p, a.cap); });
+      cand.sort(function (x, y) { return penalty(x) - penalty(y) || x.idx - y.idx; });
+      if (!cand.length) return '';
+      return '대안 핀: ' + cand.slice(0, 4).map(function (p) { return p.key; }).join(', ');
+    };
+    const missing = [];
+    assignments.forEach(function (a) {
+      if (!a.pin) {
+        if (a.fromOverride) { add('danger', 'BADPIN', a.modName + ' · ' + a.roleLabel + ' — 보드에 없는 핀', '지정한 핀이 이 보드의 GPIO 목록에 없습니다.', ''); return; }
+        if (a.optional) { add('warn', 'NOPIN_OPT', a.modName + ' · ' + a.roleLabel + ' — ' + capName(a.cap) + ' 핀이 없어 생략', '필수 핀이 아니라서 생략했습니다.', ''); return; }
+        missing.push(a);
+        add('danger', 'NOPIN', a.modName + ' · ' + a.roleLabel + ' — 할당할 ' + capName(a.cap) + ' 핀이 없습니다', '이 보드의 ' + capName(a.cap) + ' 핀이 부족하거나 모두 다른 모듈이 쓰고 있습니다.', '');
+        return;
+      }
+      const p = byKey[a.pin];
+      if (!pinHasCap(p, a.cap)) {
+        add('danger', 'CAP', a.modName + ' · ' + a.roleLabel + ' — ' + a.pin + '에 ' + capName(a.cap) + ' 기능이 없습니다', a.pin + ' 기능: ' + p.caps.join(', '), suggestFor(a, null));
+      }
+    });
+    const dups = {};
+    Object.keys(used).forEach(function (k) {
+      const list = used[k];
+      // I2C SDA·SCL은 같은 버스에 여러 장치를 병렬로 묶는 것이 정상 (DUP 아님)
+      const allI2c = list.every(function (x) { return x.cap.indexOf('I2C') === 0; });
+      if (list.length > 1 && !allI2c) {
+        dups[k] = true;
+        add('danger', 'DUP', '핀 중복: ' + k + ' ← ' + list.map(function (x) { return x.modName + '(' + x.roleLabel + ')'; }).join(', '), '같은 핀을 ' + list.length + '개 기능이 함께 쓰고 있습니다. 마지막 모듈의 핀을 다른 핀으로 바꾸세요.', suggestFor(list[list.length - 1], k));
+      }
+    });
+    assignments.forEach(function (a) {
+      if (!a.pin) return;
+      const p = byKey[a.pin];
+      if (p.strapping) add('warn', 'STRAP', 'Strapping 핀 사용: ' + a.pin + ' (' + a.modName + ')', board.name + ' Strapping 핀(' + (board.strapping || []).join(', ') + '). 부팅 모드·플래시 전압에 영향을 줄 수 있어 풀업/풀다운 부하를 피하세요.', suggestFor(a, a.pin));
+      if (p.inputOnly && a.cap !== 'ADC') add('danger', 'INPUTONLY', a.pin + '은 입력 전용 핀 — ' + a.modName + ' 출력으로 쓸 수 없습니다', p.notes || '출력 드라이버·내부 풀업이 없습니다.', suggestFor(a, a.pin));
+      if (p.uart0) add('warn', 'UART0', 'UART0 핀 사용: ' + a.pin + ' (' + a.modName + ')', 'USB 업로드·시리얼 로그와 공유됩니다. 업로드 중에는 분리하세요.', suggestFor(a, a.pin));
+    });
+    const pwmDemand = assignments.filter(function (a) { return a.cap === 'PWM'; }).length;
+    const pwmAvail = gpios.filter(function (p) { return p.caps.indexOf('PWM') >= 0; }).length;
+    if (pwmDemand > pwmAvail) add('warn', 'PWM', 'PWM 핀 부족 — 필요 ' + pwmDemand + '개 / 보드 ' + pwmAvail + '개', 'PWM이 필요한 모듈(서보·부저)이 보드의 PWM 핀 수보다 많습니다. 소프트웨어 PWM 또는 추가 드라이버(PCA9685)를 쓰세요.', '');
+    const i2cMods = mods.filter(function (m) { return m.i2c; });
+    if (i2cMods.length >= 2) {
+      const byAddr = {};
+      i2cMods.forEach(function (m) { (byAddr[m.i2c] = byAddr[m.i2c] || []).push(m.name); });
+      Object.keys(byAddr).forEach(function (addr) {
+        if (byAddr[addr].length > 1) add('danger', 'I2C_ADDR', 'I2C 주소 충돌: ' + addr + ' — ' + byAddr[addr].join(' / '), '같은 주소의 장치는 한 버스에서 동시에 쓸 수 없습니다. ADDR 핀을 바꾸거나(0x68↔0x69) 다른 센서 모듈을 고르세요.', '');
+      });
+      const sdaPins = {};
+      i2cMods.forEach(function (m) { const a = assignments.filter(function (x) { return x.modId === m.id && x.roleId === 'sda'; })[0]; if (a && a.pin) sdaPins[a.pin] = 1; });
+      if (Object.keys(sdaPins).length > 1) add('warn', 'I2C_BUS', 'I2C가 서로 다른 핀에 연결됨: SDA ' + Object.keys(sdaPins).join(', '), '이 보드는 I2C 컨트롤러가 ' + boardI2cBuses(board) + '개입니다. 주소가 다르면 같은 SDA·SCL 핀에 병렬로 묶을 수 있습니다.', '');
+    }
+    mods.forEach(function (m) {
+      if (m.voltage === '3.3' && board.logicV === 5) add('danger', 'VOLT33', '3.3V 전용 모듈을 5V 보드에: ' + m.name, '5V 신호를 3.3V 모듈에 직결하면 파손됩니다(RULE_01). 3.3V LDO 전원 + 레벨 시프터(또는 분압)가 필요합니다.', '');
+      if (m.voltage === '5' && board.logicV === 3.3) add('warn', 'VOLT5', '5V 모듈을 3.3V 보드에: ' + m.name, (m.note ? m.note + ' · ' : '') + '5V 전원은 별도로 공급하고, 5V 출력(예: HC-SR04 ECHO)은 분압·레벨 시프터를 거쳐 3.3V GPIO에 넣으세요(RULE_01/15).', '');
+    });
+    const usedKeys = Object.keys(used);
+    const stats = { used: usedKeys.length, free: gpios.length - usedKeys.length, total: gpios.length, pwmDemand: pwmDemand, pwmAvail: pwmAvail, adcAvail: gpios.filter(function (p) { return pinHasCap(p, 'ADC'); }).length, i2cBuses: boardI2cBuses(board) };
+    return { gpios: gpios, assignments: assignments, issues: issues, used: used, dups: dups, stats: stats };
+  }
+
+  Object.assign(C, {
+    E96: E96, smdResistorDecode: smdResistorDecode, smdResistorEncode: smdResistorEncode, capDecode: capDecode, capEncode: capEncode, capFormat: capFormat, capFormatAll: capFormatAll,
+    regulatorHeat: regulatorHeat, neopixelCalc: neopixelCalc,
+    ntcResistance: ntcResistance, ntcTemp: ntcTemp, ntcDividerFrac: ntcDividerFrac, ntcAdcFromTemp: ntcAdcFromTemp, ntcTempFromAdc: ntcTempFromAdc, ntcLut: ntcLut, ntcLutCode: ntcLutCode,
+    pcbTrace: pcbTrace, stepperPulse: stepperPulse, a4988Vref: a4988Vref, tmc2209Vref: tmc2209Vref, tmc2209Current: tmc2209Current, servoPulseUs: servoPulseUs, servoAngleDeg: servoAngleDeg,
+    parseHexBytes: parseHexBytes, frameDecode: frameDecode, modbusParse: modbusParse,
+    adcError: adcError, emaStep: emaStep, emaSettleSamples: emaSettleSamples, emaNoiseGain: emaNoiseGain, emaSim: emaSim,
+    boardGpioList: boardGpioList, boardI2cBuses: boardI2cBuses, pinAssignAndCheck: pinAssignAndCheck, pinHasCap: pinHasCap, capName: capName,
+  });
+})();
+
 /* ===== 코어: 상태·저장·라우터·검색·브리지·공통 UI ===== */
 (function () {
   const D = window._AB;
@@ -1959,10 +2746,11 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
     recent: 'arduino_tool.v1.recent',
     favorites: 'arduino_tool.v1.favorites',
     history: 'arduino_tool.v1.calcHistory',
+    inventory: 'arduino_tool.v1.inventory',
   };
   const DEF_SETTINGS = { targetBoardId: 'uno_r3', standardLogicV: 5.0, theme: 'light', fontSize: 'medium' };
 
-  const S = { settings: Object.assign({}, DEF_SETTINGS), recent: [], favorites: [], history: {}, ui: { cat: 'all', wiringOpen: null, i2cQuery: '', i2cCat: '전체', i2cSelected: [], syntaxQuery: '', pinQuery: '', pinBoardId: null, cliAction: 'compile', cliOs: 'windows', serial: null, ble: null, calc: {} }, toolState: {} };
+  const S = { settings: Object.assign({}, DEF_SETTINGS), recent: [], favorites: [], history: {}, inv: null, ui: { cat: 'all', wiringOpen: null, i2cQuery: '', i2cCat: '전체', i2cSelected: [], syntaxQuery: '', pinQuery: '', pinBoardId: null, cliAction: 'compile', cliOs: 'windows', serial: null, ble: null, calc: {} }, toolState: {} };
 
   function loadJSON(key, fallback) {
     try {
@@ -1987,11 +2775,40 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
     S.favorites = Array.isArray(f) ? f.filter(function (id) { return !!D.toolById[id]; }) : [];
     const h = loadJSON(K.history, {});
     S.history = (h && typeof h === 'object') ? h : {};
+    S.inv = normalizeInventory(loadJSON(K.inventory, null));
   }
   function saveSettings() { saveJSON(K.settings, S.settings); }
   function saveRecent() { saveJSON(K.recent, S.recent); }
   function saveFavorites() { saveJSON(K.favorites, S.favorites); }
   function saveHistory() { saveJSON(K.history, S.history); }
+
+  // ---------- 40 내 부품·BOM 저장소 ----------
+  function templateChecklist() {
+    return (D.bomChecklistTemplate || []).map(function (t, i) { return { id: 'c' + i, text: t, done: false }; });
+  }
+  function defaultInventory() {
+    return { parts: [], projects: [{ id: 'proj1', name: '프로젝트 1', budget: 0, items: [], checklist: templateChecklist() }], activeProjectId: 'proj1' };
+  }
+  function normalizeInventory(v) {
+    if (!v || typeof v !== 'object') return defaultInventory();
+    const out = { parts: [], projects: [], activeProjectId: null };
+    out.parts = (Array.isArray(v.parts) ? v.parts : []).filter(function (p) { return p && typeof p === 'object'; }).map(function (p) {
+      return { id: String(p.id || ('p' + Math.random().toString(36).slice(2, 8))), name: String(p.name || '부품'), cat: String(p.cat || (D.bomCats ? D.bomCats[0] : '기타')), spec: String(p.spec || ''), qty: Math.max(0, Number(p.qty) || 0), price: Math.max(0, Number(p.price) || 0), minQty: Math.max(0, Number(p.minQty) || 0) };
+    });
+    out.projects = (Array.isArray(v.projects) ? v.projects : []).filter(function (p) { return p && typeof p === 'object'; }).map(function (p, pi) {
+      return {
+        id: String(p.id || ('pj' + pi)), name: String(p.name || ('프로젝트 ' + (pi + 1))), budget: Math.max(0, Number(p.budget) || 0),
+        items: (Array.isArray(p.items) ? p.items : []).filter(function (it) { return it && typeof it === 'object'; }).map(function (it, ii) { return { id: String(it.id || ('it' + pi + '_' + ii)), name: String(it.name || '품목'), spec: String(it.spec || ''), qty: Math.max(1, Number(it.qty) || 1), price: Math.max(0, Number(it.price) || 0) }; }),
+        checklist: (Array.isArray(p.checklist) ? p.checklist : templateChecklist()).filter(function (c) { return c && typeof c === 'object'; }).map(function (c, ci) { return { id: String(c.id || ('c' + pi + '_' + ci)), text: String(c.text || ''), done: !!c.done }; }),
+      };
+    });
+    if (!out.projects.length) out.projects = [{ id: 'proj1', name: '프로젝트 1', budget: 0, items: [], checklist: templateChecklist() }];
+    out.activeProjectId = out.projects.some(function (p) { return p.id === v.activeProjectId; }) ? v.activeProjectId : out.projects[0].id;
+    return out;
+  }
+  function getInventory() { if (!S.inv) S.inv = defaultInventory(); return S.inv; }
+  function saveInventory() { saveJSON(K.inventory, getInventory()); }
+  function setInventory(v) { S.inv = normalizeInventory(v); saveInventory(); }
 
   function board() { return D.boardById(S.settings.targetBoardId); }
 
@@ -2246,6 +3063,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
 
   window._UI = {
     S: S, K: K, DEF_SETTINGS: DEF_SETTINGS, loadState: loadState, saveSettings: saveSettings, saveRecent: saveRecent, saveFavorites: saveFavorites, saveHistory: saveHistory,
+    getInventory: getInventory, setInventory: setInventory, saveInventory: saveInventory, defaultInventory: defaultInventory, normalizeInventory: normalizeInventory,
     board: board, applyChrome: applyChrome, $: $, $$: $$, esc: esc, fmt: fmt, fmt3: fmt3, hex: hex, toast: toast,
     openSheet: openSheet, openSheetRaw: openSheetRaw, closeSheet: closeSheet,
     bridge: bridge, hasBridge: hasBridge, copyText: copyText, saveOutput: saveOutput, shareOut: shareOut, printOut: printOut,
@@ -2354,7 +3172,12 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
   const D = window._AB, U = window._UI, VC = window._VC;
   const V = window._V, S = U.S, esc = U.esc;
   const $ = U.$;
-  const BUILD = '1.0.0';
+  const BUILD = '1.1';
+  const APP_VERSION = '1.1.0';
+  const TOOL_COUNT = D.tools.length;
+  const TOOLS_COUNT = D.tools.filter(function (t) { return t.tab === 'tools'; }).length;
+  const REF_COUNT = D.tools.filter(function (t) { return t.tab === 'ref'; }).length;
+  const LVL_COUNTS = (function () { const c = { basic: 0, mid: 0, adv: 0 }; D.tools.forEach(function (t) { c[t.lvl] = (c[t.lvl] || 0) + 1; }); return c; })();
 
   const HOME_BOARD_CHIPS = ['uno_r3', 'esp32_devkit_v1', 'esp32_c3_supermini', 'esp32_s3_devkitc1', 'pico', 'pico2'];
   const RECOMMEND = ['01', '02', '03', '06', '07', '13'];
@@ -2375,7 +3198,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
       const bb = D.boardById(id);
       return '<button class="chip' + (id === b.id ? ' on' : '') + '" data-act="setBoard" data-id="' + id + '">' + esc(bb.short) + '</button>';
     }).join('');
-    let h = '<div class="hero"><div class="h-logo">A</div><div class="grow"><div class="h-t">아두이노 개발 도구</div><div class="h-s">오프라인 30종 올인원 · ' + (U.hasBridge() ? 'APK 네이티브 브리지' : 'HTML 시뮬레이터 모드') + '</div></div></div>';
+    let h = '<div class="hero"><div class="h-logo">A</div><div class="grow"><div class="h-t">아두이노 개발 도구</div><div class="h-s">오프라인 ' + TOOL_COUNT + '종 올인원 · ' + (U.hasBridge() ? 'APK 네이티브 브리지' : 'HTML 시뮬레이터 모드') + '</div></div></div>';
     h += '<div class="searchbox"><span class="s-ico">🔍</span><input id="homeSearch" type="search" enterkeyhint="search" placeholder="기능 검색 · 초성 가능 (예: 핀맵, ㅍㅁ, crc, esp32)" autocomplete="off" value="' + esc(S.ui.homeQuery || '') + '"><button class="s-clear" id="searchClear" data-act="clearSearch"' + (S.ui.homeQuery ? '' : ' hidden') + '>✕</button></div>';
     h += '<div id="searchResults"></div>';
 
@@ -2402,7 +3225,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
     h += '<button class="safety-quick" data-act="goRoute" data-route="#/t/safety"><span class="sq-ico">🛡️</span><span class="grow"><span class="sq-t">파손 방지 퀵 진단</span><br><span class="sq-s">15개 규칙으로 3초 점검 — 5V 직결·역접속·과전류·플라이백</span></span><span class="sq-go">›</span></button>';
 
     // 카테고리
-    h += '<h2 class="sec"><span>카테고리</span><span class="muted" style="font-weight:600">기초 11 · 중급 16 · 고급 3</span></h2>';
+    h += '<h2 class="sec"><span>카테고리</span><span class="muted" style="font-weight:600">기초 ' + LVL_COUNTS.basic + ' · 중급 ' + LVL_COUNTS.mid + ' · 고급 ' + LVL_COUNTS.adv + '</span></h2>';
     D.categories.forEach(function (c) {
       const items = D.tools.filter(function (t) { return t.cat === c.id; });
       const names = items.slice(0, 4).map(function (t) { return t.name.replace(/ (계산|코드|보기)$/, ''); }).join(' · ') + (items.length > 4 ? ' …' : '');
@@ -2413,25 +3236,25 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
   }
 
   function renderTools() {
-    const chips = [['all', '전체'], ['circuits', '회로'], ['code', '코드'], ['comm', '통신'], ['esp', 'ESP32·유틸']];
+    const chips = [['all', '전체'], ['safety', '안전'], ['circuits', '회로'], ['code', '코드'], ['comm', '통신'], ['esp', 'ESP32·유틸']];
     const cur = S.ui.cat || 'all';
     let list = D.tools.filter(function (t) { return t.tab === 'tools'; });
     if (cur !== 'all') list = list.filter(function (t) { return t.cat === cur; });
     const basicMid = list.filter(function (t) { return t.lvl !== 'adv'; });
     const adv = list.filter(function (t) { return t.lvl === 'adv'; });
     const ordered = basicMid.concat(adv);
-    let h = '<div class="tool-head"><div class="th-top"><span class="badge accent">실행형 21개</span><span class="badge no">고급은 맨 뒤</span></div><h1>🛠️ 도구</h1><div class="th-why">계산기·코드 생성기·시리얼/BLE 터미널 — 누르면 바로 실행 화면</div></div>';
+    let h = '<div class="tool-head"><div class="th-top"><span class="badge accent">실행형 ' + TOOLS_COUNT + '개</span><span class="badge no">고급은 맨 뒤</span></div><h1>🛠️ 도구</h1><div class="th-why">계산기·코드 생성기·디코더·시리얼/BLE 터미널·BOM — 누르면 바로 실행 화면</div></div>';
     h += '<div class="chips">' + chips.map(function (c) {
       return '<button class="chip' + (cur === c[0] ? ' on' : '') + '" data-act="setCat" data-cat="' + c[0] + '">' + c[1] + '</button>';
     }).join('') + '</div>';
     h += '<div>' + ordered.map(function (t) { return toolCard(t, true); }).join('') + '</div>';
-    h += '<div class="foot-note">도구 21개 = 06–21, 24–28 · 참고 9개 = 01–05, 22, 23, 29, 30</div>';
+    h += '<div class="foot-note">도구 ' + TOOLS_COUNT + '개 = 06–21, 24–28, 31–40 · 참고 ' + REF_COUNT + '개 = 01–05, 22, 23, 29, 30</div>';
     return h;
   }
 
   function renderRef() {
     const list = D.tools.filter(function (t) { return t.tab === 'ref'; });
-    let h = '<div class="tool-head"><div class="th-top"><span class="badge accent">조회형 9개</span></div><h1>📖 참고</h1><div class="th-why">핀맵·배선도·스펙·문법·I2C 주소·SPI 파형·코드 조각·드라이버 안내</div></div>';
+    let h = '<div class="tool-head"><div class="th-top"><span class="badge accent">조회형 ' + REF_COUNT + '개</span></div><h1>📖 참고</h1><div class="th-why">핀맵·배선도·스펙·문법·I2C 주소·SPI 파형·코드 조각·드라이버 안내</div></div>';
     const favs = list.filter(function (t) { return U.isFavorite(t.id); });
     if (favs.length) {
       h += '<h2 class="sec"><span>⭐ 즐겨찾기</span></h2>' + favs.map(function (t) { return toolCard(t, true); }).join('');
@@ -2490,12 +3313,12 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
       '<button class="' + (st.theme === 'dark' ? 'on' : '') + '" data-act="setTheme" data-v="dark">어둡게</button></span></div>';
     h += '</div>';
 
-    h += '<div class="card flat" style="margin-bottom:8px"><h3>데이터 (즐겨찾기·최근·계산이력)</h3>';
+    h += '<div class="card flat" style="margin-bottom:8px"><h3>데이터 (즐겨찾기·최근·계산이력·부품·BOM)</h3>';
     h += '<div class="btn-row"><button class="btn sm soft" data-act="exportBackup">📤 내보내기</button>' +
       '<label class="btn sm ghost" for="importFile" style="cursor:pointer">📥 가져오기</label>' +
       '<button class="btn sm danger" data-act="resetData">🗑 초기화</button></div>';
     h += '<input type="file" id="importFile" accept="application/json,.json" class="hidden" data-chg="importBackup">';
-    h += '<small class="muted" style="display:block;margin-top:6px">내보내기 = 설정·즐겨찾기·최근·계산이력 JSON 파일. 가져오기는 백업 파일을 고르면 즉시 적용돼요.</small></div>';
+    h += '<small class="muted" style="display:block;margin-top:6px">내보내기 = 설정·즐겨찾기·최근·계산이력·내 부품 재고·프로젝트 BOM/체크리스트 JSON 파일. 가져오기는 백업 파일을 고르면 즉시 적용돼요.</small></div>';
 
     h += '<div class="card flat" style="margin-bottom:8px"><h3>브리지 상태</h3>';
     if (U.hasBridge()) {
@@ -2534,7 +3357,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
   V.act.setFont = function (el) { S.settings.fontSize = el.getAttribute('data-v'); U.saveSettings(); U.applyChrome(); openSettings(); };
   V.act.setTheme = function (el) { S.settings.theme = el.getAttribute('data-v'); U.saveSettings(); U.applyChrome(); openSettings(); };
   V.act.exportBackup = function () {
-    const data = { app: 'arduinotool', version: BUILD, exportedAt: new Date().toISOString(), settings: S.settings, favorites: S.favorites, recent: S.recent, calcHistory: S.history };
+    const data = { app: 'arduinotool', version: APP_VERSION, exportedAt: new Date().toISOString(), settings: S.settings, favorites: S.favorites, recent: S.recent, calcHistory: S.history, inventory: U.getInventory() };
     U.saveOutput('arduino-tool-backup.json', 'application/json;charset=utf-8', JSON.stringify(data, null, 2));
   };
   V.chg.importBackup = function (el) {
@@ -2552,18 +3375,20 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
         if (Array.isArray(d.favorites)) S.favorites = d.favorites.filter(function (id) { return !!D.toolById[id]; });
         if (Array.isArray(d.recent)) S.recent = d.recent.filter(function (id) { return !!D.toolById[id]; });
         if (d.calcHistory && typeof d.calcHistory === 'object') S.history = d.calcHistory;
+        if (d.inventory && typeof d.inventory === 'object') U.setInventory(d.inventory);
         U.saveSettings(); U.saveFavorites(); U.saveRecent(); U.saveHistory(); U.applyChrome();
-        U.toast('백업을 가져왔어요 (즐겨찾기 ' + S.favorites.length + ' · 최근 ' + S.recent.length + ')', 2200);
+        U.toast('백업을 가져왔어요 (즐겨찾기 ' + S.favorites.length + ' · 부품 ' + U.getInventory().parts.length + '종)', 2200);
         U.closeSheet(); U.render(); openSettings();
       } catch (e) { U.toast('백업 파일을 읽지 못했어요: ' + e.message, 2400); }
     };
     reader.readAsText(f);
   };
   V.act.resetData = function () {
-    if (!window.confirm('설정·즐겨찾기·최근·계산이력을 모두 초기화할까요?')) return;
-    try { localStorage.removeItem(U.K.settings); localStorage.removeItem(U.K.recent); localStorage.removeItem(U.K.favorites); localStorage.removeItem(U.K.history); } catch (e) {}
+    if (!window.confirm('설정·즐겨찾기·최근·계산이력을 모두 초기화할까요? (내 부품·BOM 포함)')) return;
+    try { localStorage.removeItem(U.K.settings); localStorage.removeItem(U.K.recent); localStorage.removeItem(U.K.favorites); localStorage.removeItem(U.K.history); localStorage.removeItem(U.K.inventory); } catch (e) {}
     S.settings = Object.assign({}, U.DEF_SETTINGS);
     S.recent = []; S.favorites = []; S.history = {};
+    S.inv = U.defaultInventory();
     U.applyChrome();
     U.toast('초기화했어요');
     U.closeSheet(); U.render();
@@ -5282,6 +6107,861 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
   V.act.dsTouchPin = function () {
     const st = dsState();
     U.openSheet('터치 핀 (ESP32 기준 T0~T9)', TOUCH_PINS.map(function (p, i) { return { value: p, label: 'GPIO ' + p, sub: 'T' + i }; }), st.touchPin, function (v) { st.touchPin = Number(v); U.render(); });
+  };
+})();
+
+/* ===== 도구 v1.1: 31~40 ===== */
+(function () {
+  const D = window._AB, U = window._UI, VC = window._VC, C = window.ArduinoCalc;
+  const V = window._V, S = U.S, esc = U.esc, fmt = U.fmt;
+  const $ = U.$, $$ = U.$$;
+
+  function tool(id) { return D.toolById[id]; }
+  function num(id, fb) { const el = $('#' + id); if (!el) return fb; const v = parseFloat(String(el.value).replace(',', '.')); return isNaN(v) ? fb : v; }
+  function intv(id, fb) { const el = $('#' + id); if (!el) return fb; const v = parseInt(el.value, 10); return isNaN(v) ? fb : v; }
+  function txt(id, fb) { const el = $('#' + id); return el ? el.value : fb; }
+  function remember(id, obj) { S.history[id] = Object.assign({}, obj, { updatedAt: Date.now() }); U.saveHistory(); }
+  function hist(id) { const h = S.history[id]; return (h && typeof h === 'object') ? h : {}; }
+  function seg(act, cur, opts, cls) {
+    return '<span class="seg' + (cls ? ' ' + cls : '') + '">' + opts.map(function (o) {
+      return '<button class="' + (String(cur) === String(o[0]) ? 'on' : '') + '" data-act="' + act + '" data-v="' + esc(o[0]) + '">' + o[1] + '</button>';
+    }).join('') + '</span>';
+  }
+  function stat(k, v) { return '<div class="stat"><div class="st-k">' + k + '</div><div class="st-v">' + v + '</div></div>'; }
+  function fmtWon(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  function uid(prefix) { return (prefix || 'id') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function clampInt(v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v))); }
+
+  // =========================================================
+  // 31 SMD 저항·커패시터 판독
+  // =========================================================
+  function smdState() {
+    if (!S.ui.smd) S.ui.smd = { mode: 'res', code: '103', val: 10000, unit: 'ohm' };
+    return S.ui.smd;
+  }
+  function smdReadDom() {
+    const st = smdState();
+    const c = $('#smdCode'); if (c) st.code = c.value;
+    const v = $('#smdVal'); if (v) { const x = parseFloat(String(v.value).replace(',', '.')); if (!isNaN(x)) st.val = x; }
+    return st;
+  }
+  function renderSmd() {
+    const t = tool('smd'); const st = smdState();
+    const units = st.mode === 'res' ? [['ohm', 'Ω'], ['kohm', 'kΩ']] : [['pf', 'pF'], ['nf', 'nF'], ['uf', 'µF']];
+    const exs = st.mode === 'res' ? D.smdResExamples : D.smdCapExamples;
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>① 코드 → 값 판독</h3><div class="seg" style="width:100%;display:flex">' +
+      '<button class="' + (st.mode === 'res' ? 'on' : '') + '" style="flex:1" data-act="smdMode" data-v="res">SMD 저항</button>' +
+      '<button class="' + (st.mode === 'cap' ? 'on' : '') + '" style="flex:1" data-act="smdMode" data-v="cap">세라믹 커패시터</button></div>' +
+      '<div class="field" style="margin-top:8px"><label for="smdCode">부품 위에 인쇄된 코드 (3~4자리 · R · EIA-96)</label>' +
+      '<input class="inp" id="smdCode" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font-family:var(--mono);font-size:1.15rem;letter-spacing:.12em;font-weight:800" value="' + esc(st.code) + '" placeholder="예: 103 · 4702 · 4R7 · 01C"></div>' +
+      '<div class="chips">' + exs.map(function (c) { return '<button class="chip mini" data-act="smdEx" data-code="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
+      '<div id="smdOut"></div></div>';
+    h += '<div class="card"><h3>② 값 → 코드 역산</h3><div class="row-fields"><div class="field"><label for="smdVal">값</label>' +
+      '<input class="inp" id="smdVal" type="number" inputmode="decimal" value="' + st.val + '" min="0" step="any"></div>' +
+      '<div class="field"><label>단위</label><br>' + seg('smdUnit', st.unit, units, 'sm') + '</div></div><div id="smdRevOut"></div></div>';
+    h += '<div class="card"><h3>③ 자주 쓰는 코드</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th class="mono">코드</th><th>계산</th><th>값</th></tr></thead><tbody>' +
+      D.smdRefTable.res.map(function (r) { return '<tr><td class="mono">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><div class="small muted" style="margin:8px 0 4px;font-weight:700">세라믹 커패시터 — 단위 pF, 마지막 숫자 = 10의 지수</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th class="mono">코드</th><th>계산</th><th>값</th></tr></thead><tbody>' +
+      D.smdRefTable.cap.map(function (r) { return '<tr><td class="mono">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><div class="foot-note" style="text-align:left">EIA-96: 01~96 표(01=100, 02=102 … 96=976) + 배수 문자(Z ×0.001 · Y ×0.01 · X ×0.1 · A ×1 · B ×10 · C ×100 · D ×1000 · E ×10000 · F ×100000), 항상 ±1%. 0402 이하 칩은 인쇄가 없어 측정해야 합니다.</div></div>';
+    return h;
+  }
+  function updateSmd() {
+    const st = smdReadDom();
+    remember('smd', { mode: st.mode, code: st.code, val: st.val, unit: st.unit });
+    const out = $('#smdOut');
+    if (out) {
+      const code = String(st.code || '').trim().toUpperCase();
+      if (st.mode === 'res') {
+        const d = C.smdResistorDecode(code);
+        if (!d.valid) out.innerHTML = VC.alert('warn', '⚠️ ' + esc(d.error));
+        else {
+          const kindName = { eia96: 'EIA-96 (3문자, ±1%)', '3digit': '3자리 코드 (2자리 × 10^마지막)', '4digit': '4자리 코드 (3자리 × 10^마지막)', r: 'R 소수점 표기' }[d.kind];
+          let h = '<div class="result"><div class="small muted">판독 결과</div><div class="big" id="smdBig">' + C.fmtOhm(d.value) + (d.tolPct ? ' ±' + d.tolPct + '%' : '') + '</div><div class="small muted">' + esc(d.steps) + '</div></div>' +
+            VC.kv('형식', kindName) + VC.kv('값', C.fmtOhm(d.value) + ' (' + fmt(d.value, 3) + 'Ω)') +
+            VC.kv('허용오차', d.tolPct ? '±' + d.tolPct + '%' : (d.note || '표기 없음 (보통 ±5%)'));
+          if (d.kind === 'eia96') h += VC.kv('EIA-96 표', d.code.slice(0, 2) + ' → ' + d.base + ' · ' + d.code[2] + ' → ×' + d.mult);
+          if (d.note && d.kind === '3digit') h += '<div class="alert info">' + esc(d.note) + '</div>';
+          out.innerHTML = h;
+        }
+      } else {
+        const d = C.capDecode(code);
+        if (!d.valid) out.innerHTML = VC.alert('warn', '⚠️ ' + esc(d.error));
+        else {
+          out.innerHTML = '<div class="result"><div class="small muted">판독 결과</div><div class="big" id="smdBig">' + C.capFormatAll(d.pf) + '</div><div class="small muted">' + esc(d.steps) + '</div></div>' +
+            VC.kv('형식', d.kind === '3digit' ? '세라믹 3자리 코드 (2자리 × 10^n pF)' : '단위 표기 (pF/nF/µF)') +
+            VC.kv('값', fmt(d.pf, 1) + ' pF') + VC.kv('허용오차', d.tolPct ? '±' + d.tolPct + '%' : '표기 없음 (보통 ±10~20%)');
+        }
+      }
+    }
+    const rev = $('#smdRevOut'); if (!rev) return;
+    let base;
+    if (st.mode === 'res') base = st.unit === 'kohm' ? st.val * 1000 : st.val;
+    else base = st.unit === 'uf' ? st.val * 1e6 : st.unit === 'nf' ? st.val * 1000 : st.val;
+    if (!(base > 0)) { rev.innerHTML = VC.alert('warn', '값을 0보다 크게 입력하세요.'); return; }
+    if (st.mode === 'res') {
+      const e = C.smdResistorEncode(base);
+      if (!e.valid) { rev.innerHTML = VC.alert('warn', '값을 확인하세요.'); return; }
+      rev.innerHTML = '<div class="kv"><span class="k">EIA-96 (±1%)</span><span class="v">' + (e.eia96 ? '<b>' + e.eia96.code + '</b> → ' + C.fmtOhm(e.eia96.value) + (Math.abs(e.eia96.errPct) > 0.01 ? ' (' + fmt(e.eia96.errPct, 2) + '%)' : '') : '—') + '</span></div>' +
+        '<div class="kv"><span class="k">4자리 코드 (±1%)</span><span class="v">' + (e.code4 ? '<b>' + e.code4.code + '</b> → ' + C.fmtOhm(e.code4.value) + (Math.abs(e.code4.errPct) > 0.01 ? ' (' + fmt(e.code4.errPct, 2) + '%)' : '') : '—') + '</span></div>' +
+        '<div class="kv"><span class="k">3자리 코드 (±5%)</span><span class="v">' + (e.code3 ? '<b>' + e.code3.code + '</b> → ' + C.fmtOhm(e.code3.value) + (Math.abs(e.code3.errPct) > 0.01 ? ' (' + fmt(e.code3.errPct, 2) + '%)' : '') : '—') + '</span></div>' +
+        '<div class="kv"><span class="k">R 표기 (10Ω 미만)</span><span class="v">' + (e.rCode ? '<b>' + e.rCode.code + '</b>' : '—') + '</span></div>';
+    } else {
+      const e = C.capEncode(base);
+      if (!e.valid) rev.innerHTML = VC.alert('warn', '이 값은 3자리 커패시터 코드가 없습니다 — 10pF 미만은 4P7·1N5 같은 단위 표기를 씁니다.');
+      else rev.innerHTML = '<div class="result"><div class="small muted">커패시터 3자리 코드</div><div class="big">' + e.code + '</div><div class="small muted">' + C.capFormatAll(e.value) + (Math.abs(e.errPct) > 0.01 ? ' (오차 ' + fmt(e.errPct, 2) + '%)' : '') + '</div></div>';
+    }
+  }
+  V.tools.smd = renderSmd;
+  V.mount.smd = function () { updateSmd(); VC.bindInputs(updateSmd); };
+  V.act.smdMode = function (el) {
+    const st = smdReadDom();
+    st.mode = el.getAttribute('data-v');
+    if (st.mode === 'res') { st.code = '103'; st.unit = 'ohm'; st.val = 10000; }
+    else { st.code = '104'; st.unit = 'nf'; st.val = 100; }
+    U.render();
+  };
+  V.act.smdEx = function (el) { const st = smdState(); st.code = el.getAttribute('data-code'); U.render(); };
+  V.act.smdUnit = function (el) { const st = smdReadDom(); st.unit = el.getAttribute('data-v'); U.render(); };
+
+  // =========================================================
+  // 32 레귤레이터 발열 계산
+  // =========================================================
+  function regState() {
+    if (!S.ui.reg) {
+      const p = D.regPresets[0], pk = D.regPackages[0];
+      S.ui.reg = { preset: p.id, vin: 12, vout: p.vout, i: p.iDefault, pkg: pk.id, thetaJA: pk.thetaJA, ta: 25 };
+    }
+    return S.ui.reg;
+  }
+  function regPreset() { const st = regState(); return D.regPresets.filter(function (p) { return p.id === st.preset; })[0] || D.regPresets[0]; }
+  function regPkg() { const st = regState(); return D.regPackages.filter(function (p) { return p.id === st.pkg; })[0] || null; }
+  function renderReg() {
+    const t = tool('regheat'); const st = regState(); const p = regPreset(); const pk = regPkg();
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>레귤레이터 프리셋</h3><button class="pick" data-act="regPresetPick" id="regPresetPick"><span class="pk-v">' + esc(p.name) + '</span><span class="pk-arrow">▾</span></button>' +
+      '<div class="row-fields" style="margin-top:8px"><div>' + VC.fieldNum('regVin', '입력 전압 Vin', st.vin, 'V', 0.1, 0.5, 60) + '</div><div>' + VC.fieldNum('regVout', '출력 전압 Vout', st.vout, 'V', 0.1, 0.1, 50) + '</div></div>' +
+      '<div class="row-fields"><div>' + VC.fieldNum('regI', '부하 전류 I', st.i, 'A', 0.05, 0.001, 10) + '</div><div>' + VC.fieldNum('regTa', '주변 온도 Ta', st.ta, '℃', 1, -20, 80) + '</div></div>' +
+      '<div class="field"><label>패키지 (RθJA 설정)</label><button class="pick" data-act="regPkgPick" id="regPkgPick"><span class="pk-v">' + (pk ? esc(pk.name) : '직접 입력') + '</span><span class="pk-arrow">▾</span></button></div>' +
+      VC.fieldNum('regTheta', '열저항 RθJA (junction→ambient)', st.thetaJA, '℃/W', 1, 1, 500) +
+      '<small class="muted">RθJA는 기판 구리 면적·방열판·바람에 따라 크게 달라집니다. 보수적으로 계산하세요.</small></div>';
+    h += '<div id="regOut"></div>';
+    h += '<div class="foot-note" style="text-align:left">P = (Vin − Vout) × I · Tj = Ta + P × RθJA · 안전 기준 Tj ≤ 125℃ (데이터시트), 여유 기준 100℃. Tj가 100℃를 넘으면 방열판을, 125℃를 넘으면 과열·열보호 셧다운·파손 위험이 있습니다.</div>';
+    return h;
+  }
+  function updateReg() {
+    const st = regState();
+    const vin = num('regVin', st.vin), vout = num('regVout', st.vout), i = num('regI', st.i), ta = num('regTa', st.ta), theta = num('regTheta', st.thetaJA);
+    st.vin = vin; st.vout = vout; st.i = i; st.ta = ta; st.thetaJA = theta;
+    const p = regPreset();
+    remember('regheat', { preset: st.preset, vin: vin, vout: vout, i: i, thetaJA: theta, ta: ta });
+    const out = $('#regOut'); if (!out) return;
+    const r = C.regulatorHeat(vin, vout, i, theta, ta);
+    if (!r.valid) { out.innerHTML = VC.alert('danger', '🔴 입력값을 확인하세요 — Vin &gt; Vout, I &gt; 0, RθJA &gt; 0이어야 합니다.'); return; }
+    let h = '<div class="card"><div class="result"><div class="small muted">소비 전력 P = (Vin − Vout) × I</div><div class="big" id="regBig">' + fmt(r.powerW, 2) + ' W</div><div class="small muted">(' + fmt(vin, 2) + ' − ' + fmt(vout, 2) + ') V × ' + fmt(i, 3) + ' A</div></div>' +
+      VC.kv('온도 상승 ΔT = P × RθJA', fmt(r.tempRise, 1) + ' ℃ (' + fmt(r.powerW, 2) + 'W × ' + fmt(theta, 1) + '℃/W)') +
+      VC.kv('예상 접합온도 Tj = Ta + ΔT', '<b id="regTj">' + fmt(r.tj, 1) + ' ℃</b> (Ta ' + fmt(ta, 1) + '℃)') +
+      VC.kv('Tj 125℃까지 허용 전력', fmt(r.pMax125, 2) + ' W → 이 조건에서 최대 ' + fmt(r.iMax125, 2) + ' A') +
+      VC.kv('Tj ≤ 100℃에 필요한 RθJA', fmt(r.neededThetaJA100, 1) + ' ℃/W ' + (r.neededThetaJA100 < theta ? '<span class="badge warn">방열판 필요</span>' : '<span class="badge ok">현재 패키지로 충분</span>')) + '</div>';
+    if (r.status === 'danger') h += VC.alert('danger', '🔴 <b>Tj ' + fmt(r.tj, 0) + '℃ &gt; 125℃ — 위험:</b> 방열판(또는 Vin 낮추기·전류 줄이기·스위칭 레귤레이터)이 필요합니다. Tj ≤ 100℃로 내리려면 RθJA ≤ ' + fmt(r.neededThetaJA100, 1) + '℃/W.');
+    else if (r.status === 'warn') h += VC.alert('warn', '🟡 <b>Tj ' + fmt(r.tj, 0) + '℃ &gt; 100℃ — 방열판 권장:</b> 여유를 두려면 RθJA ≤ ' + fmt(r.neededThetaJA100, 1) + '℃/W (방열판·넓은 구리 면적).');
+    else h += VC.alert('ok', '🟢 Tj ' + fmt(r.tj, 0) + '℃ — 무방열판으로도 여유가 있습니다. 밀폐 케이스·주변 열원이 있으면 Ta를 +10~20℃ 높여 다시 계산하세요.');
+    const dropout = p.dropout == null ? 1.2 : p.dropout;
+    if (vin - vout < dropout) h += VC.alert('danger', '🔴 <b>드롭아웃 미달:</b> Vin − Vout = ' + fmt(vin - vout, 2) + 'V &lt; 약 ' + fmt(dropout, 1) + 'V — 78xx는 약 2V, AMS1117(LDO)은 약 1.1V가 필요합니다. 출력이 떨어지고 리플이 커집니다.');
+    if (i > (p.iMax || 99)) h += VC.alert('warn', '🟡 이 프리셋의 정격 전류(' + p.iMax + 'A)를 넘습니다 — 전류 제한·열보호가 걸릴 수 있습니다.');
+    if (r.powerW > 2 && p.pkg === 'to92') h += VC.alert('warn', '🟡 TO-92(78L05)는 100mA·소전력 전용입니다. 가급적 TO-220/LDO로 바꾸세요.');
+    out.innerHTML = h;
+  }
+  V.tools.regheat = renderReg;
+  V.mount.regheat = function () { updateReg(); VC.bindInputs(updateReg); };
+  V.act.regPresetPick = function () {
+    const st = regState();
+    U.openSheet('레귤레이터 프리셋', D.regPresets.map(function (p) { return { value: p.id, label: p.name, sub: (p.vout != null ? p.vout + 'V · ' : '가변 · ') + '드롭아웃 ' + p.dropout + 'V · 최대 ' + p.iMax + 'A' }; }), st.preset, function (v) {
+      const p = D.regPresets.filter(function (x) { return x.id === v; })[0]; if (!p) return;
+      st.preset = p.id;
+      if (p.vout != null) st.vout = p.vout;
+      st.i = p.iDefault;
+      if (p.pkg !== 'custom') { st.pkg = p.pkg; const pk = D.regPackages.filter(function (x) { return x.id === p.pkg; })[0]; if (pk) st.thetaJA = pk.thetaJA; }
+      U.render(); U.toast(p.name + ' 선택');
+    });
+  };
+  V.act.regPkgPick = function () {
+    const st = regState();
+    U.openSheet('패키지별 열저항 RθJA', D.regPackages.map(function (p) { return { value: p.id, label: p.name, sub: p.thetaJA + '℃/W · ' + p.note }; }), st.pkg, function (v) {
+      const p = D.regPackages.filter(function (x) { return x.id === v; })[0]; if (!p) return;
+      st.pkg = p.id; st.thetaJA = p.thetaJA; U.render();
+    });
+  };
+
+  // =========================================================
+  // 33 WS2812 / 네오픽셀 전력·메모리
+  // =========================================================
+  function npState() {
+    if (!S.ui.np) S.ui.np = { count: 60, chip: 'ws2812b', brightness: 255, mode: 'white' };
+    return S.ui.np;
+  }
+  function renderNeopixel() {
+    const t = tool('neopixel'); const st = npState(); const b = U.board();
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>LED 스트립 설정 <span class="muted small">보드: ' + esc(b.short) + ' · SRAM ' + b.sramKB + 'KB</span></h3>' +
+      '<div class="row-fields"><div class="field"><label for="npCount">LED 개수</label><input class="inp" id="npCount" type="number" inputmode="numeric" value="' + st.count + '" min="0" max="5000" step="1"></div>' +
+      '<div class="field"><label for="npBright">밝기 (0~255)</label><input class="inp" id="npBright" type="number" inputmode="numeric" value="' + st.brightness + '" min="0" max="255" step="5"></div></div>' +
+      '<div class="field"><label>칩</label>' + seg('npChip', st.chip, D.npChips.map(function (c) { return [c.id, c.id === 'ws2812b' ? 'WS2812B RGB (3B)' : 'SK6812 RGBW (4B)']; }), 'sm') + '</div>' +
+      '<div class="field"><label>계산 기준</label>' + seg('npMode', st.mode, [['white', '최대 화이트'], ['avg', '평균 패턴']], 'sm') + '</div>' +
+      '<small class="muted">' + esc((D.npChips.filter(function (c) { return c.id === st.chip; })[0] || D.npChips[0]).note) + '</small></div>';
+    h += '<div id="npOut"></div>';
+    return h;
+  }
+  function updateNp() {
+    const st = npState();
+    const count = clampInt(num('npCount', st.count), 0, 5000);
+    const brightness = clampInt(num('npBright', st.brightness), 0, 255);
+    st.count = count; st.brightness = brightness;
+    remember('neopixel', { count: count, chip: st.chip, brightness: brightness, mode: st.mode });
+    const chip = D.npChips.filter(function (c) { return c.id === st.chip; })[0] || D.npChips[0];
+    const b = U.board();
+    const sramKB = b.sramKB, sram = sramKB * 1024;
+    const r = C.neopixelCalc({ count: count, bytes: chip.bytes, whiteMa: chip.whiteMa, avgMa: chip.avgMa, brightness: brightness, mode: st.mode });
+    const sramPct = sram > 0 ? r.sramBytes / sram * 100 : 0;
+    const out = $('#npOut'); if (!out) return;
+    let h = '<div class="card"><div class="result"><div class="small muted">' + (st.mode === 'avg' ? '평균 패턴 기준' : '최대 화이트 기준') + ' 총 전류 (밝기 ' + brightness + '/255)</div><div class="big" id="npBig">' + fmt(r.totalA, 2) + ' A</div>' +
+      '<div class="small muted">' + count + '개 × ' + fmt(r.perLedMa, 2) + ' mA · 밝기 255 최대 화이트 ' + fmt(r.fullWhiteA, 2) + ' A</div></div>' +
+      VC.kv('권장 5V 전원 (여유 20%)', '≥ <b>' + fmt(r.supplyA, 2) + ' A</b> (' + fmt(r.powerW * 1.2, 2) + ' W)') +
+      VC.kv('전원선 굵기 (보수 지침)', r.totalA <= 0 ? '—' : (r.wire.awg + ' AWG 이상 (' + r.wire.maxA + 'A까지)')) +
+      VC.kv('SRAM 사용량 (' + chip.bytes + 'B/LED)', r.sramBytes + ' B / ' + sramKB + ' KB (' + fmt(sramPct, 1) + '%)') +
+      VC.kv('데이터 핀 저항·커패시터', 'DIN에 330Ω 직렬 · 전원 입구에 1000µF/6.3V 이상') + '</div>';
+    if (count > 0 && r.sramBytes > sram) h += VC.alert('danger', '🔴 <b>SRAM 초과:</b> ' + esc(b.name) + ' SRAM ' + sramKB + 'KB = ' + sram + 'B인데 LED 버퍼가 ' + r.sramBytes + 'B 필요합니다(다른 변수까지 고려하면 더 부족). LED 개수를 ' + Math.floor(sram / chip.bytes) + '개 이하로 줄이거나 SRAM이 큰 보드(ESP32 520KB 등)를 쓰세요.');
+    else if (sramPct > 50) h += VC.alert('warn', '🟡 SRAM ' + fmt(sramPct, 0) + '% 사용 — 나머지 코드·라이브러리(Adafruit_NeoPixel·FastLED의 2차 버퍼 등)까지 고려하면 빠듯합니다.');
+    if (r.totalA > 0.5) h += VC.alert('warn', '🟡 USB 5V 500mA로는 부족합니다(최대 화이트 ' + fmt(r.fullWhiteA, 2) + 'A). LED 전원은 별도 5V 전원에서 공급하고 GND를 보드와 공통으로 묶으세요(RULE_07).');
+    if (r.totalA > 3.5) h += VC.alert('danger', '🔴 <b>고전류:</b> 5V ' + fmt(r.supplyA, 1) + 'A 이상 — 전선·커넥터 발열과 전압 강하가 커집니다. 굵은 전원선 + 전원 주입(Power Injection)이 필수입니다.');
+    if (r.injectCount > 1) h += VC.alert('info', '💡 <b>전원 주입 ' + r.injectCount + '곳:</b> ' + r.injectPoints.slice(0, 10).map(function (p) { return p.label; }).join(' · ') + (r.injectCount > 10 ? ' …' : '') + ' — 5V 스트립은 100개·4A마다 새 전원선을 넣어야 색이 노랗게 뜨지 않습니다.');
+    else if (count > 0) h += VC.alert('ok', '🟢 시작 한 곳 주입으로 충분한 규모입니다(100개·4A 이하). 스트립이 길면 양끝(시작·끝)에서 같이 넣는 것이 좋습니다.');
+    h += '<div class="foot-note" style="text-align:left">WS2812B 최대 화이트 60mA/LED(밝기 255) · 밝기 PWM은 대체로 전류에 비례. 예: 60개 화이트 255 = 3.6A. 데이터 전송 중 10µs 이상 끊기면 표시가 멈추므로 모터·서보와 같은 전원을 피하고 1000µF 커패시터를 다세요.</div>';
+    out.innerHTML = h;
+  }
+  V.tools.neopixel = renderNeopixel;
+  V.mount.neopixel = function () { updateNp(); VC.bindInputs(updateNp); };
+  V.act.npChip = function (el) { const st = npState(); st.chip = el.getAttribute('data-v'); U.render(); };
+  V.act.npMode = function (el) { const st = npState(); st.mode = el.getAttribute('data-v'); U.render(); };
+
+  // =========================================================
+  // 34 NTC 써미스터 온도·LUT
+  // =========================================================
+  function ntcState() {
+    if (!S.ui.ntc) S.ui.ntc = { preset: '10k3950', r0: 10000, b: 3950, rSeries: 10000, adcBits: 10, vcc: 5, ntcHigh: true, tMin: -20, tMax: 100, tStep: 5, adcVal: 512 };
+    return S.ui.ntc;
+  }
+  function ntcOpts(st) { return { r0: st.r0, b: st.b, rSeries: st.rSeries, adcBits: st.adcBits, vcc: st.vcc, ntcHigh: st.ntcHigh, t0: 25 }; }
+  function renderNtc() {
+    const t = tool('ntc'); const st = ntcState();
+    const preset = D.ntcPresets.filter(function (p) { return p.id === st.preset; })[0] || D.ntcPresets[0];
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>① 써미스터·분압 설정</h3><button class="pick" data-act="ntcPresetPick" id="ntcPresetPick"><span class="pk-v">' + esc(preset.name) + '</span><span class="pk-arrow">▾</span></button>' +
+      '<div class="row-fields" style="margin-top:8px"><div>' + VC.fieldNum('ntcR0', 'R0 (25℃ 저항)', st.r0, 'Ω', 1000, 100, 1e6) + '</div><div>' + VC.fieldNum('ntcB', 'B 값', st.b, 'K', 50, 100, 10000) + '</div></div>' +
+      '<div class="row-fields"><div>' + VC.fieldNum('ntcRs', '분압 저항 Rs', st.rSeries, 'Ω', 100, 100, 1e6) + '</div><div>' + VC.fieldNum('ntcVcc', '공급 전압 Vcc', st.vcc, 'V', 0.1, 1, 24) + '</div></div>' +
+      '<div class="row-fields"><div class="field"><label>ADC 비트</label><br>' + seg('ntcBits', st.adcBits, [[10, '10bit'], [12, '12bit']], 'sm') + '</div>' +
+      '<div class="field"><label>배치</label><br>' + seg('ntcPlace', st.ntcHigh ? 'high' : 'low', [['high', 'NTC→Vcc'], ['low', 'NTC→GND']], 'sm') + '</div></div>' +
+      '<small class="muted">NTC→Vcc: 5V — NTC — A0 — Rs — GND (온도↑ → 저항↓ → ADC↑). NTC→GND: Rs — A0 — NTC — GND (온도↑ → ADC↓).</small></div>';
+    h += '<div class="card"><h3>② ADC → 온도 계산</h3>' + VC.fieldNum('ntcAdc', 'ADC 값 (0 ~ ' + (Math.pow(2, st.adcBits) - 1) + ')', st.adcVal, '', 1, 0, Math.pow(2, st.adcBits) - 1) + '<div id="ntcCalcOut"></div></div>';
+    h += '<div class="card"><h3>③ 온도 ↔ ADC 룩업테이블</h3><div class="row-fields three">' + VC.fieldNum('ntcTMin', '시작 온도', st.tMin, '℃', 5, -40, 150) + VC.fieldNum('ntcTMax', '끝 온도', st.tMax, '℃', 5, -40, 150) + VC.fieldNum('ntcTStep', '간격', st.tStep, '℃', 1, 1, 50) + '</div></div>';
+    h += '<div id="ntcLutOut"></div>';
+    return h;
+  }
+  function updateNtc() {
+    const st = ntcState();
+    st.r0 = num('ntcR0', st.r0); st.b = num('ntcB', st.b); st.rSeries = num('ntcRs', st.rSeries); st.vcc = num('ntcVcc', st.vcc);
+    const max = Math.pow(2, st.adcBits) - 1;
+    st.adcVal = clampInt(num('ntcAdc', st.adcVal), 0, max);
+    st.tMin = num('ntcTMin', st.tMin); st.tMax = num('ntcTMax', st.tMax); st.tStep = num('ntcTStep', st.tStep);
+    remember('ntc', { preset: st.preset, r0: st.r0, b: st.b, rSeries: st.rSeries, adcBits: st.adcBits, vcc: st.vcc, ntcHigh: st.ntcHigh, adcVal: st.adcVal });
+    const o = ntcOpts(st);
+    const calcOut = $('#ntcCalcOut');
+    if (calcOut) {
+      const r = C.ntcTempFromAdc(st.adcVal, o);
+      if (!isFinite(r.tempC)) calcOut.innerHTML = VC.alert('warn', '⚠️ ADC 값이 0 또는 최대값이라 저항 계산이 불가능합니다(Vcc 또는 GND에 붙은 상태).');
+      else calcOut.innerHTML = '<div class="result"><div class="small muted">ADC ' + r.adc + ' → 온도</div><div class="big" id="ntcTempBig">' + fmt(r.tempC, 1) + ' ℃</div><div class="small muted">V ' + U.fmt3(r.v) + 'V · NTC ' + C.fmtOhm(r.r) + '</div></div>' +
+        VC.kv('25℃ 저항 R0 / B', C.fmtOhm(st.r0) + ' / B ' + st.b) + VC.kv('1 LSB', fmt(st.vcc / Math.pow(2, st.adcBits) * 1000, 3) + ' mV');
+    }
+    const lutOut = $('#ntcLutOut'); if (!lutOut) return;
+    const tMin = Math.max(-40, st.tMin), tMax = Math.min(150, st.tMax), tStep = Math.max(1, st.tStep);
+    let rows = C.ntcLut({ r0: st.r0, b: st.b, rSeries: st.rSeries, adcBits: st.adcBits, vcc: st.vcc, ntcHigh: st.ntcHigh, t0: 25, tMin: tMin, tMax: tMax, tStep: tStep });
+    if (rows.length > 120) rows = rows.filter(function (_, i) { return i % Math.ceil(rows.length / 120) === 0; });
+    const code = C.ntcLutCode({ r0: st.r0, b: st.b, rSeries: st.rSeries, adcBits: st.adcBits, vcc: st.vcc, ntcHigh: st.ntcHigh, tMin: tMin, tMax: tMax, tStep: tStep }, rows);
+    let h = '<div class="card"><h3>③ 온도 ↔ ADC 룩업테이블 <span class="muted small">' + rows.length + '점 · ' + tMin + '~' + tMax + '℃ / ' + tStep + '℃</span></h3>' +
+      '<div class="tbl-wrap" style="margin-top:6px"><table class="tbl" id="ntcLutTable"><thead><tr><th>온도(℃)</th><th>NTC 저항</th><th>분압 V</th><th>ADC</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td class="num">' + fmt(r.t, 1) + '</td><td class="num">' + C.fmtOhm(r.r) + '</td><td class="num">' + U.fmt3(r.v) + ' V</td><td class="num">' + r.adc + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+    h += '<div class="card"><h3>④ 아두이노 C++ PROGMEM LUT 코드</h3>' + VC.codeBox('ntc_code', code, 'ntc_lut.ino', VC.codeFileButtons('ntc_lut.ino', 'text/plain', 'ntc_code')) + '</div>';
+    lutOut.innerHTML = h;
+  }
+  V.tools.ntc = renderNtc;
+  V.mount.ntc = function () { updateNtc(); VC.bindInputs(updateNtc); };
+  V.act.ntcPresetPick = function () {
+    const st = ntcState();
+    U.openSheet('NTC 프리셋', D.ntcPresets.map(function (p) { return { value: p.id, label: p.name, sub: p.r0 ? 'R0 ' + C.fmtOhm(p.r0) + ' · B ' + p.b : '' }; }), st.preset, function (v) {
+      const p = D.ntcPresets.filter(function (x) { return x.id === v; })[0]; if (!p) return;
+      st.preset = p.id; if (p.r0) { st.r0 = p.r0; st.b = p.b; }
+      U.render();
+    });
+  };
+  V.act.ntcBits = function (el) { const st = ntcState(); st.adcBits = Number(el.getAttribute('data-v')); st.adcVal = Math.round((Math.pow(2, st.adcBits) - 1) / 2); U.render(); };
+  V.act.ntcPlace = function (el) { const st = ntcState(); st.ntcHigh = el.getAttribute('data-v') === 'high'; U.render(); };
+
+  // =========================================================
+  // 35 PCB 패턴 폭 (IPC-2221)
+  // =========================================================
+  function pcbState() {
+    if (!S.ui.pcb) S.ui.pcb = { i: 1, oz: 1, dT: 10, layer: 'ext', len: 50 };
+    return S.ui.pcb;
+  }
+  function renderPcb() {
+    const t = tool('pcbtrace'); const st = pcbState();
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>트레이스 조건</h3><div class="row-fields"><div>' + VC.fieldNum('pcbI', '전류 I', st.i, 'A', 0.1, 0.01, 50) + '</div><div>' + VC.fieldNum('pcbLen', '트레이스 길이', st.len, 'mm', 5, 0, 2000) + '</div></div>' +
+      '<div class="row-fields"><div class="field"><label>동박 두께</label><br>' + seg('pcbOz', st.oz, D.pcbOz.map(function (o) { return [o, o + ' oz']; }), 'sm') + '</div>' +
+      '<div class="field"><label>허용 온도상승 ΔT</label><br>' + seg('pcbDT', st.dT, D.pcbDeltaT.map(function (o) { return [o, o + '℃']; }), 'sm') + '</div></div>' +
+      '<div class="field"><label>층</label>' + seg('pcbLayer', st.layer, [['ext', '외층 (k=0.048)'], ['int', '내층 (k=0.024)']], 'sm') + '</div></div>';
+    h += '<div id="pcbOut"></div>';
+    h += '<div class="foot-note" style="text-align:left">IPC-2221: A[mil²] = (I / (k · ΔT^0.44))^(1/0.725) · 폭 = A / (oz × 1.378 mil) · 외층 k=0.048, 내층 k=0.024. 1oz = 35µm. 저항은 20℃ 구리 비저항 1.72×10⁻⁸ Ω·m 기준(가열 시 +0.39%/℃).</div>';
+    return h;
+  }
+  function updatePcb() {
+    const st = pcbState();
+    st.i = num('pcbI', st.i); st.len = num('pcbLen', st.len);
+    remember('pcbtrace', { i: st.i, oz: st.oz, dT: st.dT, layer: st.layer, len: st.len });
+    const out = $('#pcbOut'); if (!out) return;
+    const r = C.pcbTrace(st.i, st.oz, st.dT, st.layer, st.len);
+    if (!r.valid) { out.innerHTML = VC.alert('danger', '🔴 전류·동박·ΔT를 0보다 크게 입력하세요.'); return; }
+    let h = '<div class="card"><div class="result"><div class="small muted">최소 패턴 폭 (IPC-2221, ' + st.oz + 'oz · ΔT ' + st.dT + '℃ · ' + (st.layer === 'int' ? '내층' : '외층') + ')</div><div class="big" id="pcbBig">' + fmt(r.widthMm, 3) + ' mm</div><div class="small muted">' + fmt(r.widthMil, 1) + ' mil · 단면적 ' + fmt(r.areaMil2, 1) + ' mil²</div></div>' +
+      VC.kv('동박 두께', st.oz + ' oz = ' + fmt(r.thicknessMm, 3) + ' mm (' + fmt(r.thicknessMil, 2) + ' mil)') +
+      VC.kv('단면적 A', fmt(r.areaMil2, 2) + ' mil² (k = ' + r.k + ')') +
+      VC.kv('선폭', fmt(r.widthMil, 2) + ' mil = ' + fmt(r.widthMm, 3) + ' mm') +
+      (st.len > 0 ? VC.kv('트레이스 저항 (길이 ' + st.len + 'mm)', fmt(r.resistance, 4) + ' Ω') +
+        VC.kv('전압 강하 / 손실 전력', fmt(r.dropV * 1000, 1) + ' mV · ' + fmt(r.powerW, 3) + ' W') : '') + '</div>';
+    if (r.widthMm < 0.15) h += VC.alert('warn', '🟡 0.15mm 미만 — 일반 PCB 제조 최소 선폭·간격(0.15~0.2mm)을 확인하세요. 가능하면 전류를 줄이거나 2oz·내외층 병렬 사용.');
+    if (r.widthMm > 5) h += VC.alert('warn', '🟡 5mm 초과 — 구리 면(polygon)이나 버스바·도선으로 분리하는 것이 좋습니다.');
+    // quick table
+    const amps = [0.5, 1, 2, 3, 4];
+    h += '<div class="card"><h3>같은 조건에서 전류별 폭</h3><div class="tbl-wrap"><table class="tbl" id="pcbQuickTable"><thead><tr><th>전류</th><th>폭 (mm)</th><th>폭 (mil)</th></tr></thead><tbody>' +
+      amps.map(function (a) { const x = C.pcbTrace(a, st.oz, st.dT, st.layer, 0); return '<tr' + (Math.abs(a - st.i) < 1e-9 ? ' class="hl"' : '') + '><td class="num">' + a + ' A</td><td class="num">' + fmt(x.widthMm, 3) + '</td><td class="num">' + fmt(x.widthMil, 1) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+    out.innerHTML = h;
+  }
+  V.tools.pcbtrace = renderPcb;
+  V.mount.pcbtrace = function () { updatePcb(); VC.bindInputs(updatePcb); };
+  V.act.pcbOz = function (el) { const st = pcbState(); st.oz = Number(el.getAttribute('data-v')); U.render(); };
+  V.act.pcbDT = function (el) { const st = pcbState(); st.dT = Number(el.getAttribute('data-v')); U.render(); };
+  V.act.pcbLayer = function (el) { const st = pcbState(); st.layer = el.getAttribute('data-v'); U.render(); };
+
+  // =========================================================
+  // 36 서보·스텝모터 펄스·Vref
+  // =========================================================
+  function spState() {
+    if (!S.ui.sp) S.ui.sp = { servoAngle: 90, minUs: 500, maxUs: 2500, stepAngle: 1.8, microstep: 16, gear: 1, rpm: 60, angle: 360, driver: 'a4988', rs: 0.068, i: 1.0 };
+    return S.ui.sp;
+  }
+  function renderStep() {
+    const t = tool('steppulse'); const st = spState();
+    const rsList = st.driver === 'a4988' ? D.a4988Rs : D.tmc2209Rs;
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>① 서보모터 펄스폭 ↔ 각도</h3><div class="row-fields"><div>' + VC.fieldNum('spSAng', '목표 각도', st.servoAngle, '°', 5, 0, 180) + '</div><div>' + VC.fieldNum('spSUs', '펄스폭으로부터 각도 계산', st.servoUs == null ? 1500 : st.servoUs, 'µs', 10, 300, 3000) + '</div></div>' +
+      '<div class="row-fields"><div>' + VC.fieldNum('spMinUs', '최소 펄스 (0°)', st.minUs, 'µs', 10, 300, 2000) + '</div><div>' + VC.fieldNum('spMaxUs', '최대 펄스 (180°)', st.maxUs, 'µs', 10, 500, 3000) + '</div></div>' +
+      '<div class="small muted">SG90·MG90S·MG996R 등 일반 서보: 500~2500µs(또는 1000~2000µs), 20ms(50Hz) 주기</div><div id="spServoOut"></div></div>';
+    h += '<div class="card"><h3>② 스텝모터 스텝·펄스 계산</h3>' +
+      '<div class="row-fields"><div class="field"><label>기본 스텝각</label>' + seg('spStepAngle', st.stepAngle, D.stepAngles.map(function (a) { return [a.v, a.v + '°']; }), 'sm') + '</div>' +
+      '<div class="field"><label>마이크로스텝</label><button class="pick" data-act="spMicroPick" id="spMicroPick"><span class="pk-v">1/' + st.microstep + ' (' + st.microstep + '배)</span><span class="pk-arrow">▾</span></button></div></div>' +
+      '<div class="row-fields"><div>' + VC.fieldNum('spGear', '기어비 (직결=1)', st.gear, ':1', 1, 0.01, 1000) + '</div><div>' + VC.fieldNum('spRpm', '목표 회전수', st.rpm, 'RPM', 1, 0, 3000) + '</div></div>' +
+      '<div>' + VC.fieldNum('spAngle', '목표 회전 각도', st.angle, '°', 15, 0, 36000) + '</div>' +
+      '<div id="spStepOut"></div></div>';
+    h += '<div class="card"><h3>③ 드라이버 전류 제한 Vref</h3><div class="field"><label>드라이버</label>' + seg('spDriver', st.driver, [['a4988', 'A4988 / DRV8825급'], ['tmc2209', 'TMC2209']], 'sm') + '</div>' +
+      '<div class="row-fields"><div class="field"><label>감지 저항 Rsense</label><button class="pick" data-act="spRsPick" id="spRsPick"><span class="pk-v">' + st.rs + ' Ω (' + Math.round(st.rs * 1000) + ' mΩ)</span><span class="pk-arrow">▾</span></button></div>' +
+      '<div>' + VC.fieldNum('spI', st.driver === 'a4988' ? '목표 전류 상한 I (A)' : '목표 RMS 전류 (A)', st.i, 'A', 0.05, 0.05, 4) + '</div></div><div id="spVrefOut"></div></div>';
+    return h;
+  }
+  function updateSp() {
+    const st = spState();
+    st.servoAngle = num('spSAng', st.servoAngle); st.servoUs = num('spSUs', st.servoUs == null ? 1500 : st.servoUs);
+    st.minUs = num('spMinUs', st.minUs); st.maxUs = num('spMaxUs', st.maxUs);
+    st.gear = num('spGear', st.gear); st.rpm = num('spRpm', st.rpm); st.angle = num('spAngle', st.angle); st.i = num('spI', st.i);
+    remember('step', { driver: st.driver, rs: st.rs, i: st.i, stepAngle: st.stepAngle, microstep: st.microstep });
+    const so = $('#spServoOut');
+    if (so) {
+      const p = C.servoPulseUs(st.servoAngle, st.minUs, st.maxUs);
+      const a = C.servoAngleDeg(st.servoUs, st.minUs, st.maxUs);
+      so.innerHTML = '<div class="result"><div class="small muted">각도 → 펄스폭</div><div class="big" id="spServoBig">' + fmt(p, 0) + ' µs</div><div class="small muted">펄스 ' + fmt(st.servoUs, 0) + 'µs → ' + fmt(a, 1) + '° · 20ms 주기에서 듀티 ' + fmt(p / 20000 * 100, 2) + '%</div></div>' +
+        (st.servoUs < st.minUs || st.servoUs > st.maxUs ? VC.alert('warn', '🟡 입력한 펄스폭(' + fmt(st.servoUs, 0) + 'µs)이 설정 범위(' + st.minUs + '~' + st.maxUs + 'µs) 밖입니다 — 0° 또는 180°로 제한해 표시했습니다.') : '');
+    }
+    const sto = $('#spStepOut');
+    if (sto) {
+      const r = C.stepperPulse({ stepAngle: st.stepAngle, microstep: st.microstep, gearRatio: st.gear, rpm: st.rpm, angle: st.angle });
+      sto.innerHTML = '<div class="result"><div class="small muted">초당 스텝 (펄스 주파수)</div><div class="big" id="spStepBig">' + fmt(r.hz, 1) + ' Hz</div><div class="small muted">펄스 주기 ' + (isFinite(r.periodUs) ? fmt(r.periodUs, 1) + ' µs' : '—') + ' · 1회전 ' + fmt(r.stepsPerRev, 0) + ' 스텝</div></div>' +
+        VC.kv('스텝/회전', fmt(r.stepsPerRev, 0) + ' = (360 / ' + st.stepAngle + '°) × ' + st.microstep + ' × 기어 ' + st.gear) +
+        VC.kv('각도 ' + fmt(st.angle, 0) + '° → 스텝 수', fmt(r.stepsForAngle, 1) + ' 스텝') +
+        VC.kv('그 각도까지 걸리는 시간', isFinite(r.timeMsForAngle) ? fmt(r.timeMsForAngle, 1) + ' ms' : '— (RPM을 입력하세요)') +
+        (r.hz > 50000 ? '<div class="alert warn">🟡 ' + fmt(r.hz, 0) + 'Hz — AVR(micros 오버헤드)·A4988(최대 약 200kHz, 1/16에선 약 30kHz) 한계를 확인하세요. 마이크로스텝을 낮추거나 속도를 줄이세요.</div>' : '');
+    }
+    const vo = $('#spVrefOut');
+    if (vo) {
+      const rs = st.rs;
+      const vref = st.driver === 'a4988' ? C.a4988Vref(st.i, rs) : C.tmc2209Vref(st.i, rs);
+      const iFrom = st.driver === 'a4988' ? vref / (8 * rs) : C.tmc2209Current(vref, rs);
+      const note = st.driver === 'a4988'
+        ? 'A4988: I_max = Vref / (8 × Rsense) → Vref = I × 8 × Rs. Pololu A4988은 Rs 0.068Ω(A4988·DRV8825 제조사별 상이 — 기판의 R068·R100 실크 확인). 전류 측정은 모터를 분리하고 Vref를 측정해 설정.'
+        : 'TMC2209: I_RMS = 325mV / (Rs + 20mΩ) × 1/√2 × Vref / 2.5V → Vref = I_RMS × √2 × 2.5 × (Rs + 0.02) / 0.325. Rs 0.11Ω이면 Vref ≈ 1.41 × I_RMS (I_RMS 1A → 1.414V). Vref 0.5V 미만은 정밀도 저하.';
+      vo.innerHTML = '<div class="result"><div class="small muted">Vref 설정값 (' + (st.driver === 'a4988' ? '전류 상한 ' : 'RMS ') + fmt(st.i, 2) + 'A · Rs ' + rs + 'Ω)</div><div class="big" id="spVrefBig">' + fmt(vref, 3) + ' V</div><div class="small muted">' + (st.driver === 'a4988' ? 'Vref → I_max ' + fmt(iFrom, 2) + 'A' : 'Vref → I_RMS ' + fmt(iFrom, 2) + 'A · 피크 ' + fmt(iFrom * Math.SQRT2, 2) + 'A') + '</div></div>' +
+        '<div class="alert info">' + note + '</div>' +
+        (st.driver === 'tmc2209' && vref > 2.5 ? '<div class="alert warn">🟡 Vref 2.5V 초과 — 2.5V 이상은 100%로 고정됩니다. 큰 전류가 필요하면 Rdson·방열을 확인하십시오.</div>' : '') +
+        (st.i > 2 && st.driver === 'tmc2209' ? '<div class="alert warn">🟡 2A RMS 초과 — TMC2209 모듈 정격(보통 1.4~2A RMS, 방열판 필요)을 확인하세요.</div>' : '');
+    }
+  }
+  V.tools.steppulse = renderStep;
+  V.mount.steppulse = function () { updateSp(); VC.bindInputs(updateSp); };
+  V.act.spMicroPick = function () {
+    const st = spState();
+    U.openSheet('마이크로스텝', D.microsteps.map(function (m) { return { value: m, label: '1/' + m + ' (' + m + '배)', sub: (200 * m) + ' 스텝/회전 (1.8° 모터)' }; }), st.microstep, function (v) { st.microstep = Number(v); U.render(); });
+  };
+  V.act.spStepAngle = function (el) { const st = spState(); st.stepAngle = Number(el.getAttribute('data-v')); U.render(); };
+  V.act.spDriver = function (el) {
+    const st = spState(); st.driver = el.getAttribute('data-v');
+    st.rs = st.driver === 'a4988' ? D.a4988Rs[1] : D.tmc2209Rs[0];
+    U.render();
+  };
+  V.act.spRsPick = function () {
+    const st = spState(); const list = st.driver === 'a4988' ? D.a4988Rs : D.tmc2209Rs;
+    U.openSheet('감지 저항 Rsense (기판 실크 R050·R068·R100·R110)', list.map(function (r) { return { value: r, label: r + ' Ω (' + Math.round(r * 1000) + ' mΩ)' }; }), st.rs, function (v) { st.rs = Number(v); U.render(); });
+  };
+
+  // =========================================================
+  // 37 프로젝트 핀 충돌 검사기
+  // =========================================================
+  function pcState() {
+    if (!S.ui.pc) S.ui.pc = { enabled: ['led', 'button', 'i2c_oled'], overrides: {} };
+    return S.ui.pc;
+  }
+  function renderPincheck() {
+    const t = tool('pincheck'); const b = U.board(); const st = pcState();
+    const gp = C.boardGpioList(b);
+    const res = C.pinAssignAndCheck(b, D.pinModules, st.enabled, st.overrides);
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>대상 보드 (전역 동기화)</h3>' + VC.boardPickBtn('pcBoardPick') +
+      '<div class="alert info" style="margin-top:8px">' + esc(b.name) + ' · ' + b.logicV + 'V 논리 · GPIO ' + gp.length + '개 · PWM ' + res.stats.pwmAvail + '개 · ADC ' + res.stats.adcAvail + '개 · I2C 버스 ' + res.stats.i2cBuses + '개' +
+      (b.strapping && b.strapping.length ? '<br>Strapping 핀: GPIO ' + b.strapping.join(', ') : '') + '</div></div>';
+    h += '<div class="card"><h3>모듈 선택 <span class="muted small">' + st.enabled.length + '개 선택</span></h3>' +
+      D.pinModules.map(function (m) {
+        const on = st.enabled.indexOf(m.id) >= 0;
+        return '<label class="check" for="pc_m_' + m.id + '"><input type="checkbox" id="pc_m_' + m.id + '" data-chg="pcToggle" data-id="' + m.id + '"' + (on ? ' checked' : '') + '><span><span class="ck-t">' + m.emoji + ' ' + esc(m.name) + '</span>' + (m.note ? '<br><span class="ck-d">' + esc(m.note) + '</span>' : '') + '</span></label>';
+      }).join('') + '</div>';
+    h += '<div id="pcOut"></div>';
+    return h;
+  }
+  function updatePincheck() {
+    const b = U.board(); const st = pcState();
+    const res = C.pinAssignAndCheck(b, D.pinModules, st.enabled, st.overrides);
+    const out = $('#pcOut'); if (!out) return;
+    let h = '<div class="card"><h3>검사 결과 <span class="muted small">' + esc(b.name) + '</span></h3><div class="stat-row">' +
+      stat('사용 핀', res.stats.used + '/' + res.stats.total) + stat('남은 GPIO', res.stats.free) + stat('PWM 사용', res.stats.pwmDemand + '/' + res.stats.pwmAvail) + stat('경고', res.issues.length ? res.issues.length + '건' : '없음') + '</div></div>';
+    if (!res.issues.length) h += VC.alert('ok', '🟢 <b>충돌 없음</b> — 선택한 모듈 ' + st.enabled.length + '개의 핀 배치가 ' + esc(b.name) + '에서 겹치지 않습니다.');
+    res.issues.forEach(function (it) {
+      h += '<div class="alert ' + (it.sev === 'danger' ? 'danger' : it.sev === 'warn' ? 'warn' : 'info') + '" data-code="' + esc(it.code) + '"><b>' + (it.sev === 'danger' ? '🔴 ' : '🟡 ') + esc(it.title) + '</b><br>' + esc(it.detail) + (it.suggestion ? '<br><b>' + esc(it.suggestion) + '</b>' : '') + '</div>';
+    });
+    h += '<div class="card"><h3>핀 배치 <span class="muted small">핀을 눌러 직접 바꿀 수 있어요</span></h3>';
+    if (!res.assignments.length) h += '<div class="small muted">위에서 모듈을 체크하면 기능에 맞는 핀을 자동으로 배정합니다.</div>';
+    else {
+      h += '<div class="tbl-wrap"><table class="tbl" id="pcTable"><thead><tr><th>모듈</th><th>역할</th><th>핀</th><th></th></tr></thead><tbody>';
+      res.assignments.forEach(function (a) {
+        const p = a.pin ? res.gpios.filter(function (g) { return g.key === a.pin; })[0] : null;
+        let flag = '';
+        if (a.pin && res.dups[a.pin]) flag += ' <span class="badge danger">중복</span>';
+        if (a.pin && !p) flag += ' <span class="badge danger">없음</span>';
+        if (p && p.strapping) flag += ' <span class="badge warn">STRAP</span>';
+        if (p && p.inputOnly) flag += ' <span class="badge danger">입력전용</span>';
+        if (p && p.uart0) flag += ' <span class="badge warn">UART0</span>';
+        if (p && !C.pinHasCap(p, a.cap)) flag += ' <span class="badge danger">기능없음</span>';
+        h += '<tr data-mod="' + a.modId + '" data-role="' + a.roleId + '"><td>' + a.mod.emoji + ' ' + esc(a.modName) + '</td><td>' + esc(a.roleLabel) + '</td><td class="mono">' + (a.pin ? esc(a.pin) + flag : '<span class="badge danger">할당 불가</span>') + (a.fromOverride ? ' <span class="badge no">수동</span>' : '') + '</td><td><button class="btn xs ghost" data-act="pcPickPin" data-mod="' + a.modId + '" data-role="' + a.roleId + '">변경</button></td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    if (Object.keys(st.overrides).length) h += '<div class="btn-row" style="margin-top:6px"><button class="btn xs ghost" data-act="pcReset">↺ 수동 변경 초기화</button><span class="small muted">수동 지정 ' + Object.keys(st.overrides).length + '개</span></div>';
+    h += '<div class="foot-note" style="text-align:left">자동 배정은 Strapping·UART0·입력 전용 핀을 피해 PWM·I2C·SPI·UART 기능이 맞는 핀을 고릅니다. "변경"으로 같은 핀을 일부러 지정하면 중복 경고와 대안 핀을 보여줍니다.</div></div>';
+    out.innerHTML = h;
+  }
+  V.tools.pincheck = renderPincheck;
+  V.mount.pincheck = updatePincheck;
+  V.chg.pcToggle = function (el) {
+    const st = pcState(); const id = el.getAttribute('data-id');
+    const i = st.enabled.indexOf(id);
+    if (el.checked && i < 0) st.enabled.push(id);
+    if (!el.checked && i >= 0) st.enabled.splice(i, 1);
+    // 해당 모듈의 수동 지정은 지운다
+    Object.keys(st.overrides).forEach(function (k) { if (k.indexOf(id + ':') === 0) delete st.overrides[k]; });
+    U.render();
+  };
+  V.act.pcPickPin = function (el) {
+    const modId = el.getAttribute('data-mod'), roleId = el.getAttribute('data-role');
+    const b = U.board(); const st = pcState();
+    const res = C.pinAssignAndCheck(b, D.pinModules, st.enabled, st.overrides);
+    const a = res.assignments.filter(function (x) { return x.modId === modId && x.roleId === roleId; })[0];
+    if (!a) return;
+    const opts = [{ value: '', label: '↺ 자동 배정으로 되돌리기', sub: '' }];
+    res.gpios.forEach(function (p) {
+      const using = res.used[p.key] && res.used[p.key].length ? res.used[p.key].filter(function (x) { return !(x.modId === modId && x.roleId === roleId); }).map(function (x) { return x.modName; }).join(', ') : '';
+      const caps = p.caps.filter(function (c) { return c !== 'GPIO'; }).join(' · ');
+      opts.push({ value: p.key, label: p.key + (C.pinHasCap(p, a.cap) ? ' ✓' : ' ✗'), sub: [caps || 'GPIO만', p.strapping ? 'Strapping' : '', p.inputOnly ? '입력 전용' : '', using ? '사용 중: ' + using : '비어 있음'].filter(Boolean).join(' · ') });
+    });
+    U.openSheet(a.modName + ' · ' + a.roleLabel + ' 핀 선택', opts, st.overrides[modId + ':' + roleId] != null ? st.overrides[modId + ':' + roleId] : (a.pin || ''), function (v) {
+      if (v === '') delete st.overrides[modId + ':' + roleId]; else st.overrides[modId + ':' + roleId] = v;
+      U.render();
+    });
+  };
+  V.act.pcReset = function () { const st = pcState(); st.overrides = {}; U.render(); U.toast('수동 지정을 초기화했어요'); };
+
+  // =========================================================
+  // 38 바이트 프레임 디코더
+  // =========================================================
+  function fdState() {
+    if (!S.ui.fd) S.ui.fd = { input: D.framedecExamples[0].hex, bytes: [] };
+    return S.ui.fd;
+  }
+  function renderFramedec() {
+    const t = tool('framedec'); const st = fdState();
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>HEX 바이트 입력</h3><textarea class="inp" id="fdInput" rows="3" spellcheck="false" autocapitalize="characters" placeholder="01 03 00 00 00 0A C5 CD">' + esc(st.input) + '</textarea>' +
+      '<div class="chips" style="margin-top:6px">' + D.framedecExamples.map(function (e, i) { return '<button class="chip mini" data-act="fdEx" data-idx="' + i + '">' + esc(e.label) + '</button>'; }).join('') + '</div>' +
+      '<small class="muted">공백·콤마·줄바꿈·0x 접두를 자동으로 처리합니다. 붙여 쓴 16진수(01030000000AC5CD)도 OK.</small></div>';
+    h += '<div id="fdOut"></div>';
+    return h;
+  }
+  function updateFd() {
+    const st = fdState();
+    const ta = $('#fdInput'); if (ta) st.input = ta.value;
+    const out = $('#fdOut'); if (!out) return;
+    const p = C.parseHexBytes(st.input);
+    if (p.error) { out.innerHTML = VC.alert('danger', '🔴 ' + esc(p.error)); return; }
+    if (!p.bytes.length) { out.innerHTML = VC.alert('warn', '바이트가 없습니다.'); return; }
+    if (p.bytes.length > 256) { out.innerHTML = VC.alert('warn', '한 번에 256바이트까지 디코딩합니다.'); return; }
+    if (p.bytes.length > 64) { out.innerHTML = VC.alert('warn', '한 번에 64바이트까지 표시합니다.'); return; }
+    const d = C.frameDecode(p.bytes);
+    remember('framedec', { input: st.input });
+    let h = '<div class="card"><div class="result"><div class="small muted">바이트 수</div><div class="big" id="fdCount">' + d.count + ' 바이트</div><div class="small muted">ASCII: "' + esc(d.ascii) + '"</div></div>' +
+      '<div class="tbl-wrap" style="margin-top:8px"><table class="tbl" id="fdTable"><thead><tr><th>#</th><th>HEX</th><th>DEC</th><th>2진수</th><th>ASCII</th></tr></thead><tbody>' +
+      d.bytes.map(function (b, i) { return '<tr><td class="num">' + i + '</td><td class="mono">' + d.hex[i] + '</td><td class="num">' + b + '</td><td class="mono">' + d.binary[i] + '</td><td class="mono">' + (b >= 0x20 && b <= 0x7E ? esc(String.fromCharCode(b)) : '·') + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+    // checksums
+    h += '<div class="card"><h3>체크섬·CRC 일치 여부</h3>' +
+      VC.kv('합계 체크섬 (SUM8, &amp;0xFF)', '0x' + d.sum8.toString(16).toUpperCase().padStart(2, '0')) +
+      VC.kv('XOR 체크섬', '0x' + d.xor.toString(16).toUpperCase().padStart(2, '0')) +
+      VC.kv('CRC-8 (poly 0x07, 전체)', '0x' + d.crc8.toString(16).toUpperCase().padStart(2, '0')) +
+      VC.kv('CRC-16/Modbus (전체)', '0x' + d.crc16.toString(16).toUpperCase().padStart(4, '0')) +
+      VC.kv('마지막 1바이트 = CRC-8(앞부분)?', d.crc8Calc == null ? '— (2바이트 이상 필요)' : '계산 0x' + d.crc8Calc.toString(16).toUpperCase().padStart(2, '0') + ' vs 마지막 0x' + d.hex[d.count - 1] + ' ' + (d.crc8LastMatch ? '<span class="badge ok">일치</span>' : '<span class="badge no">불일치</span>')) +
+      VC.kv('마지막 2바이트 = CRC-16 Modbus?', d.crc16LastMatch == null ? '— (3바이트 이상 필요)' : '계산 0x' + d.crc16FrameLo.toString(16).toUpperCase().padStart(2, '0') + ' 0x' + d.crc16FrameHi.toString(16).toUpperCase().padStart(2, '0') + ' (low-first) vs 프레임 ' + d.hex[d.count - 2] + ' ' + d.hex[d.count - 1] + ' ' + (d.crc16LastMatch ? '<span class="badge ok">일치</span>' : d.crc16LastMatchBE ? '<span class="badge warn">바이트 순서 반대(high-first)</span>' : '<span class="badge no">불일치</span>')) + '</div>';
+    // integers
+    h += '<div class="card"><h3>정수·실수 해석</h3>' +
+      VC.kv('부호 있는 8비트 (int8)', d.int8.join(', ')) +
+      VC.kv('부호 없는 8비트 (uint8)', d.bytes.join(', '));
+    if (d.uint16le) {
+      h += VC.kv('uint16 LE (2바이트)', d.uint16le.join(', ')) + VC.kv('uint16 BE', d.uint16be.join(', ')) +
+        VC.kv('int16 LE', d.int16le.join(', ')) + VC.kv('int16 BE', d.int16be.join(', '));
+    }
+    if (d.uint32le) {
+      h += VC.kv('uint32 LE', d.uint32le.join(', ')) + VC.kv('uint32 BE', d.uint32be.join(', ')) +
+        VC.kv('int32 LE', d.int32le.join(', ')) + VC.kv('float32 LE', d.float32le.map(function (f) { return isFinite(f) ? fmt(f, 4) : '—'; }).join(', '));
+    }
+    h += '</div>';
+    // Modbus
+    h += '<div class="card"><h3>Modbus RTU 간이 해석</h3>';
+    if (d.modbus) {
+      const m = d.modbus;
+      h += '<div class="result"><div class="small muted">슬레이브 ' + m.slave + ' · 기능 0x' + m.fn.toString(16).toUpperCase().padStart(2, '0') + ' — ' + esc(m.fnName) + '</div><div class="small muted" style="margin-top:4px">' + esc(m.kind) + ' · CRC ' + (m.crcOk ? '<span class="badge ok">OK</span>' : '<span class="badge danger">불일치</span>') + '</div></div>' +
+        m.detail.map(function (x) { return '<div class="kv"><span class="k">해석</span><span class="v">' + esc(x) + '</span></div>'; }).join('');
+    } else {
+      h += '<div class="small muted">Modbus RTU 프레임으로 보이지 않습니다 (첫 바이트 1~247 = 슬레이브 주소, 둘째 바이트 = 기능 코드 01·02·03·04·05·06·0F·10).</div>';
+    }
+    h += '</div>';
+    out.innerHTML = h;
+  }
+  V.tools.framedec = renderFramedec;
+  V.mount.framedec = function () { updateFd(); VC.bindInputs(updateFd); };
+  V.act.fdEx = function (el) { const st = fdState(); const e = D.framedecExamples[Number(el.getAttribute('data-idx'))]; if (e) { st.input = e.hex; U.render(); } };
+
+  // =========================================================
+  // 39 ADC 오차·노이즈·이동평균
+  // =========================================================
+  function adcState() {
+    if (!S.ui.adc) S.ui.adc = { bits: 12, vref: 3.3, divErr: 1, noise: 2, alpha: 0.1 };
+    return S.ui.adc;
+  }
+  function emaSvg(sim) {
+    const W = 320, H = 168, padL = 30, padR = 8, padT = 10, padB = 20;
+    const n = sim.raw.length;
+    const maxY = 1023;
+    const x = function (i) { return padL + (W - padL - padR) * i / (n - 1); };
+    const y = function (v) { return padT + (H - padT - padB) * (1 - v / maxY); };
+    let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" style="display:block;width:100%;max-width:' + W + 'px;height:auto;margin:4px auto" role="img" aria-label="EMA 응답 그래프">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#f8fafc"/>';
+    for (let g = 0; g <= 4; g++) { const v = maxY * g / 4; s += '<line x1="' + padL + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y(v).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1"/><text x="' + (padL - 4) + '" y="' + (y(v) + 3).toFixed(1) + '" font-size="8" text-anchor="end" fill="#64748b">' + Math.round(v) + '</text>'; }
+    s += '<text x="' + (padL + (W - padL - padR) / 2) + '" y="' + (H - 5) + '" font-size="8" text-anchor="middle" fill="#64748b">샘플 (8번째에서 200 → 800 단계 입력, 노이즈 ±20 LSB)</text>';
+    // raw
+    let rp = '';
+    sim.raw.forEach(function (v, i) { rp += (i ? ' L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
+    s += '<path d="' + rp + '" fill="none" stroke="#94a3b8" stroke-width="1" opacity=".8"/>';
+    // filtered
+    let fp = '';
+    sim.filt.forEach(function (v, i) { fp += (i ? ' L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
+    s += '<path d="' + fp + '" fill="none" stroke="#0d9488" stroke-width="2.2"/>';
+    s += '<circle cx="' + x(0) + '" cy="' + y(sim.raw[0]) + '" r="0"/></svg>';
+    return s;
+  }
+  function renderAdc() {
+    const t = tool('adcsim'); const st = adcState(); const b = U.board();
+    let h = VC.tHead(t);
+    h += '<div class="card"><h3>① ADC 설정 <span class="muted small">보드: ' + esc(b.short) + ' ' + b.adcBits + 'bit · ' + b.adcVref + 'V</span></h3>' +
+      '<div class="row-fields"><div class="field"><label>목표 비트</label><br>' + seg('adcBits', st.bits, [[10, '10bit'], [12, '12bit']], 'sm') + '<div style="margin-top:4px"><button class="btn xs ghost" data-act="adcFromBoard">보드 값(' + b.adcBits + 'bit · ' + b.adcVref + 'V)으로</button></div></div>' +
+      '<div>' + VC.fieldNum('adcVref', '기준 전압 Vref', st.vref, 'V', 0.1, 0.1, 5.5) + '</div></div>' +
+      '<div class="row-fields"><div class="field"><label>분압 저항 오차</label><br>' + seg('adcDivErr', st.divErr, [[0.1, '0.1%'], [1, '1%'], [5, '5%']], 'sm') + '</div>' +
+      '<div>' + VC.fieldNum('adcNoise', '입력 노이즈 (RMS)', st.noise, 'LSB', 0.5, 0, 100) + '</div></div></div>';
+    h += '<div id="adcErrOut"></div>';
+    h += '<div class="card"><h3>② EMA 이동평균 필터 (α 계수)</h3><div class="field"><label>α (새 값에 주는 가중치)</label>' + seg('adcAlpha', st.alpha, D.adcAlphas.map(function (a) { return [a, 'α ' + a]; }), 'sm') + '</div><div id="adcFiltOut"></div></div>';
+    h += '<div id="adcCodeOut"></div>';
+    return h;
+  }
+  function updateAdc() {
+    const st = adcState();
+    st.vref = num('adcVref', st.vref); st.noise = num('adcNoise', st.noise);
+    remember('adcsim', { bits: st.bits, vref: st.vref, divErr: st.divErr, noise: st.noise, alpha: st.alpha });
+    const e = C.adcError({ bits: st.bits, vref: st.vref, dividerErrPct: st.divErr, noiseLsb: st.noise });
+    const b = U.board();
+    const eo = $('#adcErrOut');
+    if (eo) {
+      let h = '<div class="card"><div class="result"><div class="small muted">1 LSB 크기 (' + st.bits + 'bit · ' + st.vref + 'V)</div><div class="big" id="adcLsbBig">' + fmt(e.lsbMv, 3) + ' mV</div><div class="small muted">' + fmt(e.fullScaleMv, 0) + ' mV ÷ ' + Math.pow(2, st.bits) + ' 단계</div></div>' +
+        VC.kv('양자화 오차 (±0.5 LSB)', '±' + fmt(e.quantMv, 3) + ' mV') +
+        VC.kv('분압 저항 최악 오차 (±' + st.divErr + '%)', '±' + fmt(e.worstDivPct, 2) + '% = ±' + fmt(e.worstDivMv, 1) + ' mV (풀스케일 기준)') +
+        VC.kv('노이즈 (' + fmt(st.noise, 1) + ' LSB RMS)', '±' + fmt(e.noiseMv, 2) + ' mV') +
+        VC.kv('간이 유효 해상도 ENOB', '<b id="adcEnob">' + fmt(e.enob, 2) + ' bit</b> / ' + st.bits + ' bit (SNR ≈ ' + fmt(e.snrDb, 1) + ' dB)') +
+        VC.kv('최악 합계 오차 (양자화+분압+노이즈)', fmt(e.totalWorstMv, 2) + ' mV (' + fmt(e.totalWorstMv / e.fullScaleMv * 100, 2) + '% FS)') + '</div>';
+      if (e.enob < st.bits - 2) h += VC.alert('warn', '🟡 노이즈로 유효 비트가 ' + fmt(st.bits - e.enob, 1) + 'bit 손실 — 이동평균(아래 ②)이나 하드웨어 RC 필터·기준전압 안정화가 필요합니다.');
+      if (st.vref > b.adcVref + 1e-9) h += VC.alert('warn', '🟡 Vref ' + st.vref + 'V가 보드 ADC 기준(' + b.adcVref + 'V)보다 큽니다 — 입력이 보드 ADC 한계(절대최대 3.6V)를 넘지 않게 하세요(RULE_15).');
+      else h += VC.alert('ok', '🟢 이 보드의 ADC 기준(' + b.adcVref + 'V · ' + b.adcBits + 'bit)과 비교해 설정하세요.');
+      eo.innerHTML = h;
+    }
+    const fo = $('#adcFiltOut');
+    if (fo) {
+      const settle = C.emaSettleSamples(st.alpha, 0.9);
+      const gain = C.emaNoiseGain(st.alpha);
+      const sim = C.emaSim(st.alpha, 60, 12345, 40);
+      fo.innerHTML = '<div class="stat-row">' + stat('90% 도달', Math.ceil(settle) + ' 샘플') + stat('노이즈 감쇠', fmt(gain, 3) + '배') + stat('α 시정수', fmt(1 / st.alpha, 1) + ' 샘플') + stat('50% 도달', Math.ceil(C.emaSettleSamples(st.alpha, 0.5)) + ' 샘플') + '</div>' +
+        emaSvg(sim) +
+        '<div class="small muted">y[n] = y[n−1] + α × (x[n] − y[n−1]) · α가 작을수록 부드럽지만 느립니다. 노이즈 이득 = √(α/(2−α)). α ≈ dt/(RC+dt)로 RC 저역통과 필터와 같은 식입니다.</div>';
+    }
+    const co = $('#adcCodeOut');
+    if (co) {
+      const a = st.alpha;
+      const code = '// EMA (지수 이동평균) 필터 — α = ' + a + ' (90% 도달 약 ' + Math.ceil(C.emaSettleSamples(a, 0.9)) + ' 샘플 · 노이즈 이득 ' + fmt(C.emaNoiseGain(a), 3) + '배)\n' +
+        '// α가 작을수록 부드럽지만 반응이 느림. α ≈ dt / (RC + dt)\n' +
+        'const float EMA_ALPHA = ' + a + 'f;\n\n' +
+        'float emaFilter(float x) {\n' +
+        '  static float y = 0;\n' +
+        '  y += EMA_ALPHA * (x - y);\n' +
+        '  return y;\n' +
+        '}\n\n' +
+        'void setup() {\n  Serial.begin(115200);\n  Serial.println(F("raw,filtered"));\n}\n\n' +
+        'void loop() {\n' +
+        '  int raw = analogRead(A0);           // ' + st.bits + '비트 (' + st.vref + 'V 기준)\n' +
+        '  float f = emaFilter((float)raw);\n' +
+        '  Serial.print(raw); Serial.print(","); Serial.println(f, 1);\n' +
+        '  delay(10);\n' +
+        '}';
+      co.innerHTML = '<div class="card"><h3>③ 아두이노 C++ 코드</h3>' + VC.codeBox('adc_code', code, 'ema_filter.ino', VC.codeFileButtons('ema_filter.ino', 'text/plain', 'adc_code')) + '</div>';
+    }
+  }
+  V.tools.adcsim = renderAdc;
+  V.mount.adcsim = function () { updateAdc(); VC.bindInputs(updateAdc); };
+  V.act.adcBits = function (el) { const st = adcState(); st.bits = Number(el.getAttribute('data-v')); U.render(); };
+  V.act.adcDivErr = function (el) { const st = adcState(); st.divErr = Number(el.getAttribute('data-v')); U.render(); };
+  V.act.adcAlpha = function (el) { const st = adcState(); st.alpha = Number(el.getAttribute('data-v')); U.render(); };
+  V.act.adcFromBoard = function () { const st = adcState(); const b = U.board(); st.bits = b.adcBits; st.vref = b.adcVref; U.render(); U.toast(b.name + ' ADC ' + b.adcBits + 'bit · ' + b.adcVref + 'V'); };
+
+  // =========================================================
+  // 40 내 부품·BOM & 체크리스트
+  // =========================================================
+  function inv() { return U.getInventory(); }
+  function bomTab() { return S.ui.bomTab || 'parts'; }
+  function activeProject() {
+    const iv = inv();
+    let pj = iv.projects.filter(function (p) { return p.id === iv.activeProjectId; })[0];
+    if (!pj && iv.projects.length) { pj = iv.projects[0]; iv.activeProjectId = pj.id; }
+    return pj || null;
+  }
+  function renderBom() {
+    const t = tool('bom'); const tab = bomTab();
+    let h = VC.tHead(t);
+    h += '<div class="seg" style="width:100%;display:flex"><button class="' + (tab === 'parts' ? 'on' : '') + '" style="flex:1" data-act="bomTab" data-v="parts">📦 내 부품 재고</button><button class="' + (tab === 'proj' ? 'on' : '') + '" style="flex:1" data-act="bomTab" data-v="proj">📋 프로젝트 BOM</button></div>';
+    h += '<div id="bomOut" style="margin-top:8px"></div>';
+    return h;
+  }
+  function partsHtml() {
+    const iv = inv(); const parts = iv.parts;
+    let totalQty = 0, totalVal = 0; const low = [];
+    parts.forEach(function (p) { totalQty += p.qty; totalVal += p.qty * p.price; if (p.qty <= p.minQty) low.push(p); });
+    let h = '<div class="card"><div class="stat-row">' + stat('부품 종류', parts.length + '종') + stat('총 수량', totalQty.toLocaleString('ko-KR') + '개') + stat('재고 금액', fmtWon(totalVal)) + stat('최소재고 이하', low.length + '종') + '</div></div>';
+    if (low.length) h += VC.alert('warn', '🟡 <b>최소재고 이하 ' + low.length + '종:</b> ' + low.map(function (p) { return esc(p.name) + ' (' + p.qty + '/' + p.minQty + ')'; }).join(' · '));
+    h += '<div class="card"><h3>＋ 부품 추가</h3><div class="row-fields"><div class="field"><label for="pbName">이름</label><input class="inp" id="pbName" placeholder="예: 저항 10kΩ 1/4W"></div><div class="field"><label for="pbSpec">규격·메모</label><input class="inp" id="pbSpec" placeholder="예: 1% · 0.25W"></div></div>' +
+      '<div class="row-fields"><div class="field"><label>카테고리</label><button class="pick" data-act="pbCatPick" id="pbCatPick"><span class="pk-v" id="pbCatVal">' + esc(S.ui.pbCat || D.bomCats[0]) + '</span><span class="pk-arrow">▾</span></button></div>' +
+      '<div class="field"><label for="pbQty">수량</label><input class="inp" id="pbQty" type="number" inputmode="numeric" value="10" min="0" step="1"></div></div>' +
+      '<div class="row-fields"><div class="field"><label for="pbPrice">단가 (원)</label><input class="inp" id="pbPrice" type="number" inputmode="numeric" value="100" min="0" step="10"></div>' +
+      '<div class="field"><label for="pbMin">최소재고 (이하 경고)</label><input class="inp" id="pbMin" type="number" inputmode="numeric" value="5" min="0" step="1"></div></div>' +
+      '<div class="btn-row"><button class="btn sm" data-act="pbAdd">＋ 부품 추가</button><button class="btn sm soft" data-act="pbSample">예시 부품 9종 불러오기</button><button class="btn sm ghost" data-act="pbExport">⬇ 재고 CSV</button></div></div>';
+    h += '<div class="card"><h3>보유 부품 <span class="muted small">' + parts.length + '종</span></h3>';
+    if (!parts.length) h += '<div class="small muted">부품이 없습니다. 위에서 추가하거나 "예시 부품 9종 불러오기"를 눌러 보세요.</div>';
+    parts.forEach(function (p) {
+      const lowF = p.qty <= p.minQty;
+      h += '<div class="card flat" style="padding:9px 10px;margin-bottom:6px" data-part="' + p.id + '"><div class="row wrap"><span class="grow"><b>' + esc(p.name) + '</b> <span class="badge no">' + esc(p.cat) + '</span>' + (lowF ? ' <span class="badge warn">재고 부족</span>' : '') + '<br><small>' + esc(p.spec || '규격 없음') + ' · ' + fmtWon(p.price) + ' × ' + p.qty + ' = ' + fmtWon(p.price * p.qty) + ' · 최소 ' + p.minQty + '</small></span>' +
+        '<span class="row"><button class="btn xs ghost" data-act="pbQty" data-id="' + p.id + '" data-d="-1" aria-label="수량 감소">−</button><b style="min-width:1.8em;text-align:center">' + p.qty + '</b><button class="btn xs ghost" data-act="pbQty" data-id="' + p.id + '" data-d="1" aria-label="수량 증가">＋</button><button data-act="pbDel" data-id="' + p.id + '" aria-label="삭제" style="border:0;background:var(--card2);border-radius:8px;width:30px;height:30px;color:var(--muted)">✕</button></span></div></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function projHtml() {
+    const iv = inv(); const pj = activeProject();
+    if (!pj) return '<div class="card">프로젝트가 없습니다. <button class="btn sm" data-act="pbProjAdd">＋ 새 프로젝트</button></div>';
+    const items = pj.items;
+    const total = items.reduce(function (a, it) { return a + it.qty * it.price; }, 0);
+    const budget = pj.budget || 0;
+    const doneCount = pj.checklist.filter(function (c) { return c.done; }).length;
+    let h = '<div class="card"><h3>프로젝트</h3><div class="chips">' + iv.projects.map(function (p) { return '<button class="chip' + (p.id === pj.id ? ' on' : '') + '" data-act="pbProjPick" data-id="' + p.id + '">' + esc(p.name) + '</button>'; }).join('') + '<button class="chip soft" data-act="pbProjAdd">＋ 새 프로젝트</button></div>' +
+      '<div class="field" style="margin-top:6px"><label for="pbProjName">프로젝트 이름</label><input class="inp" id="pbProjName" value="' + esc(pj.name) + '"></div>' +
+      '<div class="row-fields"><div class="field"><label for="pbBudget">예산 (원)</label><input class="inp" id="pbBudget" type="number" inputmode="numeric" value="' + (pj.budget || 0) + '" min="0" step="1000"></div>' +
+      '<div class="field"><label>&nbsp;</label><button class="btn sm soft" style="width:100%" data-act="pbProjSave">💾 이름·예산 저장</button></div></div>' +
+      '<div class="btn-row"><button class="btn xs danger" data-act="pbProjDel" data-id="' + pj.id + '">🗑 이 프로젝트 삭제</button></div></div>';
+    h += '<div class="card"><h3>BOM (자재 목록)</h3><div class="result"><div class="small muted">BOM 합계 (' + items.length + '종)</div><div class="big" id="pbTotal">' + fmtWon(total) + '</div>' +
+      (budget > 0 ? '<div class="small muted">예산 ' + fmtWon(budget) + ' → ' + (total > budget ? '<span class="badge danger">' + fmtWon(total - budget) + ' 초과</span>' : '<span class="badge ok">' + fmtWon(budget - total) + ' 남음</span>') + '</div>' : '<div class="small muted">예산을 입력하고 저장하면 초과 여부를 표시합니다.</div>') + '</div>' +
+      '<div class="row-fields" style="margin-top:8px"><div class="field"><label for="pbItemName">부품 이름</label><input class="inp" id="pbItemName" placeholder="예: SG90 서보"></div><div class="field"><label for="pbItemSpec">규격</label><input class="inp" id="pbItemSpec" placeholder="예: 5V · 500mA"></div></div>' +
+      '<div class="row-fields"><div class="field"><label for="pbItemQty">수량</label><input class="inp" id="pbItemQty" type="number" inputmode="numeric" value="1" min="1" step="1"></div><div class="field"><label for="pbItemPrice">단가 (원)</label><input class="inp" id="pbItemPrice" type="number" inputmode="numeric" value="0" min="0" step="100"></div></div>' +
+      '<div class="btn-row"><button class="btn sm" data-act="pbItemAdd">＋ BOM 품목 추가</button><button class="btn sm soft" data-act="pbFromInv">재고에서 가져오기</button><button class="btn sm ghost" data-act="pbExportBom">⬇ BOM CSV</button></div>';
+    if (!items.length) h += '<div class="small muted" style="margin-top:6px">품목이 없습니다.</div>';
+    items.forEach(function (it) {
+      h += '<div class="row wrap" style="border-top:1px dashed var(--line);padding:6px 0"><span class="grow"><b>' + esc(it.name) + '</b>' + (it.spec ? ' <small>' + esc(it.spec) + '</small>' : '') + '<br><small>' + fmtWon(it.price) + ' × ' + it.qty + ' = <b>' + fmtWon(it.price * it.qty) + '</b></small></span><span class="row"><button class="btn xs ghost" data-act="pbItemQty" data-id="' + it.id + '" data-d="-1" aria-label="수량 감소">−</button><b style="min-width:1.8em;text-align:center">' + it.qty + '</b><button class="btn xs ghost" data-act="pbItemQty" data-id="' + it.id + '" data-d="1" aria-label="수량 증가">＋</button><button data-act="pbItemDel" data-id="' + it.id + '" aria-label="삭제" style="border:0;background:var(--card2);border-radius:8px;width:30px;height:30px;color:var(--muted)">✕</button></span></div>';
+    });
+    h += '</div>';
+    h += '<div class="card"><h3>배선·검수 체크리스트 <span class="muted small">' + doneCount + '/' + pj.checklist.length + ' 완료</span></h3>';
+    pj.checklist.forEach(function (c) {
+      h += '<label class="check" for="ck_' + c.id + '"><input type="checkbox" id="ck_' + c.id + '" data-chg="pbCheck" data-id="' + c.id + '"' + (c.done ? ' checked' : '') + '><span><span class="ck-t"' + (c.done ? ' style="text-decoration:line-through;color:var(--muted)"' : '') + '>' + esc(c.text) + '</span></span></label>';
+    });
+    h += '<div class="row" style="margin-top:6px"><input class="inp grow" id="pbCkText" placeholder="체크 항목 추가" aria-label="체크 항목 추가"><button class="btn sm" data-act="pbCkAdd">＋</button></div></div>';
+    h += '<div class="foot-note" style="text-align:left">모든 데이터는 이 기기의 localStorage(arduino_tool.v1.inventory)에만 저장되고, ⚙︎ 설정의 백업 내보내기/가져오기에 함께 포함됩니다.</div>';
+    return h;
+  }
+  function updateBom() {
+    const out = $('#bomOut'); if (!out) return;
+    out.innerHTML = bomTab() === 'parts' ? partsHtml() : projHtml();
+  }
+  function saveInv() { U.saveInventory(); }
+  function csvCell(v) { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function csvRows(rows) { return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n'; }
+  V.tools.bom = renderBom;
+  V.mount.bom = updateBom;
+  V.act.bomTab = function (el) { S.ui.bomTab = el.getAttribute('data-v'); U.render(); };
+  V.act.pbCatPick = function () {
+    U.openSheet('부품 카테고리', D.bomCats.map(function (c) { return { value: c, label: c }; }), S.ui.pbCat || D.bomCats[0], function (v) {
+      S.ui.pbCat = v; const el = $('#pbCatVal'); if (el) el.textContent = v;
+    });
+  };
+  V.act.pbAdd = function () {
+    const name = String(txt('pbName', '')).trim();
+    if (!name) { U.toast('부품 이름을 입력하세요'); return; }
+    const part = { id: uid('p'), name: name, cat: S.ui.pbCat || D.bomCats[0], spec: String(txt('pbSpec', '')).trim(), qty: Math.max(0, intv('pbQty', 0)), price: Math.max(0, num('pbPrice', 0)), minQty: Math.max(0, intv('pbMin', 0)) };
+    inv().parts.push(part); saveInv(); U.toast(name + ' 추가했어요'); U.render();
+  };
+  V.act.pbQty = function (el) {
+    const p = inv().parts.filter(function (x) { return x.id === el.getAttribute('data-id'); })[0]; if (!p) return;
+    p.qty = Math.max(0, p.qty + Number(el.getAttribute('data-d'))); saveInv(); updateBom();
+  };
+  V.act.pbDel = function (el) {
+    const iv = inv(); const id = el.getAttribute('data-id'); const p = iv.parts.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    if (!window.confirm('"' + p.name + '" 부품을 재고에서 삭제할까요?')) return;
+    iv.parts = iv.parts.filter(function (x) { return x.id !== id; }); saveInv(); updateBom(); U.toast('삭제했어요');
+  };
+  V.act.pbSample = function () {
+    const iv = inv(); let added = 0;
+    D.bomSamples.forEach(function (s) { if (!iv.parts.some(function (p) { return p.name === s.name; })) { iv.parts.push(Object.assign({ id: uid('p') }, s)); added++; } });
+    saveInv(); U.render(); U.toast(added ? '예시 부품 ' + added + '종을 불러왔어요' : '예시 부품이 이미 있습니다');
+  };
+  V.act.pbExport = function () {
+    const iv = inv(); const rows = [['카테고리', '이름', '규격', '수량', '단가(원)', '최소재고', '금액(원)']];
+    let total = 0;
+    iv.parts.forEach(function (p) { total += p.qty * p.price; rows.push([p.cat, p.name, p.spec, p.qty, p.price, p.minQty, p.qty * p.price]); });
+    rows.push(['합계', '', '', iv.parts.reduce(function (a, p) { return a + p.qty; }, 0), '', '', total]);
+    U.saveOutput('내_부품_재고.csv', 'text/csv;charset=utf-8', csvRows(rows));
+  };
+  V.act.pbProjAdd = function () {
+    const iv = inv(); const n = iv.projects.length + 1;
+    const pj = { id: uid('pj'), name: '프로젝트 ' + n, budget: 0, items: [], checklist: D.bomChecklistTemplate.map(function (t, i) { return { id: uid('c'), text: t, done: false }; }) };
+    iv.projects.push(pj); iv.activeProjectId = pj.id; saveInv(); U.render(); U.toast(pj.name + ' 만들었어요');
+  };
+  V.act.pbProjPick = function (el) { const iv = inv(); iv.activeProjectId = el.getAttribute('data-id'); saveInv(); U.render(); };
+  V.act.pbProjDel = function (el) {
+    const iv = inv(); const id = el.getAttribute('data-id'); const pj = iv.projects.filter(function (p) { return p.id === id; })[0]; if (!pj) return;
+    if (!window.confirm('"' + pj.name + '" 프로젝트(BOM·체크리스트)를 삭제할까요?')) return;
+    iv.projects = iv.projects.filter(function (p) { return p.id !== id; });
+    if (!iv.projects.length) { iv.projects.push({ id: uid('pj'), name: '프로젝트 1', budget: 0, items: [], checklist: D.bomChecklistTemplate.map(function (t) { return { id: uid('c'), text: t, done: false }; }) }); }
+    iv.activeProjectId = iv.projects[0].id; saveInv(); U.render(); U.toast('프로젝트를 삭제했어요');
+  };
+  V.act.pbProjSave = function () {
+    const pj = activeProject(); if (!pj) return;
+    pj.name = String(txt('pbProjName', pj.name)).trim() || pj.name;
+    pj.budget = Math.max(0, num('pbBudget', 0));
+    saveInv(); U.render(); U.toast('저장했어요');
+  };
+  V.act.pbItemAdd = function () {
+    const pj = activeProject(); if (!pj) return;
+    const name = String(txt('pbItemName', '')).trim();
+    if (!name) { U.toast('부품 이름을 입력하세요'); return; }
+    pj.items.push({ id: uid('it'), name: name, spec: String(txt('pbItemSpec', '')).trim(), qty: Math.max(1, intv('pbItemQty', 1)), price: Math.max(0, num('pbItemPrice', 0)) });
+    saveInv(); U.render(); U.toast(name + ' BOM에 추가');
+  };
+  V.act.pbItemQty = function (el) {
+    const pj = activeProject(); if (!pj) return;
+    const it = pj.items.filter(function (x) { return x.id === el.getAttribute('data-id'); })[0]; if (!it) return;
+    it.qty = Math.max(1, it.qty + Number(el.getAttribute('data-d'))); saveInv(); updateBom();
+  };
+  V.act.pbItemDel = function (el) {
+    const pj = activeProject(); if (!pj) return;
+    pj.items = pj.items.filter(function (x) { return x.id !== el.getAttribute('data-id'); }); saveInv(); updateBom();
+  };
+  V.act.pbFromInv = function () {
+    const iv = inv();
+    if (!iv.parts.length) { U.toast('재고가 비어 있어요 — 부품 재고 탭에서 먼저 추가하세요'); return; }
+    U.openSheet('재고에서 BOM으로 가져오기', iv.parts.map(function (p) { return { value: p.id, label: p.name, sub: (p.spec || '') + ' · 재고 ' + p.qty + ' · ' + fmtWon(p.price) }; }), '', function (v) {
+      const p = iv.parts.filter(function (x) { return x.id === v; })[0]; if (!p) return;
+      const pj = activeProject(); if (!pj) return;
+      pj.items.push({ id: uid('it'), name: p.name, spec: p.spec, qty: 1, price: p.price });
+      saveInv(); U.render(); U.toast(p.name + ' BOM에 추가');
+    });
+  };
+  V.chg.pbCheck = function (el) {
+    const pj = activeProject(); if (!pj) return;
+    const c = pj.checklist.filter(function (x) { return x.id === el.getAttribute('data-id'); })[0]; if (!c) return;
+    c.done = !!el.checked; saveInv();
+    const t = el.parentNode.querySelector('.ck-t'); if (t) { t.style.textDecoration = c.done ? 'line-through' : ''; t.style.color = c.done ? 'var(--muted)' : ''; }
+    const card = el.closest('.card'); const h3m = card ? card.querySelector('h3 .muted') : null;
+    if (h3m) h3m.textContent = pj.checklist.filter(function (x) { return x.done; }).length + '/' + pj.checklist.length + ' 완료';
+  };
+  V.act.pbCkAdd = function () {
+    const pj = activeProject(); if (!pj) return;
+    const text = String(txt('pbCkText', '')).trim(); if (!text) return;
+    pj.checklist.push({ id: uid('c'), text: text, done: false }); saveInv(); U.render();
+  };
+  V.act.pbExportBom = function () {
+    const pj = activeProject(); if (!pj) return;
+    const rows = [['프로젝트', pj.name, '', '', ''], ['이름', '규격', '수량', '단가(원)', '금액(원)']];
+    let total = 0;
+    pj.items.forEach(function (it) { total += it.qty * it.price; rows.push([it.name, it.spec, it.qty, it.price, it.qty * it.price]); });
+    rows.push(['합계', '', '', '', total]);
+    if (pj.budget) rows.push(['예산', '', '', '', pj.budget], ['차이(예산−합계)', '', '', '', pj.budget - total]);
+    rows.push([], ['완료', '검수 체크리스트'], []);
+    pj.checklist.forEach(function (c) { rows.push([c.done ? 'O' : 'X', c.text, '', '', '']); });
+    const safe = String(pj.name).replace(/[\\/:*?"<>|]/g, '_') || 'project';
+    U.saveOutput('BOM_' + safe + '.csv', 'text/csv;charset=utf-8', csvRows(rows));
   };
 })();
 
