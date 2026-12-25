@@ -1,8 +1,9 @@
-/* singo.kr 전체 메뉴 서랍 (v3.63 · 2026-12-24)
+/* singo.kr 전체 메뉴 서랍 (v3.64 · 2026-12-25)
    - #siteMenuBtn(☰ 전체) → #siteDrawer 열기 / ✕ · 배경 · ESC · 뒤로가기로 닫기
    - 뒤로가기는 history 항목을 하나 쌓아 페이지를 벗어나지 않고 서랍만 닫는다.
    - 학습도구 그룹 접기 상태는 localStorage('singo.drawer.learn')에 기억한다.
-   - v3.63: 서랍에 자동차(/car/) 링크 추가(마크업은 _build/menu_drawer.py), JS 로직 변경 없음. */
+   - v3.63: 서랍에 자동차(/car/) 링크 추가(마크업은 _build/menu_drawer.py), JS 로직 변경 없음.
+   - v3.64: 학습도구에 공부계획(/study/) 링크 추가(마크업은 _build/menu_drawer.py), JS 로직 변경 없음. */
 (function () {
   var LS_GROUP = 'singo.drawer.learn';
   var btn = document.getElementById('siteMenuBtn');
