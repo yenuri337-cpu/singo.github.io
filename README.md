@@ -14,6 +14,24 @@
 - 자동차 도감: <https://singo.kr/car/>
 - 공부계획: <https://singo.kr/study/>
 
+## 3.49 (2026-12-25) 📝 약관·개인정보 저장 항목 표 보강 — 공부계획·중국어·고사성어·자동차 도감 · `sitemap.xml`에 `/idiom/` 추가 (데이터·캐시 v3.65)
+
+`/terms/`·`/privacy/`의 기기 내 저장(localStorage) 안내와 `sitemap.xml`의 누락 경로를 정리하고 **v3.65**로 배포했습니다(사이트 커밋 `d29ee8c`, GitHub Pages `built` 2026-12-25T04:34:45Z).
+
+- **`/privacy/` 제2조 기기 내 저장 표 — 4행 추가(항목 11 → 15)**, 키는 모두 실제 소스에서 확인:
+  - **중국어 단어장** — 프로필·학습 진도·즐겨찾기·오답·내 단어·저장 문장·통계·출석·표시 설정·한시 즐겨찾기 — 키 `chinesewords.v1`
+  - **고사성어 내 성어장·학습 기록** — 내 성어장·오답 횟수·복습 일정·진행 위치·출석 날짜·표시 설정 — 키 `idiom.fav.v1`·`idiom.wrong.v1`·`idiom.srs.v1`·`idiom.srs.cursor.v1`·`idiom.visit.v1`·`idiom.settings.v1`
+  - **자동차 도감 즐겨찾기·보기 설정** — 즐겨찾기한 명차·제조사·기술·용어·글자 크기 단계·다크 모드 — 키 `carwiki.v1`(다크 모드는 `singo.theme.v1`에도 저장)
+  - **공부계획** — 프로필·할 일·시간표·뽀모도로 기록·시험·수행평가·교재·오답·암기장·성적·보상·부모님 잠금 숫자(PIN, 해시) — 키 `studymate.v1`. 기기 안에만 저장·서버 전송 없음·**GA4 없음**
+  - 제1조에 4개 페이지의 처리 설명, 제2조 삭제 방법·주의 문구에 `중국어 단어장·공부계획 전체 초기화`·`고사성어 오답노트 비우기`·`자동차 도감 즐겨찾기 해제` 추가, 제3조에 `공부계획·중국어 단어장·자동차 도감 페이지에는 GA4를 싣지 않습니다` 명시(고사성어는 다른 페이지와 같은 GA4 사용, 기록은 기기 안에만 저장). 본문에 측정 ID·개인정보 추가 없음.
+- **`/terms/`** — 제1조 목적·적용 페이지 목록에 `/chinese/`·`/idiom/`·`/car/`·`/study/` 포함(12개 페이지), 제2조 서비스 내용에 중국어 단어장·고사성어·자동차 도감·공부계획 4항목 추가, 제4조에 학습·참고용 정보·성적 미보장 고지 추가.
+- **시행일** — `/terms/`·`/privacy/` 모두 `2026년 12월 25일`로 갱신(약관의 만년필 도감 확인 시점 `2026년 12월 18일`은 자료 기준일이라 유지).
+- **`sitemap.xml`** — 빠져 있던 **`/idiom/`(lastmod 2026-12-24)** 추가, `/terms/`·`/privacy/` lastmod `2026-12-25`로 갱신. `/`·`/info/`·`/life/`·`/fortune/`·`/handwriting/`·`/pen-ink/`·`/chinese/`·`/idiom/`·`/car/`·`/study/`·`/terms/`·`/privacy/` **12개 URL 중복·누락 0**, XML 파싱 유효.
+- **버전·캐시** — 루트 `sw.js` `VERSION = 'singo-v3.65'`(전용 `/chinese/`·`/idiom/`·`/car/`·`/study/` 우회 유지, 정리는 `singo-*`만), `data.json` `site.version` 3.64 → **3.65**(updated 2026-12-25), `build.py` 재빌드로 `index.html`·`info/index.html` inlineData 버전 갱신. `build_policy.py` 수정 후 `terms/index.html` 37,334 B · `privacy/index.html` 38,484 B. 전용 워커 4종(`idiom-v1.0.0`·`chinesewords-v1.5.4`·`car-v1.0.0`·`study-v1.3`) 유지.
+- **검증** — 로컬 **26/26 PASS**(`_build/tests/v365_local_check_2026_12_25.py`), 라이브 **21/21 PASS**(`_build/tests/v365_live_check_2026_12_25.py`): 12페이지+`sitemap`·`sw.js`·`data.json` 모두 200, sitemap 12 URL·lastmod, 표 4행·키 9종, 시행일, 측정 ID 0, `/terms/`·`/privacy/` 360px·1280px JS 오류 0·가로 넘침 0·표/키 잘림 0, SW 캐시 5종 공존(`singo-v3.65`+전용 4종), `/privacy/` 오프라인 새로고침 정상.
+- **스크린샷(`/workspace/downloads/singo-policy-live/`)** — `01_main_360.png` · `02_privacy_table_360.png` · `03_privacy_new_rows_360.png` · `04_terms_services_360.png` · `05_privacy_1280.png` · `v365_live_result.json` (로컬 컷·결과는 `downloads/singo-policy-local/`).
+- **남은 주의** — 재방문자는 루트 캐시가 `singo-v3.65`로 활성화된 다음 방문부터 새 문구를 봅니다(HTML 네트워크 우선).
+
 ## 3.48 (2026-12-25) 📝 공부계획(`/study/`) — 공부메이트 v1.3 · 학습도구 서랍에 공부계획 추가 · 캐시 singo-v3.64 / study-v1.3
 
 `공부메이트 v1.3`(PWA 판, `downloads/공부메이트-PWA-v1.3.zip`)을 **`singo.kr/study/`**에 **`공부계획`**으로 배포하고, 전 페이지 서랍(`학습도구`)에 항목을 추가했습니다(사이트 커밋 `a257b09`, GitHub Pages `built` 2026-12-25T04:22:52Z).
