@@ -15,6 +15,20 @@
 - 공부계획: <https://singo.kr/study/>
 - 아두이노 개발 도구: <https://singo.kr/arduino/>
 
+## 3.52 (2026-12-25) 🎨 /pen-ink/·/handwriting/ 하단 고정 컬러 탭바 개편 — 상단 하위 탭을 /car/식 아이콘·라벨 2줄 탭바로 이동 (데이터·캐시 v3.68)
+
+`singo.kr` **`/pen-ink/`(만년필)**·**`/handwriting/`(손글씨)**의 상단 하위 탭바를 `/car/` 하단 탭과 같은 **고정 하단 컬러 아이콘 탭바**로 옮기고 **v3.68**로 배포했습니다(사이트 커밋 `33ee918`, GitHub Pages `built` 2026-12-25T09:41:19Z).
+
+- **`/pen-ink/` (만년필 · 잉크 도감)** — 상단 sticky 탭 5개(`도감 탐색 · 연대기 한눈에 · 잉크색 찾기·닙 굵기 · 파카 제조일 판별 · 내 보유 관리`)를 하단 고정 바(`.bnav`, 화면 하단 `position: fixed`, 높이 52px·모바일 50px + `env(safe-area-inset-bottom)`)로 이동. 버튼은 `📚 도감` · `📈 연대기` · `🖋️ 잉크·펜촉` · `📅 파카판별` · `🗄️ 보관함` 2줄(위 컬러 아이콘 18px, 아래 라벨 11.5px→모바일 11px, ≤345px 10.5px). `aria-label`은 긴 이름(`도감 탐색`·`파카 제조일(Date Code) 판별` 등) 유지, 페이지 안쪽 제목 `파카 제조일 판별`은 그대로.
+- **`/handwriting/` (손글씨)** — 상단 탭 4개를 같은 하단 고정 바(`✏️ 분석` · `📋 진단` · `📖 자료` · `🔤 글꼴`)로 이동. `#panel-font`의 글꼴만들기 iframe(높이 2,361px)·`#hwCanvas` 필기 캔버스·`글씨 분석하기` 버튼·푸터가 바에 가리지 않게 `main` padding-bottom을 `calc(84px + env(safe-area-inset-bottom))`(모바일 `calc(80px …)`)·`.site-foot` padding-bottom `calc(64px …)`로 확보하고 `#hwResult` scroll-margin-top을 108→64px(상단 탭 38px 제거분)로 조정.
+- **활성 탭 표시** — 초록 글자(#1B4D3E / 다크 #8FE3BF) + 굵게(800) + 탭 위쪽 초록 강조선(32×3px) + 아이콘·라벨 뒤 `--green-pale` 라운드 배지(폭 최대 58px). 탭 전환 JS 선택자를 `.tab[data-tab]` → `.bn-tab[data-tab]`(penink.js 2곳 · handwriting.js 2곳), 해시(`#timeline`·`#owned`·`#check`·`#archive`·`#font` 등)·`aria-selected`·`aria-controls` 유지.
+- **PC·반응형** — 바는 화면 전체 폭, 안쪽 `.bnav-in`은 `max-width: 1100px` 가운데 정렬(`/car/` `.cw-tabbar-in`과 같은 패턴). 320/360/390/768/1280px 모두 한 줄·라벨 잘림 0·버튼 겹침 0·가로 넘침 0, 터치 높이 50px. 다크 모드에서 바 배경은 테마 `--surface`(#15231D).
+- **그대로 유지** — 상단 `singo.kr` 바로가기 4개, 168px 슬림 서랍 12항목, `sw.js` 전용 워커 우회 5경로(`/chinese/`·`/idiom/`·`/car/`·`/study/`·`/arduino/`), 전용 워커 5종 버전, 기존 기능(도감 검색·종류 필터·연대기·잉크색 찾기/닙 굵기·파카 제조일 판별·보관함·손글씨 캔버스 분석·자가진단 8문항·필적학 자료·글꼴만들기).
+- **버전·캐시** — 루트 `sw.js` `VERSION = 'singo-v3.68'`, `data.json` `site.version` 3.67 → **3.68**(updated 2026-12-25), `build.py` 재빌드로 `index.html`·`info/index.html` inlineData 3.68. `sitemap.xml`의 `/pen-ink/`·`/handwriting/` lastmod 2026-12-18 → 2026-12-25(13 URL 그대로). 빌드: `_build/build_penink.py` → `pen-ink/index.html` 2,385,742 B, `_build/build_handwriting.py` → `handwriting/index.html` 234,014 B.
+- **검증** — 로컬 **40/40 PASS**(`_build/tests/v368_local_check_2026_12_25.py`, `downloads/singo-bottom-nav-v368-local/v368_local_result.json`), 라이브 **24/24 PASS**(`_build/tests/v368_live_check_2026_12_25.py`, `downloads/singo-bottom-nav-v368/v368_live_result.json`): 두 페이지가 로컬 빌드와 바이트 동일, 320~1280px 5폭 한 줄·잘림 0·겹침 0·넘침 0·바 화면 하단 고정·안쪽 1100px 중앙, 하단 탭 9개(만년필 5·손글씨 4) 전환, 활성 강조선 32×3·초록 글자·배지, 푸터 링크·본문 끝이 바 위에 온전히 보임, 손글씨 캔버스 3획 그리기→분석 결과 1,522자, 글꼴 iframe 2,361px 끝이 푸터 위, 도감 검색 `토레도 M700` 1건·전체 701건, 파카 `IIIL` → 1993년 1분기, 보관함 렌더, JS 오류 0, 다크 모드 바 배경 #15231D, 서비스 워커 `singo-v3.68` 활성·옛 `singo-v3.67` 삭제.
+- **스크린샷(`/workspace/downloads/singo-bottom-nav-v368/`)** — `01_만년필_하단컬러탭_360.png` · `02_손글씨_하단컬러탭_360.png` · `03_손글씨_글꼴만들기_하단탭_360.png` · `04_만년필_PC_1280.png` + `v368_live_result.json` (로컬 컷·결과는 `downloads/singo-bottom-nav-v368-local/`).
+- **남은 주의** — 재방문자는 루트 캐시가 `singo-v3.68`로 활성화된 다음 방문부터 새 하단 탭바를 봅니다(HTML 네트워크 우선). 실기기(안드로이드)에서 하단 바 터치·제스처 내비게이션 영역과의 간격은 사용자 확인 몫입니다.
+
 ## 3.51 (2026-12-25) ⚡ 아두이노 개발 도구(`/arduino/`) v1.1 — 40종 올인원(31~40번 10종 추가) · 부품 재고·BOM 저장 키 `/privacy/` 추가 · 약관 40종 (데이터·캐시 v3.67)
 
 `아두이노 개발 도구 v1.1` 오프라인 단독 HTML(`downloads/아두이노-개발도구-v1.1.html`, 543,062 B, SHA-256 `12bb1857…1905`)로 **`singo.kr/arduino/`**를 갱신하고 **v3.67**로 배포했습니다(사이트 커밋 `6cdc638`, GitHub Pages `built` 2026-12-25T08:30:49Z).
