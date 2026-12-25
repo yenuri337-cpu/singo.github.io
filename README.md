@@ -15,6 +15,19 @@
 - 공부계획: <https://singo.kr/study/>
 - 아두이노 개발 도구: <https://singo.kr/arduino/>
 
+## 3.54 (2026-12-25) ☰ 서랍 아이콘 맨 우측 정렬 — /study/·/chinese/·/arduino/ 헤더 순서 수정 (데이터·캐시 v3.70)
+
+전 13페이지의 `☰` 서랍 버튼을 점검해, 앱형 3페이지(`/study/`·`/chinese/`·`/arduino/`)에서 헤더 가운데에 있던 `☰`(`#siteMenuBtn`)를 **헤더 맨 우측 끝**으로 옮겨 **v3.70**로 배포했습니다(사이트 커밋 `06b269f`, GitHub Pages `built` 2026-12-25T13:12:15Z).
+
+- **원인·점검** — `/study/`는 `[공부메이트] [←] [☰] [🌙] [● 중등 1]`, `/chinese/`는 `[중국어 단어장] [←] [☰] [프로필] [🌙] [⚙️]`, `/arduino/`는 `[아두이노 도구] [←] [☰] [☆] [⚙︎]` 순서라 `☰`가 중간에 있었습니다. 나머지 10페이지(`/`·`/info/`·`/fortune/`·`/life/`·`/terms/`·`/privacy/`·`/handwriting/`·`/pen-ink/`·`/idiom/`·`/car/`)는 Playwright 실측 결과 `☰`가 이미 `.hi` 의 마지막 요소(우측 여백 0)라 그대로 두었습니다.
+- **`/study/`** — 헤더 `.row` 순서를 `[← singo.kr] [🌙 테마] [● 프로필 칩] [☰]` 로 변경(`build_study.py` HEADER_NEW 에서 MENU_BTN 제거 + `header-menu` 패치로 `#topProfile` 뒤에 삽입).
+- **`/chinese/`** — `renderApp()` 헤더 템플릿 `.top-actions` 순서를 `[← singo.kr] [프로필] [🌙] [⚙️] [☰]` 로 변경(`build_chinese.py` HEADER_NEW 수정 + `headerSettingsBtn` 뒤 `header-menu` 패치). 헤더가 다시 그려진 뒤(탭 전환·`renderApp()`)에도 `☰`가 맨 우측입니다.
+- **`/arduino/`** — `.top-actions` 순서를 `[← singo.kr] [☆ 즐겨찾기] [⚙︎ 설정] [☰]` 로 변경(`build_arduino.py` HEADER_NEW 수정 + `gearBtn` 뒤 `header-menu` 패치). `☆`가 보이는 도구 화면에서도 `☰`가 맨 끝입니다. 웹 버전은 v1.1(40종) 그대로입니다.
+- **버전·캐시** — 루트 `sw.js` `VERSION = 'singo-v3.70'`, `data.json` `site.version` 3.69 → **3.70**(updated 2026-12-25), `build.py` 재빌드로 `index.html`·`info/index.html` inlineData 3.70, 앱 전용 워커 **`chinesewords-v1.5.6`**, **`study-v1.3.2`**, **`arduino-v1.1.2`** (+1). `data.json.bak-2026-12-25-v369` 백업. `sitemap.xml` 은 세 페이지 lastmod 가 이미 2026-12-25라 그대로(13 URL).
+- **검증** — 로컬 **31/31 PASS**(`_build/tests/v370_local_check_2026_12_25.py`, 결과 `downloads/singo-v370-local/v370_local_result.json`), 라이브 **25/25 PASS**(`_build/tests/v370_live_check_2026_12_25.py`, 결과 `downloads/singo-v370/v370_live_result.json`): 13페이지 × 360px 에서 `☰`가 헤더 내 가장 오른쪽 클릭 요소·우측 여백 0·서랍 168px 열림·X 닫힘·12항목·활성 표시, 320px 서랍 156px, 앱형 3페이지 320/360px 헤더 한 줄·겹침 0·넘침 0, 1280px `/chinese/`·`/arduino/` `☰` 맨 우측·`/study/` 사이드바 `☰ 전체 메뉴`, `/chinese/` 재렌더 후 유지, `/study/` 서랍 뒤로가기 가드 유지, 앱형 3페이지 외부 요청 0·JS 오류 0, 라이브 파일 10개가 로컬 빌드와 바이트 동일, 서비스 워커 `singo-v3.70`+`chinesewords-v1.5.6`+`study-v1.3.2`+`arduino-v1.1.2` 활성(옛 캐시 삭제).
+- **스크린샷(`/workspace/downloads/singo-v370/`)** — `01_공부계획_서랍우측_360.png` · `02_중국어_서랍우측_360.png` · `03_아두이노_서랍우측_360.png` (+ `01b_공부계획_서랍열림_360.png` · `02b_중국어_서랍열림_360.png` · `03b_아두이노_서랍열림_360.png`, `v370_live_result.json`; 로컬 컷·결과는 `downloads/singo-v370-local/`).
+- **남은 주의** — 재방문자는 루트 캐시 `singo-v3.70`·각 앱 캐시가 활성화된 다음 방문부터 새 화면을 봅니다(중국어는 캐시 우선 SW라 `chinesewords-v1.5.6` 로 올려야 새 HTML을 받음). 안드로이드 실기기 확인은 사용자 몫입니다.
+
 ## 3.52 (2026-12-25) 🎨 /pen-ink/·/handwriting/ 하단 고정 컬러 탭바 개편 — 상단 하위 탭을 /car/식 아이콘·라벨 2줄 탭바로 이동 (데이터·캐시 v3.68)
 
 `singo.kr` **`/pen-ink/`(만년필)**·**`/handwriting/`(손글씨)**의 상단 하위 탭바를 `/car/` 하단 탭과 같은 **고정 하단 컬러 아이콘 탭바**로 옮기고 **v3.68**로 배포했습니다(사이트 커밋 `33ee918`, GitHub Pages `built` 2026-12-25T09:41:19Z).
