@@ -15,6 +15,19 @@
 - 공부계획: <https://singo.kr/study/>
 - 아두이노 개발 도구: <https://singo.kr/arduino/>
 
+## 3.55 (2026-12-26) 🧭 앱형 3페이지 상단 헤더 순서 통일 — `/study/`·`/chinese/`·`/arduino/` `[타이틀] [프로필] [🌙] [☆/⚙️] [←] [☰]` (데이터·캐시 v3.71)
+
+앱형 3페이지의 상단 헤더 버튼 순서를 추천 1안으로 통일해 **v3.71**로 배포했습니다(사이트 커밋 `48c3f5f`, GitHub Pages `built` 2026-12-25T23:23:20Z). 사이트형 10페이지(`/`·`/info/`·`/fortune/`·`/life/`·`/terms/`·`/privacy/`·`/handwriting/`·`/pen-ink/`·`/idiom/`·`/car/`)는 손대지 않았습니다.
+
+- **통일 규칙** — 있는 버튼만 같은 순서: `[타이틀] [프로필] [🌙] [☆/⚙️] [←] [☰]`.
+- **`/study/`** — `[공부메이트] [● 중등 1] [🌙] [←] [☰]` (v3.70 `[공부메이트] [←] [🌙] [● 중등 1] [☰]` → 프로필 칩을 🌙 앞으로, `← singo.kr`을 🌙 뒤·☰ 앞으로). `build_study.py` `HEADER_OLD/NEW`를 헤더 `.row` 전체 블록 패치로 합쳐 순서를 바꿨습니다.
+- **`/chinese/`** — `[중국어 단어장] [● 나▾] [🌙] [⚙️] [←] [☰]` (v3.70 `[←] [프로필] [🌙] [⚙️] [☰]` → `← singo.kr`을 `⚙️`와 `☰` 사이로). `renderApp()` 헤더 템플릿의 `headerSettingsBtn` 뒤에 `site-back`+`☰`를 넣어 탭 전환·재렌더 후에도 유지됩니다.
+- **`/arduino/`** — `[아두이노 도구] [☆] [⚙️] [←] [☰]` (v3.70 `[←] [☆] [⚙︎] [☰]` → `← singo.kr`을 `⚙︎`와 `☰` 사이로). 상세 화면의 왼쪽 `‹`(`#backBtn`)는 그대로 왼쪽에 두었고, `☆`가 보이는 도구 화면은 `[‹] [타이틀] [☆] [⚙︎] [←] [☰]` 순서입니다. 웹 버전은 v1.1(40종) 유지.
+- **버전·캐시** — 루트 `sw.js` `VERSION = 'singo-v3.71'`, `data.json` `site.version` 3.70 → **3.71**(updated 2026-12-26), `build.py` 재빌드로 `index.html`·`info/index.html` inlineData 3.71(`data.json.bak-2026-12-26-v370` 백업). 앱 전용 워커 **`chinesewords-v1.5.7`**, **`study-v1.3.3`**, **`arduino-v1.1.3`** (+1). `sitemap.xml`의 `/chinese/`·`/study/`·`/arduino/` lastmod를 2026-12-26으로 갱신(13 URL 유지).
+- **검증** — 로컬 **22/22 PASS**(`_build/tests/v371_local_check_2026_12_26.py`, 결과 `downloads/singo-v371-local/v371_local_result.json`), 라이브 **16/16 PASS**(`_build/tests/v371_live_check_2026_12_26.py`, 결과 `downloads/singo-v371/v371_live_result.json`): 앱형 3페이지 × 320/360/1280px에서 실제 `left` 좌표 순서가 통일 규칙과 100% 일치, `☰` 최우측(우측 여백 0, 넘는 요소 0), 한 줄·겹침 0·가로 넘침 0, 서랍 168px 열림(320px 156px)·12항목·활성·X 닫힘, `/chinese/` 탭 전환·`renderApp()` 재렌더 후 순서 유지, `/study/` 서랍 뒤로가기 가드 유지, `/arduino/` 도구 상세 `[‹] [타이틀] [☆] [⚙︎] [←] [☰]`·⚙︎ 시트 열기/닫기, JS 오류 0·외부 요청 0, 라이브 파일 11개가 로컬 빌드와 바이트 동일, 서비스 워커 `singo-v3.71`+`chinesewords-v1.5.7`+`study-v1.3.3`+`arduino-v1.1.3` 활성(옛 캐시 삭제). 1280px `/study/`는 헤더 대신 사이드바(`☰ 전체 메뉴`) 모드(기존과 동일).
+- **스크린샷(`/workspace/downloads/singo-v371/`)** — `01_공부계획_통일헤더_360.png` · `02_중국어_통일헤더_360.png` · `03_아두이노_통일헤더_360.png` (+ `01b_공부계획_서랍열림_360.png` · `02b_중국어_서랍열림_360.png` · `03b_아두이노_서랍열림_360.png`, `v371_live_result.json`; 로컬 컷·결과는 `downloads/singo-v371-local/`).
+- **남은 주의** — 재방문자는 루트 캐시 `singo-v3.71`·각 앱 캐시가 활성화된 다음 방문부터 새 헤더를 봅니다(중국어는 캐시 우선 SW라 `chinesewords-v1.5.7`로 올려야 새 HTML을 받음). 안드로이드 실기기 확인은 사용자 몫입니다.
+
 ## 3.54 (2026-12-25) ☰ 서랍 아이콘 맨 우측 정렬 — /study/·/chinese/·/arduino/ 헤더 순서 수정 (데이터·캐시 v3.70)
 
 전 13페이지의 `☰` 서랍 버튼을 점검해, 앱형 3페이지(`/study/`·`/chinese/`·`/arduino/`)에서 헤더 가운데에 있던 `☰`(`#siteMenuBtn`)를 **헤더 맨 우측 끝**으로 옮겨 **v3.70**로 배포했습니다(사이트 커밋 `06b269f`, GitHub Pages `built` 2026-12-25T13:12:15Z).
