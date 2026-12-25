@@ -4,7 +4,7 @@
    · /chinese/ 는 자체 서비스 워커(/chinese/sw.js, 캐시 chinesewords-*), /idiom/ 은
      /idiom/sw.js(캐시 idiom-*), /car/ 는 /car/sw.js(캐시 car-*), /study/ 는 /study/sw.js(캐시 study-v1.3)가
      따로 관리한다. 이 워커는 네 경로의 요청을 건드리지 않고, 정리할 때도 singo-* 캐시만 지운다. */
-var VERSION = 'singo-v3.64';
+var VERSION = 'singo-v3.65';
 var PRECACHE = [
   '/',
   '/info/',
