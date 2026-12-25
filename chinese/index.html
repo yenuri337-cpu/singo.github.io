@@ -1234,13 +1234,13 @@ function renderApp(){
     <div class="brand"><span class="brand-ic hz">中</span> 중국어 단어장</div>
     <div class="top-actions">
       <a class="site-back" href="/" title="singo.kr로 돌아가기" aria-label="singo.kr로 돌아가기"><span class="sb-ar" aria-hidden="true">←</span><span class="sb-lb">singo.kr</span></a>
-      <button type="button" class="menu-toggle" id="siteMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteDrawer"><span class="mt-ic" aria-hidden="true">☰</span></button>
       <button class="profile-chip" onclick="openProfileSwitch()" aria-label="프로필 전환">
         <span class="dot" style="background:${esc(p.color)};width:12px;height:12px;padding:0"></span>
         <span class="nm">${esc(p.name)}</span> ▾
       </button>
       <button class="icon-btn" onclick="toggleDark()" aria-label="라이트·다크 전환">${S.settings.dark ? '☀️' : '🌙'}</button>
       <button class="icon-btn${UI.tab==='settings'?' on':''}" id="headerSettingsBtn" onclick="setTab('settings')" aria-label="설정" aria-pressed="${UI.tab==='settings'}" title="설정">⚙️</button>
+      <button type="button" class="menu-toggle" id="siteMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteDrawer"><span class="mt-ic" aria-hidden="true">☰</span></button>
     </div>
   </div>`;
   let body = '';
