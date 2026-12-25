@@ -67,7 +67,7 @@
   --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
   --shadow-md: 0 4px 16px rgba(0,0,0,.08);
 }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 body {
   font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
   background: var(--surface-alt); color: var(--text-main); line-height: 1.6;
@@ -79,31 +79,31 @@ button, select, input, textarea { font-family: inherit; font-size: inherit; }
 :focus-visible { outline: 3px solid #7FD4AC; outline-offset: 2px; }
 
 /* ── 탭 ── */
-/* ── 두 번째 메뉴 줄(탭 바) — 전 페이지 공통 규격 (v3.37): 높이 38px · 글자 13px(모바일 12px) · 아이콘 15px(모바일 13px) ── */
-.tabs-wrap {
-  position: sticky; top: 54px; z-index: 90; background: var(--surface);
-  border-bottom: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,.04);
+/* ── 하단 고정 컬러 탭바 (v3.68) — /car/ 하단 탭과 같은 2줄 구조: 위 컬러 아이콘 · 아래 짧은 라벨 ── */
+.bnav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+  background: var(--surface); border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+  padding: 3px 4px calc(3px + env(safe-area-inset-bottom, 0px));
 }
-.tabs {
-  max-width: 1100px; margin: 0 auto; padding: 0 10px;
-  display: flex; align-items: stretch; gap: 2px; overflow-x: auto; scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+.bnav-in { max-width: 1100px; margin: 0 auto; display: flex; align-items: stretch; gap: 2px; }
+.bn-tab {
+  flex: 1 1 0; min-width: 0; position: relative;
+  height: 52px; padding: 0 2px; border: none; background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--text-muted); font-size: 11.5px; font-weight: 600; line-height: 1.1;
+  letter-spacing: -.3px; border-radius: 10px;
 }
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
-  flex: 0 0 auto; height: 38px; min-height: 38px; box-sizing: border-box;
-  background: none; border: none; cursor: pointer;
-  padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--text-muted);
-  border-bottom: 3px solid transparent; white-space: nowrap; line-height: 1;
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-}
-.tab i { font-size: 15px; line-height: 1; }
-.tab .t-short { display: none; }
-.tab.on { color: var(--green-ink); border-bottom-color: var(--accent); font-weight: 700; }
-.tab:hover { color: var(--green-ink); }
+.bn-tab .bn-ic { position: relative; z-index: 1; font-style: normal; font-size: 18px; line-height: 1; }
+.bn-tab .bn-lb { position: relative; z-index: 1; display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bn-tab:hover { color: var(--green-ink); }
+.bn-tab.on { color: var(--green-ink); font-weight: 800; }
+.bn-tab.on::after { content: ""; position: absolute; top: 4px; bottom: 4px; left: 50%; width: min(calc(100% - 6px), 58px); transform: translateX(-50%); border-radius: 12px; background: var(--green-pale); }
+.bn-tab.on::before { content: ""; position: absolute; z-index: 2; top: -4px; left: 50%; width: 32px; transform: translateX(-50%); height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+.bn-tab.on .bn-ic { transform: translateY(-1px); }
 
-main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 60px; }
-#hwResult, #hwHistoryCard { scroll-margin-top: 108px; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 16px calc(84px + env(safe-area-inset-bottom, 0px)); }
+#hwResult, #hwHistoryCard { scroll-margin-top: 64px; }
 .panel { display: none; }
 .panel.on { display: block; }
 
@@ -472,12 +472,10 @@ html[data-theme="dark"] .ck-pair .ck-level { background: #3B3016; color: #F0D48A
 html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 
 @media (max-width: 860px) {
-  .tabs-wrap { top: 50px; }
-  main { padding: 6px 12px 56px; }
-  /* 두 번째 메뉴 줄 — 모바일 공통 규격: 높이 38px · 글자 12px · 아이콘 13px, 한 줄 유지 */
-  .tabs { padding: 0 10px; gap: 2px; justify-content: space-between; }
-  .tab { flex: 0 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; gap: 2px; letter-spacing: -.2px; }
-  .tab i { font-size: 12px; }
+  main { padding: 6px 12px calc(80px + env(safe-area-inset-bottom, 0px)); }
+  /* 하단 탭바 — 모바일: 높이 50px · 글자 11px · 아이콘 17px, 360px에서도 한 줄 */
+  .bn-tab { height: 50px; font-size: 11px; gap: 1px; }
+  .bn-tab .bn-ic { font-size: 17px; }
   .card { padding: 12px; border-radius: 12px; }
   .card h2 { font-size: 15px; }
   .hw-result-grid { grid-template-columns: 1fr; }
@@ -488,8 +486,6 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   .ck-pair-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .tab .t-long { display: none; }
-  .tab .t-short { display: inline; }
   .ck-item { flex-direction: column; align-items: stretch; gap: 6px; }
   .ck-btns { justify-content: flex-end; }
   .ck-btn { flex: 1 1 0; padding: 6px 0; }
@@ -543,14 +539,18 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-/* 320px처럼 가장 좁은 화면에서도 좌우 여백을 지키며 두 번째 메뉴 줄 한 줄 유지 */
+/* 320px처럼 가장 좁은 화면에서도 하단 탭 한 줄 유지 */
 @media (max-width: 345px) {
-  .tabs { padding: 0 7px; gap: 1px; }
-  .tab { padding: 0 1px; font-size: 11px; gap: 1px; letter-spacing: -.3px; }
-  .tab i { font-size: 11px; }
+  .bnav { padding-left: 2px; padding-right: 2px; }
+  .bnav-in { gap: 1px; }
+  .bn-tab { padding: 0 1px; font-size: 10.5px; letter-spacing: -.4px; }
+  .bn-tab .bn-ic { font-size: 16px; }
 }
+/* v3.68: 하단 고정 탭바에 푸터가 가리지 않게 푸터 아래 여백을 탭바 높이만큼 확보 */
+.site-foot { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 @media print {
-  .site-head, .tabs-wrap, .hero, .site-foot, .actions, .hw-controls { display: none !important; }
+  .site-head, .bnav, .hero, .site-foot, .actions, .hw-controls { display: none !important; }
+  main { padding-bottom: 0 !important; }
 }
 </style>
 </head>
@@ -626,15 +626,6 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
         <i class="ti ti-device-mobile" aria-hidden="true"></i><span class="ub-txt">홈 화면에 추가</span>
       </button>
     </div>
-  </div>
-</div>
-
-<div class="tabs-wrap">
-  <div class="tabs" role="tablist" aria-label="손글씨 메뉴">
-    <button class="tab on" role="tab" data-tab="analyze" aria-selected="true" aria-label="손글씨 분석"><i class="ti ti-pencil" aria-hidden="true"></i><span class="t-long">손글씨 분석</span><span class="t-short">손글씨 분석</span></button>
-    <button class="tab" role="tab" data-tab="check" aria-selected="false" aria-label="손글씨 자가진단"><i class="ti ti-list-check" aria-hidden="true"></i><span class="t-long">손글씨 자가진단</span><span class="t-short">손글씨 자가진단</span></button>
-    <button class="tab" role="tab" data-tab="archive" aria-selected="false" aria-label="필적학 자료"><i class="ti ti-books" aria-hidden="true"></i><span class="t-long">필적학 자료</span><span class="t-short">필적학 자료</span></button>
-    <button class="tab" role="tab" data-tab="font" aria-selected="false" aria-label="글꼴만들기"><i class="ti ti-typography" aria-hidden="true"></i><span class="t-long">글꼴만들기</span><span class="t-short">글꼴만들기</span></button>
   </div>
 </div>
 
@@ -985,6 +976,16 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
   </div>
 </footer>
 
+<!-- 하단 고정 컬러 탭바 (v3.68) — 기존 상단 하위 탭을 옮긴 것. 아이콘·라벨 2줄 구조 -->
+<nav class="bnav" aria-label="손글씨 메뉴">
+  <div class="bnav-in" role="tablist">
+    <button type="button" class="bn-tab on" role="tab" data-tab="analyze" aria-selected="true" aria-controls="panel-analyze" aria-label="손글씨 분석"><i class="bn-ic" aria-hidden="true">✏️</i><span class="bn-lb">분석</span></button>
+    <button type="button" class="bn-tab" role="tab" data-tab="check" aria-selected="false" aria-controls="panel-check" aria-label="손글씨 자가진단"><i class="bn-ic" aria-hidden="true">📋</i><span class="bn-lb">진단</span></button>
+    <button type="button" class="bn-tab" role="tab" data-tab="archive" aria-selected="false" aria-controls="panel-archive" aria-label="필적학 자료"><i class="bn-ic" aria-hidden="true">📖</i><span class="bn-lb">자료</span></button>
+    <button type="button" class="bn-tab" role="tab" data-tab="font" aria-selected="false" aria-controls="panel-font" aria-label="글꼴만들기"><i class="bn-ic" aria-hidden="true">🔤</i><span class="bn-lb">글꼴</span></button>
+  </div>
+</nav>
+
 <script>/* 좁은 화면(≤760px) 첫 페인트 전에 유틸 아이콘과 긴급 연결 버튼을 최종 자리로 옮긴다 (v3.38).
   singo-common.js(defer)보다 먼저 실행되어, 아이콘이 아래 줄에 있다가 머리로 올라오는 깜빡임을 없앤다. */
 (function(){try{var d=document.documentElement;if(!window.matchMedia||!matchMedia('(max-width:760px)').matches)return;var hi=document.querySelector('.site-head .hi'),ur=document.querySelector('.util-right');if(!hi||!ur)return;/* v3.61 서랍 헤더: util-right 를 머리로 옮기지 않는다 */var sos=document.querySelector('.sos-btn'),sp=document.querySelector('.sos-panel'),wb=document.getElementById('wizardBox'),wh=wb?wb.querySelector('.wizard-head'):null;if(sos&&sp&&wh){var help=wh.querySelector('.wizard-help');if(sos.parentNode!==wh)wh.insertBefore(sos,help||null);if(sp.parentNode!==wb)wh.insertAdjacentElement('afterend',sp);}d.classList.add('sg-hdr-util');}catch(e){}})();
@@ -1051,7 +1052,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
 
   /* ═══════════ 탭 ═══════════ */
   function switchTab(name) {
-    var tabs = document.querySelectorAll('.tab[data-tab]');
+    var tabs = document.querySelectorAll('.bn-tab[data-tab]');
     var ok = false;
     Array.prototype.forEach.call(tabs, function (b) {
       if (b.getAttribute('data-tab') === name) ok = true;
@@ -1090,7 +1091,7 @@ html[data-theme="dark"] .imgpv-shot { background: var(--surface-alt); }
     var h = parseInt(d.height, 10);
     if (h > 0) f.style.height = Math.max(420, Math.min(h + 8, 20000)) + 'px';
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.tab[data-tab]'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.bn-tab[data-tab]'), function (b) {
     b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
   });
   function initialTab() {
