@@ -15,6 +15,21 @@
 - 공부계획: <https://singo.kr/study/>
 - 아두이노 개발 도구: <https://singo.kr/arduino/>
 
+## 3.51 (2026-12-25) ⚡ 아두이노 개발 도구(`/arduino/`) v1.1 — 40종 올인원(31~40번 10종 추가) · 부품 재고·BOM 저장 키 `/privacy/` 추가 · 약관 40종 (데이터·캐시 v3.67)
+
+`아두이노 개발 도구 v1.1` 오프라인 단독 HTML(`downloads/아두이노-개발도구-v1.1.html`, 543,062 B, SHA-256 `12bb1857…1905`)로 **`singo.kr/arduino/`**를 갱신하고 **v3.67**로 배포했습니다(사이트 커밋 `6cdc638`, GitHub Pages `built` 2026-12-25T08:30:49Z).
+
+- **`/arduino/` 아두이노 개발 도구 v1.1 (40종)** — 앱 기능·화면·데이터는 원본 그대로(30종 → **40종**: 도구 탭 **31장** + 참고 탭 **9장**), `const BUILD = '1.1'`, 하단 탭 3개(홈·도구·참고) 유지. 새로 들어간 31~40번: 31 SMD 저항·커패시터 코드 판독, 32 선형 레귤레이터 발열 계산, 33 WS2812/네오픽셀 전력·메모리, 34 NTC 써미스터 LUT, 35 PCB 패턴 폭(IPC-2221), 36 서보·스텝모터 펄스, 37 프로젝트 핀 충돌 검사기, 38 UART/I2C/SPI 바이트 프레임 디코더, 39 ADC 오차·노이즈·이동평균 시뮬레이터, 40 내 부품·BOM & 프로젝트 체크리스트.
+  - **← singo.kr 복귀 링크·독립 PWA 그대로** — 상단 바 `← singo.kr`(≤480px 아이콘 34px, ≤360px 30px, 480px 초과 라벨), 설정 시트 맨 아래 `← singo.kr로 돌아가기`, `arduino/manifest.webmanifest`(start_url·scope·id `/arduino/`, short_name `아두이노 도구`, 이름·설명 `40종`), `arduino/sw.js` **`arduino-v1.1.0`**(`arduino-*` 캐시만 정리 — 옛 `arduino-v1.0.0` 삭제, `/arduino/` 범위만 처리). 아이콘 4종은 v1.0과 동일하게 유지.
+  - 머리 메타: 제목 `아두이노 개발 도구 — 핀맵·회로 계산·코드 40종 | singo.kr`, 설명·OG/Twitter·JSON-LD `WebApplication` **40종**. 외부 스크립트·스타일·요청 0(`fetch`·`XMLHttpRequest`·`sendBeacon` 0), GA4 없음, 이메일·휴대폰·주민번호·API 키·계정 식별값 0(16진수 예시 `01030000000AC5CD`는 전화번호 아님).
+  - 빌드: `_build/build_arduino.py`(원본 SHA-256 확인, 치환 6곳 정확히 1회 매치, 도구 40종 레지스트리·`BUILD = '1.1'`·`arduino_tool.v1.inventory` 검사) → `arduino/index.html` **547,160 B** · `sw.js` 2,259 B · `manifest.webmanifest` 1,292 B.
+- **`/privacy/`** — 제2조 기기 내 저장 표의 아두이노 행을 **`아두이노 개발 도구 설정·기록·부품 재고`**로 넓히고 **`arduino_tool.v1.inventory`**(내 부품 재고 카테고리·이름·규격·수량·단가·최소재고, 프로젝트별 BOM·예산·배선·검수 체크리스트) 키를 추가(**키 4종 → 5종**). 제1조 서술에도 부품 재고·BOM·체크리스트 추가. 데이터 행 16 유지, 「기기 안에만 저장되고 서버로 전송되지 않으며 GA4 없음」·시행일 2026년 12월 25일 유지.
+- **`/terms/`** — 제2조 서비스 항목의 아두이노 개발 도구 **`30종` → `40종`**으로 갱신하고 새 도구(SMD 코드 판독·레귤레이터 발열·WS2812 전력·NTC LUT·PCB 패턴 폭·서보/스텝모터·핀 충돌 검사·바이트 프레임 디코더·ADC 오차 시뮬레이터·내 부품 재고·프로젝트 BOM·체크리스트)와 저장 범위를 기재, 제4조 참고용 고지에 `부품 재고/BOM` 추가. 시행일 2026년 12월 25일 유지.
+- **버전·캐시** — 루트 `sw.js` `VERSION = 'singo-v3.67'`(전용 5경로 `/chinese/`·`/idiom/`·`/car/`·`/study/`·`/arduino/` 우회 유지, 정리는 `singo-*`만), `data.json` `site.version` 3.66 → **3.67**(updated 2026-12-25), `build.py` 재빌드로 `index.html`·`info/index.html` inlineData 3.67. 전용 워커 5종(`arduino-v1.1.0`·`study-v1.3`·`idiom-v1.0.0`·`chinesewords-v1.5.4`·`car-v1.0.0`). 서랍 12항목·168px 슬림·상단 바로가기 4개는 손대지 않아 그대로.
+- **검증** — 로컬 **88/88 PASS**(`_build/tests/v367_local_check_2026_12_25.py`, 결과 `downloads/singo-arduino-v11-local/v367_local_result.json`), 라이브 **68/68 PASS**(`_build/tests/v367_live_check_2026_12_25.py`, 결과 `downloads/singo-arduino-v11-live/v367_live_result.json`): 13페이지+자산 200, 라이브 `/arduino/` 547,160 B = 로컬 빌드와 바이트 동일, 10페이지 서랍 12항목·폭 168px·잘림 0·360×640 한 화면, 320~1440px 19폭 × 10페이지 상단 바 1줄·겹침 0, `/arduino/` **40개 기능(`#/t/*`) 전부 진입**·JS 오류 0·외부 요청 0, 도구 탭 31·참고 탭 9, 홈·도구 320~1280px 넘침 0·상단 바 겹침 0·`← singo.kr` 노출, localStorage 5키(설정·최근·즐겨찾기·계산이력·**부품 재고 `inventory`** — 예시 부품 9종·프로젝트 1·체크리스트 8 저장 확인) → 설정 `초기화`로 전부 삭제, `← singo.kr` 복귀·서랍→`/arduino/` 이동, 캐시 6종 공존(`singo-v3.67` + 전용 5종)·옛 `singo-v3.66`·`arduino-v1.0.0`만 정리·`/arduino/`는 `/arduino/sw.js` 제어·오프라인 새로고침·온라인 새로고침 2회 정상, `/terms/`·`/privacy/` 360·1280px 넘침·코드 잘림 0.
+- **스크린샷(`/workspace/downloads/singo-arduino-v11-live/`)** — `01_메인_서랍_아두이노_360.png` · `02_아두이노_첫화면_360.png` · `03_아두이노_도구_360.png` · `04_아두이노_PC_1280.png` + `05_privacy_arduino_row_360.png` · `06_terms_services_360.png` · `v367_live_result.json` (로컬 컷·결과는 `downloads/singo-arduino-v11-local/`).
+- **남은 주의** — 재방문자는 `/arduino/`가 `arduino-v1.1.0` 캐시로 바뀌고 루트 캐시가 `singo-v3.67`로 활성화된 다음 방문부터 새 버전을 봅니다(HTML 네트워크 우선). `/arduino/` 설정·부품 재고·BOM은 그 기기·그 브라우저의 `localStorage`에만 저장됩니다. 실기기 PWA 홈 화면 추가·덮어 설치 확인은 사용자 몫입니다.
+
 ## 3.50 (2026-12-25) 🔌 아두이노 개발 도구(`/arduino/`) v1.0 — 학습도구 서랍에 아두이노 추가 · 약관 `19종` 정정 · 개인정보 저장 표·sitemap (데이터·캐시 v3.66)
 
 `아두이노 개발 도구 v1.0` 오프라인 단독 HTML(`downloads/아두이노-개발도구-v1.0.html`, 406,624 B, SHA-256 `c89e63ca…9b9edb`)을 **`singo.kr/arduino/`**에 배포하고, 전 페이지 서랍(`학습도구`)에 **`아두이노`**를 추가했습니다(사이트 커밋 `1e8937c`, GitHub Pages `built` 2026-12-25T08:04:28Z).
