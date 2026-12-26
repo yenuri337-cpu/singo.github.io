@@ -199,6 +199,10 @@ html[data-theme="dark"] .note{color:#F2D8A8}
 .dlg-f{flex:0 0 auto;display:flex;gap:8px;padding:10px 16px calc(12px + var(--safe-b));border-top:1px solid var(--line)}
 .dlg-f .btn{flex:1;padding:10px}
 @media(min-width:640px){.backdrop{align-items:center;padding:16px}.dlg{border-radius:20px}}
+/* 설정 시트는 하단 탭바 위에 뜬다 — '설정' 탭 강조가 보이고 다른 탭으로 바로 옮길 수 있다 */
+#dlgRoot .backdrop.sheet-above-tabs{padding-bottom:calc(var(--tab-h) + var(--safe-b));z-index:70}
+#dlgRoot .backdrop.sheet-above-tabs .dlg{max-height:calc(100dvh - var(--tab-h) - var(--safe-b) - 62px)}
+body.sheet-above-tabs #tabs{z-index:85}
 #toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 24px);transform:translateX(-50%) translateY(20px);background:#12211b;color:#fff;padding:9px 15px;border-radius:999px;font-size:.84rem;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:all .2s;max-width:88vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -1311,7 +1315,7 @@ function toast(msg) {
   t.textContent = msg; t.classList.add('on');
   clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2400);
 }
-function closeDlg() { var r = $('dlgRoot'); if (r) r.innerHTML = ''; markTab(ui.tab); }
+function closeDlg() { var r = $('dlgRoot'); if (r) r.innerHTML = ''; document.body.classList.remove('sheet-above-tabs'); markTab(ui.tab); }
 function openDlg(opt) {
   var r = $('dlgRoot');
   var actions = opt.actions || '<button class="btn" onclick="closeDlg()">닫기</button>';
@@ -1430,6 +1434,7 @@ function setTab(t) {
   /* v3.73 하단 맨 오른쪽 '설정' 탭 — 기존 설정 창을 열고 닫히면 원래 탭 강조로 복귀 */
   if (t === 'settings') { markTab('settings'); openSettings(); return; }
   if (t !== 'home' && t !== 'sched' && t !== 'life' && t !== 'all') t = 'home';
+  if ($('dlgRoot').innerHTML) closeDlg(); /* 하단 탭바 위에 떠 있는 설정 시트가 있으면 닫고 탭을 옮긴다 */
   ui.tab = t; $('main').scrollTop = 0;
   markTab(t);
   rerender();
@@ -1546,6 +1551,8 @@ function openSettings() {
 
   markTab('settings'); /* 설정 창이 다시 열릴 때도 하단 '설정' 탭 강조 유지 */
   openDlg({ title: '⚙️ 설정', body: body + '<a class="site-back-full" href="/">← singo.kr로 돌아가기</a>', actions: '<button class="btn primary" onclick="closeDlg()">닫기</button>' });
+  var sbd = document.querySelector('#dlgRoot .backdrop'); if (sbd) sbd.classList.add('sheet-above-tabs');
+  document.body.classList.add('sheet-above-tabs'); /* 시트를 하단 탭바 위에 띄워 '설정' 탭 강조가 보이게 */
 }
 function saveTitle() { var v = $('setTitle').value.trim() || '가족 대시보드'; state.settings.title = v; commit('앱 이름 변경: ' + v); updateChrome(); toast('이름을 바꿨어요'); }
 function setThemeSetting(t) { state.settings.theme = t; commit('테마 변경: ' + t); applyTheme(); openSettings(); }
@@ -5409,7 +5416,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       <li><a class="sd-item" href="/"><span class="sd-ic" aria-hidden="true">📢</span><span class="sd-tx"><b>신고·민원</b></span></a></li>
       <li><a class="sd-item" href="/info/"><span class="sd-ic" aria-hidden="true">🔎</span><span class="sd-tx"><b>정보검색</b></span></a></li>
       <li><a class="sd-item" href="/life/"><span class="sd-ic" aria-hidden="true">🧰</span><span class="sd-tx"><b>생활도구</b></span></a></li>
-      <li><a class="sd-item active" href="/family/" aria-current="page"><span class="sd-ic" aria-hidden="true">🏠</span><span class="sd-tx"><b>가족 대시보드</b></span></a></li>
       <li><a class="sd-item" href="/pen-ink/"><span class="sd-ic" aria-hidden="true">🖋️</span><span class="sd-tx"><b>만년필</b></span></a></li>
       <li><a class="sd-item" href="/handwriting/"><span class="sd-ic" aria-hidden="true">✍️</span><span class="sd-tx"><b>손글씨</b></span></a></li>
       <li><a class="sd-item" href="/car/"><span class="sd-ic" aria-hidden="true">🚗</span><span class="sd-tx"><b>자동차</b></span></a></li>
@@ -5423,6 +5429,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         </ul>
       </li>
       <li><a class="sd-item" href="/fortune/"><span class="sd-ic" aria-hidden="true">🔮</span><span class="sd-tx"><b>운세</b></span></a></li>
+      <li><a class="sd-item active" href="/family/" aria-current="page"><span class="sd-ic" aria-hidden="true">🏠</span><span class="sd-tx"><b>가족 대시보드</b></span></a></li>
     </ul>
   </nav>
 </aside>
