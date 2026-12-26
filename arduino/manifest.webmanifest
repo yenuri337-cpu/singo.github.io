@@ -1,6 +1,6 @@
 {
   "name": "아두이노 개발 도구 — 핀맵·회로 계산·코드 40종",
-  "short_name": "아두이노 도구",
+  "short_name": "아두이노 개발 도구",
   "description": "아두이노·ESP32 개발 도구 40종을 한 곳에 — 보드 핀맵, 파손 방지 15규칙, 배선도, 전원·LED 저항·레벨 변환 계산, AVR/ESP32 타이머, CRC·IEEE 754, ArduinoJson·FreeRTOS, SMD 코드 판독, 레귤레이터 발열, WS2812 전력, NTC LUT, PCB 패턴 폭, 서보·스텝모터, 핀 충돌 검사, 바이트 프레임 디코더, ADC·EMA, 내 부품·BOM, 시리얼 모니터·BLE 터미널. 모든 계산과 기록은 이 브라우저에만 저장되고 외부 요청이 없습니다.",
   "lang": "ko",
   "dir": "ltr",

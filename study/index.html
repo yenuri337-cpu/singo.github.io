@@ -671,42 +671,123 @@ html[data-theme] .sheet .s9{--tc:#a21caf;--tb:#fbe9fc}
 .site-back-full{display:flex;align-items:center;justify-content:center;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:13px;text-decoration:none}
 .site-back-full:hover{filter:brightness(.97)}
 </style>
-<style>/* singo.kr 전체 메뉴 서랍 (앱형 페이지 인라인 · v3.69) — 168px 슬림 서랍 12항목.
-   외부 요청 없이 앱 셸·하단 탭바 위에 fixed(z 1090/1100)로 얹는다. 색은 각 앱의 CSS 변수를 따른다. */
+<style>/* singo.kr 전체 메뉴 서랍 (앱형 페이지 인라인 · v3.75 통일) — 168px 슬림 서랍.
+   외부 요청 없이 앱 셸·하단 탭바 위에 fixed(z 1090/1100)로 얹는다. 서랍 본체 CSS 는 _build/drawer_core.css 와 같다. */
 .menu-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:12px;border:1px solid var(--line, #D8E6DF);background:var(--surface, var(--card, #FFFFFF));color:var(--muted, #4A4A4A);font:inherit;font-size:17px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
 .menu-toggle .mt-ic{font-size:17px;line-height:1}
 .menu-toggle:hover,.menu-toggle:focus-visible{color:var(--primary, var(--accent, #1B4D3E));border-color:var(--primary, var(--accent, #27AE72))}
-.site-drawer-backdrop{position:fixed;inset:0;z-index:1090;background:rgba(8,20,15,.48);opacity:0;transition:opacity .18s ease}
-.site-drawer-backdrop.open{opacity:1}
-.site-drawer{position:fixed;top:0;right:0;bottom:0;width:min(168px, 48vw);min-width:156px;z-index:1100;display:flex;flex-direction:column;background:var(--surface, var(--card, #FFFFFF));color:var(--text, #1A1A1A);box-shadow:-10px 0 28px rgba(0,0,0,.24);transform:translateX(103%);visibility:hidden;transition:transform .22s ease, visibility 0s linear .22s;padding-bottom:env(safe-area-inset-bottom, 0px);overflow:hidden;box-sizing:border-box}
-.site-drawer *{box-sizing:border-box}
-.site-drawer.open{transform:none;visibility:visible;transition:transform .22s ease, visibility 0s}
-.site-drawer[hidden],.site-drawer-backdrop[hidden]{display:none !important}
-.site-drawer .sd-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 5px 9px}
-.site-drawer .sd-logo{font-size:17px;font-weight:800;color:var(--primary, var(--accent, #1B4D3E));text-decoration:none;letter-spacing:-.4px;line-height:1.1;white-space:nowrap}
-.site-drawer .sd-logo b{color:var(--primary, var(--accent, #27AE72));font-weight:800}
-.site-drawer .sd-close{width:28px;height:28px;border-radius:50%;border:1px solid var(--line, #D8E6DF);background:var(--surface2, var(--card2, #F7FAFA));color:var(--muted, #4A4A4A);font-size:12px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0}
-.site-drawer .sd-close:focus-visible,.site-drawer .sd-item:focus-visible,.site-drawer .sd-group-btn:focus-visible{outline:2px solid var(--primary, var(--accent, #27AE72));outline-offset:1px}
-.site-drawer .sd-nav{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 5px 6px}
-.site-drawer .sd-list,.site-drawer .sd-sub{list-style:none;margin:0;padding:0}
-.site-drawer .sd-list{display:grid;gap:1px}
-.site-drawer .sd-item{display:flex;align-items:center;gap:7px;padding:7px;border-radius:9px;color:var(--text, #1A1A1A);text-decoration:none;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
-.site-drawer .sd-item:hover{background:var(--surface2, var(--card2, #F2F8F5))}
-.site-drawer .sd-item.active{background:var(--primary-soft, var(--accent-soft, #E6F2ED));color:var(--primary, var(--accent, #1B4D3E));font-weight:800}
-.site-drawer .sd-item .sd-ic{width:20px;text-align:center;font-size:15px;line-height:1;flex:0 0 auto}
-.site-drawer .sd-item .sd-tx{display:flex;align-items:center;min-width:0}
-.site-drawer .sd-item .sd-tx b,.site-drawer .sd-group-btn .sd-tx b{font-weight:inherit}
-.site-drawer .sd-group-btn{width:100%;display:flex;align-items:center;gap:7px;padding:7px;border:none;border-radius:9px;background:none;font-family:inherit;font-size:14px;font-weight:600;color:var(--text, #1A1A1A);text-align:left;cursor:pointer;line-height:1.2;white-space:nowrap}
-.site-drawer .sd-group-btn:hover{background:var(--surface2, var(--card2, #F2F8F5))}
-.site-drawer .sd-group-btn .sd-ic{width:20px;text-align:center;font-size:15px;line-height:1;flex:0 0 auto}
-.site-drawer .sd-group-btn .sd-tx{display:flex;align-items:center;min-width:0}
-.site-drawer .sd-chev{margin-left:auto;font-size:11px;color:var(--muted, #7C8A84);transition:transform .18s ease}
-.site-drawer .sd-group.collapsed .sd-chev{transform:rotate(-90deg)}
-.site-drawer .sd-group.collapsed .sd-sub{display:none}
-.site-drawer .sd-sub{margin:0 0 1px 13px;padding:0 0 0 4px;border-left:2px solid var(--line, #D8E6DF);display:grid;gap:1px}
-.site-drawer .sd-sub .sd-item{padding:6px;font-size:13px;gap:5px;border-radius:8px}
-.site-drawer .sd-sub .sd-item .sd-ic{width:16px;font-size:13px}
-html.sd-lock,html.sd-lock body{overflow:hidden !important}
+/* ─────────────────────────────────────────────────────────────
+   singo.kr 전체 메뉴 서랍 — 전 페이지 공통 블록 (v3.75 · 2026-12-26)
+   · 이 블록 하나가 사이트형 페이지(/assets/singo-drawer.css)와
+     앱형 페이지(chinese·study·arduino·family 인라인 <style>)에 똑같이 들어간다.
+   · 글꼴은 페이지 글꼴을 물려받지 않고 서랍 전용 시스템 스택 하나로 고정한다
+     (idiom 의 TW-Kai·서체, study 의 Pretendard, car·chinese·arduino 의 페이지 스택이
+      서랍에 새어 들어오지 못하게 .site-drawer 에 직접 지정 + 자식 전부 inherit).
+   · 색도 페이지 CSS 변수 대신 서랍 전용 변수(--sd-*)로 고정한다 — 모든 페이지에서
+     라이트/다크 모습이 '/' 서랍과 똑같다.
+   · 폭 min(168px, 48vw)·최소 156px, 항목 14px/600/1.2·패딩 7px·간격 7px·라운드 9px,
+     아이콘 20px(15px), 하위 항목 13px·패딩 6px·간격 5px·아이콘 16px(13px),
+     활성 800 굵기 + 연초록 알약 배경.
+   ───────────────────────────────────────────────────────────── */
+.site-drawer-backdrop {
+  position: fixed; inset: 0; z-index: 1090;
+  background: rgba(8, 20, 15, .48);
+  opacity: 0; transition: opacity .18s ease;
+}
+.site-drawer-backdrop.open { opacity: 1; }
+.site-drawer {
+  --sd-font: system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', Roboto, sans-serif;
+  --sd-bg: #ffffff; --sd-text: #1A1A1A; --sd-hover: #F2F8F5; --sd-active-bg: #E6F2ED; --sd-active-fg: #1B4D3E;
+  --sd-logo: #1B4D3E; --sd-logo-b: #27AE72; --sd-line: #D8E6DF; --sd-soft: #F7FAFA; --sd-close-fg: #4A4A4A;
+  --sd-muted: #7C8A84; --sd-focus: #27AE72;
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(168px, 48vw);
+  min-width: 156px;
+  z-index: 1100;
+  display: flex; flex-direction: column;
+  background: var(--sd-bg);
+  color: var(--sd-text);
+  font-family: var(--sd-font);
+  font-size: 14px; font-weight: 600; font-style: normal; line-height: 1.2;
+  letter-spacing: normal; word-spacing: normal; text-transform: none; text-align: left;
+  box-shadow: -10px 0 28px rgba(0, 0, 0, .24);
+  transform: translateX(103%);
+  visibility: hidden;
+  transition: transform .22s ease, visibility 0s linear .22s;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow: hidden;
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-theme="dark"] .site-drawer {
+  --sd-bg: #15231D; --sd-text: #E8F1EC; --sd-hover: #1C352B; --sd-active-bg: #1E3B30; --sd-active-fg: #8FE3BF;
+  --sd-logo: #8FE3BF; --sd-logo-b: #3ED598; --sd-line: #2A4238; --sd-soft: #0F1915; --sd-close-fg: #C6D5CD;
+  --sd-muted: #97AAA1; --sd-focus: #3ED598;
+}
+.site-drawer.open { transform: none; visibility: visible; transition: transform .22s ease, visibility 0s; }
+.site-drawer[hidden], .site-drawer-backdrop[hidden] { display: none !important; }
+.site-drawer * { box-sizing: border-box; font-family: inherit; letter-spacing: inherit; }
+.site-drawer .sd-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 5px 9px; }
+.site-drawer .sd-logo {
+  font-family: inherit; font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -.4px;
+  color: var(--sd-logo); text-decoration: none; white-space: nowrap;
+}
+.site-drawer .sd-logo b { color: var(--sd-logo-b); font-weight: 800; }
+.site-drawer .sd-close {
+  width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--sd-line); background: var(--sd-soft); color: var(--sd-close-fg);
+  font-family: inherit; font-size: 12px; font-weight: 400; line-height: 1;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+.site-drawer .sd-close:focus-visible,
+.site-drawer .sd-item:focus-visible,
+.site-drawer .sd-group-btn:focus-visible { outline: 2px solid var(--sd-focus); outline-offset: 1px; }
+.site-drawer .sd-search {
+  margin: 0 9px 5px; display: flex; align-items: center; gap: 5px;
+  height: 32px; padding: 0 8px;
+  background: var(--sd-soft); border: 1px solid var(--sd-line); border-radius: 10px;
+}
+.site-drawer .sd-search input {
+  flex: 1 1 auto; min-width: 0; height: 100%;
+  border: none; background: none; outline: none;
+  font-family: inherit; font-size: 12.5px; font-weight: 400; line-height: normal; letter-spacing: normal; color: var(--sd-text);
+}
+.site-drawer .sd-search input::placeholder { color: var(--sd-muted); opacity: 1; }
+.site-drawer .sd-search .sd-si { font-size: 13px; color: var(--sd-muted); flex: 0 0 auto; }
+.site-drawer .sd-nav { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 5px 6px; }
+.site-drawer .sd-list, .site-drawer .sd-sub { list-style: none; margin: 0; padding: 0; }
+.site-drawer .sd-list { display: grid; gap: 1px; }
+.site-drawer .sd-item {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 7px; border-radius: 9px;
+  color: var(--sd-text); text-decoration: none;
+  font-family: inherit; font-size: 14px; font-weight: 600; font-style: normal; line-height: 1.2; letter-spacing: normal;
+  white-space: nowrap;
+}
+.site-drawer .sd-item:hover { background: var(--sd-hover); }
+.site-drawer .sd-item.active { background: var(--sd-active-bg); color: var(--sd-active-fg); font-weight: 800; }
+.site-drawer .sd-item .sd-ic { width: 20px; text-align: center; font-size: 15px; line-height: 1; flex: 0 0 auto; }
+.site-drawer .sd-item .sd-tx { display: flex; align-items: center; min-width: 0; }
+.site-drawer .sd-item .sd-tx b, .site-drawer .sd-group-btn .sd-tx b { font-weight: inherit; }
+.site-drawer .sd-group-btn {
+  width: 100%; display: flex; align-items: center; gap: 7px;
+  padding: 7px 7px; border: none; border-radius: 9px; background: none;
+  font-family: inherit; font-size: 14px; font-weight: 600; font-style: normal; color: var(--sd-text);
+  text-align: left; cursor: pointer; line-height: 1.2; letter-spacing: normal; white-space: nowrap;
+}
+.site-drawer .sd-group-btn:hover { background: var(--sd-hover); }
+.site-drawer .sd-group-btn .sd-ic { width: 20px; text-align: center; font-size: 15px; line-height: 1; flex: 0 0 auto; }
+.site-drawer .sd-group-btn .sd-tx { display: flex; align-items: center; min-width: 0; }
+.site-drawer .sd-chev { margin-left: auto; font-size: 11px; line-height: 1; color: var(--sd-muted); transition: transform .18s ease; }
+.site-drawer .sd-group.collapsed .sd-chev { transform: rotate(-90deg); }
+.site-drawer .sd-group.collapsed .sd-sub { display: none; }
+.site-drawer .sd-sub {
+  margin: 0 0 1px 13px; padding: 0 0 0 4px;
+  border-left: 2px solid var(--sd-line); display: grid; gap: 1px;
+}
+.site-drawer .sd-sub .sd-item { padding: 6px 6px; font-size: 13px; gap: 5px; border-radius: 8px; }
+.site-drawer .sd-sub .sd-item .sd-ic { width: 16px; font-size: 13px; }
+html.sd-lock, html.sd-lock body { overflow: hidden !important; }
 </style><style>/* v3.72 앱형 3페이지(/study/ · /chinese/ · /arduino/) 상단 헤더 아이콘 통일 — 같은 32×32 박스·선형 SVG(18)·중립 슬레이트 색·5px 간격.
    이모지 없이 모두 같은 선형 SVG(<svg class="hdr-svg">)와 .app-hdr-btn 박스를 쓴다. 크기·모서리·색·간격은 이 3페이지에서 같다. */
 :root{--hdr-btn-bg:#ffffff;--hdr-btn-bd:#d5dce8;--hdr-btn-bd-h:#94a3b8;--hdr-btn-fg:#475569}
@@ -4419,6 +4500,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       <li><a class="sd-item" href="/"><span class="sd-ic" aria-hidden="true">📢</span><span class="sd-tx"><b>신고·민원</b></span></a></li>
       <li><a class="sd-item" href="/info/"><span class="sd-ic" aria-hidden="true">🔎</span><span class="sd-tx"><b>정보검색</b></span></a></li>
       <li><a class="sd-item" href="/life/"><span class="sd-ic" aria-hidden="true">🧰</span><span class="sd-tx"><b>생활도구</b></span></a></li>
+      <li><a class="sd-item" href="/family/"><span class="sd-ic" aria-hidden="true">🏠</span><span class="sd-tx"><b>가족 대시보드</b></span></a></li>
       <li><a class="sd-item" href="/pen-ink/"><span class="sd-ic" aria-hidden="true">🖋️</span><span class="sd-tx"><b>만년필</b></span></a></li>
       <li><a class="sd-item" href="/handwriting/"><span class="sd-ic" aria-hidden="true">✍️</span><span class="sd-tx"><b>손글씨</b></span></a></li>
       <li><a class="sd-item" href="/car/"><span class="sd-ic" aria-hidden="true">🚗</span><span class="sd-tx"><b>자동차</b></span></a></li>

@@ -89,7 +89,19 @@ html.bigtext .site-head .nav-btn { font-size: 12px; }
 @media (max-width: 760px) { html.bigtext .site-head .nav-btn { font-size: 11.5px; padding-left: 2px; padding-right: 2px; } }
 @media (max-width: 380px) { html.bigtext .site-head .nav-btn { font-size: 10.5px; letter-spacing: -.5px; padding-left: 1px; padding-right: 1px; } }
 
-/* ── 서랍 (슬림 폭 · 촘촘한 상하 간격) ─────────────────── */
+/* ─────────────────────────────────────────────────────────────
+   singo.kr 전체 메뉴 서랍 — 전 페이지 공통 블록 (v3.75 · 2026-12-26)
+   · 이 블록 하나가 사이트형 페이지(/assets/singo-drawer.css)와
+     앱형 페이지(chinese·study·arduino·family 인라인 <style>)에 똑같이 들어간다.
+   · 글꼴은 페이지 글꼴을 물려받지 않고 서랍 전용 시스템 스택 하나로 고정한다
+     (idiom 의 TW-Kai·서체, study 의 Pretendard, car·chinese·arduino 의 페이지 스택이
+      서랍에 새어 들어오지 못하게 .site-drawer 에 직접 지정 + 자식 전부 inherit).
+   · 색도 페이지 CSS 변수 대신 서랍 전용 변수(--sd-*)로 고정한다 — 모든 페이지에서
+     라이트/다크 모습이 '/' 서랍과 똑같다.
+   · 폭 min(168px, 48vw)·최소 156px, 항목 14px/600/1.2·패딩 7px·간격 7px·라운드 9px,
+     아이콘 20px(15px), 하위 항목 13px·패딩 6px·간격 5px·아이콘 16px(13px),
+     활성 800 굵기 + 연초록 알약 배경.
+   ───────────────────────────────────────────────────────────── */
 .site-drawer-backdrop {
   position: fixed; inset: 0; z-index: 1090;
   background: rgba(8, 20, 15, .48);
@@ -97,86 +109,95 @@ html.bigtext .site-head .nav-btn { font-size: 12px; }
 }
 .site-drawer-backdrop.open { opacity: 1; }
 .site-drawer {
+  --sd-font: system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', Roboto, sans-serif;
+  --sd-bg: #ffffff; --sd-text: #1A1A1A; --sd-hover: #F2F8F5; --sd-active-bg: #E6F2ED; --sd-active-fg: #1B4D3E;
+  --sd-logo: #1B4D3E; --sd-logo-b: #27AE72; --sd-line: #D8E6DF; --sd-soft: #F7FAFA; --sd-close-fg: #4A4A4A;
+  --sd-muted: #7C8A84; --sd-focus: #27AE72;
   position: fixed; top: 0; right: 0; bottom: 0;
   width: min(168px, 48vw);
   min-width: 156px;
   z-index: 1100;
   display: flex; flex-direction: column;
-  background: var(--surface, #fff);
-  color: var(--text-main, #1A1A1A);
+  background: var(--sd-bg);
+  color: var(--sd-text);
+  font-family: var(--sd-font);
+  font-size: 14px; font-weight: 600; font-style: normal; line-height: 1.2;
+  letter-spacing: normal; word-spacing: normal; text-transform: none; text-align: left;
   box-shadow: -10px 0 28px rgba(0, 0, 0, .24);
   transform: translateX(103%);
   visibility: hidden;
   transition: transform .22s ease, visibility 0s linear .22s;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   overflow: hidden;
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-theme="dark"] .site-drawer {
+  --sd-bg: #15231D; --sd-text: #E8F1EC; --sd-hover: #1C352B; --sd-active-bg: #1E3B30; --sd-active-fg: #8FE3BF;
+  --sd-logo: #8FE3BF; --sd-logo-b: #3ED598; --sd-line: #2A4238; --sd-soft: #0F1915; --sd-close-fg: #C6D5CD;
+  --sd-muted: #97AAA1; --sd-focus: #3ED598;
 }
 .site-drawer.open { transform: none; visibility: visible; transition: transform .22s ease, visibility 0s; }
 .site-drawer[hidden], .site-drawer-backdrop[hidden] { display: none !important; }
-.sd-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 5px 9px; }
-.sd-logo { font-size: 17px; font-weight: 800; color: var(--green-ink, #1B4D3E); text-decoration: none; letter-spacing: -.4px; line-height: 1.1; white-space: nowrap; }
-.sd-logo b { color: var(--accent, #27AE72); font-weight: 800; }
-.sd-close {
-  width: 28px; height: 28px; border-radius: 50%;
-  border: 1px solid var(--border, #D8E6DF);
-  background: var(--surface-alt, #F7FAFA);
-  color: var(--text-sub, #4A4A4A);
-  font-size: 12px; line-height: 1; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center;
-  flex: 0 0 auto;
+.site-drawer * { box-sizing: border-box; font-family: inherit; letter-spacing: inherit; }
+.site-drawer .sd-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 5px 9px; }
+.site-drawer .sd-logo {
+  font-family: inherit; font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -.4px;
+  color: var(--sd-logo); text-decoration: none; white-space: nowrap;
 }
-.sd-close:focus-visible, .sd-item:focus-visible, .sd-group-btn:focus-visible { outline: 2px solid var(--accent, #27AE72); outline-offset: 1px; }
-.sd-search {
+.site-drawer .sd-logo b { color: var(--sd-logo-b); font-weight: 800; }
+.site-drawer .sd-close {
+  width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--sd-line); background: var(--sd-soft); color: var(--sd-close-fg);
+  font-family: inherit; font-size: 12px; font-weight: 400; line-height: 1;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+.site-drawer .sd-close:focus-visible,
+.site-drawer .sd-item:focus-visible,
+.site-drawer .sd-group-btn:focus-visible { outline: 2px solid var(--sd-focus); outline-offset: 1px; }
+.site-drawer .sd-search {
   margin: 0 9px 5px; display: flex; align-items: center; gap: 5px;
   height: 32px; padding: 0 8px;
-  background: var(--surface-alt, #F7FAFA);
-  border: 1px solid var(--border, #D8E6DF);
-  border-radius: 10px;
+  background: var(--sd-soft); border: 1px solid var(--sd-line); border-radius: 10px;
 }
-.sd-search input {
+.site-drawer .sd-search input {
   flex: 1 1 auto; min-width: 0; height: 100%;
   border: none; background: none; outline: none;
-  font-family: inherit; font-size: 12.5px; color: var(--text-main, #1A1A1A);
+  font-family: inherit; font-size: 12.5px; font-weight: 400; line-height: normal; letter-spacing: normal; color: var(--sd-text);
 }
-.sd-search input::placeholder { color: var(--text-muted, #7C8A84); }
-.sd-search .sd-si { font-size: 13px; color: var(--text-muted, #7C8A84); flex: 0 0 auto; }
-.sd-nav { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 5px 6px; }
-.sd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
-.sd-item {
+.site-drawer .sd-search input::placeholder { color: var(--sd-muted); opacity: 1; }
+.site-drawer .sd-search .sd-si { font-size: 13px; color: var(--sd-muted); flex: 0 0 auto; }
+.site-drawer .sd-nav { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 5px 6px; }
+.site-drawer .sd-list, .site-drawer .sd-sub { list-style: none; margin: 0; padding: 0; }
+.site-drawer .sd-list { display: grid; gap: 1px; }
+.site-drawer .sd-item {
   display: flex; align-items: center; gap: 7px;
   padding: 7px 7px; border-radius: 9px;
-  color: var(--text-main, #1A1A1A); text-decoration: none;
-  font-size: 14px; font-weight: 600; line-height: 1.2;
+  color: var(--sd-text); text-decoration: none;
+  font-family: inherit; font-size: 14px; font-weight: 600; font-style: normal; line-height: 1.2; letter-spacing: normal;
   white-space: nowrap;
 }
-.sd-item:hover { background: var(--green-pale, #F2F8F5); }
-.sd-item.active { background: var(--green-light, #E6F2ED); color: var(--green-ink, #1B4D3E); font-weight: 800; }
-.sd-item .sd-ic { width: 20px; text-align: center; font-size: 15px; line-height: 1; flex: 0 0 auto; }
-.sd-item .sd-tx { display: flex; align-items: center; min-width: 0; }
-.sd-item .sd-tx b { font-weight: inherit; }
-.sd-group-btn {
+.site-drawer .sd-item:hover { background: var(--sd-hover); }
+.site-drawer .sd-item.active { background: var(--sd-active-bg); color: var(--sd-active-fg); font-weight: 800; }
+.site-drawer .sd-item .sd-ic { width: 20px; text-align: center; font-size: 15px; line-height: 1; flex: 0 0 auto; }
+.site-drawer .sd-item .sd-tx { display: flex; align-items: center; min-width: 0; }
+.site-drawer .sd-item .sd-tx b, .site-drawer .sd-group-btn .sd-tx b { font-weight: inherit; }
+.site-drawer .sd-group-btn {
   width: 100%; display: flex; align-items: center; gap: 7px;
   padding: 7px 7px; border: none; border-radius: 9px; background: none;
-  font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text-main, #1A1A1A);
-  text-align: left; cursor: pointer; line-height: 1.2; white-space: nowrap;
+  font-family: inherit; font-size: 14px; font-weight: 600; font-style: normal; color: var(--sd-text);
+  text-align: left; cursor: pointer; line-height: 1.2; letter-spacing: normal; white-space: nowrap;
 }
-.sd-group-btn:hover { background: var(--green-pale, #F2F8F5); }
-.sd-group-btn .sd-ic { width: 20px; text-align: center; font-size: 15px; line-height: 1; flex: 0 0 auto; }
-.sd-group-btn .sd-tx { display: flex; align-items: center; min-width: 0; }
-.sd-group-btn .sd-tx b { font-weight: inherit; }
-.sd-chev { margin-left: auto; font-size: 11px; color: var(--text-muted, #7C8A84); transition: transform .18s ease; }
-.sd-group.collapsed .sd-chev { transform: rotate(-90deg); }
-.sd-group.collapsed .sd-sub { display: none; }
-.sd-sub {
-  list-style: none; margin: 0 0 1px 13px; padding: 0 0 0 4px;
-  border-left: 2px solid var(--border, #D8E6DF); display: grid; gap: 1px;
+.site-drawer .sd-group-btn:hover { background: var(--sd-hover); }
+.site-drawer .sd-group-btn .sd-ic { width: 20px; text-align: center; font-size: 15px; line-height: 1; flex: 0 0 auto; }
+.site-drawer .sd-group-btn .sd-tx { display: flex; align-items: center; min-width: 0; }
+.site-drawer .sd-chev { margin-left: auto; font-size: 11px; line-height: 1; color: var(--sd-muted); transition: transform .18s ease; }
+.site-drawer .sd-group.collapsed .sd-chev { transform: rotate(-90deg); }
+.site-drawer .sd-group.collapsed .sd-sub { display: none; }
+.site-drawer .sd-sub {
+  margin: 0 0 1px 13px; padding: 0 0 0 4px;
+  border-left: 2px solid var(--sd-line); display: grid; gap: 1px;
 }
-.sd-sub .sd-item { padding: 6px 6px; font-size: 13px; gap: 5px; border-radius: 8px; }
-.sd-sub .sd-item .sd-ic { width: 16px; font-size: 13px; }
-html.sd-lock, html.sd-lock body { overflow: hidden; }
-
-/* 다크 모드 보정 */
-html[data-theme="dark"] .sd-item:hover,
-html[data-theme="dark"] .sd-group-btn:hover { background: #1C352B; }
-html[data-theme="dark"] .sd-item.active { background: #1E3B30; color: #8FE3BF; }
-html[data-theme="dark"] .site-drawer { background: #15231D; }
+.site-drawer .sd-sub .sd-item { padding: 6px 6px; font-size: 13px; gap: 5px; border-radius: 8px; }
+.site-drawer .sd-sub .sd-item .sd-ic { width: 16px; font-size: 13px; }
+html.sd-lock, html.sd-lock body { overflow: hidden !important; }
