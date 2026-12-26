@@ -5,7 +5,7 @@
      /idiom/sw.js(캐시 idiom-*), /car/ 는 /car/sw.js(캐시 car-*), /study/ 는 /study/sw.js(캐시 study-v1.3.4),
      /arduino/ 는 /arduino/sw.js(캐시 arduino-v1.1.5)가
      따로 관리한다. 이 워커는 다섯 경로의 요청을 건드리지 않고, 정리할 때도 singo-* 캐시만 지운다. */
-var VERSION = 'singo-v3.73';
+var VERSION = 'singo-v3.74';
 var PRECACHE = [
   '/',
   '/info/',
@@ -24,6 +24,7 @@ var PRECACHE = [
   '/handwriting/font/engine/stroke_tools.js',
   '/pen-ink/',
   '/pen-ink/data/pen_ink_catalog.json',
+  '/pen-ink/fonts/SingoPenScript.woff2',
   '/terms/',
   '/privacy/',
   '/data.json',

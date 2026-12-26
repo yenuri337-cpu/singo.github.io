@@ -35,6 +35,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D3E'/%3E%3Cpath d='M46 14c5 5 3 12-2 17L26 49l-9 2 2-9 18-18c5-5 4-10 9-10z' fill='none' stroke='%2327AE72' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='38' cy='26' r='3' fill='%23E0A21A'/%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.json">
+<link rel="preload" href="fonts/SingoPenScript.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/singo-common.css">
 <link rel="stylesheet" href="/assets/singo-drawer.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -227,8 +228,32 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 16px calc(84px + env(safe
 .pk-tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .pk-tools-grid .card { margin-bottom: 0; }
 .pk-tools-full { margin-top: 12px; }
-.pk-match-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
-.pk-match-controls select { flex: 1 1 200px; min-width: 0; padding: 3px 9px; height: 30px; min-height: 30px; box-sizing: border-box; border-radius: 9px; border: 1px solid var(--border-mid); background: var(--surface); color: var(--text-main); font-size: 13px; }
+/* ── 잉크색 찾기 2단 선택 (v3.74) — 제조사·시리즈 → 잉크 모델(대표색 동그라미) ── */
+.pk-match-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-items: end; margin-bottom: 6px; }
+.pk-match-pick { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pk-match-lb { font-size: 10.5px; font-weight: 700; color: var(--text-sub); padding-left: 2px; line-height: 1.3; }
+.pk-match-controls select,
+.pk-inkpick-btn { width: 100%; min-width: 0; height: 34px; min-height: 34px; box-sizing: border-box; border-radius: 9px; border: 1px solid var(--border-mid); background: var(--surface); color: var(--text-main); font-size: 12.5px; padding: 0 8px; }
+.pk-match-controls select { padding: 0 6px; text-overflow: ellipsis; }
+.pk-inkpick-btn { display: flex; align-items: center; gap: 6px; text-align: left; cursor: pointer; font-weight: 600; }
+.pk-inkpick-btn .txt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pk-inkpick-btn .dot, .pk-inkpick-dot { width: 15px; height: 15px; border-radius: 50%; flex: 0 0 auto; border: 1px solid rgba(0, 0, 0, .22); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); background: #ccc; }
+.pk-inkpick-btn i { font-size: 13px; color: var(--text-muted); flex: 0 0 auto; }
+.pk-match-owned { margin: 0 0 8px 2px; }
+.pk-inksheet { max-width: 520px; }
+.pk-inksheet .sg-sub { margin-bottom: 8px; }
+.pk-inkpick-sec { position: sticky; top: 0; z-index: 1; background: var(--surface); font-size: 10.5px; font-weight: 800; color: var(--text-muted); padding: 9px 6px 4px; letter-spacing: .01em; }
+.pk-inkpick-list { display: flex; flex-direction: column; }
+.pk-inkpick-row { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 42px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--text-main); text-align: left; cursor: pointer; font-size: 13px; }
+.pk-inkpick-row:hover { background: var(--green-pale); }
+.pk-inkpick-row[aria-pressed="true"] { background: var(--green-pale); }
+.pk-inkpick-dot { width: 18px; height: 18px; }
+.pk-inkpick-nm { flex: 1 1 auto; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pk-inkpick-nm small { font-weight: 500; color: var(--text-muted); font-size: 11px; margin-left: 3px; }
+.pk-inkpick-hex { flex: 0 0 auto; font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.pk-inkpick-owned { flex: 0 0 auto; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 999px; background: var(--green-light); color: var(--green-ink); }
+.pk-inkpick-ck { flex: 0 0 16px; width: 16px; text-align: center; font-size: 15px; color: var(--accent-dark); }
+@media (max-width: 940px) { .pk-match-controls { grid-template-columns: minmax(0, 1fr); } }
 .pk-switch { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-sub); cursor: pointer; }
 .pk-target { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; background: var(--green-pale); margin-bottom: 8px; }
 .pk-target .sw { width: 54px; height: 44px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); flex: 0 0 auto; }
@@ -255,8 +280,66 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 16px calc(84px + env(safe
 .pk-nib-controls select { flex: 1 1 170px; min-width: 0; padding: 3px 9px; height: 30px; min-height: 30px; box-sizing: border-box; border-radius: 9px; border: 1px solid var(--border-mid); background: var(--surface); color: var(--text-main); font-size: 13px; }
 .pk-nib-controls input[type="range"] { flex: 1 1 120px; accent-color: var(--accent); }
 .pk-nib-text-in { width: 100%; height: 30px; min-height: 30px; box-sizing: border-box; padding: 3px 9px; border-radius: 9px; border: 1px solid var(--border-mid); background: var(--surface); color: var(--text-main); font-size: 13px; margin-bottom: 8px; }
-.pk-nib-canvas-wrap { border: 1px solid var(--border-mid); border-radius: 11px; overflow: hidden; background: #FFFDF8; }
-.pk-nib-canvas-wrap canvas { display: block; width: 100%; height: auto; }
+/* ── 닙 굵기 시뮬레이터 · 진짜 펜글씨 (v3.74) ──
+   글씨체 'Singo Pen': 나눔손글씨 펜(Nanum Pen Script, NHN·Sandoll, SIL OFL 1.1)의
+   KS X 1001 한글 2,350자 + ASCII + 문장부호 로컬 서브셋 woff2. OFL Reserved Font Name 규칙에 따라
+   파생 서브셋은 이름을 바꿔 내장합니다. 라이선스 전문: /pen-ink/fonts/OFL.txt */
+@font-face {
+  font-family: 'Singo Pen';
+  src: url('fonts/SingoPenScript.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+.pk-nib-paperbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 7px; }
+.pk-nib-paperlb { font-size: 11px; font-weight: 700; color: var(--text-sub); white-space: nowrap; }
+.pk-nib-papertog { display: inline-flex; border: 1px solid var(--border-mid); border-radius: 9px; overflow: hidden; background: var(--surface); flex: 0 0 auto; }
+.pk-nib-papertog button { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--text-sub); font-size: 11px; font-weight: 600; padding: 0 9px; height: 28px; min-height: 28px; cursor: pointer; white-space: nowrap; }
+.pk-nib-papertog button + button { border-left: 1px solid var(--border); }
+.pk-nib-papertog button[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
+.pk-nib-sheet {
+  --nib-mm: 3.7795px; --nib-rule-h: calc(7 * var(--nib-mm));
+  --nib-ink: #1e3a5f; --nib-ink-custom: #0f5c4d;
+  --nib-bleed: rgba(30, 58, 95, .36); --nib-bleed-custom: rgba(15, 92, 77, .36);
+  --nib-paper: #fcfaf4; --nib-rule: rgba(84, 118, 148, .22); --nib-grid: rgba(84, 118, 148, .13);
+  --nib-margin: rgba(196, 92, 92, .28); --nib-lbl: #63747f; --nib-lbl-b: #2e4a63; --nib-fs: 20px; --nib-shift: 4px;
+  position: relative; border: 1px solid var(--border-mid); border-radius: 11px; overflow: hidden;
+  background-color: var(--nib-paper); padding-bottom: 6px;
+  box-shadow: inset 0 1px 4px rgba(70, 58, 24, .07);
+}
+html[data-theme="dark"] .pk-nib-sheet {
+  --nib-ink: #c7dbf3; --nib-ink-custom: #93e2c4;
+  --nib-bleed: rgba(199, 219, 243, .40); --nib-bleed-custom: rgba(147, 226, 196, .40);
+  --nib-paper: #182521; --nib-rule: rgba(180, 214, 200, .13); --nib-grid: rgba(180, 214, 200, .09);
+  --nib-margin: rgba(232, 150, 150, .24); --nib-lbl: #9db1aa; --nib-lbl-b: #dcebe5;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, .3);
+}
+.pk-nib-sheet::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 1px; background: var(--nib-margin); pointer-events: none; z-index: 2; display: none; }
+.pk-nib-sheet[data-paper="ruled"]::before { display: block; }
+.pk-nib-sheet[data-paper="ruled"] .pk-nib-row {
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--nib-rule-h) - 1px), var(--nib-rule) calc(var(--nib-rule-h) - 1px), var(--nib-rule) var(--nib-rule-h));
+}
+.pk-nib-sheet[data-paper="grid"] {
+  background-image:
+    repeating-linear-gradient(to right, transparent 0, transparent calc(5 * var(--nib-mm) - 1px), var(--nib-grid) calc(5 * var(--nib-mm) - 1px), var(--nib-grid) calc(5 * var(--nib-mm))),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(5 * var(--nib-mm) - 1px), var(--nib-grid) calc(5 * var(--nib-mm) - 1px), var(--nib-grid) calc(5 * var(--nib-mm)));
+}
+.pk-nib-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.pk-nib-defs .pk-stop { stop-color: var(--nib-ink); }
+.pk-nib-row { position: relative; padding: 0 10px 0 22px; }
+.pk-nib-row-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: var(--nib-rule-h); min-width: 0; }
+.pk-nib-row-lb { display: flex; align-items: baseline; gap: 4px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; color: var(--nib-lbl); }
+.pk-nib-row-lb b { font-size: 11.5px; font-weight: 800; color: var(--nib-lbl-b); letter-spacing: .01em; }
+.pk-nib-row-lb em { font-style: normal; font-size: 9px; font-weight: 700; color: var(--green-ink); background: var(--green-pale); border-radius: 5px; padding: 1px 4px; }
+.pk-nib-row-lb i { font-style: normal; font-size: 9.5px; color: var(--nib-lbl); }
+.pk-nib-row[data-nib-custom="1"] .pk-nib-row-lb b { color: #0f5c4d; }
+html[data-theme="dark"] .pk-nib-row[data-nib-custom="1"] .pk-nib-row-lb b { color: #93e2c4; }
+.pk-nib-row-lb > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pk-nib-test { flex: 0 0 auto; width: 78px; height: auto; display: block; overflow: visible; color: var(--ink); }
+.pk-nib-row[data-nib-custom="0"] { --ink: var(--nib-ink); --bleed: var(--nib-bleed); }
+.pk-nib-row[data-nib-custom="1"] { --ink: var(--nib-ink-custom); --bleed: var(--nib-bleed-custom); }
+.pk-nib-test path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pk-nib-row-tx { position: relative; top: var(--nib-shift); font-family: 'Singo Pen', 'Noto Sans KR', cursive; font-weight: 400; font-size: var(--nib-fs); line-height: var(--nib-rule-h); min-height: var(--nib-rule-h); color: var(--ink); letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+.pk-ch { color: var(--ink); -webkit-text-stroke: var(--w, 0) var(--ink); text-shadow: 0 0 var(--bl, 0) var(--bleed); }
+.pk-ch.pk-sf { opacity: var(--a, 1); }
 .pk-nib-est { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 8px; font-size: 11.5px; }
 .pk-nib-est th:first-child, .pk-nib-est td:first-child { width: 40%; white-space: normal; overflow-wrap: anywhere; }
 .pk-nib-est th, .pk-nib-est td { border: 1px solid var(--border); padding: 5px 6px; text-align: center; color: var(--text-sub); }
@@ -451,8 +534,7 @@ html[data-theme="dark"] .pk-uncertain { background: var(--gold-soft); color: #F0
 html[data-theme="dark"] .pk-disclaimer { background: #2E2716; border-color: #5A4A22; color: #E8D496; }
 html[data-theme="dark"] .pk-disclaimer b { color: #F5E4B5; }
 html[data-theme="dark"] .pk-card-visual,
-html[data-theme="dark"] .pk-modal-visual,
-html[data-theme="dark"] .pk-nib-canvas-wrap { background: #1B2A23; }
+html[data-theme="dark"] .pk-modal-visual { background: #1B2A23; }
 html[data-theme="dark"] .pk-photo-img-wrap { background: #1B2A23; }
 html[data-theme="dark"] .pk-photo-placeholder,
 html[data-theme="dark"] .pk-media-empty { background: repeating-linear-gradient(135deg, #1C2A24 0 9px, #18241F 9px 18px); }
@@ -477,7 +559,6 @@ html[data-theme="dark"] .pk-nib-est th,
 html[data-theme="dark"] .pk-rubric-table th,
 html[data-theme="dark"] .pk-prop .bar,
 html[data-theme="dark"] .pk-progress { background: var(--green-pale); }
-html[data-theme="dark"] .pk-nib-canvas-wrap canvas { background: #1B2A23; }
 html[data-theme="dark"] .pk-chip.mst-active { background: var(--green-pale); color: var(--green-ink); }
 html[data-theme="dark"] .pk-chip.mst-acquired { background: #3B3016; color: #F0D48A; border-color: #5A4A22; }
 html[data-theme="dark"] .pk-chip.mst-revived { background: #1B2B40; color: #9CC2EE; border-color: #2E4A6B; }
@@ -589,7 +670,14 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   .pk-filters label select { width: 100%; min-width: 0; }
   .pk-nib-est { font-size: 10.5px; }
   .pk-nib-est th, .pk-nib-est td { padding: 4px 2px; word-break: keep-all; overflow-wrap: anywhere; }
-  .pk-mtable th, .pk-mtable td, .pk-rubric-table th, .pk-rubric-table td { overflow-wrap: anywhere; }
+  .pk-nib-row { padding: 0 8px 0 20px; }
+  .pk-nib-test { width: 66px; }
+  .pk-nib-row-lb { gap: 3px; }
+}
+@media (max-width: 340px) {
+  .pk-nib-row-lb i { display: none; }
+}
+@media (max-width: 560px) {  .pk-mtable th, .pk-mtable td, .pk-rubric-table th, .pk-rubric-table td { overflow-wrap: anywhere; }
   .pk-card { padding: 7px; gap: 4px; }
   .pk-photo-grid { grid-template-columns: minmax(0, 1fr); }
   .pk-tl-thumb { flex-basis: 64px; height: 48px; }
@@ -881,10 +969,20 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
         <h2><i class="ti ti-color-swatch" aria-hidden="true"></i>잉크색 찾기<span class="sub">ΔE2000</span></h2>
         <p class="hint">잉크를 고르면 대표색(HEX) 기준으로 색차가 가까운 잉크를 찾아 드립니다. ΔE&lt;3 거의 동일, 3~8 유사, 8 이상 다른 색으로 봅니다.</p>
         <div class="pk-match-controls">
-          <label class="sr-only" for="pkMatchInk">기준 잉크 고르기</label>
-          <select id="pkMatchInk"></select>
-          <label class="pk-switch"><input type="checkbox" id="pkMatchOwnedFirst" checked> 내 보유 잉크 우선</label>
+          <div class="pk-match-pick">
+            <label class="pk-match-lb" for="pkMatchGroup">제조사 · 시리즈</label>
+            <select id="pkMatchGroup"></select>
+          </div>
+          <div class="pk-match-pick">
+            <span class="pk-match-lb" id="pkMatchInkLb">잉크 모델</span>
+            <button type="button" class="pk-inkpick-btn" id="pkMatchInkBtn" aria-haspopup="dialog" aria-labelledby="pkMatchInkLb pkMatchInkBtnTxt">
+              <span class="dot" id="pkMatchInkDot" aria-hidden="true"></span>
+              <span class="txt" id="pkMatchInkBtnTxt">잉크 모델</span>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
+        <label class="pk-switch pk-match-owned"><input type="checkbox" id="pkMatchOwnedFirst" checked> 내 보유 잉크 우선</label>
         <div id="pkMatchTarget"></div>
         <ul class="pk-match-list" id="pkMatchList" aria-live="polite"></ul>
         <p class="pk-privacy"><i class="ti ti-alert-circle" aria-hidden="true"></i>대표 HEX는 공개 색상표를 참고한 추정값이라 실제 종이·닙·조명에서의 발색과 다릅니다. 참고 지표로만 봐 주세요.</p>
@@ -892,7 +990,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
 
       <div class="card" id="pkNibCard">
         <h2><i class="ti ti-pencil" aria-hidden="true"></i>닙 굵기 시뮬레이터</h2>
-        <p class="hint">만년필을 고르면 그 모델의 닙 굵기별 선과 A5 한 장 예상 글자 수를 보여 드립니다. 굵기·글자 수는 예상 범위입니다.</p>
+        <p class="hint">만년필을 고르면 그 모델의 닙 굵기별 펜글씨와 A5 한 장 예상 글자 수를 보여 드립니다. 굵기·글자 수는 예상 범위입니다.</p>
         <div class="pk-nib-controls">
           <label class="sr-only" for="pkNibPen">만년필 고르기</label>
           <select id="pkNibPen"></select>
@@ -901,9 +999,17 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
         </div>
         <label class="sr-only" for="pkNibText">시뮬레이션 문장</label>
         <input id="pkNibText" class="pk-nib-text-in" type="text" maxlength="60" value="오늘도 천천히, 내 글씨대로 적어 봅니다." autocomplete="off">
-        <div class="pk-nib-canvas-wrap"><canvas id="pkNibCanvas" aria-label="닙 굵기별 글씨 선 시뮬레이션"></canvas></div>
+        <div class="pk-nib-paperbar">
+          <span class="pk-nib-paperlb" id="pkNibPaperLb">모의 용지</span>
+          <div class="pk-nib-papertog" role="group" aria-labelledby="pkNibPaperLb">
+            <button type="button" data-pk-paper="ruled" aria-pressed="true">줄노트 7mm</button>
+            <button type="button" data-pk-paper="grid" aria-pressed="false">모눈 5mm</button>
+            <button type="button" data-pk-paper="plain" aria-pressed="false">무지</button>
+          </div>
+        </div>
+        <div class="pk-nib-sheet" id="pkNibSheet" data-paper="ruled" role="group" aria-label="닙 굵기별 펜글씨 미리보기"></div>
         <table class="pk-nib-est" id="pkNibEst" aria-label="닙 굵기별 A5 예상 글자 수"></table>
-        <p class="pk-privacy"><i class="ti ti-alert-circle" aria-hidden="true"></i>실제 잉크 번짐(피더링)과 필체 크기에 따라 달라지는 예상 범위이며, 제조사·모델별 닙 폭은 차이가 있습니다.</p>
+        <p class="pk-privacy"><i class="ti ti-alert-circle" aria-hidden="true"></i>실제 잉크 번짐(피더링)·종이와 필체 크기에 따라 달라지는 예상 범위이며, 제조사·모델별 닙 폭은 차이가 있습니다. 글씨체: 나눔손글씨 펜(Nanum Pen Script, OFL 1.1) 서브셋.</p>
       </div>
     </div>
 
@@ -1264,7 +1370,7 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   var state = {
     tab: 'explore', type: 'all', q: '', mfr: '', status: '', family: '', feature: '', water: '', nib: '',
     era: '', reissue: '', tlKind: 'all',
-    matchInk: '', ownedFirst: true, nibPen: '', nibWidth: 0.45
+    matchInk: '', ownedFirst: true, nibPen: '', nibWidth: 0.45, matchGroup: null, nibPaper: 'ruled'
   };
 
   function $(id) { return document.getElementById(id); }
@@ -2207,7 +2313,8 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     var mb = body.querySelector('[data-pk-match]');
     if (mb) mb.addEventListener('click', function () {
       state.matchInk = mb.getAttribute('data-pk-match');
-      closeModal(); switchTab('tools'); $('pkMatchInk').value = state.matchInk; renderMatch();
+      var mk = inkById[state.matchInk]; if (mk) state.matchGroup = inkGroupKeyOf(mk);
+      closeModal(); switchTab('tools'); renderMatch();
     });
     var nb = body.querySelector('[data-pk-nibsim]');
     if (nb) nb.addEventListener('click', function () {
@@ -2929,37 +3036,167 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     return Math.sqrt(Math.pow(dLp / Sl, 2) + Math.pow(dCp / Sc, 2) + Math.pow(dHp / Sh, 2) + Rt * (dCp / Sc) * (dHp / Sh));
   }
 
+  /* ── 잉크색 찾기 2단 선택 (v3.74): ① 제조사·시리즈 → ② 잉크 모델(대표색 동그라미) ── */
+  function inkGroupKeyOf(k) { return k.manufacturer_id + '|' + k.line_id; }
+  function inkGroupLines() {
+    var order = [], byMfr = {};
+    catalog.ink_colors.forEach(function (k) {
+      if (!byMfr[k.manufacturer_id]) { byMfr[k.manufacturer_id] = { lines: [], byLine: {} }; order.push(k.manufacturer_id); }
+      var g = byMfr[k.manufacturer_id];
+      if (!g.byLine[k.line_id]) { g.byLine[k.line_id] = []; g.lines.push(k.line_id); }
+      g.byLine[k.line_id].push(k);
+    });
+    return { order: order, byMfr: byMfr };
+  }
+  function inkGroupLabel(mid, lid) {
+    var line = lineName(lid) || lid;
+    var mfr = mfrName(mid) || mid;
+    var short = line.indexOf(mfr + ' ') === 0 ? line.slice(mfr.length + 1) : line;
+    if (!short || short === '병잉크') short = mfr + (short ? ' ' + short : '');
+    return short;
+  }
+  function inkGroupFullLabel(key) {
+    var parts = String(key || '').split('|');
+    if (parts.length !== 2) return '전체';
+    var mfr = mfrName(parts[0]) || parts[0], line = lineName(parts[1]) || parts[1];
+    if (line.indexOf(mfr) === 0) {
+      var rest = line.slice(mfr.length).trim();
+      if (!rest || rest === mfr || rest === line) return mfr;
+      return mfr + ' · ' + rest;
+    }
+    return mfr + ' · ' + line;
+  }
+  function inksInGroup(key) {
+    var parts = String(key || '').split('|');
+    if (parts.length !== 2) return catalog.ink_colors.slice();
+    return catalog.ink_colors.filter(function (k) { return k.manufacturer_id === parts[0] && k.line_id === parts[1]; });
+  }
+  function inkDotBg(k) {
+    var c = (k && k.color) || {};
+    var a = c.hex_primary || '#888888', b = c.hex_secondary || a;
+    return 'radial-gradient(circle at 35% 30%, ' + b + ', ' + a + ' 72%)';
+  }
+
   function initMatchSelect() {
-    var sel = $('pkMatchInk');
     ensureUser();
     var owned = ownedCatalogIds('ink');
     var ownedInks = catalog.ink_colors.filter(function (k) { return owned[k.id]; });
-    var html = '';
-    if (ownedInks.length) {
-      html += '<optgroup label="내 보유 잉크">' + ownedInks.map(function (k) {
-        return '<option value="' + esc(k.id) + '">' + esc(mfrName(k.manufacturer_id) + ' ' + lineName(k.line_id) + ' ' + k.name.ko) + '</option>';
-      }).join('') + '</optgroup>';
-    }
-    var lines = {};
-    catalog.ink_colors.forEach(function (k) { (lines[k.line_id] = lines[k.line_id] || []).push(k); });
-    Object.keys(lines).forEach(function (lid) {
-      html += '<optgroup label="' + esc(lineName(lid) || lid) + '">' + lines[lid].map(function (k) {
-        return '<option value="' + esc(k.id) + '">' + esc(k.name.ko + ' · ' + k.name.en) + '</option>';
-      }).join('') + '</optgroup>';
+    var g = inkGroupLines();
+    var grp = $('pkMatchGroup');
+    var gh = '<option value="">전체 (' + catalog.ink_colors.length + ')</option>';
+    g.order.forEach(function (mid) {
+      var m = g.byMfr[mid];
+      gh += '<optgroup label="' + esc(mfrName(mid) || mid) + '">';
+      m.lines.forEach(function (lid) {
+        var arr = m.byLine[lid];
+        gh += '<option value="' + esc(mid + '|' + lid) + '">' + esc(inkGroupLabel(mid, lid) + ' (' + arr.length + ')') + '</option>';
+      });
+      gh += '</optgroup>';
     });
+    if (grp) grp.innerHTML = gh;
     var cur = state.matchInk;
-    sel.innerHTML = html;
     if (!cur || !inkById[cur]) cur = ownedInks.length ? ownedInks[0].id : (inkById['ink:pilot:iroshizuku:kon-peki'] ? 'ink:pilot:iroshizuku:kon-peki' : catalog.ink_colors[0].id);
-    state.matchInk = cur; sel.value = cur;
+    state.matchInk = cur;
+    if (state.matchGroup == null || (state.matchGroup !== '' && !inksInGroup(state.matchGroup).length)) state.matchGroup = inkGroupKeyOf(inkById[cur]);
+    if (grp) {
+      grp.value = state.matchGroup;
+      if (grp.value !== state.matchGroup) { state.matchGroup = inkGroupKeyOf(inkById[cur]); grp.value = state.matchGroup; }
+    }
+  }
+
+  function syncMatchInkBtn(target) {
+    var dot = $('pkMatchInkDot'), txt = $('pkMatchInkBtnTxt'), btn = $('pkMatchInkBtn'), grp = $('pkMatchGroup');
+    if (grp && state.matchGroup != null) {
+      grp.value = state.matchGroup;
+      if (grp.value !== state.matchGroup) { state.matchGroup = inkGroupKeyOf(target); grp.value = state.matchGroup; }
+    }
+    if (dot) dot.style.background = inkDotBg(target);
+    if (txt) txt.textContent = target.name.ko + (target.name.en ? ' ' + target.name.en : '');
+    if (btn) btn.setAttribute('title', (mfrName(target.manufacturer_id) || '') + ' ' + (lineName(target.line_id) || '') + ' ' + target.name.ko + ' · ' + (target.color.hex_primary || ''));
+  }
+
+  function inkPickerRowsHtml() {
+    var ownedSet = ownedCatalogIds('ink');
+    var cur = state.matchInk;
+    function rowHtml(k) {
+      var c = k.color || {};
+      var on = k.id === cur;
+      return '<button type="button" class="pk-inkpick-row" data-pk-ink-pick="' + esc(k.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="pk-inkpick-dot" aria-hidden="true" style="background:' + esc(inkDotBg(k)) + '"></span>' +
+        '<span class="pk-inkpick-nm">' + esc(k.name.ko) + (k.name.en ? ' <small>' + esc(k.name.en) + '</small>' : '') + '</span>' +
+        (ownedSet[k.id] ? '<span class="pk-inkpick-owned">보유</span>' : '') +
+        '<span class="pk-inkpick-hex">' + esc(c.hex_primary || '') + '</span>' +
+        '<i class="pk-inkpick-ck' + (on ? ' ti ti-check' : '') + '" aria-hidden="true"></i>' +
+      '</button>';
+    }
+    var html = '';
+    if (state.matchGroup) {
+      html = inksInGroup(state.matchGroup).map(rowHtml).join('');
+    } else {
+      var g = inkGroupLines();
+      g.order.forEach(function (mid) {
+        g.byMfr[mid].lines.forEach(function (lid) {
+          html += '<div class="pk-inkpick-sec">' + esc(inkGroupFullLabel(mid + '|' + lid)) + '</div>';
+          html += g.byMfr[mid].byLine[lid].map(rowHtml).join('');
+        });
+      });
+    }
+    return '<div class="pk-inkpick-list" role="group" aria-label="잉크 모델 목록">' + html + '</div>';
+  }
+
+  function ensureInkPicker() {
+    var m = $('pkInkPicker');
+    if (m) return m;
+    m = document.createElement('div');
+    m.className = 'sg-modal'; m.id = 'pkInkPicker'; m.hidden = true;
+    m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'pkInkPickerTitle');
+    m.innerHTML = '<div class="sg-card pk-modal-card pk-inksheet">' +
+      '<div class="sg-head"><div><div class="sg-title" id="pkInkPickerTitle">잉크 모델 고르기</div><div class="sg-sub" id="pkInkPickerSub"></div></div>' +
+      '<button type="button" class="sg-close" data-pk-ink-close aria-label="닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
+      '<div class="sg-body" id="pkInkPickerBody"></div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function (e) {
+      if (e.target === m || (e.target.closest && e.target.closest('[data-pk-ink-close]'))) { closeInkPicker(); return; }
+      var row = e.target.closest ? e.target.closest('[data-pk-ink-pick]') : null;
+      if (row) {
+        state.matchInk = row.getAttribute('data-pk-ink-pick');
+        var kk = inkById[state.matchInk];
+        if (kk) state.matchGroup = inkGroupKeyOf(kk);
+        closeInkPicker();
+        renderMatch();
+      }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m && !m.hidden) closeInkPicker(); });
+    return m;
+  }
+  function openInkPicker() {
+    var m = ensureInkPicker();
+    var arr = inksInGroup(state.matchGroup);
+    var sub = state.matchGroup ? (inkGroupFullLabel(state.matchGroup) + ' · ' + arr.length + '색') : ('전체 제조사·시리즈 · ' + arr.length + '색');
+    $('pkInkPickerSub').textContent = sub + ' — 대표색(HEX) 동그라미는 추정값입니다.';
+    var body = $('pkInkPickerBody');
+    body.innerHTML = inkPickerRowsHtml();
+    body.scrollTop = 0;
+    m.hidden = false;
+    document.body.classList.add('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.open(m, function () { closeInkPicker(); });
+  }
+  function closeInkPicker() {
+    var m = $('pkInkPicker');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (window.SingoModalHistory) window.SingoModalHistory.close(m);
   }
 
   function renderMatch() {
     ensureUser();
-    var sel = $('pkMatchInk');
-    if (!sel.options.length) initMatchSelect();
+    var grpSel = $('pkMatchGroup');
+    if (!grpSel || !grpSel.options.length) initMatchSelect();
     if (!inkById[state.matchInk]) initMatchSelect();
     var target = inkById[state.matchInk];
     if (!target) return;
+    syncMatchInkBtn(target);
     $('pkMatchOwnedFirst').checked = state.ownedFirst;
     var ownedSet = ownedCatalogIds('ink');
     $('pkMatchTarget').innerHTML = '<div class="pk-target"><div class="sw">' + inkSwatchSvg(target) + '</div><div>' +
@@ -3001,7 +3238,17 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
   }
 
   function bindMatch() {
-    $('pkMatchInk').addEventListener('change', function () { state.matchInk = this.value; renderMatch(); });
+    var grpSel = $('pkMatchGroup');
+    if (grpSel) grpSel.addEventListener('change', function () {
+      state.matchGroup = this.value;
+      if (state.matchGroup) {
+        var arr = inksInGroup(state.matchGroup);
+        if (arr.length) state.matchInk = arr[0].id;
+      }
+      renderMatch();
+    });
+    var btn = $('pkMatchInkBtn');
+    if (btn) btn.addEventListener('click', function () { openInkPicker(); });
     $('pkMatchOwnedFirst').addEventListener('change', function () { state.ownedFirst = this.checked; renderMatch(); });
   }
 
@@ -3032,62 +3279,104 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     return { perLine: perLine, lines: lines, total: perLine * lines };
   }
 
+  /* 닙 폭(mm)이 화면에서 뚜렷이 구분되도록 시각 보정한 펜 선 두께(CSS px).
+     잉크 자체 색으로만 그리며 검은 테두리(text-stroke)는 쓰지 않는다. */
+  function nibInkStroke(mm) { return Math.round(clamp(0.22 + (mm - 0.20) * 7.5, 0.20, 4.6) * 100) / 100; }
+  function nibTestStroke(mm) { return Math.round(clamp(mm * 7.0, 1.2, 8.0) * 100) / 100; }
+  function nibBleed(mm) { return Math.round((0.35 + mm * 1.1) * 100) / 100; }
+
+  var NIB_SF_MOD = [0.55, 1.45, 0.80, 1.85, 0.65, 1.20, 0.45, 1.60];
+  var NIB_SF_OPA = [0.82, 1, 0.88, 1, 0.80, 0.96, 0.74, 0.98];
+
+  function nibMeasureEm(text) {
+    if (!nibMeasureEm.ctx) {
+      var c = document.createElement('canvas');
+      nibMeasureEm.ctx = c.getContext('2d');
+    }
+    nibMeasureEm.ctx.font = '400 100px "Singo Pen", "Noto Sans KR", sans-serif';
+    var w = nibMeasureEm.ctx.measureText(text).width / 100;
+    return w > 0 ? w : 1;
+  }
+
+  function nibTestSvg(r) {
+    var tw = nibTestStroke(r.mm).toFixed(2);
+    var stroke = r.soft ? 'url(#pkNibSfGrad)' : 'currentColor';
+    return '<svg class="pk-nib-test" viewBox="0 0 96 24" aria-hidden="true" focusable="false">' +
+      '<path d="M3 12 H32" stroke="' + stroke + '" stroke-width="' + tw + '"/>' +
+      '<path d="M37 13 C40 4 45 3 48 11 C50 17 54 20 58 12 C61 6 65 3 68 11 C70 17 75 20 79 12 C82 7 86 6 91 12" stroke="' + stroke + '" stroke-width="' + tw + '"/>' +
+    '</svg>';
+  }
+
+  function nibInkCharsHtml(text, r) {
+    var base = '--bl:' + r.bleed.toFixed(2) + 'px;';
+    if (!r.soft) return '<span class="pk-ch" style="--w:' + r.stroke.toFixed(2) + 'px;' + base + '">' + esc(text) + '</span>';
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (/\s/.test(ch)) { out += ch; continue; }
+      var k = i % NIB_SF_MOD.length;
+      var w = Math.round(r.stroke * NIB_SF_MOD[k] * 100) / 100;
+      out += '<span class="pk-ch pk-sf" style="--w:' + w.toFixed(2) + 'px;' + base + '--a:' + NIB_SF_OPA[k] + '">' + esc(ch) + '</span>';
+    }
+    return out;
+  }
+
+  function fitNibText(text) {
+    var sheet = $('pkNibSheet');
+    if (!sheet) return;
+    var probe = sheet.querySelector('.pk-nib-row-tx');
+    var avail = probe ? probe.clientWidth : 0;
+    if (!avail) return;
+    var em = nibMeasureEm(text);
+    var fs = clamp(Math.floor((avail / em) * 2) / 2, 14, 23);
+    sheet.style.setProperty('--nib-fs', fs + 'px');
+  }
+
   function renderNib() {
     var pen = penById[state.nibPen];
     if (!pen) return;
-    var canvas = $('pkNibCanvas');
-    var wrap = canvas.parentElement;
-    var cssW = Math.max(260, Math.floor(wrap.clientWidth || 340));
+    var sheet = $('pkNibSheet');
+    if (!sheet) return;
     var opts = (pen.nib_options || []).slice(0, 6);
     var rows = opts.map(function (o) {
-      var w = ((o.width_mm_range[0] + o.width_mm_range[1]) / 2);
-      return { label: o.size + ' · ' + o.width_mm_range[0].toFixed(2) + '~' + o.width_mm_range[1].toFixed(2) + 'mm', mm: w };
+      var lo = o.width_mm_range[0], hi = o.width_mm_range[1];
+      return { key: o.size, label: o.size, range: lo.toFixed(2) + '~' + hi.toFixed(2) + 'mm', mm: (lo + hi) / 2, soft: (o.flex || 0) > 0, custom: false };
     });
-    rows.push({ label: '내 굵기 · ' + state.nibWidth.toFixed(2) + 'mm', mm: state.nibWidth, custom: true });
+    rows.push({ key: '내 굵기', label: '내 굵기', range: state.nibWidth.toFixed(2) + 'mm', mm: state.nibWidth, soft: false, custom: true });
     var text = ($('pkNibText').value || '').trim() || '오늘도 천천히, 내 글씨대로 적어 봅니다.';
-    var lineH = 46;
-    var cssH = 18 + rows.length * lineH;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
-    canvas.style.height = cssH + 'px';
-    var ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#FFFDF8'; ctx.fillRect(0, 0, cssW, cssH);
-    rows.forEach(function (r, i) {
-      var y = 18 + i * lineH;
-      var baseY = y + 27;
-      ctx.fillStyle = '#7C8A84'; ctx.font = '600 10.5px "Noto Sans KR", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillText(r.label + '  (A5 한 장 약 ' + nibEstimate(r.mm).total + '자)', 14, y + 10);
-      var pxW = clamp(r.mm * 4.2, 0.9, 5.4);
-      ctx.save();
-      ctx.font = '500 17px "Noto Sans KR", sans-serif';
-      ctx.textBaseline = 'middle';
-      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      // 번짐(피더링) 느낌의 옅은 테두리
-      ctx.globalAlpha = 0.34;
-      ctx.strokeStyle = '#9DB8C9';
-      ctx.lineWidth = pxW * 1.45;
-      ctx.strokeText(text, 16, baseY, cssW - 32);
-      ctx.restore();
-      ctx.save();
-      ctx.font = '500 17px "Noto Sans KR", sans-serif';
-      ctx.textBaseline = 'middle';
-      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      ctx.strokeStyle = r.custom ? '#2E6B55' : '#1F3A5A';
-      ctx.lineWidth = pxW;
-      ctx.strokeText(text, 16, baseY, cssW - 32);
-      ctx.fillStyle = r.custom ? '#3E8A6F' : '#2A6FA8';
-      ctx.fillText(text, 16, baseY, cssW - 32);
-      ctx.restore();
-      if (i < rows.length - 1) {
-        ctx.strokeStyle = 'rgba(27,77,62,.08)'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(14, y + lineH - 2); ctx.lineTo(cssW - 14, y + lineH - 2); ctx.stroke();
-      }
+    sheet.setAttribute('data-paper', state.nibPaper);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pk-paper]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-pk-paper') === state.nibPaper ? 'true' : 'false');
     });
+    var html = '<svg class="pk-nib-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
+      '<linearGradient id="pkNibSfGrad" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" class="pk-stop" stop-opacity=".95"/><stop offset=".16" class="pk-stop" stop-opacity=".55"/>' +
+        '<stop offset=".33" class="pk-stop" stop-opacity="1"/><stop offset=".5" class="pk-stop" stop-opacity=".62"/>' +
+        '<stop offset=".67" class="pk-stop" stop-opacity=".96"/><stop offset=".84" class="pk-stop" stop-opacity=".5"/>' +
+        '<stop offset="1" class="pk-stop" stop-opacity=".9"/>' +
+      '</linearGradient></defs></svg>';
+    rows.forEach(function (r) {
+      r.stroke = nibInkStroke(r.mm);
+      r.test = nibTestStroke(r.mm);
+      r.bleed = nibBleed(r.mm);
+      r.est = nibEstimate(r.mm);
+      r.tbl = r.label + ' · ' + r.range;
+      html += '<div class="pk-nib-row" data-nib-key="' + esc(r.key) + '" data-nib-mm="' + r.mm.toFixed(2) + '" data-nib-stroke="' + r.stroke.toFixed(2) + '" data-nib-test="' + r.test.toFixed(2) + '" data-nib-soft="' + (r.soft ? '1' : '0') + '" data-nib-custom="' + (r.custom ? '1' : '0') + '">' +
+        '<div class="pk-nib-row-hd">' +
+          '<span class="pk-nib-row-lb"><b>' + esc(r.label) + '</b><span>' + esc(r.range) + '</span>' +
+            (r.soft ? '<em>연성·강약</em>' : '') +
+            '<i>A5 한 장 약 ' + r.est.total.toLocaleString('ko-KR') + '자</i></span>' +
+          nibTestSvg(r) +
+        '</div>' +
+        '<div class="pk-nib-row-tx">' + nibInkCharsHtml(text, r) + '</div>' +
+      '</div>';
+    });
+    sheet.innerHTML = html;
+    fitNibText(text);
     var t = '<thead><tr><th>닙 굵기</th><th>폭(mm)</th><th>A5 한 줄</th><th>A5 한 장(예상)</th></tr></thead><tbody>';
     rows.forEach(function (r) {
-      var est = nibEstimate(r.mm);
-      t += '<tr><td>' + esc(r.label) + '</td><td>' + r.mm.toFixed(2) + '</td><td>약 ' + est.perLine + '자</td><td>약 ' + est.total.toLocaleString('ko-KR') + '자</td></tr>';
+      var est = r.est || nibEstimate(r.mm);
+      t += '<tr><td>' + esc(r.tbl) + '</td><td>' + r.mm.toFixed(2) + '</td><td>약 ' + est.perLine + '자</td><td>약 ' + est.total.toLocaleString('ko-KR') + '자</td></tr>';
     });
     t += '</tbody>';
     $('pkNibEst').innerHTML = t;
@@ -3098,6 +3387,12 @@ html[data-theme="dark"] .pk-jump-btn { background: var(--surface); color: var(--
     $('pkNibPen').addEventListener('change', function () { state.nibPen = this.value; renderNib(); });
     $('pkNibWidth').addEventListener('input', function () { state.nibWidth = Math.round(parseFloat(this.value) * 100) / 100; renderNib(); });
     $('pkNibText').addEventListener('input', function () { renderNib(); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pk-paper]'), function (b) {
+      b.addEventListener('click', function () { state.nibPaper = b.getAttribute('data-pk-paper'); renderNib(); });
+    });
+    if (document.fonts && document.fonts.load) {
+      try { document.fonts.load('400 100px "Singo Pen"').then(function () { if (state.tab === 'tools') renderNib(); }).catch(function () {}); } catch (e) {}
+    }
     var t = null;
     window.addEventListener('resize', function () { if (t) clearTimeout(t); t = setTimeout(function () { if (state.tab === 'tools') renderNib(); }, 200); });
   }
