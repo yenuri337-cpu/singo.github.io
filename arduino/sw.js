@@ -1,7 +1,7 @@
 /* singo.kr /arduino/ 서비스 워커 — 아두이노 개발 도구 v1.1 오프라인 캐시 (arduino-* 전용)
    · 루트 서비스 워커(singo-*)와 캐시 공간을 나눈다: activate 정리는 arduino-* 만 지운다.
    · 화면(HTML)은 네트워크 우선, 그 밖의 파일(아이콘·매니페스트)은 저장본 우선 + 뒤에서 갱신. */
-var VERSION = 'arduino-v1.1.4';
+var VERSION = 'arduino-v1.1.5';
 var PRECACHE = [
   "/arduino/",
   "/arduino/index.html",

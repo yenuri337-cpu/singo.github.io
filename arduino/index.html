@@ -57,7 +57,7 @@ button{cursor:pointer}
 #favBtn.on{color:#eab308}
 main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #screen{padding:12px 12px 28px;max-width:100%}
-#tabbar{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabbar{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tab-btn{border:0;background:transparent;padding:7px 0 8px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.72rem;font-weight:700;color:var(--muted)}
 .tab-btn .tab-ico{font-size:1.15rem;line-height:1.2}
 .tab-btn.active{color:var(--accent)}
@@ -344,6 +344,18 @@ html[data-theme="dark"]{--hdr-btn-bg:var(--card, var(--surface, #1e293b));--hdr-
   #app #topbar .chip-current,#app .topbar .profile-chip{height:30px}
   #app #topbar .row,#app #topbar .top-actions,#app .topbar .top-actions{gap:4px !important}
 }
+</style><style>/* v3.73 앱형 3페이지(/study/ · /chinese/ · /arduino/) 하단 탭바 통일 — 같은 여백·48px 이상 터치 높이·11px/700 라벨·선형 SVG 22px(stroke 2)·활성 알약(각 앱 강조색 + soft).
+   세 앱 하단 맨 오른쪽 탭은 모두 '설정' — 공부메이트(/study/)와 같은 슬라이더 선형 아이콘을 그대로 쓴다. */
+#app #tabbar, #app .tabbar{box-sizing:border-box;padding:6px 4px calc(6px + env(safe-area-inset-bottom, 0px));background:var(--card, var(--surface, #ffffff));border-top:1px solid var(--line)}
+#app .tab-btn, #app .tabbar button{box-sizing:border-box;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;line-height:normal;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app .tab-btn .tab-ic-wrap, #app .tabbar button .tab-ic-wrap{display:grid;place-items:center;width:40px;height:26px;border-radius:999px;transition:background .15s}
+#app .tab-btn .tab-svg, #app .tabbar button .tab-svg{display:block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#app .tab-btn > span:last-child, #app .tabbar button .tab-lb{display:block;line-height:inherit}
+/* 활성 탭 — 글자·아이콘은 각 앱 강조색, 아이콘 뒤 알약은 강조 soft */
+#app .tab-btn.active, #app .tabbar button.on{color:var(--accent, var(--primary, #475569))}
+#app .tab-btn.active .tab-ic-wrap, #app .tabbar button.on .tab-ic-wrap{background:var(--accent-soft, var(--primary-soft, #e8edff))}
+#app .tabbar button.on{color:var(--primary)}
+@media(min-width:700px){#app #tabbar .tab-btn{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px}}
 </style><script>/* v3.72 앱형 3페이지 상단 헤더 아이콘 통일 — 다시 그려도 같은 선형 SVG */
 window.__singoHdrSvg = function (name) {
   var P = {"moon": "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4\"/>", "star": "<path d=\"M12 2.8l2.95 5.98 6.6 0.96-4.78 4.66 1.13 6.57L12 17.87l-5.9 3.1 1.13-6.57L2.45 9.74l6.6-0.96z\"/>"};
@@ -364,16 +376,16 @@ window.addEventListener('popstate', function (e) {
     <div id="topTitle">아두이노 도구</div>
     <div class="top-actions">
       <button id="favBtn" class="icon-btn app-hdr-btn" aria-label="즐겨찾기" hidden><svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8l2.95 5.98 6.6 0.96-4.78 4.66 1.13 6.57L12 17.87l-5.9 3.1 1.13-6.57L2.45 9.74l6.6-0.96z"/></svg></button>
-      <button id="gearBtn" class="icon-btn app-hdr-btn" aria-label="설정"><svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
       <a class="site-back app-hdr-btn" href="/" title="singo.kr로 돌아가기" aria-label="singo.kr로 돌아가기"><span class="sb-ar" aria-hidden="true"><svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span><span class="sb-lb">singo.kr</span></a>
       <button type="button" class="menu-toggle app-hdr-btn" id="siteMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteDrawer"><span class="mt-ic" aria-hidden="true"><svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button>
     </div>
   </header>
   <main id="main"><div id="screen"></div></main>
   <nav id="tabbar" aria-label="하단 탭">
-    <button data-tab="home" class="tab-btn active"><span class="tab-ico">🏠</span><span>홈</span></button>
-    <button data-tab="tools" class="tab-btn"><span class="tab-ico">🛠️</span><span>도구</span></button>
-    <button data-tab="ref" class="tab-btn"><span class="tab-ico">📖</span><span>참고</span></button>
+    <button type="button" data-tab="home" class="tab-btn active"><span class="tab-ic-wrap"><svg class="tab-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span class="tab-lb">홈</span></button>
+    <button type="button" data-tab="tools" class="tab-btn"><span class="tab-ic-wrap"><svg class="tab-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="tab-lb">도구</span></button>
+    <button type="button" data-tab="ref" class="tab-btn"><span class="tab-ic-wrap"><svg class="tab-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span class="tab-lb">참고</span></button>
+    <button type="button" data-tab="settings" class="tab-btn"><span class="tab-ic-wrap"><svg class="tab-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><span class="tab-lb">설정</span></button>
   </nav>
 </div>
 <div id="sheetRoot"></div>
@@ -2961,7 +2973,7 @@ window.addEventListener('popstate', function (e) {
     });
     if (onMount) onMount(root.querySelector('#sheetBody'));
   }
-  function closeSheet() { const root = $('#sheetRoot'); if (root) root.innerHTML = ''; }
+  function closeSheet() { const root = $('#sheetRoot'); if (root) root.innerHTML = ''; if (typeof window.__ardSheetClosed === 'function') { try { window.__ardSheetClosed(); } catch (e) {} } }
 
   // ---------- Bridge ----------
   function bridge() {
@@ -3411,7 +3423,20 @@ window.addEventListener('popstate', function (e) {
     return h;
   }
   function openSettings() {
-    U.openSheetRaw('⚙︎ 설정', settingsHtml(), function (body) { body.style.maxHeight = '55vh'; });
+    setTab('settings');
+    U.openSheetRaw('설정', settingsHtml(), function (body) { body.style.maxHeight = '55vh'; });
+  }
+  function routeTabOf() {
+    const r = U.parseRoute();
+    if (r.name === 'tools') return 'tools';
+    if (r.name === 'ref') return 'ref';
+    if (r.name === 'tool') { const t = D.toolById[r.id]; return t && t.tab === 'tools' ? 'tools' : 'ref'; }
+    return 'home';
+  }
+  window.__ardSheetClosed = function () { setTab(routeTabOf()); };
+  function toggleSettingsSheet() {
+    if (U.$('#sheetRoot').innerHTML.trim()) { U.closeSheet(); return; }
+    openSettings();
   }
   V.act.openSettings = openSettings;
   V.act.settingsBoard = function () {
@@ -3523,7 +3548,7 @@ window.addEventListener('popstate', function (e) {
     U.loadState();
     U.applyChrome();
     $('#backBtn').addEventListener('click', function () { history.back(); });
-    $('#gearBtn').addEventListener('click', openSettings);
+    // v3.73: 설정은 하단 맨 우측 '설정' 탭으로 (헤더 ⚙︎ 제거)
     $('#favBtn').addEventListener('click', function () {
       const r = U.parseRoute();
       if (r.name !== 'tool') return;
@@ -3532,7 +3557,11 @@ window.addEventListener('popstate', function (e) {
       U.toast(on ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
     });
     U.$$('.tab-btn').forEach(function (b) {
-      b.addEventListener('click', function () { U.closeSheet(); U.go('#/' + b.getAttribute('data-tab')); });
+      b.addEventListener('click', function () {
+        const tb = b.getAttribute('data-tab');
+        if (tb === 'settings') { toggleSettingsSheet(); return; }
+        U.closeSheet(); U.go('#/' + tb);
+      });
     });
     // 전역 이벤트 위임: 클릭(data-act) / 입력(data-in) / 변경(data-chg)
     document.addEventListener('click', function (ev) {
