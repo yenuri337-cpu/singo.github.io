@@ -4,9 +4,9 @@
    · /chinese/ 는 자체 서비스 워커(/chinese/sw.js, 캐시 chinesewords-*), /idiom/ 은
      /idiom/sw.js(캐시 idiom-*), /car/ 는 /car/sw.js(캐시 car-*), /study/ 는 /study/sw.js(캐시 study-v1.3.4),
      /arduino/ 는 /arduino/sw.js(캐시 arduino-v1.1.6), /family/ 는 /family/sw.js(캐시 family-v1.1.0),
-     /japanese/ 는 /japanese/sw.js(캐시 japanesewords-v1.1.0), /english/ 는 /english/sw.js(캐시 englishwords-v1.0.0), /history/ 는 /history/sw.js(캐시 koreahistory-v1.1.0)가
+     /japanese/ 는 /japanese/sw.js(캐시 japanesewords-v1.1.0), /english/ 는 /english/sw.js(캐시 englishwords-v1.0.0), /history/ 는 /history/sw.js(캐시 koreahistory-v1.1.1)가
      따로 관리한다. 이 워커는 여섯 경로의 요청을 건드리지 않고, 정리할 때도 singo-* 캐시만 지운다. */
-var VERSION = 'singo-v3.82';
+var VERSION = 'singo-v3.83';
 var PRECACHE = [
   '/',
   '/info/',
@@ -75,7 +75,7 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/family/') === 0) return;  // /family/ 도 전용 서비스 워커(family-v1.1.0)가 관리한다
   if (url.pathname.indexOf('/japanese/') === 0) return; // /japanese/ 도 전용 서비스 워커(japanesewords-v1.1.0)가 관리한다
   if (url.pathname.indexOf('/english/') === 0) return;  // /english/ 도 전용 서비스 워커(englishwords-v1.0.0)가 관리한다
-  if (url.pathname.indexOf('/history/') === 0) return;  // /history/ 도 전용 서비스 워커(koreahistory-v1.1.0)가 관리한다
+  if (url.pathname.indexOf('/history/') === 0) return;  // /history/ 도 전용 서비스 워커(koreahistory-v1.1.1)가 관리한다
 
   // 화면 이동: 네트워크 우선, 실패하면 캐시 → 오프라인 안내
   if (req.mode === 'navigate') {
