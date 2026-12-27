@@ -2137,7 +2137,7 @@ function composerPickValue(zh){
 const QUIZ_TYPES = [
   ['meaning','뜻 고르기','한자를 보고 알맞은 뜻을 골라요'],
   ['listen','듣고 고르기','중국어 음성을 듣고 한자를 골라요'],
-  ['tone','성조 맞추기','병음 없이 듣거나 보고 성조를 맞혀요'],
+  ['tone','성조 맞히기','병음 없이 듣거나 보고 성조를 맞혀요'],
   ['match','짝 맞추기','한자와 뜻 카드 4쌍을 짝지어요'],
   ['hanzi','한자 구별','헷갈리는 한자 쌍을 구별해요'],
   ['pinyin','병음 받아쓰기','뜻을 보고 병음(성조 없이/숫자)을 입력해요'],
@@ -3122,7 +3122,7 @@ function buildToneQ(w){
   const correctHtml = toneLabel(w.py, w.tones);
   const htmls = opts.map(t=>({ t, html: toneLabel(w.py, t), ok: t.join(',') === w.tones.join(',') }));
   return mcQuestion(`<div class="quiz-q hz">${esc(zhDisplay(w))}</div><div class="small muted" style="text-align:center">병음 없이 성조를 맞혀 보세요</div>`,
-    htmls.map(o=>o.html), htmls.findIndex(o=>o.ok), { wordId:w.id, speak:w.zh, kindLabel:'성조 맞추기', optionHtml:true });
+    htmls.map(o=>o.html), htmls.findIndex(o=>o.ok), { wordId:w.id, speak:w.zh, kindLabel:'성조 맞히기', optionHtml:true });
 }
 function buildMeasureQ(m, allM){
   const pool = allM.filter(x=>x.mw !== m.mw).map(x=>x.mw);
@@ -3563,7 +3563,7 @@ MODAL_RENDER.number = () => {
   const c = n.cur;
   return `
   <div class="modal-head"><h3>숫자·돈·시간 훈련</h3><button class="mclose" onclick="closeModal();renderApp()">✕</button></div>
-  <div class="chips wrapc" style="margin-bottom:6px">${[['read','보고 읽기'],['listen','듣고 맞추기']].map(([k,l])=>`<button class="chip sm ${n.mode===k?'on':''}" onclick="numSet('mode','${k}')">${l}</button>`).join('')}</div>
+  <div class="chips wrapc" style="margin-bottom:6px">${[['read','보고 읽기'],['listen','듣고 맞히기']].map(([k,l])=>`<button class="chip sm ${n.mode===k?'on':''}" onclick="numSet('mode','${k}')">${l}</button>`).join('')}</div>
   <div class="chips wrapc" style="margin-bottom:8px">${[['random','전체'],['money','금액'],['time','시각'],['date','날짜'],['quantity','수량'],['cardinal','기수'],['ordinal','서수']].map(([k,l])=>`<button class="chip sm ${n.kind===k?'on':''}" onclick="numSet('kind','${k}')">${l}</button>`).join('')}</div>
   <div class="row" style="justify-content:center;gap:8px;margin-bottom:6px"><span class="pill">정답 ${n.correct}/${n.total}</span></div>
   <div class="flash-card" style="min-height:200px">

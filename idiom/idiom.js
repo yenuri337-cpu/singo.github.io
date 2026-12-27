@@ -1022,7 +1022,7 @@
     } else if (state.qtab === 'blank') {
       var cb = q.blank.cur, itb = byId[cb.id]; var ansd = cb.chosen != null;
       var masked = Array.prototype.map.call(itb.h, function (c, i) { return i === cb.bi ? '<span class="qblank">□</span>' : esc(c); }).join('');
-      h += '<div class="quiz-card"><div class="q-meta"><span>빈칸 맞추기 · 맞힌 수 <b>' + q.blank.right + '</b> / ' + q.blank.done + '</span><span>' + esc(itb.k) + '</span></div>';
+      h += '<div class="quiz-card"><div class="q-meta"><span>빈칸 맞히기 · 맞힌 수 <b>' + q.blank.right + '</b> / ' + q.blank.done + '</span><span>' + esc(itb.k) + '</span></div>';
       h += '<div class="q-prompt"><div class="q-hanja" lang="zh-Hant">' + masked + '</div><div class="q-hint">' + esc(itb.m) + '</div><div class="q-hint">□ 안에 들어갈 한자는?</div></div>';
       h += '<div class="q-opts">' + cb.opts.map(function (c) { var cls = ''; if (ansd) { if (c === itb.h[cb.bi]) cls = ' right'; else if (c === cb.chosen) cls = ' wrong'; } return '<button type="button" class="q-opt' + cls + '" style="text-align:center;font-family:IdiomKai;font-size:1.5em" data-act="blank-ans" data-c="' + esc(c) + '"' + (ansd ? ' disabled' : '') + '>' + esc(c) + '</button>'; }).join('') + '</div>';
       if (ansd) {
