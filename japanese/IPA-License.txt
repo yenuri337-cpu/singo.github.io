@@ -1,0 +1,7 @@
+IPAフォントライセンス v1.0 (IPA Font License v1.0)
+원본 폰트: IPAGothic (IPAFont, © 2020-2021 Japanese Character Information Technology Promotion Council (CITPC))
+출처: https://moji.or.jp/ipafont/ipafontdownload/
+이 파일(JPSub.woff2)은 원본 IPAGothic 에서 가나·데이터 한자·부호만 추려 만든 서브셋(파생 프로그램)이며,
+같은 IPA Font License v1.0 으로 배포합니다. (폰트 이름 'JPSub' — IPA 명칭 미사용)
+----------------------------------------------------------------------
+
