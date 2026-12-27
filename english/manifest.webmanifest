@@ -1,0 +1,31 @@
+{
+ "name": "영어 단어장",
+ "short_name": "영어 단어장",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f6fb",
+ "theme_color": "#2563eb",
+ "orientation": "portrait",
+ "description": "오프라인 영어 단어·문법·회화·발음 학습장 v1.0 — CEFR A1~C1 어휘 3,246단어와 40종 학습 도구(플래시카드·퀴즈 6종·레벨 진단·불규칙 동사·구동사·숙어·US/UK·IPA·롤플레이·이메일 40종·전치사 도식·시제 12종·문법 패턴 90·최소대립쌍·어순 조립·발음 연음 규칙·숫자 변환기·독해 보조기·타이핑·게임·A4 시험지)",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
