@@ -3572,14 +3572,15 @@ function moraeOf(r){ const out = []; const a = Array.from(String(r || '')); for(
 function pitchPattern(k, n){ const p = []; if(k === 0) { p.push('L'); for(let i = 1; i < n; i++) p.push('H'); p.push('H'); } else if(k === 1) { p.push('H'); for(let i = 1; i < n; i++) p.push('L'); p.push('L'); } else { p.push('L'); for(let i = 1; i < n; i++) p.push(i < k ? 'H' : 'L'); p.push('L'); } return p; }
 function pitchSVG(ja, r, k){
   const m = moraeOf(r); const n = m.length; const pat = pitchPattern(k, n);
-  const W = 44 + (n + 1) * 40 + 8, H = 86, yH = 24, yL = 58;
+  const W = 44 + (n + 1) * 40 + 8, H = 104, yH = 26, yL = 62;
   const pts = pat.map((p, i) => [24 + i * 40, p === 'H' ? yH : yL]);
   const line = pts.map(p => p.join(',')).join(' ');
   let g = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(ja)} 피치 도식" style="max-width:100%">`;
   g += `<polyline points="${line}" fill="none" stroke="#3d5afe" stroke-width="2.4" stroke-linejoin="round"/>`;
-  pat.forEach((p, i) => { const x = pts[i][0], y = pts[i][1]; g += `<circle cx="${x}" cy="${y}" r="5.5" fill="${p === 'H' ? '#e5484d' : '#0369a1'}"/><text x="${x}" y="${y + (p === 'H' ? -11 : 17)}" text-anchor="middle" font-size="10" fill="${p === 'H' ? '#e5484d' : '#0369a1'}">${p}</text>`; });
-  m.forEach((mo, i) => { g += `<line x1="${24 + i * 40}" y1="70" x2="${24 + i * 40}" y2="76" stroke="#94a3b8"/><text x="${24 + i * 40}" y="84" text-anchor="middle" font-size="12" fill="#334155" font-family="JPSub, sans-serif">${esc(mo)}</text>`; });
-  const px = 24 + n * 40; g += `<text x="${px}" y="84" text-anchor="middle" font-size="9" fill="#94a3b8">が</text><text x="${px}" y="${pat[n] === 'H' ? 64 : 40}" text-anchor="middle" font-size="9" fill="#94a3b8">${pat[n]}</text></svg>`;
+  pat.forEach((p, i) => { const x = pts[i][0], y = pts[i][1]; g += `<circle cx="${x}" cy="${y}" r="5.5" fill="${p === 'H' ? '#e5484d' : '#0369a1'}"/><text x="${x}" y="${y + (p === 'H' ? -11 : 18)}" text-anchor="middle" font-size="10" font-weight="700" fill="${p === 'H' ? '#e5484d' : '#0369a1'}">${p}</text>`; });
+  m.forEach((mo, i) => { g += `<line x1="${24 + i * 40}" y1="86" x2="${24 + i * 40}" y2="92" stroke="#94a3b8"/><text x="${24 + i * 40}" y="103" text-anchor="middle" font-size="12" fill="#334155" font-family="JPSub, sans-serif">${esc(mo)}</text>`; });
+  const px = 24 + n * 40;
+  g += `<text x="${px}" y="103" text-anchor="middle" font-size="9" fill="#94a3b8">が</text><text x="${px}" y="${pat[n] === 'H' ? 26 : 62}" text-anchor="middle" font-size="9" font-weight="700" fill="${pat[n] === 'H' ? '#e5484d' : '#0369a1'}">${pat[n]}</text></svg>`;
   return g;
 }
 function toolPitch(){
