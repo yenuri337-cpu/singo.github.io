@@ -1,0 +1,31 @@
+{
+ "name": "우리 역사",
+ "short_name": "우리 역사",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f6fb",
+ "theme_color": "#b45309",
+ "orientation": "portrait",
+ "description": "한국사 학습·도감·국립박물관 14곳·전국 사찰 국보 전수·역사문화 탐방 계획 — 40종 학습 도구를 담은 오프라인 한국사 앱 v1.2.1 (연표 533·왕조 191왕·문화유산 203·실사진 89)",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

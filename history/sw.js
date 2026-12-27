@@ -1,5 +1,5 @@
-/* 우리 역사 v1.2.0 서비스워커 — 오프라인 캐시 */
-const CACHE = 'koreahistory-v1.2.0';
+/* 우리 역사 v1.2.1 서비스워커 — 오프라인 캐시 */
+const CACHE = 'koreahistory-v1.2.1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
