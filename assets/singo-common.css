@@ -10,6 +10,8 @@
 
 /* ── 상단 머리 ───────────────────────────────────────────── */
 .site-head {
+  /* v3.85: Brave/Chromium 야간 모드(자동 다크)가 초록 헤더를 눌러 .kr 이 묻히지 않게 헤더만 자동 다크 반전에서 뺀다 */
+  color-scheme: only light;
   background: var(--green-dark, #1B4D3E);
   position: sticky;
   top: 0;
@@ -35,7 +37,8 @@
   white-space: nowrap;
   line-height: 1.1;
 }
-.site-head .site-logo b { color: #27AE72; font-weight: 700; }
+/* v3.85: .kr(및 PC '사이트 모음') 대비 — #1B4D3E 바탕에서 3.4:1 이던 #27AE72 를 밝은 민트 #8FE3BF(6.4:1, 다크 헤더 #0E2A21 에서 10:1)로 */
+.site-head .site-logo b { color: #8FE3BF; font-weight: 700; }
 .site-head .site-logo .lf-mini { display: none; }
 .site-head .site-logo small {
   display: block;
