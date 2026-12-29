@@ -1,5 +1,5 @@
 /* 일본어 단어장 v1.1.0 서비스워커 — 오프라인 캐시 */
-const CACHE = 'japanesewords-v1.1.0';
+const CACHE = 'japanesewords-v1.1.1';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './IPA-License.txt'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

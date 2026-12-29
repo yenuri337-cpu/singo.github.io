@@ -1,11 +1,12 @@
 /* singo.kr /idiom/ 서비스 워커 — 고사성어 도감 오프라인 캐시 (idiom-* 전용)
    · 루트 서비스 워커(singo-*)와 캐시 공간을 나눈다: activate 정리는 idiom-* 만 지운다.
    · 화면(HTML)은 네트워크 우선, 그 밖의 파일(DB·폰트·CSS·JS)은 저장본 우선 + 뒤에서 갱신. */
-var VERSION = 'idiom-v1.0.1';
+var VERSION = 'idiom-v1.0.2';
 var PRECACHE = [
   "/idiom/",
   "/idiom/idiom.css",
   "/idiom/idiom.js",
+  "/idiom/idiom_trace.js",
   "/idiom/data/idiom_db.json",
   "/idiom/fonts/IdiomKai.woff2",
   "/idiom/fonts/TW-Kai-License.txt",

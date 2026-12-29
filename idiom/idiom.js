@@ -585,194 +585,39 @@
       '<div class="q-actions"><button type="button" class="btn sm" data-act="dt-open2" data-h="' + esc(a.h) + '">' + esc(a.h) + ' 상세</button><button type="button" class="btn sm" data-act="dt-open2" data-h="' + esc(b.h) + '">' + esc(b.h) + ' 상세</button></div>';
   }
 
-  /* ── 따라쓰기(田字格 붓 엔진) + 족자 PNG ──────────────── */
-  var HW_ICONS = {
-    ballpen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.2-4.2L16.6 4.4a1.9 1.9 0 0 1 2.6 0l.4.4a1.9 1.9 0 0 1 0 2.6L8.4 18.6l-4.2 1.2z"/><path d="M14.6 6.4l3 3"/><path d="M6.9 15.1l2.1 2.1"/></svg>',
-    fountain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.4 5.6 12.9C5.6 8.3 8.4 5.5 12 4.3c3.6 1.2 6.4 4 6.4 8.6L12 21.4z"/><path d="M12 6.6v5.1"/><circle cx="12" cy="13.1" r="1.55" fill="currentColor" stroke="none"/><path d="M12 14.65v6.75"/></svg>',
-    brush: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 3.1a1.55 1.55 0 0 0-2.2 0l-6.5 6.5 2.2 2.2 6.5-6.5a1.55 1.55 0 0 0 0-2.2z"/><path d="M11.7 10.1l2.2 2.2"/><path d="M11.3 11.7c-2.2-.6-4.7.2-6.3 1.8-1.4 1.4-1.9 3.5-2.3 6.9 3.4-.4 5.5-.9 6.9-2.3 1.6-1.6 2.4-4.1 1.8-6.3l-.1-.1z"/></svg>'
-  };
-  var HW_COLORS = [{ hex: '#111827', name: '먹색', dark: '#f1f5f9' }, { hex: '#1d4ed8', name: '남색', dark: '#93c5fd' }, { hex: '#dc2626', name: '주홍', dark: '#f87171' }];
-  var HW = { strokes: [], cur: null, drawing: false, tool: 'brush', color: '#111827', guide: true, raf: 0, it: null, h: null, cv: null };
+  /* ── 따라쓰기 (singo.kr 공통 필기 엔진 v1.0, v3.92) + 족자 PNG ──────────────── */
+  var HW = { ctrl: null, tool: 'brush', color: '#111827', guide: true, h: null };
 
   function writeHTML(it) {
-    return '<div style="text-align:center"><div class="small muted">한 글자씩 田字格 위에 따라 써 보세요. 손가락·스타일러스·마우스 모두 됩니다.</div>' +
-      '<div class="hz" style="font-size:1.6em;font-weight:700;color:var(--green-ink);margin-top:4px">' + esc(it.h) + ' <span class="small muted" style="font-family:inherit">' + esc(it.k) + '</span></div></div>' +
+    var dark = isDark();
+    return '<div style="text-align:center"><div class="hz" style="font-size:1.6em;font-weight:700;color:var(--green-ink);margin-top:2px">' + esc(it.h) + ' <span class="small muted" style="font-family:inherit">' + esc(it.k) + '</span></div></div>' +
       '<div class="hw-wrap"><canvas id="hwCanvas" class="hw-canvas" width="640" height="166" aria-label="따라쓰기 캔버스"></canvas></div>' +
-      '<div class="hw-tools" role="group" aria-label="필기도구">' +
-      ['ballpen', 'fountain', 'brush'].map(function (t) { var nm = { ballpen: '볼펜', fountain: '만년필', brush: '붓' }[t]; return '<button type="button" class="hw-tool' + (HW.tool === t ? ' on' : '') + '" data-act="hw-tool" data-t="' + t + '" aria-label="' + nm + '" title="' + nm + '" aria-pressed="' + (HW.tool === t) + '">' + HW_ICONS[t] + '</button>'; }).join('') +
-      '<span class="hw-sep"></span>' +
-      HW_COLORS.map(function (c) { return '<button type="button" class="hw-dot' + (HW.color === c.hex ? ' on' : '') + '" data-act="hw-color" data-c="' + c.hex + '" style="background:' + (isDark() ? c.dark : c.hex) + '" aria-label="' + c.name + ' 잉크" title="' + c.name + '"></button>'; }).join('') +
-      '</div>' +
-      '<div class="hw-actions"><button type="button" class="btn sm" data-act="hw-guide">가이드 끄기</button><button type="button" class="btn sm" data-act="hw-undo">↩ 되돌리기</button><button type="button" class="btn sm" data-act="hw-clear">지우기</button>' +
+      SingoTrace.toolbarHTML(HW.tool, HW.color, dark) +
+      '<div class="hw-actions"><button type="button" class="btn sm" data-act="hw-guide">' + (HW.guide ? '가이드 숨기기' : '가이드 보기') + '</button>' +
       '<button type="button" class="btn sm primary" data-act="dt-png" data-h="' + esc(it.h) + '">📜 족자 PNG 만들기</button></div>' +
-      '<div class="small muted" style="text-align:center;margin-top:6px">붓은 필압(스타일러스)·속도·머무르기를 반영합니다. 가이드를 끄고 혼자 써 보세요.</div>';
+      '<div class="tr-foot" style="margin-top:10px"><button type="button" class="btn sm" data-act="hw-clear">지우기</button><button type="button" class="btn sm primary" data-act="m2-close">완료</button></div>';
   }
   function openWrite(h) {
     var it = byH[h]; if (!it) return;
-    HW.strokes = []; HW.cur = null; HW.drawing = false; HW.guide = true; HW.it = it; HW.h = h;
-    if (state.m2 && state.m2.type === 'write') { $('#modal2Body').innerHTML = writeHTML(it); bindHwCanvas(); hwRedraw(); return; }
+    HW.h = h; HW.guide = true;
+    if (HW.ctrl) { try { HW.ctrl.destroy(); } catch (e) { } HW.ctrl = null; }
+    if (state.m2 && state.m2.type === 'write') { $('#modal2Body').innerHTML = writeHTML(it); bindHwCanvas(); return; }
     openModal2({ type: 'write', h: h });
   }
   function bindHwCanvas() {
-    var cv = $('#hwCanvas'); if (!cv) return; HW.cv = cv;
-    function pos(ev) {
-      var r = cv.getBoundingClientRect();
-      var x = (ev.clientX - r.left) * cv.width / r.width;
-      var y = (ev.clientY - r.top) * cv.height / r.height;
-      var p = null, pr = (typeof ev.pressure === 'number') ? ev.pressure : 0;
-      if (pr > 0 && pr <= 1) {
-        if (ev.pointerType === 'pen') p = Math.min(1, Math.max(0.05, pr));
-        else if (ev.pointerType === 'touch' && Math.abs(pr - 0.5) > 0.02) p = Math.min(1, Math.max(0.05, pr));
-      }
-      return { x: x, y: y, t: performance.now(), p: p };
-    }
-    cv.addEventListener('pointerdown', function (ev) {
-      ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { }
-      HW.drawing = true; HW.cur = { tool: HW.tool, color: HW.color, seed: Math.floor(Math.random() * 100000), pts: [pos(ev)] };
-      hwSchedule();
+    var cv = $('#hwCanvas'); if (!cv) return;
+    if (HW.ctrl) { try { HW.ctrl.destroy(); } catch (e) { } }
+    HW.ctrl = SingoTrace.mount({
+      canvas: cv, W: 640, H: 166, unit: 0.7,
+      grid: 'four', tool: HW.tool, color: HW.color,
+      isDark: isDark,
+      fontStack: '"IdiomKai","TW-Kai","KaiTi","DFKai-SB","BiauKai",serif',
+      guide: function () { return HW.guide; },
+      text: function () { return HW.h || ''; },
+      onChange: function (st) { if (st.tool) HW.tool = st.tool; if (st.color) HW.color = st.color; }
     });
-    cv.addEventListener('pointermove', function (ev) {
-      if (!HW.drawing || !HW.cur) return;
-      var pt = pos(ev); var last = HW.cur.pts[HW.cur.pts.length - 1];
-      if (last && Math.hypot(pt.x - last.x, pt.y - last.y) < 0.7) return;
-      HW.cur.pts.push(pt); hwSchedule();
-    });
-    function end() {
-      if (!HW.drawing) return; HW.drawing = false;
-      if (HW.cur && HW.cur.pts.length) { HW.cur.endT = performance.now(); HW.strokes.push(HW.cur); }
-      HW.cur = null; hwRedraw();
-    }
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', end);
-    hwRedraw();
   }
-  function hwSchedule() { if (HW.raf) return; HW.raf = requestAnimationFrame(function () { HW.raf = 0; hwRedraw(); }); }
-  /* 붓 모필 엔진 — /chinese v1.5.4(hwComputeWidths·hwDrawStroke)를 152px 田字格에 맞게 축소 이식 */
-  var BRUSH_BASE = 6.5 * 0.62, BRUSH_MIN = 1.0 * 0.62, BRUSH_MAX = 9.0 * 0.62, BRUSH_DOT = 4.0 * 0.62, BRUSH_DWELL_MAX = 1.45, WS = 0.62;
-  function hwComputeWidths(st, pts, arc, total) {
-    var n = pts.length; var tool = st.tool || 'ballpen';
-    if (tool === 'ballpen') return new Array(n).fill(4 * WS);
-    if (n === 1) {
-      if (tool !== 'brush') return [4.5 * WS];
-      var hold = Math.max(0, (st.endT || pts[0].t || 0) - (pts[0].t || 0));
-      var f = 1 + (BRUSH_DWELL_MAX - 1) * (1 - Math.exp(-hold / 160));
-      return [Math.min(BRUSH_MAX, BRUSH_DOT * f)];
-    }
-    var w = new Array(n).fill(4 * WS), vEma = new Array(n).fill(0), dwellMs = new Array(n).fill(0);
-    var ema = 0, dwell = 0;
-    for (var i = 0; i < n; i++) {
-      var i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1);
-      var dir = Math.atan2(pts[i1].y - pts[i0].y, pts[i1].x - pts[i0].x);
-      var j0 = i === 0 ? 0 : i - 1, j1 = i === 0 ? 1 : i;
-      var d = Math.hypot(pts[j1].x - pts[j0].x, pts[j1].y - pts[j0].y);
-      var dt = Math.max(8, (pts[j1].t || 0) - (pts[j0].t || 0));
-      var speed = d / dt;
-      ema = i === 0 ? speed : (ema * 0.68 + speed * 0.32);
-      vEma[i] = ema;
-      if (i > 0) { if (d < 1.8 || speed < 0.05) dwell += dt; else dwell = Math.max(0, dwell - dt * 0.9); }
-      dwellMs[i] = dwell;
-      var p = pts[i].p;
-      if (tool === 'fountain') {
-        var sf = Math.min(1.15, Math.max(0.5, 1.2 - speed * 0.55));
-        var nib = 0.5 + 0.7 * Math.abs(Math.sin(dir - Math.PI / 4));
-        var prf = p != null ? (0.55 + 0.8 * p) : 1;
-        w[i] = 6.0 * sf * nib * prf * WS;
-      } else {
-        var sf2 = Math.min(1.28, Math.max(0.34, 1.38 - ema * 0.60));
-        var prf2 = p != null ? (0.55 + 0.9 * p) : 1;
-        var dwf = 1 + (BRUSH_DWELL_MAX - 1) * (1 - Math.exp(-dwell / 130));
-        var tex = 1 + 0.05 * Math.sin(arc[i] * 0.42 + (st.seed || 0)) + 0.035 * Math.sin(arc[i] * 1.27 + (st.seed || 0) * 0.7);
-        w[i] = BRUSH_BASE * sf2 * prf2 * dwf * tex;
-      }
-    }
-    var base = w.slice();
-    var brushShort = tool === 'brush' ? Math.min(1, 0.55 + 0.45 * (total / 12)) : 1;
-    var endHold = Math.max(0, (st.endT || pts[n - 1].t || 0) - (pts[n - 1].t || 0));
-    var endHoldK = tool === 'brush' ? 1 - Math.exp(-endHold / 140) : 0;
-    for (var k = 0; k < n; k++) {
-      var dFromStart = arc[k], dToEnd = total - arc[k];
-      if (tool === 'fountain') {
-        var head = Math.min(1, 0.5 + dFromStart / 4);
-        var tailLen = Math.min(16, Math.max(3, total * 0.25));
-        var tail = dToEnd >= tailLen ? 1 : Math.max(0.25, Math.pow(dToEnd / tailLen, 0.85));
-        w[k] = Math.max(0.9 * WS, base[k] * head * tail);
-      } else if (tool === 'brush') {
-        var headLen = Math.min(10, Math.max(1.5, total * 0.20));
-        var headBoost = dFromStart < headLen ? 1.07 - 0.07 * (dFromStart / headLen) : 1;
-        var tailLen2 = Math.min(24, Math.max(3.5, total * 0.30));
-        var tail2 = dToEnd >= tailLen2 ? 1 : Math.max(0.12, Math.pow(dToEnd / tailLen2, 1.2));
-        if (endHoldK > 0) tail2 = 1 - (1 - tail2) * (1 - endHoldK);
-        w[k] = Math.min(BRUSH_MAX, Math.max(BRUSH_MIN, base[k] * headBoost * tail2 * brushShort));
-      } else { w[k] = Math.max(0.9 * WS, w[k]); }
-    }
-    var sm = w.slice();
-    for (var q = 1; q < n - 1; q++) sm[q] = (w[q - 1] + w[q] * 2 + w[q + 1]) / 4;
-    return sm;
-  }
-  function hwDrawStroke(ctx, st) {
-    var pts = (st && st.pts) || []; var n = pts.length; if (!n) return;
-    var arc = new Array(n).fill(0);
-    for (var i = 1; i < n; i++) arc[i] = arc[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
-    var total = arc[n - 1];
-    var w = hwComputeWidths(st, pts, arc, total);
-    var cdef = HW_COLORS.filter(function (c) { return c.hex === st.color; })[0] || HW_COLORS[0];
-    var ink = isDark() ? cdef.dark : cdef.hex;
-    var tool = st.tool || 'ballpen';
-    if (n === 1) { ctx.globalAlpha = 1; ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, Math.max(1.5, w[0] / 2), 0, Math.PI * 2); ctx.fill(); return; }
-    var nx = new Array(n), ny = new Array(n);
-    for (var j = 0; j < n; j++) {
-      var a = pts[Math.max(0, j - 1)], b = pts[Math.min(n - 1, j + 1)];
-      var dx = b.x - a.x, dy = b.y - a.y; var len = Math.hypot(dx, dy) || 1;
-      nx[j] = -dy / len; ny[j] = dx / len;
-    }
-    var fillRibbon = function (scale, alpha, jitter) {
-      ctx.globalAlpha = alpha; ctx.fillStyle = ink;
-      ctx.beginPath();
-      for (var i2 = 0; i2 < n; i2++) {
-        var jr = jitter ? Math.sin(i2 * 1.7 + (st.seed || 0)) * jitter + Math.cos(i2 * 2.9 + (st.seed || 0) * 0.5) * jitter * 0.6 : 0;
-        var r = Math.max(0.4, (w[i2] * scale) / 2 + jr);
-        var x = pts[i2].x + nx[i2] * r, y = pts[i2].y + ny[i2] * r;
-        if (i2 === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      for (var i3 = n - 1; i3 >= 0; i3--) {
-        var jr2 = jitter ? Math.sin(i3 * 1.7 + (st.seed || 0)) * jitter + Math.cos(i3 * 2.9 + (st.seed || 0) * 0.5) * jitter * 0.6 : 0;
-        var r2 = Math.max(0.4, (w[i3] * scale) / 2 + jr2);
-        ctx.lineTo(pts[i3].x - nx[i3] * r2, pts[i3].y - ny[i3] * r2);
-      }
-      ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, Math.max(0.5, w[0] * scale / 2), 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(pts[n - 1].x, pts[n - 1].y, Math.max(0.2, w[n - 1] * scale / 2), 0, Math.PI * 2); ctx.fill();
-    };
-    if (tool === 'brush') { fillRibbon(1.34, 0.06, 0.5); fillRibbon(1.18, 0.13, 0.45); fillRibbon(1.0, 0.95, 0.18); }
-    else if (tool === 'fountain') fillRibbon(1.0, 0.96, 0);
-    else fillRibbon(1.0, 1, 0);
-    ctx.globalAlpha = 1;
-  }
-  function hwCell(i) { return 7 + i * 158; }
-  function hwRedraw() {
-    var cv = HW.cv || $('#hwCanvas'); if (!cv) return; HW.cv = cv;
-    var ctx = cv.getContext('2d'); var W = cv.width, H = cv.height; var dark = isDark();
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = dark ? '#121a2a' : '#ffffff'; ctx.fillRect(0, 0, W, H);
-    var chars = HW.h ? Array.prototype.slice.call(HW.h) : [];
-    for (var i = 0; i < 4; i++) {
-      var x0 = hwCell(i), y0 = 7, S = 152;
-      ctx.strokeStyle = dark ? '#c2555a' : '#e5484d'; ctx.lineWidth = 2; ctx.strokeRect(x0, y0, S, S);
-      ctx.setLineDash([6, 6]); ctx.lineWidth = 1.4; ctx.strokeStyle = dark ? '#b04b50' : '#e5484d';
-      ctx.beginPath(); ctx.moveTo(x0 + S / 2, y0); ctx.lineTo(x0 + S / 2, y0 + S); ctx.moveTo(x0, y0 + S / 2); ctx.lineTo(x0 + S, y0 + S / 2); ctx.stroke();
-      ctx.setLineDash([]); ctx.strokeStyle = dark ? 'rgba(229,72,79,.36)' : 'rgba(229,72,77,.45)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + S, y0 + S); ctx.moveTo(x0 + S, y0); ctx.lineTo(x0, y0 + S); ctx.stroke();
-      if (HW.guide && chars[i]) {
-        ctx.globalAlpha = dark ? 0.22 : 0.16; ctx.fillStyle = dark ? '#e8edf7' : '#1a2233';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.font = '700 124px "IdiomKai","Noto Serif KR",serif';
-        ctx.fillText(chars[i], x0 + S / 2, y0 + S / 2 + 4);
-        ctx.globalAlpha = 1;
-      }
-    }
-    HW.strokes.forEach(function (st) { hwDrawStroke(ctx, st); });
-    if (HW.cur) hwDrawStroke(ctx, HW.cur);
-    ctx.globalAlpha = 1;
-  }
+  function hwRedraw() { if (HW.ctrl) HW.ctrl.schedule(); }
 
   /* 족자 PNG (1080×1440) — 가로쓰기 / 세로쓰기(우→좌) + 이름 도장(낙관) */
   var PNG = { vertical: false, seal: '', name: '' };
@@ -889,7 +734,7 @@
     var m2 = state.m2; if (!m2) return;
     var body = $('#modal2Body'), title = $('#modal2Title');
     if (m2.type === 'write') {
-      var it = byH[m2.h]; title.textContent = '따라쓰기 · 田字格 — ' + it.k + ' (' + it.h + ')';
+      var it = byH[m2.h]; title.textContent = '따라쓰기 — ' + it.k + ' (' + it.h + ')';
       body.innerHTML = writeHTML(it); bindHwCanvas();
     } else if (m2.type === 'png') {
       var it2 = byH[m2.h]; title.textContent = '족자 PNG — ' + it2.k + ' (' + it2.h + ')';
@@ -1345,11 +1190,9 @@
     if (act === 'dt-compare') { openCompare(t.getAttribute('data-h'), t.getAttribute('data-o')); return; }
 
     // 따라쓰기
-    if (act === 'hw-tool') { HW.tool = t.getAttribute('data-t'); $$('#modal2Body .hw-tool').forEach(function (b) { var on = b.getAttribute('data-t') === HW.tool; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); return; }
-    if (act === 'hw-color') { HW.color = t.getAttribute('data-c'); $$('#modal2Body .hw-dot').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-c') === HW.color); }); return; }
-    if (act === 'hw-guide') { HW.guide = !HW.guide; t.textContent = HW.guide ? '가이드 끄기' : '가이드 켜기'; hwRedraw(); return; }
-    if (act === 'hw-undo') { HW.strokes.pop(); hwRedraw(); return; }
-    if (act === 'hw-clear') { HW.strokes = []; HW.cur = null; hwRedraw(); return; }
+    if (act === 'hw-guide') { HW.guide = !HW.guide; t.textContent = HW.guide ? '가이드 숨기기' : '가이드 보기'; hwRedraw(); return; }
+    if (act === 'hw-clear') { if (HW.ctrl) HW.ctrl.clear(); return; }
+    if (act === 'm2-close') { closeEl(modal2); return; }
 
     // 족자 PNG
     if (act === 'png-dir') { PNG.vertical = t.getAttribute('data-v') === 'v'; var inp = $('#pngSeal'); if (inp) PNG.seal = inp.value; var itd = byH[state.m2.h]; $('#modal2Body').innerHTML = pngHTML(itd); var cv = $('#pngCanvas'); if (cv) drawPng(cv, itd, { vertical: PNG.vertical, seal: PNG.seal }); return; }
