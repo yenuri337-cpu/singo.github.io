@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>singo.kr — 신고·민원·생활도구·학습도구</title>
+    <link>https://singo.kr/</link>
+    <description>상황으로 찾는 신고·민원 기관 안내와 정보검색, 생활도구, 운세, 손글씨, 만년필 도감, 중국어·영어·일본어 단어장, 우리 역사, 고사성어, 자동차 도감, 공부계획, 아두이노 개발 도구, 가족 대시보드를 모은 singo.kr의 서비스 목록입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <atom:link href="https://singo.kr/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>신고/민원 — 상황으로 찾는 신고·민원 기관 안내</title>
+      <link>https://singo.kr/</link>
+      <guid isPermaLink="true">https://singo.kr/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <description>중고거래 사기·먹튀, 임금체불, 층간소음, 스미싱, 악플, 불법주차… 내 상황에 맞는 신고·민원 기관과 전화번호를 한 곳에서 찾고 전화·문자로 바로 연결하세요. 신고 전 준비물 체크리스트와 분쟁조정·이용자 정보 제공청구 안내 챗봇도 있습니다.</description>
+    </item>
+    <item>
+      <title>정보검색 — 법령·판례·학술·공공데이터</title>
+      <link>https://singo.kr/info/</link>
+      <guid isPermaLink="true">https://singo.kr/info/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:59:00 +0900</pubDate>
+      <description>법령·판례, 고전·문헌, 학술논문, 공공데이터·통계를 찾는 기관 17곳을 한 곳에서. 국가법령정보센터·찾기 쉬운 생활법령·KCI·RISS·공공데이터포털·KOSIS로 바로 연결합니다.</description>
+    </item>
+    <item>
+      <title>생활도구 19가지 — 계산·공휴일·양력음력·분리배출·기내반입</title>
+      <link>https://singo.kr/life/</link>
+      <guid isPermaLink="true">https://singo.kr/life/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:58:00 +0900</pubDate>
+      <description>연봉 실수령액·퇴직금·주휴수당 계산, 내 지원금 찾기, 전세·근로계약 체크리스트, 야간 병원, 2026~2030 공휴일·연차 조합과 양력·음력 변환, 분리배출 검색, 연말정산 절세, K-패스 환급, 자동차세 연납, 기내반입 금지물품까지 서버 없이 브라우저에서 바로 계산합니다.</description>
+    </item>
+    <item>
+      <title>오늘의 운세 — 사주풀이·토정비결·타로·12별자리</title>
+      <link>https://singo.kr/fortune/</link>
+      <guid isPermaLink="true">https://singo.kr/fortune/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:57:00 +0900</pubDate>
+      <description>생년월일시로 보는 사주 원국과 오행·십신·대운·세운, 토정비결 144괘, 궁합, 길일 찾기, 메이저 아르카나 타로카드, 12별자리·띠별 오늘의 운세까지 한 곳에서. 만세력 기반 순수 계산, 회원가입 없음.</description>
+    </item>
+    <item>
+      <title>손글씨 — 손글씨 분석·자가진단·필적학 자료·글꼴만들기</title>
+      <link>https://singo.kr/handwriting/</link>
+      <guid isPermaLink="true">https://singo.kr/handwriting/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:56:00 +0900</pubDate>
+      <description>캔버스에 직접 쓴 글씨로 오늘의 필기 흐름을 돌아보는 손글씨 분석, 종이 글씨 8문항 손글씨 자가진단, 동서양 필적학 역사와 한글 8대 지표를 정리한 필적학 자료, 123자로 한글 손글씨 글꼴을 만드는 글꼴만들기.</description>
+    </item>
+    <item>
+      <title>만년필 도감 — 만년필 378종·잉크 323색</title>
+      <link>https://singo.kr/pen-ink/</link>
+      <guid isPermaLink="true">https://singo.kr/pen-ink/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:55:00 +0900</pubDate>
+      <description>파이롯트·세일러·플래티넘·라미·펠리칸·몽블랑·파카·워터맨 등 만년필 378종과 잉크 323색을 스펙·참고 가격·실제 사진·대표색 지표로 살펴보는 만년필·잉크 도감. 제조사 연혁과 로고 변천, 연대기, 내 보관함, ΔE2000 잉크색 찾기, 닙 굵기 시뮬레이터, 파카 제조일 판별기.</description>
+    </item>
+    <item>
+      <title>중국어 단어장 — HSK 1~6급 단어·문장·한시·퀴즈</title>
+      <link>https://singo.kr/chinese/</link>
+      <guid isPermaLink="true">https://singo.kr/chinese/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:54:00 +0900</pubDate>
+      <description>HSK 1~6급과 보강·실용 어휘 5,368개, 문장구조 145개, 한시 89수, 퀴즈를 한 곳에서 공부하는 중국어 단어장. 간체·번체 전환, 병음·뜻·예문 낭독, 글자 크기 조절을 지원하고 모든 기록은 이 브라우저에만 저장됩니다.</description>
+    </item>
+    <item>
+      <title>영어 단어장 — CEFR A1~C1 어휘 3,246·40종 학습 도구</title>
+      <link>https://singo.kr/english/</link>
+      <guid isPermaLink="true">https://singo.kr/english/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:53:00 +0900</pubDate>
+      <description>CEFR A1~C1·여행·비즈니스 어휘 3,246단어와 40종 학습 도구(플래시카드 SRS, 퀴즈 6종, 레벨 진단 30문항, 불규칙 동사, 구동사, 숙어·명언, IPA·강세, 롤플레이, 생존 회화 101문장, 비즈니스 이메일, 문법 패턴, A4 시험지 인쇄 등)를 담은 오프라인 영어 단어장.</description>
+    </item>
+    <item>
+      <title>일본어 단어장 — JLPT N5~N1 단어·문법·가나·하이쿠·노래</title>
+      <link>https://singo.kr/japanese/</link>
+      <guid isPermaLink="true">https://singo.kr/japanese/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:52:00 +0900</pubDate>
+      <description>JLPT N5~N1과 여행·생활 실용 어휘 2,658개, 문법 패턴 153개, 가나 104음, 하이쿠·단가 55수, 지브리 학습 노트 24곡, 일본 동요 12곡과 30종 도구를 담은 일본어 단어장. 후리가나·로마자·한글 발음, TTS 낭독, 田字格 따라쓰기, 퀴즈, 플래시카드(SRS), 레벨 진단을 지원합니다.</description>
+    </item>
+    <item>
+      <title>우리 역사 — 한국사 연표·인물·국립박물관 14곳·전국 사찰 국보</title>
+      <link>https://singo.kr/history/</link>
+      <guid isPermaLink="true">https://singo.kr/history/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:51:00 +0900</pubDate>
+      <description>한국사 학습·도감 앱 ‘우리 역사’. 선사~현대 533개 연표, 인물 65명, 사건 47건, 문화유산·제도·한글·문헌 203개, 왕조 계보 6개 왕조 191대, 용어 95개, 실제 해안선 영토 변화 지도, 국립박물관 14곳과 전국 사찰 91곳의 국보·보물, 퀴즈 6종·플래시카드·레벨 진단·오답 노트를 담은 오프라인 앱.</description>
+    </item>
+    <item>
+      <title>고사성어 — 사자성어 2,501선 · 뜻·유래·훈음·퀴즈</title>
+      <link>https://singo.kr/idiom/</link>
+      <guid isPermaLink="true">https://singo.kr/idiom/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:50:00 +0900</pubDate>
+      <description>고사성어(사자성어) 2,501선을 한자 훈음·겉뜻·속뜻·유래·출전·예문·유사어·속담·중국어 병음까지 한 곳에서. 초성·1글자 검색, 4지선다·빈칸 퀴즈, 끝말잇기, 플래시카드, 田字格 붓글씨 따라쓰기와 족자 PNG, 인쇄 단어장, JSON 백업까지 무료·오프라인.</description>
+    </item>
+    <item>
+      <title>자동차 도감 — 역사·기술·제조사·명차 60대</title>
+      <link>https://singo.kr/car/</link>
+      <guid isPermaLink="true">https://singo.kr/car/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:49:00 +0900</pubDate>
+      <description>기원부터 2026년까지 자동차 8시대 역사 연표와 한국 자동차사, 9개 기술 축·SAE 자율주행, 제조사 50곳 로고 변천사, 명차 60대 사진과 제원, 용어 39개를 한 곳에서. 사진 119장 수록, 무료·오프라인 도감.</description>
+    </item>
+    <item>
+      <title>공부계획 — 중·고등 공부관리</title>
+      <link>https://singo.kr/study/</link>
+      <guid isPermaLink="true">https://singo.kr/study/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:48:00 +0900</pubDate>
+      <description>중·고등 학생을 위한 오프라인 공부관리 도우미 — 할 일, 시간표 프리셋·주간 시간표·월간 달력, 뽀모도로 타이머, 수행평가·교재·오답·암기장·성적, 주간 리포트를 인터넷 없이 이 기기에만 저장합니다.</description>
+    </item>
+    <item>
+      <title>아두이노 개발 도구 — 핀맵·회로 계산·실사형 조립 시뮬레이터 100종</title>
+      <link>https://singo.kr/arduino/</link>
+      <guid isPermaLink="true">https://singo.kr/arduino/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:47:00 +0900</pubDate>
+      <description>아두이노·ESP32 개발 도구 100종을 한 곳에 — 실사형 SVG 브레드보드 조립 시뮬레이터, 보드 핀맵, 파손 방지 15규칙, 배선도, 전원·LED 저항·레벨 변환 계산, 타이머, CRC·SMD 판독, BOM, 시리얼 모니터·BLE 터미널, 입문 허브까지. 모든 계산과 기록은 이 브라우저에만 저장됩니다.</description>
+    </item>
+    <item>
+      <title>가족 대시보드 — 일정·생활·공부 60종 올인원</title>
+      <link>https://singo.kr/family/</link>
+      <guid isPermaLink="true">https://singo.kr/family/</guid>
+      <pubDate>Tue, 29 Dec 2026 08:46:00 +0900</pubDate>
+      <description>가족 일정·할 일·식단·장보기·재고·공부 요약·생활 기록 60종을 한 화면에 모은 오프라인 가족 대시보드. 모든 기록은 이 기기에만 저장되고 외부 요청 없이 동작하며, 원하면 Google Sheets(Apps Script)로 가족 기기끼리 무료로 주고받습니다.</description>
+    </item>
+  </channel>
+</rss>
