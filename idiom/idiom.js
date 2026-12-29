@@ -591,7 +591,7 @@
   function writeHTML(it) {
     var dark = isDark();
     return '<div style="text-align:center"><div class="hz" style="font-size:1.6em;font-weight:700;color:var(--green-ink);margin-top:2px">' + esc(it.h) + ' <span class="small muted" style="font-family:inherit">' + esc(it.k) + '</span></div></div>' +
-      '<div class="hw-wrap"><canvas id="hwCanvas" class="hw-canvas" width="640" height="166" aria-label="따라쓰기 캔버스"></canvas></div>' +
+      '<div class="hw-wrap"><canvas id="hwCanvas" class="hw-canvas" width="320" height="320" aria-label="따라쓰기 캔버스"></canvas></div>' +
       SingoTrace.toolbarHTML(HW.tool, HW.color, dark) +
       '<div class="hw-actions"><button type="button" class="btn sm" data-act="hw-guide">' + (HW.guide ? '가이드 숨기기' : '가이드 보기') + '</button>' +
       '<button type="button" class="btn sm primary" data-act="dt-png" data-h="' + esc(it.h) + '">📜 족자 PNG 만들기</button></div>' +
@@ -607,10 +607,15 @@
   function bindHwCanvas() {
     var cv = $('#hwCanvas'); if (!cv) return;
     if (HW.ctrl) { try { HW.ctrl.destroy(); } catch (e) { } }
+    // 한 줄에 2글자씩(2×2 = 150×150 정사각 칸, 320 캔버스). 5글자 이상은 2열 여러 줄로 캔버스를 늘린다.
+    var nCh = Math.max(1, Array.from(HW.h || '').length);
+    var rows = nCh <= 2 ? 1 : Math.ceil(nCh / 2);
+    var chH = rows <= 2 ? 320 : (14 + rows * 150 + (rows - 1) * 6);
     HW.ctrl = SingoTrace.mount({
-      canvas: cv, W: 640, H: 166, unit: 0.7,
+      canvas: cv, W: 320, H: chH, unit: 1,
       grid: 'four', tool: HW.tool, color: HW.color,
       isDark: isDark,
+      fontUrl: '/idiom/fonts/IdiomKai.woff2', fontFamily: 'IdiomKai',
       fontStack: '"IdiomKai","TW-Kai","KaiTi","DFKai-SB","BiauKai",serif',
       guide: function () { return HW.guide; },
       text: function () { return HW.h || ''; },

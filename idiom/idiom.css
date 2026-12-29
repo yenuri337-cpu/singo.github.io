@@ -369,7 +369,7 @@ html[data-theme="dark"] .provbox { background: #182A22; }
 
 /* 따라쓰기 */
 .hw-wrap { display: flex; justify-content: center; margin: 8px 0 6px; }
-.hw-canvas { width: 100%; max-width: 520px; height: auto; border-radius: 12px; border: 1px solid var(--border); touch-action: none; }
+.hw-canvas { width: 100%; max-width: 320px; height: auto; border-radius: 12px; border: 1px solid var(--border); touch-action: none; }
 .hw-tools { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .hw-tool { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .hw-tool svg { width: 21px; height: 21px; }
