@@ -330,8 +330,9 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
 @media print{ body{overflow:visible} #tabbar,#topbar{display:none} }
 
 /* v1.2 41 브레드보드 모의 배선 시뮬레이터 */
-.bb-toolbar,.bb-palette{padding:10px 10px 8px}
-.bb-canvas{padding:8px 8px 9px}
+.bb-toolbar{padding:7px 8px}
+.bb-palette{padding:10px 10px 8px}
+.bb-canvas{padding:7px 8px 9px}
 #bbSvgBox{height:auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;touch-action:none}
 #bbSvg{display:block;width:100%;height:auto;max-height:72vh;touch-action:none;user-select:none;-webkit-user-select:none}
 .bb-hint{font-size:.72rem;color:var(--muted);margin-top:6px;line-height:1.5}
@@ -367,6 +368,38 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
 .chip.warn-chip{border-color:#f59e0b;color:#b45309}
 html[data-theme="dark"] .chip.warn-chip{color:#fbbf24}
 #bbSubnav{padding-top:6px}
+/* v1.4.1 — 41번 상단 압축(가이드 + ⋮ 더보기) · 캔버스 바로 위 1줄 초슬림 미니 툴바 */
+.bb-toprow{display:flex;align-items:center;gap:6px;min-width:0}
+.bb-toprow .btn{flex:0 0 auto}
+.bb-morebtn{margin-left:auto}
+.bb-stepnow{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;font-weight:800;color:#0f766e;background:var(--accent-soft);border-radius:999px;padding:4px 9px;line-height:1.25}
+html[data-theme="dark"] .bb-stepnow{color:var(--accent)}
+.bb-more-panel{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.bb-more-sec{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:5px}
+.bb-more-sec:last-of-type{margin-bottom:3px}
+.bb-more-meta{font-size:.72rem;line-height:1.45;margin-top:2px}
+.bb-mini{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;margin:0 -4px 6px;padding:0 1px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bb-mini::-webkit-scrollbar{display:none}
+.bb-mini-grp{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+.bb-mb{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:2px;border:1.5px solid var(--line);background:var(--card2);color:var(--text);border-radius:9px;padding:0 4px;height:32px;font-size:.67rem;font-weight:800;line-height:1;white-space:nowrap}
+.bb-mb:active{filter:brightness(.95)}
+.bb-mb:disabled{opacity:.42}
+.bb-mb-accent:not(:disabled){background:var(--accent-soft);border-color:rgba(13,148,136,.4);color:#0f766e}
+html[data-theme="dark"] .bb-mb{background:#16233a;border-color:#33455f;color:#e2e8f0}
+html[data-theme="dark"] .bb-mb-accent:not(:disabled){background:var(--accent-soft);border-color:rgba(45,212,191,.45);color:var(--accent)}
+html[data-theme="dark"] .bb-mb:disabled{color:#94a3b8}
+.bb-mb-ico{width:26px;padding:0;font-size:.84rem}
+.bb-mb-danger:not(:disabled){color:#b91c1c}
+html[data-theme="dark"] .bb-mb-danger:not(:disabled){color:var(--danger)}
+.bb-mini-sep{flex:0 0 1px;width:1px;height:20px;background:var(--line);margin:0}
+.bb-mini .bb-zoom{min-width:27px;text-align:center;font-weight:900;font-size:.63rem;color:var(--muted);align-self:center;font-variant-numeric:tabular-nums}
+@media (max-width:352px){
+  .bb-mini{gap:2px;margin:0 -5px 6px}
+  .bb-mini .bb-mi{display:none}
+  .bb-mb{padding:0 3px;font-size:.62rem}
+  .bb-mb-ico{width:22px;font-size:.8rem}
+  .bb-mini .bb-zoom{min-width:24px;font-size:.6rem}
+}
 
 /* v1.3 — 100종 · 입문 허브 · 차트 */
 .v13-chart{width:100%;height:auto;display:block;margin:4px 0}
@@ -6515,7 +6548,7 @@ window.addEventListener('popstate', function (e) {
   X.badges = function () { return L.badges(X.learn(), X.badgeCtx()); };
 
   // ---------- 전체 통합 백업 (설정·40·41·89·90·고정) ----------
-  X.APP_VERSION = '1.4.0';
+  X.APP_VERSION = '1.4.1';
   X.fullBackup = function () {
     let circuit = null;
     try { circuit = V.bbGetCircuit ? V.bbGetCircuit() : JSON.parse(localStorage.getItem('arduino_tool.v1.circuit') || 'null'); } catch (e) { circuit = null; }
@@ -6557,8 +6590,8 @@ window.addEventListener('popstate', function (e) {
   const D = window._AB, U = window._UI, VC = window._VC;
   const V = window._V, S = U.S, esc = U.esc;
   const $ = U.$;
-  const BUILD = '1.4';
-  const APP_VERSION = '1.4.0';
+  const BUILD = '1.4.1';
+  const APP_VERSION = '1.4.1';
   const STAR_PATH = '<path d="M12 2.8l2.95 5.98 6.6 0.96-4.78 4.66 1.13 6.57L12 17.87l-5.9 3.1 1.13-6.57L2.45 9.74l6.6-0.96z"/>';
   function starSvg() { return '<svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + STAR_PATH + '</svg>'; }
   window.__ardHdrSvg = function (name) { return name === 'star' ? starSvg() : ''; };
@@ -11697,8 +11730,9 @@ window.addEventListener('popstate', function (e) {
     const st = Object.assign({
       sim: newSim(), sel: null, wireFrom: null, paletteArmed: null, openFinding: null,
       view: { z: 1, vx: 0, vy: 0 }, undo: [], redo: [], res: null, presetIdx: saved ? -1 : 0, placeOrient: 'h', savedAt: (saved && saved.savedAt) || 0,
-      guide: newGuide(), hoverNode: null, bomOpen: true,
+      guide: newGuide(), hoverNode: null, bomOpen: true, moreOpen: false,
     }, base);
+    st.moreOpen = !!st.moreOpen;
     st.sim = Object.assign(newSim(), st.sim || {});
     st.sim.gpio = st.sim.gpio || {}; st.sim.pressed = {}; st.sim.pot = st.sim.pot || {}; st.sim.servo = st.sim.servo || {}; st.sim.hcsr04 = st.sim.hcsr04 || {};
     st.sim.dht = Object.assign({ temp: 24, hum: 45 }, st.sim.dht || {});
@@ -12357,33 +12391,55 @@ window.addEventListener('popstate', function (e) {
     });
     return h;
   }
-  function toolbarHtml(st) {
-    const zoomPct = Math.round((st.view.z || 1) * 100);
-    const gd = st.guide && st.guide.on ? (D.bbGuides[st.guide.idx] || null) : null;
-    let h = '<div class="btn-row" style="margin-bottom:6px">' +
-      '<button class="btn xs ' + (st.guide.on ? 'danger' : 'soft') + '" data-act="bbGuide" id="bbGuideBtn">' + (st.guide.on ? '🧭 가이드 종료' : '🧭 단계별 가이드 시작') + '</button>' +
-      '<button class="btn xs ghost" data-act="bbUndo"' + (st.undo.length ? '' : ' disabled') + '>↩ 실행취소</button>' +
-      '<button class="btn xs ghost" data-act="bbRedo"' + (st.redo.length ? '' : ' disabled') + '>↪ 다시실행</button>' +
-      '<button class="btn xs ghost" data-act="bbClear">🗑 초기화</button>' +
-      '<button class="btn xs ghost" data-act="bbZoom" data-d="0.8" aria-label="축소">－</button>' +
-      '<span class="bb-zoom muted" id="bbZoomPct">' + zoomPct + '%</span>' +
-      '<button class="btn xs ghost" data-act="bbZoom" data-d="1.25" aria-label="확대">＋</button>' +
-      '<button class="btn xs ghost" data-act="bbFit">⤢ 맞춤</button>' +
-      '</div>';
-    h += '<div class="btn-row" style="margin-bottom:6px">' +
+  // v1.4.1: 상단은 [가이드 시작/종료] + [⋮ 더보기] 두 버튼만, 저장·불러오기·내보내기·보드·크기·배치·소리는 더보기 패널 안으로.
+  function morePanelHtml(st) {
+    let h = '<div class="bb-more-sec">' +
       '<button class="btn xs ghost" data-act="bbSave">💾 저장</button>' +
       '<button class="btn xs ghost" data-act="bbLoad">📂 불러오기</button>' +
       '<button class="btn xs ghost" data-act="bbSvg">🖼 SVG</button>' +
       '<button class="btn xs ghost" data-act="bbPng">🏞️ PNG</button>' +
-      '<button class="btn xs ghost" data-act="bbSize" id="bbSizeBtn">' + (st.cols === BB.COLS_STD ? '표준 30열 ↔' : '미니 17열 ↔') + '</button>' +
+      '</div>';
+    h += '<div class="bb-more-sec">' +
       '<button class="btn xs ghost" data-act="bbBoardPick" id="bbBoardBtn">🔌 ' + esc(U.board().short) + ' 보드 ▾</button>' +
+      '<button class="btn xs ghost" data-act="bbSize" id="bbSizeBtn">' + (st.cols === BB.COLS_STD ? '표준 30열 ↔' : '미니 17열 ↔') + '</button>' +
       '<button class="btn xs ghost" data-act="bbMute" id="bbMuteBtn" aria-label="효과음">' + (soundOn() ? '🔊 소리' : '🔇 음소거') + '</button>' +
       '<span class="seg sm" style="margin-left:auto">' +
       '<button class="' + (st.placeOrient !== 'v' ? 'on' : '') + '" data-act="bbOrient" data-v="h">가로 배치</button>' +
       '<button class="' + (st.placeOrient === 'v' ? 'on' : '') + '" data-act="bbOrient" data-v="v">세로 배치</button></span>' +
       '</div>';
-    h += '<div class="small muted" id="bbMeta">부품 ' + st.comps.length + '개 · 점퍼선 ' + st.wires.length + '개 · ' + esc(U.board().name) + ' (' + U.board().logicV + 'V 논리) · ' +
-      (st.presetIdx >= 0 ? esc((D.bbGuides[st.presetIdx] || {}).name || '') : (st.savedAt ? '저장본 불러옴' : '편집 중')) + (gd ? ' · 🧭 ' + esc(gd.short) : '') + '</div>';
+    h += '<div class="small muted bb-more-meta" id="bbMeta">부품 ' + st.comps.length + '개 · 점퍼선 ' + st.wires.length + '개 · ' + esc(U.board().name) + ' (' + U.board().logicV + 'V 논리) · ' +
+      (st.presetIdx >= 0 ? esc((D.bbGuides[st.presetIdx] || {}).name || '') : (st.savedAt ? '저장본 불러옴' : '편집 중')) + '</div>';
+    return h;
+  }
+  function toolbarHtml(st) {
+    const gd = st.guide && st.guide.on ? (D.bbGuides[st.guide.idx] || null) : null;
+    const step = gd && gd.steps ? gd.steps[st.guide.step] : null;
+    let h = '<div class="bb-toprow">' +
+      '<button class="btn sm ' + (st.guide.on ? 'danger' : 'soft') + '" data-act="bbGuide" id="bbGuideBtn">' + (st.guide.on ? '🧭 가이드 종료' : '🧭 단계별 가이드 시작') + '</button>';
+    if (gd) {
+      const stepTxt = step ? (st.guide.step + 1) + '/' + gd.steps.length + ' · ' + step.text : '🎉 완성 ' + gd.steps.length + '/' + gd.steps.length;
+      h += '<span class="bb-stepnow" id="bbStepNow" title="' + esc(step ? step.text : '조립 완성!') + '">' + esc((step ? '🧭 ' : '') + stepTxt) + '</span>';
+    }
+    h += '<button class="btn sm ghost bb-morebtn" data-act="bbMore" id="bbMoreBtn" aria-expanded="' + (st.moreOpen ? 'true' : 'false') + '" aria-controls="bbMorePanel">' + (st.moreOpen ? '✕ 접기' : '⋮ 더보기') + '</button>' +
+      '</div>';
+    h += '<div class="bb-more-panel' + (st.moreOpen ? '' : ' hidden') + '" id="bbMorePanel">' + morePanelHtml(st) + '</div>';
+    return h;
+  }
+  // v1.4.1: 브레드보드 캔버스 바로 위 1줄 초슬림 미니 툴바 — 실행취소 · 다시실행 · − 100% + · 맞춤 · 초기화
+  function miniBarHtml(st) {
+    const zoomPct = Math.round((st.view.z || 1) * 100);
+    let h = '<div class="bb-mini-grp">' +
+      '<button class="bb-mb bb-mb-accent" data-act="bbUndo" id="bbMiniUndo" title="실행취소 (Ctrl+Z)"' + (st.undo.length ? '' : ' disabled') + '><span class="bb-mi" aria-hidden="true">↩</span><span>실행취소</span></button>' +
+      '<button class="bb-mb bb-mb-accent" data-act="bbRedo" id="bbMiniRedo" title="다시실행 (Ctrl+Y)"' + (st.redo.length ? '' : ' disabled') + '><span class="bb-mi" aria-hidden="true">↪</span><span>다시실행</span></button>' +
+      '</div>' +
+      '<span class="bb-mini-sep" aria-hidden="true"></span>' +
+      '<div class="bb-mini-grp bb-zoomer">' +
+      '<button class="bb-mb bb-mb-ico" data-act="bbZoom" data-d="0.8" aria-label="축소" title="축소">−</button>' +
+      '<span class="bb-zoom" id="bbZoomPct">' + zoomPct + '%</span>' +
+      '<button class="bb-mb bb-mb-ico" data-act="bbZoom" data-d="1.25" aria-label="확대" title="확대">＋</button>' +
+      '</div>' +
+      '<button class="bb-mb" data-act="bbFit" id="bbMiniFit" title="화면에 맞추기"><span class="bb-mi" aria-hidden="true">⤢</span><span>맞춤</span></button>' +
+      '<button class="bb-mb bb-mb-danger" data-act="bbClear" id="bbMiniClear" title="브레드보드 비우기"><span class="bb-mi" aria-hidden="true">🗑</span><span>초기화</span></button>';
     return h;
   }
 
@@ -12641,6 +12697,7 @@ window.addEventListener('popstate', function (e) {
     }
     const sub = $('#bbPresetChips'); if (sub) sub.innerHTML = presetChipsHtml(st);
     const tb = $('#bbToolbar'); if (tb) tb.innerHTML = toolbarHtml(st);
+    const mb = $('#bbMiniBar'); if (mb) mb.innerHTML = miniBarHtml(st);
     const pal = $('#bbPalette'); if (pal) pal.innerHTML = paletteHtml(st);
     const hint = $('#bbHint'); if (hint) hint.innerHTML = hintHtml(st);
     const sel = $('#bbSel'); if (sel) sel.innerHTML = selHtml(st);
@@ -13073,6 +13130,7 @@ window.addEventListener('popstate', function (e) {
   }
 
   // ---------- 액션 ----------
+  V.act.bbMore = function () { const st = bbState(); st.moreOpen = !st.moreOpen; bbUpdate(); };
   V.act.bbPreset = function (el) {
     const st = bbState(); const i = Number(el.getAttribute('data-i'));
     const p = (D.bbGuides || [])[i]; if (!p) return;
@@ -13400,7 +13458,7 @@ window.addEventListener('popstate', function (e) {
     h += '<div class="card flat bb-toolbar" id="bbToolbar"></div>';
     h += '<div id="bbGuide"></div>';
     h += '<div class="card flat bb-palette" id="bbPalette"></div>';
-    h += '<div class="card bb-canvas"><div id="bbSvgBox"></div><div class="bb-hint" id="bbHint"></div></div>';
+    h += '<div class="card bb-canvas" id="bbCanvasCard"><div class="bb-mini" id="bbMiniBar" role="toolbar" aria-label="조립 캔버스 도구"></div><div id="bbSvgBox"></div><div class="bb-hint" id="bbHint"></div></div>';
     h += '<div id="bbSel"></div><div id="bbDrc"></div><div id="bbSim"></div><div id="bbBom"></div>';
     h += '<div class="card flat"><h3>읽어두기</h3><ul style="padding-left:18px;margin:0;font-size:.8rem;line-height:1.6">' + (D.bb14Notes || D.bbNotes).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
       '<div class="btn-row" style="margin-top:8px"><button class="btn xs ghost" data-act="goRoute" data-route="#/t/safety">🛡️ 02 파손 방지 점검</button><button class="btn xs ghost" data-act="goRoute" data-route="#/t/wiring">🔌 03 배선도</button><button class="btn xs ghost" data-act="goRoute" data-route="#/t/pincheck">🚦 37 핀 충돌 검사기</button></div></div>';
