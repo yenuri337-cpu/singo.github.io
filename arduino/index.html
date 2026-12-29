@@ -400,6 +400,32 @@ html[data-theme="dark"] .bb-mb-danger:not(:disabled){color:var(--danger)}
   .bb-mb-ico{width:22px;font-size:.8rem}
   .bb-mini .bb-zoom{min-width:24px;font-size:.6rem}
 }
+/* v1.4.2 — 41번 상단 낭비공간 제거: 카드 없는 1줄 바(🧭 가이드 · ⋮ 더보기) + 1줄 팔레트 */
+#bbSubnav{margin-bottom:5px;padding:4px 12px 1px}
+#bbSubnav .chips{padding-bottom:2px}
+.bb-toolbar{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 4px}
+.bb-toprow{gap:6px;min-height:32px}
+.bb-topbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:32px;padding:0 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font-size:.78rem;font-weight:800;line-height:1;white-space:nowrap}
+.bb-topbtn:active{filter:brightness(.96)}
+.bb-topbtn-guide{background:var(--accent-soft);border-color:rgba(13,148,136,.4);color:#0f766e}
+.bb-topbtn-end{background:var(--danger-soft);border-color:rgba(220,38,38,.4);color:#b91c1c}
+.bb-topbtn-more{margin-left:auto}
+html[data-theme="dark"] .bb-topbtn{background:#16233a;border-color:#33455f;color:#e2e8f0}
+html[data-theme="dark"] .bb-topbtn-guide{background:var(--accent-soft);border-color:rgba(45,212,191,.45);color:var(--accent)}
+html[data-theme="dark"] .bb-topbtn-end{background:var(--danger-soft);border-color:rgba(248,113,113,.45);color:var(--danger)}
+.bb-stepnow{padding:3px 8px}
+.bb-palette{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 4px;display:flex;align-items:center;gap:6px;min-width:0}
+.bb-pal-lbl{flex:0 0 auto;white-space:nowrap;font-size:.71rem;font-weight:900;color:#475569;line-height:1;letter-spacing:-.01em}
+html[data-theme="dark"] .bb-pal-lbl{color:var(--muted)}
+.bb-pal-row{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:0 2px 0 0;margin:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bb-pal-row::-webkit-scrollbar{display:none}
+.bb-pal{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 9px;font-size:.74rem;line-height:1;background:var(--card)}
+.bb-canvas{padding:6px 8px 9px}
+@media (max-width:352px){
+  .bb-topbtn{padding:0 8px;font-size:.74rem}
+  .bb-pal-lbl{font-size:.68rem}
+  .bb-pal{height:27px;padding:0 8px;font-size:.71rem}
+}
 
 /* v1.3 — 100종 · 입문 허브 · 차트 */
 .v13-chart{width:100%;height:auto;display:block;margin:4px 0}
@@ -6548,7 +6574,7 @@ window.addEventListener('popstate', function (e) {
   X.badges = function () { return L.badges(X.learn(), X.badgeCtx()); };
 
   // ---------- 전체 통합 백업 (설정·40·41·89·90·고정) ----------
-  X.APP_VERSION = '1.4.1';
+  X.APP_VERSION = '1.4.2';
   X.fullBackup = function () {
     let circuit = null;
     try { circuit = V.bbGetCircuit ? V.bbGetCircuit() : JSON.parse(localStorage.getItem('arduino_tool.v1.circuit') || 'null'); } catch (e) { circuit = null; }
@@ -6590,8 +6616,8 @@ window.addEventListener('popstate', function (e) {
   const D = window._AB, U = window._UI, VC = window._VC;
   const V = window._V, S = U.S, esc = U.esc;
   const $ = U.$;
-  const BUILD = '1.4.1';
-  const APP_VERSION = '1.4.1';
+  const BUILD = '1.4.2';
+  const APP_VERSION = '1.4.2';
   const STAR_PATH = '<path d="M12 2.8l2.95 5.98 6.6 0.96-4.78 4.66 1.13 6.57L12 17.87l-5.9 3.1 1.13-6.57L2.45 9.74l6.6-0.96z"/>';
   function starSvg() { return '<svg class="hdr-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + STAR_PATH + '</svg>'; }
   window.__ardHdrSvg = function (name) { return name === 'star' ? starSvg() : ''; };
@@ -10963,7 +10989,7 @@ window.addEventListener('popstate', function (e) {
   function sameProps(a, b) { return JSON.stringify(a || {}) === JSON.stringify(b || {}); }
   function paletteHtml(st) {
     const items = paletteItems(); const arm = st.paletteArmed;
-    let h = '<h3>부품 팔레트 <span class="muted" style="font-weight:600;font-size:.72rem">탭 → 보드 홀 탭 · 또는 캔버스로 드래그</span></h3><div class="chips bb-pal-row" id="bbPalRow">';
+    let h = '<h3>부품 팔레트</h3><div class="chips bb-pal-row" id="bbPalRow">';
     items.forEach(function (it, i) {
       const on = arm && arm.type === it.type && sameProps(arm.props, it.props);
       h += '<button class="chip bb-pal' + (on ? ' on' : '') + '" data-bb-pal="' + i + '">' + BB.PARTS[it.type].icon + ' ' + esc(it.label) + '</button>';
@@ -12411,16 +12437,17 @@ window.addEventListener('popstate', function (e) {
       (st.presetIdx >= 0 ? esc((D.bbGuides[st.presetIdx] || {}).name || '') : (st.savedAt ? '저장본 불러옴' : '편집 중')) + '</div>';
     return h;
   }
+  // v1.4.2: 카드 없는 1줄 초슬림 상단 바 — 🧭 가이드(짧게) + ⋮ 더보기. 가이드 진행 중에는 🧭 종료 + 말줄임 단계 pill.
   function toolbarHtml(st) {
     const gd = st.guide && st.guide.on ? (D.bbGuides[st.guide.idx] || null) : null;
     const step = gd && gd.steps ? gd.steps[st.guide.step] : null;
     let h = '<div class="bb-toprow">' +
-      '<button class="btn sm ' + (st.guide.on ? 'danger' : 'soft') + '" data-act="bbGuide" id="bbGuideBtn">' + (st.guide.on ? '🧭 가이드 종료' : '🧭 단계별 가이드 시작') + '</button>';
+      '<button class="bb-topbtn ' + (st.guide.on ? 'bb-topbtn-end' : 'bb-topbtn-guide') + '" data-act="bbGuide" id="bbGuideBtn" aria-label="' + (st.guide.on ? '단계별 가이드 종료' : '단계별 가이드 시작') + '">' + (st.guide.on ? '🧭 가이드 종료' : '🧭 가이드') + '</button>';
     if (gd) {
       const stepTxt = step ? (st.guide.step + 1) + '/' + gd.steps.length + ' · ' + step.text : '🎉 완성 ' + gd.steps.length + '/' + gd.steps.length;
-      h += '<span class="bb-stepnow" id="bbStepNow" title="' + esc(step ? step.text : '조립 완성!') + '">' + esc((step ? '🧭 ' : '') + stepTxt) + '</span>';
+      h += '<span class="bb-stepnow" id="bbStepNow" title="' + esc(step ? step.text : '조립 완성!') + '">' + esc(stepTxt) + '</span>';
     }
-    h += '<button class="btn sm ghost bb-morebtn" data-act="bbMore" id="bbMoreBtn" aria-expanded="' + (st.moreOpen ? 'true' : 'false') + '" aria-controls="bbMorePanel">' + (st.moreOpen ? '✕ 접기' : '⋮ 더보기') + '</button>' +
+    h += '<button class="bb-topbtn bb-topbtn-more" data-act="bbMore" id="bbMoreBtn" aria-expanded="' + (st.moreOpen ? 'true' : 'false') + '" aria-controls="bbMorePanel">' + (st.moreOpen ? '✕ 접기' : '⋮ 더보기') + '</button>' +
       '</div>';
     h += '<div class="bb-more-panel' + (st.moreOpen ? '' : ' hidden') + '" id="bbMorePanel">' + morePanelHtml(st) + '</div>';
     return h;
@@ -12472,9 +12499,10 @@ window.addEventListener('popstate', function (e) {
     if (step.pal.type !== it.type) return false;
     return sameProps(Object.assign({}, BB.PARTS[it.type].def || {}, step.pal.props || {}), Object.assign({}, BB.PARTS[it.type].def || {}, it.props || {}));
   }
+  // v1.4.2: 초슬림 1줄 팔레트 — 제목은 nowrap 작은 라벨, 긴 안내 문구는 캔버스 아래 #bbHint로 일원화, 칩은 가로 스크롤 1줄.
   function paletteHtml(st) {
     const items = paletteItems(); const arm = st.paletteArmed;
-    let h = '<h3>부품 팔레트 <span class="muted" style="font-weight:600;font-size:.72rem">탭 → 보드 홀 탭 · 또는 캔버스로 드래그</span></h3><div class="chips bb-pal-row" id="bbPalRow">';
+    let h = '<span class="bb-pal-lbl" id="bbPalLbl">부품 팔레트</span><div class="chips bb-pal-row" id="bbPalRow" role="group" aria-label="부품 팔레트 칩 (가로로 밀어 보기)">';
     items.forEach(function (it, i) {
       const on = arm && arm.type === it.type && sameProps(arm.props, it.props);
       const gt = palStepMatch(st, it);
@@ -13455,9 +13483,9 @@ window.addEventListener('popstate', function (e) {
     bbState();
     let h = '<div data-no-auto-subnav id="bbRoot">';
     h += '<div class="subnav-sticky bb-subnav" id="bbSubnav"><div class="chips" id="bbPresetChips">' + presetChipsHtml(bbState()) + '</div></div>';
-    h += '<div class="card flat bb-toolbar" id="bbToolbar"></div>';
+    h += '<div class="bb-toolbar" id="bbToolbar"></div>';
     h += '<div id="bbGuide"></div>';
-    h += '<div class="card flat bb-palette" id="bbPalette"></div>';
+    h += '<div class="bb-palette" id="bbPalette"></div>';
     h += '<div class="card bb-canvas" id="bbCanvasCard"><div class="bb-mini" id="bbMiniBar" role="toolbar" aria-label="조립 캔버스 도구"></div><div id="bbSvgBox"></div><div class="bb-hint" id="bbHint"></div></div>';
     h += '<div id="bbSel"></div><div id="bbDrc"></div><div id="bbSim"></div><div id="bbBom"></div>';
     h += '<div class="card flat"><h3>읽어두기</h3><ul style="padding-left:18px;margin:0;font-size:.8rem;line-height:1.6">' + (D.bb14Notes || D.bbNotes).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
