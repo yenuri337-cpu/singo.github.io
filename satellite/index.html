@@ -373,21 +373,32 @@ html[data-theme="light"] .info-card { background: rgba(255, 255, 255, 0.98); bor
 .gsub { height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .gsub.active { background: var(--accent); border-color: var(--accent); color: #04121e; }
 html[data-theme="light"] .gsub.active { color: #fff; }
-.guide-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 8px 8px 16px; -webkit-overflow-scrolling: touch; }
-.guide-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; margin-bottom: 7px; scrollbar-width: none; }
+.guide-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 8px 16px; -webkit-overflow-scrolling: touch; }
+.guide-chips { position: sticky; top: 0; z-index: 20; flex-wrap: nowrap; overflow-x: auto; padding: 7px 8px 6px; margin: 0 -8px 7px; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
 .guide-chips::-webkit-scrollbar { display: none; }
 .guide-chips .chip { flex: 0 0 auto; }
 .guide-body { display: flex; flex-direction: column; gap: 8px; }
 .gcard { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
 .gcard-hd { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 11px; border: 0; background: transparent; text-align: left; }
-.gcard-ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); font-size: 14px; flex-shrink: 0; }
+.gcard-ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); font-size: 14px; flex-shrink: 0; overflow: hidden; }
+.gcard-ic svg { width: 21px; height: 21px; color: var(--accent-strong); display: block; }
 .gcard-tt { flex: 1; min-width: 0; }
-.gcard-tt b { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; }
-.gcard-tt small { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
+.gcard-tt b { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+.gcard-tt small { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; word-break: keep-all; overflow-wrap: anywhere; }
 .gcard-chev { font-size: 10px; color: var(--muted); transition: transform 0.2s; }
 .gcard.open .gcard-chev { transform: rotate(180deg); }
 .gcard-bd { display: none; padding: 0 11px 12px; font-size: 12.5px; line-height: 1.65; color: var(--text2); }
 .gcard.open .gcard-bd { display: block; }
+.gphoto { margin: 7px 0 9px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface2); }
+.gphoto img { display: block; width: 100%; height: 150px; object-fit: cover; background: var(--surface2); }
+.gphoto-fb { display: none; height: 104px; align-items: center; justify-content: center; color: var(--accent-strong); }
+.gphoto-fb svg { width: 74px; height: 74px; }
+.gphoto.failed img { display: none; }
+.gphoto.failed .gphoto-fb { display: flex; }
+.gphoto figcaption { padding: 5px 8px 6px; font-size: 9.5px; line-height: 1.45; color: var(--muted); }
+.gphoto-desc { display: block; font-size: 10.5px; font-weight: 700; color: var(--text2); }
+.gphoto-cr { display: block; }
+.gphoto-cr a { color: var(--accent-strong); text-decoration: underline; }
 .gcard-bd p { margin: 5px 0; }
 .gcard-bd ul, .gcard-bd ol { margin: 5px 0 5px 18px; }
 .gcard-bd li { margin: 3px 0; }
@@ -453,7 +464,7 @@ html[data-theme="light"] .gsub.active { color: #fff; }
 .astrolist { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 6px 0; }
 .astro { border: 1px solid var(--line); border-radius: 9px; background: var(--surface2); padding: 6px 8px; }
 .astro small { display: block; font-size: 9.5px; color: var(--muted); }
-.astro b { font-size: 11.5px; }
+.astro b { display: block; font-size: 11.5px; }
 
 /* ── 모달(위치/유성우) ── */
 .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(2, 5, 12, 0.62); display: flex; align-items: flex-end; justify-content: center; }
@@ -3040,7 +3051,7 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
         '<ul><li><b>적색등만 사용</b>: 붉은빛은 암순응을 덜 깨뜨립니다. 이 앱의 <b>🔴 야간 암적응(레드)</b> 버튼을 켜면 화면 전체가 붉게 바뀝니다.</li>' +
         '<li>화면 밝기를 최대로 낮추고, 휴대폰은 눈높이 아래로 둡니다.</li>' +
         '<li>관측지에 도착하면 5분은 불을 끄고 하늘만 보며 기다려 보세요.</li></ul>' +
-        '<div class="gnote">💡 앱 설정 아이콘이 아니라 상단의 <b>동그라미(●) 버튼</b>이 레드 필터입니다. 취침 전 스마트폰 불빛도 별 보기에 방해가 됩니다.</div>'
+        '<div class="gnote">💡 상단 오른쪽의 <b>동그라미(●) 아이콘</b> 버튼이 레드 필터입니다. 그 옆 해·달 아이콘은 밝은/어두운 화면 전환입니다. 취침 전 스마트폰 불빛도 별 보기에 방해가 됩니다.</div>'
     },
     {
       id: 'b2', level: 'basic', ic: '🌌', title: '광해와 보틀(Bortle) 등급 1~9', sub: '내 관측지 하늘이 얼마나 어두운가',
@@ -3168,7 +3179,7 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
         '<li>필터는 <b>대상이 발광성운일 때</b>만 효과가 있습니다. 은하·성단·반사성운에는 오히려 빛을 줄입니다. 필터 없이 어두운 하늘이 최고의 필터입니다.</li></ul>'
     },
     {
-      id: 'h3', level: 'high', ic: '🎞️', title: 'NPF 법칙 — 별 사진 최대 노출 시간', sub: '화소 크기·조리개까지 반영한 더 정확한 계산',
+      id: 'h3', level: 'high', ic: '🧮', title: 'NPF 법칙 — 별 사진 최대 노출 시간', sub: '화소 크기·조리개까지 반영한 더 정확한 계산',
       body: '<p>500 법칙을 화소 크기·조리개·초점거리로 정교화한 식이 <b>NPF 법칙</b>입니다.</p>' +
         '<p style="text-align:center;font-weight:800;color:var(--accent-strong)">t = (35 × 조리개 + 30 × 화소 크기 µm) ÷ 초점거리(mm)</p>' +
         '<ul><li>예: 24mm 렌즈(f/2.8)·24MP 풀프레임(화소 6µm) → (35×2.8 + 30×6) ÷ 24 ≈ <b>11.6초</b></li>' +
@@ -3176,7 +3187,7 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
         '<li>계산값보다 20% 짧게 잡으면 모서리 별의 늘어짐까지 줄일 수 있습니다. 추적 장비(스타 트래커)를 쓰면 이 제한이 사라집니다.</li></ul>'
     },
     {
-      id: 'h4', level: 'high', ic: '🧮', title: '보정 프레임(다크·플랫·바이어스)과 스태킹', sub: '여러 장을 합쳐 노이즈를 지우는 방법',
+      id: 'h4', level: 'high', ic: '🧩', title: '보정 프레임(다크·플랫·바이어스)과 스태킹', sub: '여러 장을 합쳐 노이즈를 지우는 방법',
       body: '<ul><li><b>라이트(Light)</b>: 실제로 찍은 밤하늘 원본.</li>' +
         '<li><b>다크(Dark)</b>: 같은 ISO·셔터·온도로 렌즈를 가리고 찍은 어두운 전류·열 노이즈. 10~20장.</li>' +
         '<li><b>플랫(Flat)</b>: 균일한 밝은 면(흰 천·천정)을 흐리게 찍어 렌즈 가장자리 어두움(비네팅)과 먼지 자국을 보정. 20~30장.</li>' +
@@ -3249,23 +3260,126 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
   };
 
   // ── 3) 천체망원경 ───────────────────────────────────────────
+  // ── 부속품·종류 아이콘(인라인 SVG) · 실사진(위키미디어 커먼즈, 자유 라이선스) ──
+  function gp(inner) {
+    return '<svg class="pic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+  const PART_ICON = {
+    tube: gp('<rect x="5" y="18" width="31" height="12" rx="2.5"/><ellipse cx="36" cy="24" rx="3.4" ry="6"/><path d="M13 30v6h7"/><path d="M11 21.5h16"/>'),
+    obj: gp('<path d="M14 9c4.6 6 4.6 24 0 30-4.6-6-4.6-24 0-30z"/><path d="M3 14h7M3 24h7M3 34h7"/><path d="M18.5 14l18 10M18.5 34l18-10M18.5 24h19.5"/><circle cx="40" cy="24" r="1.8" fill="currentColor" stroke="none"/>'),
+    dewshield: gp('<rect x="4" y="19" width="20" height="12" rx="2"/><path d="M24 16h15v18H24"/><path d="M32 5.5c1.4 2 2.4 3.3 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1.3 1-2.6 2.4-4.6z"/>'),
+    dovetail: gp('<path d="M7 15h34l-7 13H14z"/><path d="M13 33h22M15 33v4h18v-4"/><circle cx="39" cy="35" r="2.6"/>'),
+    focuser: gp('<rect x="4" y="17" width="18" height="14" rx="2"/><rect x="22" y="19.5" width="9" height="9" rx="1"/><rect x="31" y="16" width="9" height="16" rx="2"/><path d="M13 31v4"/><circle cx="13" cy="38" r="3.6"/>'),
+    eyepiece: gp('<path d="M13 6h22l-3.4 8H16.4z"/><rect x="16.4" y="14" width="15.2" height="20" rx="2"/><rect x="19" y="34" width="10" height="7" rx="1.5"/><path d="M20.5 22h7M20.5 28h7"/>'),
+    barlow: gp('<rect x="17" y="9" width="14" height="31" rx="2"/><path d="M17 17h14M17 32h14"/><text x="24" y="28.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor" stroke="none">2×</text>'),
+    diagonal: gp('<path d="M12 44V24"/><path d="M8 28l4-5 4 5"/><path d="M7 31l18-17" stroke-width="3"/><path d="M24 14h19"/><path d="M38 10l5 4-5 4"/>'),
+    finder: gp('<rect x="7" y="9" width="26" height="8" rx="2"/><path d="M13 17v7M27 17v7"/><rect x="5" y="24" width="38" height="14" rx="3"/>'),
+    counterweight: gp('<path d="M24 4v40"/><circle cx="24" cy="29" r="10"/><circle cx="24" cy="29" r="3"/><path d="M32 11h10"/>'),
+    slowmo: gp('<circle cx="13" cy="32" r="6"/><path d="M17.5 27.5L38 9"/><circle cx="39" cy="8" r="3"/><path d="M4 42h18"/>'),
+    polar: gp('<circle cx="24" cy="17" r="11"/><path d="M24 3v22M10 14h28"/><circle cx="28.5" cy="12.5" r="1.8" fill="currentColor" stroke="none"/><path d="M15 27v9h18v-9"/>'),
+    moonfilter: gp('<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="11.5"/><path d="M27.5 16a8.8 8.8 0 1 0 0 16 7 7 0 1 1 0-16z" fill="currentColor" stroke="none"/>'),
+    sunfilter: gp('<path d="M24 43c-8-3.6-13-9-13-16.5V12l13-4.5L37 12v14.5C37 34 32 39.4 24 43z"/><circle cx="24" cy="21.5" r="4.2"/><path d="M24 12.5v1.6M24 29v1.6M15.5 21.5h1.6M30.9 21.5h1.6M18 15.5l1.1 1.1M28.9 26.4l1.1 1.1M18 27.5l1.1-1.1M28.9 16.6l1.1-1.1"/>'),
+    dewheater: gp('<rect x="7" y="20" width="34" height="17" rx="3"/><rect x="17" y="16" width="11" height="25" rx="2.5"/><path d="M33 17c-2-1.8 2-3.4 0-5.4M38 17c-2-1.8 2-3.4 0-5.4"/>'),
+    tring: gp('<rect x="4" y="14" width="22" height="21" rx="3"/><circle cx="15" cy="24.5" r="5"/><circle cx="32" cy="24.5" r="6.5"/><circle cx="32" cy="24.5" r="2.6"/><path d="M40.5 18v13"/>'),
+    refractor: gp('<rect x="7" y="19" width="30" height="10" rx="3"/><path d="M37 17.5v13"/><path d="M7 24.5H3"/><path d="M20 29l-4 13M26 29l4 13"/>'),
+    reflector: gp('<rect x="6" y="18" width="28" height="12" rx="3"/><path d="M34 18c4 2 4 10 0 12"/><path d="M22 18v-6h7"/><path d="M20 30l-4 12M28 30l4 12"/>'),
+    compound: gp('<rect x="10" y="18" width="26" height="14" rx="3"/><path d="M10 20c-3 3-3 7 0 10"/><path d="M14 32v6h9"/><path d="M22 32l-3 10M28 32l3 10"/>')
+  };
+  // 위키미디어 커먼즈 실사진 — 모두 자유 라이선스(CC0 · Public domain · CC BY · CC BY-SA). 500px 썸네일, 로드 실패·오프라인 시 위 SVG 아이콘으로 바뀐다.
+  const PHOTO = {
+    tube: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Galileoscope3.jpg/500px-Galileoscope3.jpg', page: 'https://commons.wikimedia.org/wiki/File:Galileoscope3.jpg', author: 'Soulkeeper', lic: 'Public domain', desc: '굴절 경통(OTA)과 접안렌즈 — Galileoscope', alt: '갈릴레오스코프 굴절 경통과 접안렌즈' },
+    obj: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Engineers_inspecting_the_Hubble_Space_Telescope%27s_Primary_Mirror_8109563.jpg/500px-Engineers_inspecting_the_Hubble_Space_Telescope%27s_Primary_Mirror_8109563.jpg', page: 'https://commons.wikimedia.org/wiki/File:Engineers_inspecting_the_Hubble_Space_Telescope%27s_Primary_Mirror_8109563.jpg', author: 'NASA', lic: 'Public domain', desc: '주경(오목거울)을 점검하는 모습 — 허블 우주망원경', alt: '허블 우주망원경의 주경을 점검하는 엔지니어들' },
+    dewshield: { pos: '50% 12%', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Takahashi_TSA-102S_refractor.jpg/500px-Takahashi_TSA-102S_refractor.jpg', page: 'https://commons.wikimedia.org/wiki/File:Takahashi_TSA-102S_refractor.jpg', author: 'Marie-Lan Nguyen (Jastrow)', lic: 'CC BY 3.0', desc: '굴절 망원경 앞쪽의 이슬방지 후드 — Takahashi TSA-102S', alt: '앞쪽 이슬방지 후드가 길게 나온 굴절 망원경' },
+    dovetail: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Dovetail-Newton.jpg/500px-Dovetail-Newton.jpg', page: 'https://commons.wikimedia.org/wiki/File:Dovetail-Newton.jpg', author: 'Radoslaw Ziomber', lic: 'CC BY-SA 4.0', desc: '뉴턴식 경통 아래에 달린 도브테일 플레이트(검은 막대)', alt: '파란 뉴턴식 경통 아래에 붙은 검은 도브테일 플레이트' },
+    focuser: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Baader_Crayford_focuser_SCT.jpg/500px-Baader_Crayford_focuser_SCT.jpg', page: 'https://commons.wikimedia.org/wiki/File:Baader_Crayford_focuser_SCT.jpg', author: 'Jastrow', lic: 'CC BY 2.5', desc: '크레이포드 방식 접안부(포커서) — Baader', alt: '초점 조절 손잡이가 달린 크레이포드 접안부' },
+    eyepiece: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Eyepiece_epl10.jpg/500px-Eyepiece_epl10.jpg', page: 'https://commons.wikimedia.org/wiki/File:Eyepiece_epl10.jpg', author: 'QuodScripsiScripsi', lic: 'CC0', desc: '접안렌즈(아이피스) — Zeiss E-Pl 10×/20', alt: '검은색 접안렌즈' },
+    barlow: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Barlow-lens.jpg/500px-Barlow-lens.jpg', page: 'https://commons.wikimedia.org/wiki/File:Barlow-lens.jpg', author: 'Kapege.de', lic: 'CC BY-SA 3.0', desc: '2× 바로우 렌즈', alt: '2배 바로우 렌즈' },
+    diagonal: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Skywatcher_diagonal_mirror.jpg/500px-Skywatcher_diagonal_mirror.jpg', page: 'https://commons.wikimedia.org/wiki/File:Skywatcher_diagonal_mirror.jpg', author: 'Jastrow', lic: 'CC BY 2.5', desc: '천정미러(스타 디아고널)', alt: '90도로 꺾인 천정미러' },
+    finder: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Sucherfernrohr_8x50.JPG/500px-Sucherfernrohr_8x50.JPG', page: 'https://commons.wikimedia.org/wiki/File:Sucherfernrohr_8x50.JPG', author: 'Kapege.de', lic: 'CC BY-SA 3.0', desc: '8×50 파인더스코프', alt: '경통 위에 달린 8x50 파인더스코프' },
+    counterweight: { pos: '50% 72%', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Monture_EQ-2.JPG/500px-Monture_EQ-2.JPG', page: 'https://commons.wikimedia.org/wiki/File:Monture_EQ-2.JPG', author: 'Rogilbert', lic: 'Public domain', desc: '적도의 무게추봉에 끼운 무게추 — Orion EQ-2', alt: '적도의 무게추봉에 끼워진 은색 무게추' },
+    slowmo: { pos: '50% 62%', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/SmallAltAzMount.jpg/500px-SmallAltAzMount.jpg', page: 'https://commons.wikimedia.org/wiki/File:SmallAltAzMount.jpg', author: 'Kosebamse', lic: 'CC BY-SA 3.0', desc: '가대 옆의 미동 조절 손잡이 — 경위대식 소형 망원경', alt: '경위대 가대에 달린 미동 조절 손잡이' },
+    polar: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Vixen_GP-DX_polar_scope_n2.jpg/500px-Vixen_GP-DX_polar_scope_n2.jpg', page: 'https://commons.wikimedia.org/wiki/File:Vixen_GP-DX_polar_scope_n2.jpg', author: 'Marie-Lan Nguyen (Jastrow)', lic: 'CC BY 2.5', desc: '적도의에 달린 극축망원경 — Vixen GP-DX', alt: '적도의에 달린 극축망원경' },
+    moonfilter: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Uhc-filter.jpg/500px-Uhc-filter.jpg', page: 'https://commons.wikimedia.org/wiki/File:Uhc-filter.jpg', author: 'Kapege.de', lic: 'CC BY-SA 3.0', desc: 'UHC 광해·성운 필터(보라색 유리)', alt: '케이스에 든 UHC 필터' },
+    sunfilter: { pos: '50% 0%', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Celestron_EdgeHD_with_solar_filter.jpg/500px-Celestron_EdgeHD_with_solar_filter.jpg', page: 'https://commons.wikimedia.org/wiki/File:Celestron_EdgeHD_with_solar_filter.jpg', author: 'Morn (edit) · NOIRLab/NSF/AURA/J. Fenske', lic: 'CC BY 4.0', desc: '경통 앞면에 끼운 전용 태양 필터 — Celestron EdgeHD', alt: '경통 앞면에 흰색 태양 필터를 끼운 망원경' },
+    dewheater: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Beschlagenes_Kameraobjektiv_VW_Bus_im_Nebel_%28Alice_Chodura%29.JPG/500px-Beschlagenes_Kameraobjektiv_VW_Bus_im_Nebel_%28Alice_Chodura%29.JPG', page: 'https://commons.wikimedia.org/wiki/File:Beschlagenes_Kameraobjektiv_VW_Bus_im_Nebel_(Alice_Chodura).JPG', author: 'Oceancetaceen Alice Chodura', lic: 'CC BY 3.0', desc: '김서림(결로)이 낀 렌즈 — 히터로 미리 막습니다', alt: '김서림으로 뿌옇게 된 렌즈' },
+    tring: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/T-adapter-M4577.jpg/500px-T-adapter-M4577.jpg', page: 'https://commons.wikimedia.org/wiki/File:T-adapter-M4577.jpg', author: 'Fg2', lic: 'Public domain', desc: '카메라 직결용 T 어댑터', alt: '카메라와 망원경을 잇는 T 어댑터' },
+    refractor: { pos: '50% 4%', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/ED120.jpg/500px-ED120.jpg', page: 'https://commons.wikimedia.org/wiki/File:ED120.jpg', author: 'Bradeos Graphon', lic: 'Public domain', desc: '굴절식 — Orion ED120(120mm 아포크로매틱)', alt: '가대 위에 올라간 흰색 굴절 망원경' },
+    reflector: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Newtonian_Telescopes.jpg/500px-Newtonian_Telescopes.jpg', page: 'https://commons.wikimedia.org/wiki/File:Newtonian_Telescopes.jpg', author: 'Analogue Kid', lic: 'Public domain', desc: '반사식(뉴턴식) 망원경들 — Perkins Observatory', alt: '야외에 세워진 여러 대의 뉴턴식 반사 망원경' },
+    compound: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Celestron_EdgeHD_telescope.jpg/500px-Celestron_EdgeHD_telescope.jpg', page: 'https://commons.wikimedia.org/wiki/File:Celestron_EdgeHD_telescope.jpg', author: 'Cjp24', lic: 'CC BY-SA 4.0', desc: '복합식(슈미트-카세그레인) — Celestron EdgeHD', alt: '가대 위의 슈미트-카세그레인 복합식 망원경' }
+  };
+  function photoFig(k) {
+    const p = PHOTO[k]; if (!p) return '';
+    return '<figure class="gphoto">' +
+      '<img src="' + p.src + '" alt="' + p.alt + '"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.gphoto\').classList.add(\'failed\')">' +
+      '<div class="gphoto-fb" role="img" aria-label="' + p.alt + '">' + (PART_ICON[k] || '') + '</div>' +
+      '<figcaption><span class="gphoto-desc">' + p.desc + '</span>' +
+      '<span class="gphoto-cr">사진: ' + p.author + ' · ' + p.lic + ' · <a href="' + p.page + '" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></span></figcaption></figure>';
+  }
   const PARTS = [
-    { b: '공통', n: '경통(OTA)', r: '빛을 모으는 본체. 대물렌즈(굴절) 또는 주경(반사·복합)과 차광 내부가 들어 있습니다.', t: '구경(mm)이 클수록 빛을 많이 모으고 해상도가 높습니다. 경통 길이와 무게가 가대 능력을 넘지 않게.', c: '경통만 따로 구매(OTA)하면 가대·삼각대·부속품을 별도로 골라야 합니다.' },
-    { b: '공통', n: '대물렌즈 / 주경·사경', r: '굴절은 대물렌즈가, 반사·복합은 주경(오목거울)과 사경(작은 평면거울)이 빛을 모읍니다.', t: '먼지·지문을 자주 닦지 말고 블로워 우선. 사경이 45°로 빛을 90° 꺾어 접안부로 보냅니다.', c: '반사식은 광축(콜리메이션)이 조금만 틀어져도 상이 뭉개집니다.' },
-    { b: '공통', n: '이슬방지캡(후드)', r: '경통 앞에 길게 끼워 미광(주변 가로등·달빛)을 막고 전면 렌즈·보정판 결로를 늦춥니다.', t: '굴절·복합식에는 기본 포함인 경우가 많고, 뉴턴식은 상단 개방부에 전용 후드를 달면 좋습니다.', c: '렌즈를 가리는 캡(먼지 덮개)과 헷갈리지 마세요 — 관측 중에 꼭 열어야 합니다.' },
-    { b: '공통', n: '도브테일 플레이트 & 새들', r: '경통을 가대에 안전하게 물리는 긴 레일과 조임 장치(새들).', t: '빅센(Vixen) 표준과 로스만디(Losmandy) 규격이 대표적. 경통 무게에 맞는 폭인지 확인.', c: '새들 나사를 손으로 꽉 조이고, 경통이 빠지지 않도록 항상 두 손으로 잡습니다.' },
-    { b: '공통', n: '접안부(포커서)', r: '접안렌즈 위치를 미세 조정해 초점을 맞추는 장치. 랙앤피니언(R&P) 또는 크레이포드 방식.', t: '별을 흐릿하게 보다가 핀포인트로 만드는 손잡이. 1.25인치와 2인치 배럴 호환 확인. 듀얼스피드(미세 조절)가 편리.', c: '초점을 맞춘 뒤에도 흔들림이 크면 포커서 유격 또는 가대 떨림을 점검.' },
-    { b: '공통', n: '접안렌즈(아이피스)', r: '눈으로 상을 확대해 들여다보는 렌즈. 초점거리(mm)가 짧을수록 배율이 높습니다.', t: '<b>25~32mm(저배율)</b>로 먼저 찾고 → <b>12~15mm(중배율)</b> → <b>6~10mm(고배율)</b>로 올립니다. 눈을 붙이는 거리(아이릴리프) 15mm 이상이면 안경 착용도 편합니다.', c: '최대 유효배율(약 2×구경 mm)을 넘기면 어두워지고 흐려질 뿐입니다.' },
-    { b: '공통', n: '바로우 렌즈(2×·3×)', r: '접안부 앞에 끼워 접안렌즈 배율을 2배·3배로 늘려 주는 보조렌즈.', t: '접안렌즈를 여러 개 사지 않고 고배율을 만들 수 있습니다. 2×가 무난하고, 3×는 밝은 달·행성에.', c: '바로우를 끼우면 배율은 오르지만 실제 해상도는 구경이 정합니다. 저가는 상을 흐리게 할 수 있습니다.' },
-    { b: '굴절·복합', n: '천정미러 / 천정프리즘', r: '접안부에 90°로 꺾어 위를 쳐다보지 않고 편한 자세로 볼 수 있게 합니다.', t: '일반 천정미러는 상이 좌우 반전, <b>아미치 정립프리즘</b>은 상이 좌우까지 바로 서서 지상 관측·성도 대조에 편합니다.', c: '반사식(뉴턴)은 접안부가 측면이라 천정미러를 쓰지 않습니다.' },
-    { b: '공통', n: '파인더스코프', r: '경통보다 넓은 시야로 대상을 먼저 찾아 주는 작은 망원경(광학 파인더 또는 레드닷).', t: '배율이 낮은 광학 파인더(6×30, 8×50)는 별을 찾기 좋고, 레드닷은 하늘을 그대로 보며 붉은 점만 맞춰 빠르고 간단합니다.', c: '주경과 파인더의 시선이 어긋나면 아무리 찾아도 안 보입니다 — 낮에 영점 조절(정렬) 필수.' },
-    { b: '적도의', n: '무게추(카운터웨이트) & 무게추봉', r: '적도의 반대쪽에 달아 경통 무게를 균형 있게 맞춰 모터·기어 부담과 전도를 막습니다.', t: '경통보다 <b>무게추를 먼저</b> 끼우고, 적경축을 수평으로 두었을 때 손으로 밀어도 흐르지 않는 지점을 찾습니다.', c: '무게추를 덜 끼우면 가대가 한쪽으로 쏠려 경통·모터가 망가질 수 있습니다.' },
-    { b: '적도의', n: '미동 핸들 / 클러치', r: '지구 자전을 손으로 미세 추적하거나 축을 고정·해제하는 손잡이(클러치).', t: '목표를 잡을 때는 클러치를 풀고, 관측 중에는 잠근 뒤 미동 핸들로 별을 따라갑니다.', c: '클러치를 잠근 채 손으로 경통을 밀면 기어에 무리가 갑니다.' },
-    { b: '적도의', n: '극축망원경', r: '적도의 회전축(적경축)을 북극성과 정확히 일치시키는 데 쓰는 작은 망원경.', t: '관측지 위도를 눈금에 맞춘 뒤 북극성을 십자선 중앙에 넣습니다. 자세한 절차는 <b>정렬</b> 섹션 참고.', c: '극축이 틀어지면 고배율·긴 노출에서 별이 흐릅니다.' },
-    { b: '공통', n: '달 필터(ND) · 광해 필터(LPR/UHC)', r: '달의 눈부심을 줄이는 ND(중성농도) 필터, 성운 대비를 올리는 LPR·UHC·OIII 필터.', t: '보름달은 ND 0.9(13%) 정도가 보기 편하고, 발광성운에는 UHC/OIII가 효과적입니다.', c: '필터는 유리면을 만지지 말고, 밝은 은하·성단에는 오히려 광량만 줄어듭니다.' },
-    { b: '공통', n: '태양 필터 (안전 필수)', r: '태양을 볼 때 쓰는 전용 필터. <b>경통 앞면(대물부)에 끼우는 전용 태양 필터만</b> 사용합니다.', t: '일식·흑점 관측 시 반드시 경통 전면 필터를 먼저 끼우고 확인합니다.', c: '<b style="color:var(--red)">⚠️ 접안렌즈용 태양 필터·필터 없는 태양 직시는 절대 금지 — 즉시 실명 위험!</b> 호일 필터는 구멍·찢어짐을 매번 점검하세요.' },
-    { b: '야간·겨울', n: '결로 방지 히터(듀 스트랩) · 보조배터리', r: '렌즈·보정판 주위를 약하게 데워 김서림을 막는 전열 띠와 USB 전원.', t: '기온이 이슬점에 가까운 날, 긴 관측 전에 미리 켜 둡니다. 밝기 조절형이 안전.', c: '배터리가 떨어지면 히터가 꺼지니 보조배터리 용량(10,000mAh 이상)과 예비 케이블을 챙기세요.' },
-    { b: '굴절·복합', n: 'T링 · 카메라 어댑터', r: '카메라 바디를 접안부·포커서에 직결해 초점면에 직접 상을 맺게 하는 어댑터.', t: '카메라 마운트에 맞는 T링 + 경통에 맞는 T어댑터. <b>직초점</b> 촬영의 기본.', c: '접안렌즈 없이 직결하면 초점이 안 맞는 망원경도 있어, 익스텐션 튜브나 바로우가 필요할 수 있습니다.' }
+    { k: 'tube', b: '공통', n: '경통(OTA)', s: '빛을 모으는 망원경 관 모양 본체',
+      r: '대물렌즈(굴절) 또는 주경·사경(반사·복합)을 담아 빛을 초점까지 보내는 관 모양 본체입니다.',
+      t: '구경(mm)이 클수록 빛을 많이 모으고 해상도가 높습니다. 경통 길이와 무게가 가대 능력을 넘지 않게 고르세요.',
+      c: '경통만 따로 구매(OTA)하면 가대·삼각대·부속품을 별도로 골라야 합니다.' },
+    { k: 'obj', b: '공통', n: '대물렌즈 / 주경·사경', s: '빛을 처음 받는 렌즈 또는 거울',
+      r: '굴절식은 앞쪽 대물렌즈가, 반사·복합식은 오목 주경과 45° 사경(작은 평면거울)이 빛을 모아 접안부로 보냅니다.',
+      t: '먼지·지문을 자주 닦지 말고 블로워 우선. 사경이 45°로 빛을 90° 꺾어 접안부로 보냅니다.',
+      c: '반사식은 광축(콜리메이션)이 조금만 틀어져도 상이 뭉개집니다.' },
+    { k: 'dewshield', b: '공통', n: '이슬방지캡(후드)', s: '미광과 이슬을 막는 앞쪽 후드',
+      r: '경통 앞을 길게 감싸 주변 가로등·달빛 같은 미광을 막고, 전면 렌즈·보정판에 이슬이 맺히는 것을 늦춥니다.',
+      t: '굴절·복합식에는 기본 포함인 경우가 많고, 뉴턴식은 상단 개방부에 전용 후드를 달면 좋습니다.',
+      c: '렌즈를 가리는 캡(먼지 덮개)과 헷갈리지 마세요 — 관측 중에 꼭 열어야 합니다.' },
+    { k: 'dovetail', b: '공통', n: '도브테일 플레이트 & 새들', s: '경통을 가대에 물리는 레일과 조임쇠',
+      r: '긴 금속 레일(플레이트)을 가대 위 조임 장치(새들)에 물려 경통을 단단히 고정합니다.',
+      t: '빅센(Vixen) 표준과 로스만디(Losmandy) 규격이 대표적. 경통 무게에 맞는 폭인지 확인.',
+      c: '새들 나사를 손으로 꽉 조이고, 경통이 빠지지 않도록 항상 두 손으로 잡습니다.' },
+    { k: 'focuser', b: '공통', n: '접안부(포커서)', s: '초점을 맞추는 미세 조정 장치',
+      r: '접안렌즈를 끼운 관을 앞뒤로 움직여 초점을 맞춥니다. 랙앤피니언(R&P) 또는 크레이포드 방식이 있습니다.',
+      t: '별을 흐릿하게 보다가 핀포인트로 만드는 손잡이. 1.25인치와 2인치 배럴 호환 확인. 듀얼스피드(미세 조절)가 편리.',
+      c: '초점을 맞춘 뒤에도 흔들림이 크면 포커서 유격 또는 가대 떨림을 점검.' },
+    { k: 'eyepiece', b: '공통', n: '접안렌즈(아이피스)', s: '눈으로 상을 확대해 보는 렌즈',
+      r: '눈을 대고 들여다보는 렌즈로, 초점거리(mm)가 짧을수록 배율이 높아집니다.',
+      t: '<b>25~32mm(저배율)</b>로 먼저 찾고 → <b>12~15mm(중배율)</b> → <b>6~10mm(고배율)</b>로 올립니다. 눈을 붙이는 거리(아이릴리프) 15mm 이상이면 안경 착용도 편합니다.',
+      c: '최대 유효배율(약 2×구경 mm)을 넘기면 어두워지고 흐려질 뿐입니다.' },
+    { k: 'barlow', b: '공통', n: '바로우 렌즈(2×·3×)', s: '배율을 2~3배로 올려 주는 보조렌즈',
+      r: '접안부 앞에 끼워 접안렌즈의 배율을 2배·3배로 늘려 주는 작은 보조렌즈입니다.',
+      t: '접안렌즈를 여러 개 사지 않고 고배율을 만들 수 있습니다. 2×가 무난하고, 3×는 밝은 달·행성에.',
+      c: '바로우를 끼우면 배율은 오르지만 실제 해상도는 구경이 정합니다. 저가는 상을 흐리게 할 수 있습니다.' },
+    { k: 'diagonal', b: '굴절·복합', n: '천정미러 / 천정프리즘', s: '광로를 90° 꺾는 천정 거울·프리즘',
+      r: '광로를 90° 꺾어 위를 쳐다보지 않고 편한 자세로 볼 수 있게 합니다. 굴절·복합식에 씁니다.',
+      t: '일반 천정미러는 상이 좌우 반전, <b>아미치 정립프리즘</b>은 상이 좌우까지 바로 서서 지상 관측·성도 대조에 편합니다.',
+      c: '반사식(뉴턴)은 접안부가 측면이라 천정미러를 쓰지 않습니다.' },
+    { k: 'finder', b: '공통', n: '파인더스코프', s: '대상을 먼저 찾게 돕는 작은 망원경',
+      r: '경통보다 넓은 시야로 대상을 먼저 찾게 돕는 작은 망원경(광학 파인더 또는 레드닷 조준기)입니다.',
+      t: '배율이 낮은 광학 파인더(6×30, 8×50)는 별을 찾기 좋고, 레드닷은 하늘을 그대로 보며 붉은 점만 맞춰 빠르고 간단합니다.',
+      c: '주경과 파인더의 시선이 어긋나면 아무리 찾아도 안 보입니다 — 낮에 영점 조절(정렬) 필수.' },
+    { k: 'counterweight', b: '적도의', n: '무게추 · 무게추봉', s: '적도의 균형을 잡는 추와 봉',
+      r: '적도의 반대쪽 무게추봉에 끼우는 추(카운터웨이트)로, 경통 쪽 무게와 균형을 맞춰 모터·기어 부담과 전도를 막습니다.',
+      t: '경통보다 <b>무게추를 먼저</b> 끼우고, 적경축을 수평으로 두었을 때 손으로 밀어도 흐르지 않는 지점을 찾습니다.',
+      c: '무게추를 덜 끼우면 가대가 한쪽으로 쏠려 경통·모터가 망가질 수 있습니다.' },
+    { k: 'slowmo', b: '적도의', n: '미동 핸들 / 클러치', s: '별을 손으로 미세하게 따라가는 손잡이',
+      r: '클러치는 축을 고정·해제하는 손잡이이고, 미동 핸들은 지구 자전을 따라 별을 조금씩 옮기는 손잡이입니다.',
+      t: '목표를 잡을 때는 클러치를 풀고, 관측 중에는 잠근 뒤 미동 핸들로 별을 따라갑니다.',
+      c: '클러치를 잠근 채 손으로 경통을 밀면 기어에 무리가 갑니다.' },
+    { k: 'polar', b: '적도의', n: '극축망원경', s: '적도의 축을 북극성에 맞추는 작은 망원경',
+      r: '적도의 회전축(적경축)을 북극성과 정확히 맞추도록 십자선과 눈금이 들어 있는 작은 망원경입니다.',
+      t: '관측지 위도를 눈금에 맞춘 뒤 북극성을 십자선의 지정 위치에 넣습니다. 자세한 절차는 <b>정렬</b> 섹션 참고.',
+      c: '극축이 틀어지면 고배율·긴 노출에서 별이 흐릅니다.' },
+    { k: 'moonfilter', b: '공통', n: '달 필터 · 광해 필터', s: '달 눈부심·광해를 줄이는 색유리 필터',
+      r: '달의 눈부심을 줄이는 ND(중성농도) 필터와 성운 대비를 올리는 LPR·UHC·OIII 필터가 있습니다.',
+      t: '보름달은 ND 0.9(13%) 정도가 보기 편하고, 발광성운에는 UHC/OIII가 효과적입니다.',
+      c: '필터는 유리면을 만지지 말고, 밝은 은하·성단에는 오히려 광량만 줄어듭니다.' },
+    { k: 'sunfilter', b: '공통', n: '태양 필터 (안전 필수)', s: '태양 전용 — 경통 앞면에 끼우는 필터',
+      r: '태양의 빛을 아주 약하게 줄여 흑점·일식을 안전하게 보는 전용 필터입니다. 반드시 경통 앞면(대물부)에 끼우는 것만 씁니다.',
+      t: '일식·흑점 관측 시 반드시 경통 전면 필터를 먼저 끼우고 확인합니다.',
+      c: '<b style="color:var(--red)">⚠️ 접안렌즈용 태양 필터·필터 없는 태양 직시는 절대 금지 — 즉시 실명 위험!</b> 호일 필터는 구멍·찢어짐을 매번 점검하세요.' },
+    { k: 'dewheater', b: '야간·겨울', n: '결로 방지 히터 · 보조배터리', s: '김서림을 막는 전열 띠와 USB 전원',
+      r: '이슬점에 가까운 날 렌즈·보정판 둘레를 약하게 데워 김서림을 막는 전열 띠(듀 스트랩)와 USB 전원(보조배터리)입니다.',
+      t: '기온이 이슬점에 가까운 날, 긴 관측 전에 미리 켜 둡니다. 밝기 조절형이 안전.',
+      c: '배터리가 떨어지면 히터가 꺼지니 보조배터리 용량(10,000mAh 이상)과 예비 케이블을 챙기세요.' },
+    { k: 'tring', b: '굴절·복합', n: 'T링 · 카메라 어댑터', s: '카메라를 경통에 직결하는 어댑터',
+      r: '카메라 마운트에 맞는 T링과 경통 접안부에 맞는 T어댑터로 카메라를 직결해 초점면에 상을 맺게 합니다.',
+      t: '카메라 마운트에 맞는 T링 + 경통에 맞는 T어댑터. <b>직초점</b> 촬영의 기본.',
+      c: '접안렌즈 없이 직결하면 초점이 안 맞는 망원경도 있어, 익스텐션 튜브나 바로우가 필요할 수 있습니다.' }
   ];
   const STEPS = [
     { k: 's1', t: '관측지 선정 · 삼각대 설치', time: '약 5분', safe: '단단한 평지, 사람 통행 없는 곳', b: '다리를 <b>북쪽으로</b> 향하게 펼치고(적도의 극축 방향) 다리 길이를 같게 맞춘 뒤, 삼각대 중앙에 <b>수평계(버블 레벨)</b>를 놓아 기포가 가운데 오게 합니다. 흙·잔디보다 바닥이 단단한 곳이 흔들림이 적습니다.' },
@@ -3294,11 +3408,13 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
 
   // ── 렌더링 ─────────────────────────────────────────────────
   function esc(s) { return String(s); }
+  // 부제는 순수 텍스트 한 줄만 — 태그가 섞이면 떼어 내 HTML 구조가 깨지지 않게 한다.
+  function plain(s) { return String(s == null ? '' : s).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim(); }
   function gcard(ic, title, sub, bodyHtml, open) {
     return '<section class="gcard' + (open ? ' open' : '') + '">' +
       '<button type="button" class="gcard-hd" aria-expanded="' + (open ? 'true' : 'false') + '">' +
         '<span class="gcard-ic" aria-hidden="true">' + ic + '</span>' +
-        '<span class="gcard-tt"><b>' + title + '</b><small>' + sub + '</small></span>' +
+        '<span class="gcard-tt"><b>' + title + '</b><small>' + plain(sub) + '</small></span>' +
         '<span class="gcard-chev" aria-hidden="true">▼</span></button>' +
       '<div class="gcard-bd">' + bodyHtml + '</div></section>';
   }
@@ -3320,6 +3436,7 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
     }
     $('guideBody').innerHTML = html;
     $('guideFilters').querySelectorAll('[data-of]').forEach((b) => b.addEventListener('click', () => { observeFilter = b.dataset.of; renderObserve(); $('guideScroll').scrollTop = 0; }));
+    bindGuideDynamics();
   }
 
   function seasonKeyByKo(ko) { return ko === '봄' ? 'spring' : ko === '여름' ? 'summer' : ko === '가을' ? 'autumn' : ko === '겨울' ? 'winter' : 'winter'; }
@@ -3361,7 +3478,7 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
     if (scopeFilter === 'type') {
       html += '<div class="gbig-title">천체망원경의 종류와 원리</div><div class="gintro">빛을 모으는 방식 — 굴절식 · 반사식 · 복합식</div>';
       html += gcard('🔎', '① 굴절식 (Refractor) — 렌즈로 빛을 모은다', '아크로매틱 vs 아포크로매틱',
-        SVG_REFRACTOR +
+        photoFig('refractor') + SVG_REFRACTOR +
         '<p>앞쪽 <b>대물렌즈</b>가 빛을 굴절시켜 뒤쪽 접안렌즈로 보냅니다. 구조가 단순하고 광축이 잘 틀어지지 않으며 상이 깨끗합니다.</p>' +
         '<div class="gcmp">' +
           '<div class="gcmp-card"><h5>아크로매틱 (Achro)</h5><dl><dt>구조</dt><dd>두 장의 유리 렌즈로 색수차를 줄임</dd><dt>장점</dt><dd>가격이 합리적·가볍다</dd><dt>단점</dt><dd>밝은 별 가장자리에 보라빛 색수차</dd><dt>추천</dt><dd>달·행성 입문, 60~102mm</dd></dl></div>' +
@@ -3369,14 +3486,14 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
         '</div>' +
         '<div class="gnote">요약: <b>입문·달·행성</b>에는 80~100mm 아크로, <b>사진·고품질</b>에는 APO. 긴 경통은 가대를 요구합니다.</div>', true);
       html += gcard('🪞', '② 반사식 (Reflector) — 거울로 빛을 모은다', '뉴턴식 / 돕소니안',
-        SVG_NEWTON +
+        photoFig('reflector') + SVG_NEWTON +
         '<p><b>오목 주경</b>이 빛을 모으고 <b>45° 사경</b>이 옆면 접안부로 보냅니다. 거울이라 색수차가 없고, 같은 가격에 구경을 크게 얻을 수 있습니다.</p>' +
         '<div class="gcmp">' +
           '<div class="gcmp-card"><h5>뉴턴식 (적도의·경위대)</h5><dl><dt>장점</dt><dd>구경 대비 저렴 · 딥스카이 유리</dd><dt>단점</dt><dd>광축 정렬 필요 · 접안부가 옆/위</dd><dt>관리</dt><dd>사경·주경 콜리메이션 주기적 점검</dd><dt>추천</dt><dd>130~200mm, 처음 딥스카이</dd></dl></div>' +
           '<div class="gcmp-card"><h5>돕소니안 (Dobsonian)</h5><dl><dt>구조</dt><dd>뉴턴 경통 + 간단한 경위대(받침대)</dd><dt>장점</dt><dd>가장 저렴하게 큰 구경(8~12인치)</dd><dt>단점</dt><dd>지구 자전 추적이 수동 · 사진 불리</dd><dt>추천</dt><dd>어두운 하늘에서 딥스카이 입문 최강 가성비</dd></dl></div>' +
         '</div>', false);
       html += gcard('🔭', '③ 복합식 (Compound) — 렌즈+거울로 짧게', '슈미트-카세그레인(SCT) / 막스토프-카세그레인(MAK)',
-        SVG_COMPOUND +
+        photoFig('compound') + SVG_COMPOUND +
         '<p>' + SVG_COMPOUND_DESC + '</p><p>앞쪽 <b>보정판</b>과 <b>볼록 부경</b>, 뒤쪽 <b>주경</b>이 빛을 여러 번 왕복시켜 긴 초점거리(밝은 배율)를 짧은 경통에 담습니다.</p>' +
         '<div class="gcmp">' +
           '<div class="gcmp-card"><h5>슈미트-카세그레인 (SCT)</h5><dl><dt>특징</dt><dd>얇은 보정판 · 구경 8~14인치 많음</dd><dt>장점</dt><dd>경통이 짧고 가볍고 휴대·가대 부담 적음</dd><dt>단점</dt><dd>보정판 결로 · 광축·이슬 관리</dd><dt>추천</dt><dd>행성·달·사진을 한 대로, 6~8인치</dd></dl></div>' +
@@ -3391,8 +3508,8 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
     } else if (scopeFilter === 'parts') {
       html += '<div class="gbig-title">천체망원경 부속품별 기능</div><div class="gintro">' + PARTS.length + '가지 부속품 — 배지: 공통 / 굴절·복합 / 반사 / 적도의 / 야간·겨울</div>';
       const badge = (b) => b === '공통' ? 'gtag basic' : b === '적도의' ? 'gtag mid' : b === '야간·겨울' ? 'gtag high' : 'gtag';
-      html += PARTS.map((p, i) => gcard('🔩', '<span class="' + badge(p.b) + '">' + p.b + '</span>' + p.n, p.r.slice(0, 34) + (p.r.length > 34 ? '…' : ''),
-        '<p><b>역할</b> — ' + p.r + '</p><p><b>사용·선택 팁</b> — ' + p.t + '</p><div class="gnote">⚠️ ' + p.c + '</div>', i === 0)).join('');
+      html += PARTS.map((p, i) => gcard(PART_ICON[p.k], '<span class="' + badge(p.b) + '">' + p.b + '</span>' + p.n, p.s,
+        photoFig(p.k) + '<p><b>역할</b> — ' + p.r + '</p><p><b>사용·선택 팁</b> — ' + p.t + '</p><div class="gnote">⚠️ ' + p.c + '</div>', i === 0)).join('');
     } else if (scopeFilter === 'mount') {
       html += '<div class="gbig-title">가대(마운트)의 원리</div><div class="gintro">망원경을 받치고 하늘의 움직임을 따라가는 구조</div>';
       html += gcard('🧭', '경위대식 (Az-Alt) — 좌우·상하 두 축', '가장 단순하고 직관적',
@@ -3449,7 +3566,7 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
         '<div class="gnote">공식: 배율 = F×바로우 ÷ f · F수 = F ÷ D · 최대 유효배율 ≈ 2×D(대기 조건 좋은 날) · 사출동공 = D ÷ 배율 · 집광력 = (D ÷ 7)² · 최소 유효배율 = D ÷ 7 (사출동공 7mm)</div>' +
         '<div class="season-actions"><button type="button" class="btn soft" id="calcReset">기본값(102mm·F800·25mm)으로</button></div>' +
       '</div></div>';
-      html += gcard('🔭', '상황별 예시 — 이 숫자가 알려주는 것', '왜 2×D를 넘기면 안 되는지',
+      html += gcard('📝', '상황별 예시 — 이 숫자가 알려주는 것', '왜 2×D를 넘기면 안 되는지',
         '<ul><li><b>102mm F800 + 25mm</b>: 배율 32×, F수 7.8, 사출동공 3.2mm → 넓게 찾기 좋음.</li>' +
         '<li>같은 망원경에 <b>10mm</b>: 80×, 사출동공 1.3mm → 달·행성용. <b>2× 바로우</b>를 더하면 160×.</li>' +
         '<li>최대 유효배율 204×는 시잉이 아주 좋은 날의 상한으로 생각하고, 보통은 100~150×에서 멈추는 편이 맑습니다.</li>' +
@@ -3478,55 +3595,72 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
     bindGuideDynamics();
   }
 
+  // ── 이벤트 위임: guideBody 에 한 번만 등록한다. 다시 그려도(innerHTML 교체) 리스너가 그대로 살아 있다.
+  //    (v1.0 버그: 별자리 관측은 렌더 후 바인딩을 아예 하지 않았고, 부속품은 부제의 깨진 <b> 태그가
+  //     DOM 재배치를 일으켜 hd.parentElement 가 .gcard 가 아니게 되어 펼치기가 먹통이었다.)
   function bindGuideDynamics() {
-    // 아코디언
-    $('guideBody').querySelectorAll('.gcard-hd').forEach((hd) => {
-      hd.addEventListener('click', () => {
-        const card = hd.parentElement;
-        const open = card.classList.toggle('open');
-        hd.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const body = $('guideBody');
+    if (!body) return;
+    if (body.dataset.bound !== '1') {
+      body.dataset.bound = '1';
+      body.addEventListener('click', function (e) {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        // 아코디언 머리글(버튼) 클릭 → 가장 가까운 .gcard 를 열고 닫는다
+        const hd = t.closest('.gcard-hd');
+        if (hd && body.contains(hd)) {
+          const card = hd.closest('.gcard');
+          if (card) {
+            const open = card.classList.toggle('open');
+            hd.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+          return;
+        }
+        // 정렬 단계: 완료 표시 버튼
+        const done = t.closest('[data-stepdone]');
+        if (done) {
+          const k = done.getAttribute('data-stepdone');
+          store.stepDone = store.stepDone || {};
+          store.stepDone[k] = !store.stepDone[k];
+          saveStore(); renderScope();
+          return;
+        }
+        // 정렬 단계: 단계 행 클릭으로 본문 펼침
+        const step = t.closest('[data-step]');
+        if (step) { step.classList.toggle('open'); return; }
+        // 계산기 바로우 칩
+        const bw = t.closest('#calcBarlow [data-bw]');
+        if (bw) {
+          store.calc = readCalc(); store.calc.barlow = parseFloat(bw.getAttribute('data-bw')) || 1; saveStore();
+          const wrap = $('calcBarlow');
+          if (wrap) wrap.querySelectorAll('[data-bw]').forEach((x) => x.classList.toggle('active', x === bw));
+          updateCalc();
+          return;
+        }
+        if (t.closest('#toolsReset')) { store.tools = {}; saveStore(); renderScope(); return; }
+        if (t.closest('#stepsReset')) { store.stepDone = {}; saveStore(); renderScope(); return; }
+        if (t.closest('#calcReset')) { store.calc = { D: 102, F: 800, f: 25, barlow: 1 }; saveStore(); renderScope(); return; }
       });
-    });
-    // 정렬 단계: 클릭 펼침 + 완료 체크
-    $('guideBody').querySelectorAll('[data-step]').forEach((step) => {
-      step.addEventListener('click', (e) => {
-        if (e.target.closest('[data-stepdone]')) return;
-        step.classList.toggle('open');
-      });
-    });
-    $('guideBody').querySelectorAll('[data-stepdone]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const k = btn.dataset.stepdone;
-        store.stepDone = store.stepDone || {};
-        store.stepDone[k] = !store.stepDone[k];
-        saveStore(); renderScope();
-      });
-    });
-    $('guideBody').querySelectorAll('[data-tool]').forEach((cb) => {
-      cb.addEventListener('change', () => {
-        const k = cb.dataset.tool;
+      body.addEventListener('change', function (e) {
+        const cb = e.target && e.target.closest ? e.target.closest('[data-tool]') : null;
+        if (!cb) return;
+        const k = cb.getAttribute('data-tool');
         store.tools = store.tools || {};
         store.tools[k] = cb.checked;
         saveStore();
-        cb.closest('.ck').classList.toggle('done', cb.checked);
+        const lab = cb.closest('.ck'); if (lab) lab.classList.toggle('done', cb.checked);
       });
-    });
-    const tr = $('toolsReset'); if (tr) tr.addEventListener('click', () => { store.tools = {}; saveStore(); renderScope(); });
-    const sr = $('stepsReset'); if (sr) sr.addEventListener('click', () => { store.stepDone = {}; saveStore(); renderScope(); });
-    // 계산기
-    ['calcD', 'calcF', 'calcf'].forEach((id) => {
-      const inp = $(id); if (!inp) return;
-      inp.addEventListener('input', () => { store.calc = readCalc(); saveStore(); updateCalc(); });
-      inp.addEventListener('change', () => { store.calc = readCalc(); saveStore(); updateCalc(); });
-    });
-    const bw = $('calcBarlow');
-    if (bw) bw.querySelectorAll('[data-bw]').forEach((b) => b.addEventListener('click', () => {
-      store.calc = readCalc(); store.calc.barlow = parseFloat(b.dataset.bw); saveStore();
-      bw.querySelectorAll('[data-bw]').forEach((x) => x.classList.toggle('active', x === b));
-      updateCalc();
-    }));
-    const cr = $('calcReset'); if (cr) cr.addEventListener('click', () => { store.calc = { D: 102, F: 800, f: 25, barlow: 1 }; saveStore(); renderScope(); });
+      body.addEventListener('input', function (e) {
+        const inp = e.target && e.target.closest ? e.target.closest('#calcD,#calcF,#calcf') : null;
+        if (!inp) return;
+        store.calc = readCalc(); saveStore(); updateCalc();
+      });
+      body.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const step = e.target && e.target.closest ? e.target.closest('[data-step]') : null;
+        if (step && e.target === step) { e.preventDefault(); step.classList.toggle('open'); }
+      });
+    }
     updateCalc();
   }
   function readCalc() {
@@ -3570,6 +3704,7 @@ html[data-red="1"]{--hdr-btn-bg:#1a0404;--hdr-btn-bd:#5a1814;--hdr-btn-fg:#ff9a8
     else renderScope();
   }
   function init() {
+    bindGuideDynamics();
     document.querySelectorAll('.gsub').forEach((b) => b.addEventListener('click', () => { setGsub(b.dataset.gsub); $('guideScroll').scrollTop = 0; }));
     render();
   }

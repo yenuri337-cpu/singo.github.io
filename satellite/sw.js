@@ -1,8 +1,8 @@
-/* 우주 관측 v1.0 서비스워커 — /satellite/ 전용 오프라인 캐시 (skytracker-* 전용)
+/* 우주 관측 v1.0.1 서비스워커 — /satellite/ 전용 오프라인 캐시 (skytracker-* 전용)
    · 화면(HTML)은 네트워크 우선(cache:'no-cache') → 새 배포를 바로 받고, 끊기면 저장본을 보여줍니다.
    · install 미리 저장은 cache:'reload'로 브라우저 HTTP 캐시를 건너뜁니다.
    · 같은 출처의 다른 캐시(singo-* 등)는 건드리지 않습니다. */
-var VERSION = 'skytracker-v1.0.0';
+var VERSION = 'skytracker-v1.0.1';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(
