@@ -1,0 +1,16 @@
+{
+  "name": "우주 관측 — 3D 인공위성 추적 · 별자리 관측",
+  "short_name": "우주 관측",
+  "description": "3D 인공위성 추적(실시간 TLE·한국 위성·통과 예측), 실시간 별자리 성도, 별자리 관측·천체망원경 가이드",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

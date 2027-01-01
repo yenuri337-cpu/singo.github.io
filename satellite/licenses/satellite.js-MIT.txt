@@ -1,0 +1,4 @@
+satellite.js v5.0.0 — MIT License
+Copyright (c) 2013 Shashwat Kandadai and UCSC
+permission is hereby granted... (full MIT text)
+Source: https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js
