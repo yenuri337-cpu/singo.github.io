@@ -6,7 +6,7 @@
      /arduino/ 는 /arduino/sw.js(캐시 arduino-v1.4.2), /family/ 는 /family/sw.js(캐시 family-v1.1.0),
      /japanese/ 는 /japanese/sw.js(캐시 japanesewords-v1.1.2), /english/ 는 /english/sw.js(캐시 englishwords-v1.0.0), /history/ 는 /history/sw.js(캐시 koreahistory-v1.3.0)가
      따로 관리한다. 이 워커는 여섯 경로의 요청을 건드리지 않고, 정리할 때도 singo-* 캐시만 지운다. */
-var VERSION = 'singo-v3.96';
+var VERSION = 'singo-v3.97';
 var PRECACHE = [
   '/',
   '/info/',

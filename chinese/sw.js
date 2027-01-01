@@ -1,7 +1,7 @@
-/* 중국어 단어장 v1.5.4 서비스워커 — 오프라인 캐시
+/* 중국어 단어장 v1.5.13 서비스워커 — 오프라인 캐시
    · 화면(HTML)은 네트워크 우선(cache:'no-cache') → 새 배포를 바로 받고, 끊기면 저장본을 보여줍니다.
    · install 미리 저장은 cache:'reload'로 브라우저 HTTP 캐시를 건너뛴다(옛 HTML이 새 캐시에 굳지 않게). */
-const CACHE = 'chinesewords-v1.5.12';
+const CACHE = 'chinesewords-v1.5.13';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(

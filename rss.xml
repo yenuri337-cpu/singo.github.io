@@ -5,7 +5,7 @@
     <link>https://singo.kr/</link>
     <description>상황으로 찾는 신고·민원 기관 안내와 정보검색, 생활도구, 운세, 손글씨, 만년필 도감, 중국어·영어·일본어 단어장, 우리 역사, 고사성어, 자동차 도감, 공부계획, 아두이노 개발 도구, 가족 대시보드를 모은 singo.kr의 서비스 목록입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:00:00 +0900</lastBuildDate>
     <atom:link href="https://singo.kr/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>신고/민원 — 상황으로 찾는 신고·민원 기관 안내</title>
@@ -50,11 +50,11 @@
       <description>파이롯트·세일러·플래티넘·라미·펠리칸·몽블랑·파카·워터맨 등 만년필 378종과 잉크 323색을 스펙·참고 가격·실제 사진·대표색 지표로 살펴보는 만년필·잉크 도감. 제조사 연혁과 로고 변천, 연대기, 내 보관함, ΔE2000 잉크색 찾기, 닙 굵기 시뮬레이터, 파카 제조일 판별기.</description>
     </item>
     <item>
-      <title>중국어 단어장 — HSK 1~6급 단어·문장·한시·퀴즈</title>
+      <title>중국어 단어장 — HSK 1~6급 단어·문장·사자성어·속담·한시·퀴즈</title>
       <link>https://singo.kr/chinese/</link>
       <guid isPermaLink="true">https://singo.kr/chinese/</guid>
-      <pubDate>Tue, 29 Dec 2026 08:54:00 +0900</pubDate>
-      <description>HSK 1~6급과 보강·실용 어휘 5,368개, 문장구조 145개, 한시 89수, 퀴즈를 한 곳에서 공부하는 중국어 단어장. 간체·번체 전환, 병음·뜻·예문 낭독, 글자 크기 조절을 지원하고 모든 기록은 이 브라우저에만 저장됩니다.</description>
+      <pubDate>Fri, 01 Jan 2027 10:00:00 +0900</pubDate>
+      <description>HSK 1~6급과 보강·실용 어휘 5,368개, 문장구조 145개, 실생활 표현 202개, 사자성어 186개, 속담 117개, 한시 89수를 공부하는 중국어 단어장. 간체·번체 전환, 병음·뜻·예문 낭독, 따라쓰기, 글자 크기 조절을 지원하며 모든 기록은 이 브라우저에만 저장됩니다.</description>
     </item>
     <item>
       <title>영어 단어장 — CEFR A1~C1 어휘 3,246·40종 학습 도구</title>
